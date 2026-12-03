@@ -71,7 +71,7 @@ MID="$(jget 'j.get("id") or j.get("moment_id")')"
 
 NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 HELPED="[]"; [ -n "$NEXT" ] && HELPED="[\"$NEXT\"]"
-call POST "/moments/$MID/events" "[{\"at\":\"$NOW\",\"type\":\"shown\",\"payload\":{\"key\":\"$NEXT\"}}]"
+call POST "/moments/$MID/events" "[{\"at\":\"$NOW\",\"type\":\"card_shown\",\"payload\":{\"key\":\"$NEXT\"}}]"
 call POST "/moments/$MID/debrief" "{\"outcome\":\"deescalated\",\"duration_min\":5,\"helped\":$HELPED,\"triggers\":[],\"wellbeing\":3}"
 
 echo -e "\033[32mSmoke OK\033[0m"
