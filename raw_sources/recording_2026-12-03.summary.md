@@ -9,20 +9,19 @@
 ## 1. The problem
 
 - The target group is **children and young people (from about age 4 up to young adults) who have a known behavioural-disorder diagnosis** and may become aggressive or violent. Many also have neurodevelopmental conditions (ADHD, autism, dyslexia, etc.). Some only have a partial diagnosis or none.
-- **Crises build up in stages:** early signs → escalation ("it goes up, up, up") → **the tipping point** ("ça pète", it blows up) → calm-down. A crisis can last **1 to 1.5 hours**. If you are alone with the child, it is extremely heavy: you can't call for help *and* keep the child safe at the same time.
-- A crisis is **a way of communicating** distress, pain, a sense of injustice or not being understood. It has many causes: pain, an anxiety-inducing environment, events elsewhere in the child's life (e.g. a court hearing the day before that the carer doesn't know about).
-- **Danger goes beyond the child:** self-harm, attacks on carers, parents or other children, running away or putting themselves in danger (jumping out of vehicles, threats, knives).
+- **Crises build up in stages:** early signs → escalation ("it goes up, up, up") → **the tipping point** ("ça pète", it blows up) → calm-down. A crisis can last **1 to 1.5 hours**. If you are alone with the child, it is extremely heavy: you can't call for help _and_ keep the child safe at the same time.
+- A crisis is **a way of communicating** distress, pain, a sense of injustice or not being understood. It has many causes: pain, an anxiety-inducing environment, events elsewhere in the child's life (e.g. a court hearing the day before that the carer doesn't know about). **Danger goes beyond the child:** self-harm, attacks on carers, parents or other children, running away or putting themselves in danger (jumping out of vehicles, threats, knives).
 
-## 2. The focus they asked for: *before* the tipping point
+## 2. The focus they asked for: _before_ the tipping point
 
 - They are **not** asking for a tool to manage the crisis while it is at its peak, or to deal with the aftermath. They want help in the **window before the tipping point**, when "we can see the first signs but can't make them go back down."
 - **Key indicator they gave: eye contact.** As long as the child still meets your eyes, communication is still possible. Once they look away, "they hear you but they no longer listen," and it's too late.
-- They don't necessarily expect the crisis to be *predicted*. The goal is to **give concrete guidance on how to react**, because the adult's reaction (tone of voice, mirroring the child's anger, rough physical contact, showing visible anxiety) affects whether the crisis escalates and how long it lasts.
-- Suggested framework in three steps: **identify** the warning signs → **process/handle** them (de-escalation) → **react** if things tip over anyway.
+- They don't necessarily expect the crisis to be _predicted_. The goal is to **give concrete guidance on how to react**, because the adult's reaction (tone of voice, mirroring the child's anger, rough physical contact, showing visible anxiety) affects whether the crisis escalates and how long it lasts. Suggested framework in three steps: **identify** the warning signs → **process/handle** them (de-escalation) → **react** if things tip over anyway.
 
 ## 3. Target users: untrained adults on their own
 
 Trained educators who know the child already have de-escalation strategies. The real gap is **adults who aren't trained, don't know the child, or are alone**:
+
 - **Transport drivers** who take several children from point A to point B. The organisers called this an "exceptional" and very hard case: other children follow along, and the driver is alone in the vehicle.
 - **Replacement or stand-in staff** (e.g. a fill-in nurse in home hospitalisation (HAD), or a family support worker on a first visit) who don't know the patient.
 - **Parents**, who are often left without support ("you're alone, with neither carer nor resources at that moment").
@@ -60,8 +59,8 @@ The tool should also **reassure** the adult, because an anxious adult passes tha
 
 ## 7. Screens as a de-escalation lever
 
-- Children with neurodevelopmental conditions are drawn in by screens. A screen can be a **useful short-term distraction** to capture attention *before* a crisis (e.g. while waiting, in transport, or during a care session).
-- Use it **briefly only**. Taking the screen away often *triggers* a crisis.
+- Children with neurodevelopmental conditions are drawn in by screens. A screen can be a **useful short-term distraction** to capture attention _before_ a crisis (e.g. while waiting, in transport, or during a care session).
+- Use it **briefly only**. Taking the screen away often _triggers_ a crisis.
 - Example given: during an osteopathy session with a non-verbal 3–4-year-old, an ant-farm video kept the child's attention. This was **planned with the practitioner in advance** as part of preparing the session.
 
 ## 8. Design constraint: timing of use
@@ -87,6 +86,7 @@ The tool should also **reassure** the adult, because an anxious adult passes tha
 ---
 
 ### Key takeaways for building the solution
+
 1. **Who:** untrained or stand-in adults who are alone with the child (drivers, replacement staff, parents).
 2. **When:** **before the tipping point**: spot warning signs (loss of eye contact, agitation) and de-escalate.
 3. **How:** generic advice based on **age and current danger level**, enriched with **child-specific history and context** when available.
