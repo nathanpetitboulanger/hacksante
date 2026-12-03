@@ -1,0 +1,1247 @@
+[
+ {
+  "key": "lower_voice",
+  "text": "Baissez la voix. Parlez lentement.",
+  "subline": "Ton calme, débit lent",
+  "icon": "🔉",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "voice",
+   "low_demand"
+  ],
+  "conflicts_with": [],
+  "source": "has_rbpp",
+  "source_ref": "HAS RBPP 2016 – Comportements-problèmes (prévention, gestion)",
+  "status": "validated",
+  "weight": 3
+ },
+ {
+  "key": "get_level",
+  "text": "Mettez-vous à sa hauteur, un peu de côté.",
+  "subline": "Pas face à face",
+  "icon": "🧎",
+  "levels": [
+   "yellow"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10"
+  ],
+  "settings": [
+   "home",
+   "institution",
+   "camp",
+   "outdoor"
+  ],
+  "tags": [
+   "posture",
+   "proximity"
+  ],
+  "conflicts_with": [
+   "crowding"
+  ],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "name_emotion",
+  "text": "Nommez ce que vous voyez : « Tu as l'air énervé. »",
+  "subline": "Sans juger",
+  "icon": "💬",
+  "levels": [
+   "yellow"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "validation",
+   "voice"
+  ],
+  "conflicts_with": [
+   "verbal_demand"
+  ],
+  "source": "has_rbpp",
+  "source_ref": "HAS RBPP 2016 – Comportements-problèmes (prévention, gestion)",
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "offer_choice",
+  "text": "Proposez un choix simple : casque ou fenêtre ?",
+  "subline": "Deux options, pas plus",
+  "icon": "🔀",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "choice",
+   "autonomy"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "reduce_stimuli",
+  "text": "Réduisez le bruit et la lumière si possible.",
+  "subline": "Radio, écrans, lumière",
+  "icon": "🔅",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "sensory"
+  ],
+  "conflicts_with": [],
+  "source": "has_rbpp",
+  "source_ref": "HAS RBPP 2016 – Comportements-problèmes (prévention, gestion)",
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "short_sentence_wait",
+  "text": "Une phrase courte. Puis silence. Attendez.",
+  "subline": "Laissez-lui du temps",
+  "icon": "⏸️",
+  "levels": [
+   "orange"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "voice",
+   "low_demand"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 3
+ },
+ {
+  "key": "no_anger_back",
+  "text": "Ne répondez pas à la colère par la colère.",
+  "subline": "Restez neutre",
+  "icon": "🧊",
+  "levels": [
+   "orange"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "self_regulation"
+  ],
+  "conflicts_with": [],
+  "source": "has_rbpp",
+  "source_ref": "HAS RBPP 2016 – Comportements-problèmes (prévention, gestion)",
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "hands_visible",
+  "text": "Gardez vos mains visibles, pas de geste brusque.",
+  "subline": "Mouvements lents",
+  "icon": "✋",
+  "levels": [
+   "orange"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "posture",
+   "touch_aware"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "move_others_away",
+  "text": "Éloignez calmement les autres enfants.",
+  "subline": "Moins de public",
+  "icon": "👥",
+  "levels": [
+   "orange",
+   "red"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "transport",
+   "institution",
+   "camp",
+   "outdoor"
+  ],
+  "tags": [
+   "space",
+   "safety"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "offer_bubble",
+  "text": "Proposez la Bulle, avec une durée annoncée.",
+  "subline": "Ex. : « 5 minutes de vidéo »",
+  "icon": "🫧",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "distraction"
+  ],
+  "conflicts_with": [],
+  "source": "dataset",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "announce_action",
+  "text": "Dites ce que vous allez faire avant de le faire.",
+  "subline": "Pas de surprise",
+  "icon": "📣",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "predictability",
+   "explain"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "give_space",
+  "text": "Reculez d'un pas. Laissez-lui de l'espace.",
+  "subline": "Distance rassurante",
+  "icon": "↔️",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "distance",
+   "space",
+   "safety"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "seek_gaze",
+  "text": "Cherchez son regard, doucement, sans insister.",
+  "subline": "Le lien d'abord",
+  "icon": "👀",
+  "levels": [
+   "yellow"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "connection"
+  ],
+  "conflicts_with": [
+   "eye_contact_demand"
+  ],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 1
+ },
+ {
+  "key": "hand_on_shoulder",
+  "text": "Posez doucement la main sur son épaule.",
+  "subline": "S'il ou elle l'accepte",
+  "icon": "🤲",
+  "levels": [
+   "yellow"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "4-6",
+   "7-10"
+  ],
+  "settings": [
+   "home",
+   "institution",
+   "camp",
+   "outdoor"
+  ],
+  "tags": [
+   "touch",
+   "connection"
+  ],
+  "conflicts_with": [
+   "touch"
+  ],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 1.5
+ },
+ {
+  "key": "walk_alongside",
+  "text": "Proposez de marcher un peu, à côté, sans parler.",
+  "subline": "Bouger aide",
+  "icon": "🚶",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "home",
+   "institution",
+   "camp",
+   "outdoor"
+  ],
+  "tags": [
+   "movement",
+   "low_demand"
+  ],
+  "conflicts_with": [],
+  "source": "dataset",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "water_break",
+  "text": "Proposez un verre d'eau ou une pause.",
+  "subline": "Un geste simple",
+  "icon": "🥤",
+  "levels": [
+   "yellow"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "home",
+   "institution",
+   "camp",
+   "outdoor"
+  ],
+  "tags": [
+   "rest",
+   "low_demand"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 1.5
+ },
+ {
+  "key": "validate_feeling",
+  "text": "« Je comprends que c'est difficile. » Puis silence.",
+  "subline": "Valider, pas discuter",
+  "icon": "🤝",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "validation"
+  ],
+  "conflicts_with": [],
+  "source": "has_rbpp",
+  "source_ref": "HAS RBPP 2016 – Comportements-problèmes (prévention, gestion)",
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "no_threats",
+  "text": "Évitez menaces et ultimatums.",
+  "subline": "Pas de « si tu… alors »",
+  "icon": "🚫",
+  "levels": [
+   "orange"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "voice",
+   "low_demand"
+  ],
+  "conflicts_with": [],
+  "source": "has_rbpp",
+  "source_ref": "HAS RBPP 2016 – Comportements-problèmes (prévention, gestion)",
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "favorite_topic",
+  "text": "Parlez de son sujet préféré, calmement.",
+  "subline": "Détourner l'attention",
+  "icon": "🌟",
+  "levels": [
+   "yellow"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "distraction",
+   "connection"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 1.5
+ },
+ {
+  "key": "breathe_visibly",
+  "text": "Respirez lentement devant l'enfant, sans rien demander.",
+  "subline": "Il ou elle peut vous imiter",
+  "icon": "🌬️",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "self_regulation",
+   "sensory"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 1.5
+ },
+ {
+  "key": "headphones_music",
+  "text": "Proposez casque ou musique douce.",
+  "subline": "Couper le bruit",
+  "icon": "🎧",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "sensory",
+   "distraction"
+  ],
+  "conflicts_with": [],
+  "source": "dataset",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 1.5
+ },
+ {
+  "key": "explain_next",
+  "text": "Expliquez simplement ce qui va se passer ensuite.",
+  "subline": "Rassurer sur la suite",
+  "icon": "🗓️",
+  "levels": [
+   "yellow"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "predictability",
+   "explain"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 1.5
+ },
+ {
+  "key": "look_outside",
+  "text": "Proposez de regarder dehors, compter les voitures rouges.",
+  "subline": "Occuper le regard",
+  "icon": "🚗",
+  "levels": [
+   "yellow"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "4-6",
+   "7-10"
+  ],
+  "settings": [
+   "transport"
+  ],
+  "tags": [
+   "distraction"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 1.5
+ },
+ {
+  "key": "radio_off",
+  "text": "Coupez la radio. Parlez peu.",
+  "subline": "Moins de bruit",
+  "icon": "📻",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "transport"
+  ],
+  "tags": [
+   "sensory",
+   "low_demand"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "adult_tone",
+  "text": "Parlez-lui comme à un adulte, avec respect.",
+  "subline": "Pas de ton infantilisant",
+  "icon": "🗣️",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "voice",
+   "autonomy"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "offer_hug",
+  "text": "Proposez un câlin, sans l'imposer.",
+  "subline": "Il ou elle choisit",
+  "icon": "🫂",
+  "levels": [
+   "yellow"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "4-6"
+  ],
+  "settings": [
+   "home",
+   "institution",
+   "camp"
+  ],
+  "tags": [
+   "touch",
+   "connection"
+  ],
+  "conflicts_with": [
+   "touch"
+  ],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 1.5
+ },
+ {
+  "key": "show_picto",
+  "text": "Montrez un pictogramme ou un geste simple.",
+  "subline": "Moins de mots",
+  "icon": "🖼️",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "communication",
+   "low_demand"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 1
+ },
+ {
+  "key": "quiet_place",
+  "text": "Accompagnez vers un endroit calme, sans forcer.",
+  "subline": "Moins de monde",
+  "icon": "🚪",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "yes",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "home",
+   "institution",
+   "camp"
+  ],
+  "tags": [
+   "space",
+   "sensory"
+  ],
+  "conflicts_with": [
+   "crowding"
+  ],
+  "source": "dataset",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "sensory_object",
+  "text": "Proposez un objet à serrer ou manipuler.",
+  "subline": "Balle, doudou, fidget",
+  "icon": "🧸",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "sensory",
+   "distraction"
+  ],
+  "conflicts_with": [],
+  "source": "dataset",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 1.5
+ },
+ {
+  "key": "pull_over",
+  "text": "Annoncez l'arrêt calmement, puis garez-vous en sécurité.",
+  "subline": "Feux de détresse",
+  "icon": "🅿️",
+  "levels": [
+   "yellow",
+   "orange",
+   "red"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "transport"
+  ],
+  "tags": [
+   "safety",
+   "transport"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 5
+ },
+ {
+  "key": "stop_talking_stay",
+  "text": "Arrêtez de parler. Restez présent, à distance.",
+  "subline": "Vous êtes là",
+  "icon": "🤫",
+  "levels": [
+   "yellow",
+   "orange",
+   "red"
+  ],
+  "lien": "no",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "safety",
+   "distance",
+   "presence"
+  ],
+  "conflicts_with": [],
+  "source": "has_rbpp",
+  "source_ref": "HAS RBPP 2016 – Comportements-problèmes (prévention, gestion)",
+  "status": "validated",
+  "weight": 3
+ },
+ {
+  "key": "few_words_calm",
+  "text": "Peu de mots, voix basse. Pas d'ordres.",
+  "subline": "Ne pas argumenter",
+  "icon": "🔈",
+  "levels": [
+   "orange",
+   "red"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "safety",
+   "voice",
+   "low_demand"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2.5
+ },
+ {
+  "key": "protect_exit",
+  "text": "Protégez-vous et les autres. Laissez une sortie.",
+  "subline": "Ne bloquez pas la porte",
+  "icon": "🚪",
+  "levels": [
+   "red"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "safety",
+   "space"
+  ],
+  "conflicts_with": [],
+  "source": "has_rbpp",
+  "source_ref": "HAS RBPP 2016 – Comportements-problèmes (prévention, gestion)",
+  "status": "validated",
+  "weight": 4
+ },
+ {
+  "key": "call_emergency",
+  "text": "Appelez le 15 (ou 17 / 112) si danger immédiat.",
+  "subline": "Boutons en haut",
+  "icon": "🚨",
+  "levels": [
+   "red"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "safety",
+   "emergency",
+   "call"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 4.5
+ },
+ {
+  "key": "call_referent",
+  "text": "Appelez le référent d'astreinte.",
+  "subline": "Bouton 📞 en bas",
+  "icon": "📞",
+  "levels": [
+   "orange",
+   "red"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "safety",
+   "call"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "contain_gently",
+  "text": "Si nécessaire, contenez-le doucement par derrière, sans serrer.",
+  "subline": "Seulement si danger",
+  "icon": "🫶",
+  "levels": [
+   "red"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6"
+  ],
+  "settings": [
+   "home",
+   "institution",
+   "camp",
+   "outdoor"
+  ],
+  "tags": [
+   "safety",
+   "touch"
+  ],
+  "conflicts_with": [
+   "touch"
+  ],
+  "source": "has_rbpp",
+  "source_ref": "HAS RBPP 2016 – Comportements-problèmes (prévention, gestion)",
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "no_restraint",
+  "text": "Pas de contention physique. Distance et sécurité.",
+  "subline": "Reculez, protégez",
+  "icon": "🛑",
+  "levels": [
+   "red"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "safety",
+   "distance"
+  ],
+  "conflicts_with": [],
+  "source": "has_rbpp",
+  "source_ref": "HAS RBPP 2016 – Comportements-problèmes (prévention, gestion)",
+  "status": "validated",
+  "weight": 3.5
+ },
+ {
+  "key": "remove_objects",
+  "text": "Écartez les objets dangereux, sans geste brusque.",
+  "subline": "Calmement",
+  "icon": "🧹",
+  "levels": [
+   "red"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "home",
+   "institution",
+   "camp",
+   "outdoor"
+  ],
+  "tags": [
+   "safety",
+   "space"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2.5
+ },
+ {
+  "key": "ac_doing_well",
+  "text": "Vous faites bien. Respirez avec le téléphone.",
+  "subline": "Touchez 🌬 Souffle",
+  "icon": "💙",
+  "levels": [
+   "yellow",
+   "orange",
+   "red"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "adult_care"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 3
+ },
+ {
+  "key": "ac_not_alone",
+  "text": "Vous n'êtes pas seul·e. Le référent peut aider.",
+  "subline": "Appeler est un bon réflexe",
+  "icon": "🤝",
+  "levels": [
+   "yellow",
+   "orange",
+   "red"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "adult_care"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "ac_exhale",
+  "text": "Expirez lentement. Laissez vos épaules descendre.",
+  "subline": "6 secondes",
+  "icon": "🌬️",
+  "levels": [
+   "yellow",
+   "orange",
+   "red"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "adult_care"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ },
+ {
+  "key": "ac_take_time",
+  "text": "Prenez votre temps. Rien ne presse.",
+  "subline": "Le calme est contagieux",
+  "icon": "⏳",
+  "levels": [
+   "yellow",
+   "orange"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "adult_care"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 1.5
+ },
+ {
+  "key": "ac_own_safety",
+  "text": "Votre sécurité compte aussi.",
+  "subline": "Prenez du recul",
+  "icon": "🛡️",
+  "levels": [
+   "red"
+  ],
+  "lien": "any",
+  "age_bands": [
+   "4-6",
+   "7-10",
+   "11-14",
+   "15-18"
+  ],
+  "settings": [
+   "any"
+  ],
+  "tags": [
+   "adult_care"
+  ],
+  "conflicts_with": [],
+  "source": "terrain",
+  "source_ref": null,
+  "status": "validated",
+  "weight": 2
+ }
+]
