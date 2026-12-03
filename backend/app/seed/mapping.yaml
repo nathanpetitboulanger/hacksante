@@ -1,0 +1,49 @@
+# Source column → model field mapping for the dataset importer (seed/importer.py).
+# `columns`: candidate source headers (case/accent/space-insensitive), first match wins.
+# Transforms: split (separator), vocab (strategies|avoid|triggers|signs), enum_map,
+# date_format (list, tried in order), transform: int | bool | initial.
+# Override at import time by uploading a YAML/JSON file with the same shape (merged per field).
+profiles:
+  external_ref: {columns: [id, id_enfant, identifiant, ref, reference, child_id, profil_id, profile_id]}
+  first_name: {columns: [prenom, first_name, firstname, enfant, nom_enfant, name]}
+  last_initial: {columns: [nom, initiale, last_name, lastname, nom_famille], transform: initial}
+  birth_date: {columns: [date_naissance, naissance, birth_date, birthdate, ddn], date_format: ["%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y"]}
+  age: {columns: [age, age_ans, age_reel], transform: int}
+  dev_age_note: {columns: [age_developpemental, age_dev, dev_age, niveau_developpement]}
+  communication_mode:
+    columns: [communication, mode_communication, communication_mode, langage]
+    enum_map: {verbal: verbal, oral: verbal, "peu de mots": few_words, "quelques mots": few_words, few_words: few_words, "non verbal": non_verbal, "non-verbal": non_verbal, non_verbal: non_verbal, picto: pictos, makaton: pictos, signes: pictos}
+    default: verbal
+  diagnosis_note: {columns: [diagnostic, diagnosis, troubles, pathologie]}
+  how_to_talk: {columns: [comment_lui_parler, how_to_talk, communication_conseils]}
+  link_signal: {columns: [signal_lien, link_signal, signe_lien]}
+  soothers: {columns: [ce_qui_apaise, apaisement, strategies_efficaces, soothers, strategies_apaisement], split: ";", vocab: strategies}
+  avoid: {columns: [a_eviter, avoid, ne_pas_faire, contre_indications], split: ";", vocab: avoid}
+  triggers: {columns: [declencheurs, triggers, facteurs_declenchants], split: ";", vocab: triggers}
+  signs: {columns: [signes, signaux, signes_precurseurs, signs, signaux_alerte], split: ";", vocab: signs}
+  routines: {columns: [routines, habitudes]}
+  in_my_words: {columns: [avec_mes_mots, in_my_words, parole_enfant]}
+incidents:
+  child_ref: {columns: [id_enfant, child_id, enfant_id, ref_enfant, profil_id, profile_id, identifiant_enfant, child_external_ref]}
+  child_name: {columns: [prenom, enfant, prenom_enfant, first_name, child_name, child_first_name]}
+  occurred_at: {columns: [date_heure, datetime, occurred_at, date, date_incident], date_format: ["%d/%m/%Y %H:%M", "%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%d %H:%M", "%d/%m/%Y", "%Y-%m-%d"]}
+  time: {columns: [heure, time, heure_incident]}
+  setting:
+    columns: [lieu_type, contexte, setting, cadre, type_lieu, lieu]
+    enum_map: {transport: transport, taxi: transport, minibus: transport, bus: transport, domicile: home, home: home, maison: home, famille: home, structure: institution, institution: institution, ecole: institution, classe: institution, groupe: institution, internat: institution, soin: institution, sejour: camp, camp: camp, colonie: camp, exterieur: outdoor, outdoor: outdoor, sortie: outdoor, parc: outdoor}
+  location_label: {columns: [lieu_precis, location, lieu_detail, location_label]}
+  duration_min: {columns: [duree, duree_min, duration, duration_min], transform: int}
+  intensity: {columns: [intensite, intensity, gravite, niveau], transform: int}
+  outcome:
+    columns: [issue, outcome, resultat, evolution]
+    enum_map: {desescalade: deescalated, apaise: deescalated, redescendu: deescalated, resolu: deescalated, deescalated: deescalated, crise: tipped, bascule: tipped, escalade: tipped, contention: tipped, tipped: tipped}
+    default: unknown
+  triggers: {columns: [declencheurs, declencheur, triggers, facteurs], split: ";", vocab: triggers}
+  signs: {columns: [signes, signaux, signs, signes_observes], split: ";", vocab: signs}
+  strategies_helped: {columns: [strategies_efficaces, a_aide, ce_qui_a_aide, strategies_helped], split: ";", vocab: strategies}
+  strategies_no_effect: {columns: [strategies_sans_effet, sans_effet, strategies_no_effect, ce_qui_na_pas_aide], split: ";", vocab: strategies}
+  strategies_tried: {columns: [strategies, strategies_utilisees, techniques, interventions], split: ";", vocab: strategies}
+  other_children_involved: {columns: [autres_enfants, other_children, pairs_impliques, other_children_involved], transform: bool}
+  adult_wellbeing: {columns: [bien_etre_adulte, wellbeing, ressenti_adulte, adult_wellbeing], transform: int}
+  narrative: {columns: [recit, narrative, description, commentaire, observations, texte]}
+  reporter_role: {columns: [declarant, reporter, role_declarant, auteur_role, fonction, reporter_role]}

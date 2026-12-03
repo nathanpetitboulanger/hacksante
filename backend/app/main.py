@@ -21,7 +21,7 @@ log = logging.getLogger("relais")
 ROUTER_MODULES = [
     "health", "auth", "spaces", "children", "cards", "consents", "context", "passes", "audit",
     # added by other workers:
-    "guidance", "moments", "incidents", "tips", "oncall", "insights", "imports", "trips",
+    "guidance", "moments", "incidents", "tips", "oncall", "insights", "imports", "trips", "synthesis",
 ]
 
 CSP = (
