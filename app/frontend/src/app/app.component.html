@@ -1,0 +1,1065 @@
+<div class="min-h-screen flex flex-col">
+  <!-- TOAST NOTIFICATION BANNER -->
+  @if (toastMessage()) {
+    <div class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-3 text-xs sm:text-sm animate-fade-in">
+      <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+      <span>{{ toastMessage() }}</span>
+    </div>
+  }
+
+  <!-- LOADING INDICATOR -->
+  @if (loading()) {
+    <div class="fixed top-2 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 text-white px-3 py-1.5 rounded-lg text-xs font-semibold shadow">
+      Loading from API…
+    </div>
+  }
+
+  <!-- TOP DEMO & PROFILE BAR -->
+  <header class="glass-header sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+        <!-- Brand & App Context -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">CareBridge Support</h1>
+              <span class="px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider bg-amber-100 text-amber-800 rounded-md border border-amber-200">
+                Full CRUD Demo
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">Angular + ASP.NET Core Web API + SQL Server LocalDB</p>
+          </div>
+        </div>
+
+        <!-- Child Switcher + Create Child + Live Guidance -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 max-w-full overflow-x-auto">
+            @for (child of profiles(); track child.childId) {
+              <button
+                type="button"
+                (click)="selectChild(child.childId)"
+                [class]="selectedChildId() === child.childId
+                  ? 'bg-white text-slate-900 shadow-sm font-semibold'
+                  : 'text-slate-600 hover:text-slate-900 font-medium'"
+                class="px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap">
+                <span class="w-2 h-2 rounded-full" [style.background-color]="avatarColors(child.childId).shirt"></span>
+                {{ child.firstName }} {{ child.lastName.charAt(0) }}.
+              </button>
+            }
+            <button
+              type="button"
+              (click)="openChildModal(null)"
+              title="Create New Child Profile"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-teal-700 hover:bg-teal-50 transition-colors cursor-pointer whitespace-nowrap">
+              + New Child
+            </button>
+          </div>
+
+          <button
+            type="button"
+            (click)="activeTab.set('assessment')"
+            class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer flex items-center gap-1.5 shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>Live Guidance</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PRIMARY NAVIGATION -->
+      <nav class="flex overflow-x-auto gap-1 pt-1 -mb-px" aria-label="Profile Sections">
+        @for (tab of navTabs; track tab.id) {
+          <button
+            type="button"
+            (click)="activeTab.set(tab.id)"
+            [class]="activeTab() === tab.id
+              ? 'border-teal-600 text-teal-700 font-semibold bg-teal-50/40'
+              : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300 font-medium'"
+            class="whitespace-nowrap py-2.5 px-3.5 border-b-2 text-xs sm:text-sm transition-colors cursor-pointer flex items-center gap-2 rounded-t-lg">
+            <span class="w-5 h-5 rounded-full text-[11px] flex items-center justify-center font-bold"
+              [class]="activeTab() === tab.id ? 'bg-teal-600 text-white' : 'bg-slate-200 text-slate-600'">
+              {{ tab.step }}
+            </span>
+            <span>{{ tab.label }}</span>
+            @if (tab.id === 'dos-donts') {
+              <span class="hidden md:inline-flex px-1.5 py-0.5 text-[10px] font-bold bg-rose-100 text-rose-700 rounded">KEY</span>
+            }
+          </button>
+        }
+      </nav>
+    </div>
+  </header>
+
+  <!-- PERSISTENT AT-A-GLANCE CHILD IDENTITY BANNER -->
+  @if (currentChild(); as child) {
+    <div class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-slate-200 shadow-sm shrink-0 flex items-center justify-center"
+                 [style.background-color]="avatarColors(child.childId).bg">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <path d="M18 96 C18 74, 82 74, 82 96 Z" [attr.fill]="avatarColors(child.childId).shirt" />
+                <rect x="42" y="58" width="16" height="18" rx="6" fill="#f1c29b" />
+                <circle cx="28" cy="46" r="6" fill="#eab68d" />
+                <circle cx="72" cy="46" r="6" fill="#eab68d" />
+                <rect x="30" y="24" width="40" height="44" rx="20" fill="#f5cba7" />
+                <path d="M27 42 C25 20, 75 20, 73 42 C73 30, 64 25, 50 26 C36 25, 27 30, 27 42 Z" [attr.fill]="avatarColors(child.childId).hair" />
+                <path d="M28 36 C28 16, 72 16, 72 36 C65 28, 35 28, 28 36 Z" [attr.fill]="avatarColors(child.childId).hair" />
+                <circle cx="41" cy="44" r="3" fill="#1e293b" />
+                <circle cx="59" cy="44" r="3" fill="#1e293b" />
+                <circle cx="42" cy="43" r="1" fill="#ffffff" />
+                <circle cx="60" cy="43" r="1" fill="#ffffff" />
+                <path d="M43 55 Q50 61 57 55" fill="none" stroke="#9a5b3c" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+                  {{ child.firstName }} {{ child.lastName }}
+                </h2>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border flex items-center gap-1.5"
+                  [class]="child.isActive ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-300'">
+                  <span class="w-1.5 h-1.5 rounded-full" [class]="child.isActive ? 'bg-emerald-500' : 'bg-slate-400'"></span>
+                  {{ child.isActive ? 'Profile Active' : 'Inactive' }}
+                </span>
+                <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 text-slate-600 border border-slate-200">
+                  {{ child.childId }}
+                </span>
+              </div>
+
+              <div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-600">
+                <span><strong class="text-slate-800">Age:</strong> {{ child.age }} years ({{ formatDate(child.dateOfBirth) }})</span>
+                <span class="text-slate-300">•</span>
+                <span><strong class="text-slate-800">Communication:</strong> {{ child.communicationType }}</span>
+                <span class="text-slate-300">•</span>
+                <span><strong class="text-slate-800">Care Plan:</strong> {{ child.carePlanReference }}</span>
+              </div>
+
+              <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-semibold text-amber-800 mr-1">Known Triggers:</span>
+                @for (trigger of child.knownTriggers; track trigger) {
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200">
+                    ⚡ {{ trigger }}
+                  </span>
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Rapid Action Summary Box -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-3.5 md:max-w-xs w-full shrink-0">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Top Calming Strategy</div>
+            @if (rankedInterventions().length > 0) {
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-teal-800">{{ rankedInterventions()[0].name }}</span>
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-teal-100 text-teal-800">
+                  {{ rankedInterventions()[0].successRate }}% effective
+                </span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">
+                Primary risk: <strong class="text-slate-800">{{ rankedBehaviours()[0]?.name || 'None recorded' }}</strong>
+              </p>
+            } @else {
+              <p class="text-xs text-slate-500">No incident interventions recorded yet.</p>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    @if (currentChild(); as child) {
+
+      <!-- ========================================================= -->
+      <!-- SECTION 1: PATIENT IDENTITY & PERSONAL INFORMATION (CRUD) -->
+      <!-- ========================================================= -->
+      @if (activeTab() === 'identity') {
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="card-elevated rounded-2xl p-5 border-l-4 border-l-teal-600">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-700">1. Communication & Needs</div>
+              <h3 class="text-base font-bold text-slate-900 mt-1">{{ child.communicationType }}</h3>
+              <p class="text-sm text-slate-600 mt-1.5">{{ child.developmentalNotes }}</p>
+            </div>
+
+            <div class="card-elevated rounded-2xl p-5 border-l-4 border-l-amber-500">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-700">2. Primary Watch-Outs</div>
+              <h3 class="text-base font-bold text-slate-900 mt-1">
+                {{ rankedBehaviours()[0]?.name || 'No incidents yet' }}
+                @if (rankedBehaviours()[1]) {
+                  <span> & {{ rankedBehaviours()[1].name }}</span>
+                }
+              </h3>
+              <p class="text-sm text-slate-600 mt-1.5">
+                Triggered by <strong class="text-slate-800">{{ child.knownTriggers.join(', ') || 'None specified' }}</strong>.
+              </p>
+            </div>
+
+            <div class="card-elevated rounded-2xl p-5 border-l-4 border-l-emerald-600">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">3. Immediate Do & Avoid</div>
+              <p class="text-sm text-slate-800 font-medium mt-1">
+                ✅ {{ doInstructions()[0]?.instructionText || 'Add a DO rule in Section 4' }}
+              </p>
+              <p class="text-sm text-rose-700 font-medium mt-1.5">
+                ⛔ {{ dontInstructions()[0]?.instructionText || 'Add a DON\'T rule in Section 4' }}
+              </p>
+            </div>
+          </div>
+
+          <div class="card-elevated rounded-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">1. Patient Identity & Personal Information</h3>
+                <p class="text-xs text-slate-500">Manage profile fields stored in <code>dbo.ChildProfiles</code></p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" (click)="openChildModal(null)" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold cursor-pointer">
+                  + Create Profile
+                </button>
+                <button type="button" (click)="openChildModal(child)" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold cursor-pointer">
+                  ✎ Edit Profile
+                </button>
+                @if (profiles().length > 1) {
+                  <button type="button" (click)="requestDelete('child', child.childId, child.firstName + ' ' + child.lastName)" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer">
+                    🗑 Delete
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+              <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-3.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Child ID & Status</div>
+                <div class="sm:col-span-2 text-sm font-mono text-slate-900 flex items-center gap-2">
+                  <span>{{ child.childId }}</span>
+                  <span class="px-2 py-0.5 rounded text-xs font-sans font-semibold" [class]="child.isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'">
+                    {{ child.isActive ? 'Active (1)' : 'Inactive (0)' }}
+                  </span>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-3.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Full Name</div>
+                <div class="sm:col-span-2 text-sm font-semibold text-slate-900">{{ child.firstName }} {{ child.lastName }}</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-3.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Date of Birth & Age</div>
+                <div class="sm:col-span-2 text-sm text-slate-800">{{ formatDate(child.dateOfBirth) }} ({{ child.age }} years)</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-3.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Communication Style</div>
+                <div class="sm:col-span-2 text-sm text-slate-800 font-medium">{{ child.communicationType }}</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-3.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Developmental Needs</div>
+                <div class="sm:col-span-2 text-sm text-slate-800">{{ child.developmentalNotes || '—' }}</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-3.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Known Conditions</div>
+                <div class="sm:col-span-2 text-sm text-slate-800">{{ child.knownConditions || '—' }}</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-3.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Known Triggers</div>
+                <div class="sm:col-span-2 flex flex-wrap gap-2">
+                  @for (t of child.knownTriggers; track t) {
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">{{ t }}</span>
+                  } @empty {
+                    <span class="text-sm text-slate-400">None specified</span>
+                  }
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-3.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Emergency Contact</div>
+                <div class="sm:col-span-2 text-sm font-medium text-slate-900">{{ child.emergencyContactRef }}</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-3.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Individual Care Plan</div>
+                <div class="sm:col-span-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">
+                    {{ child.carePlanReference || '—' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- ========================================================= -->
+      <!-- SECTION 2: HISTORY OF BEHAVIOURAL PROBLEMS (CRUD)         -->
+      <!-- ========================================================= -->
+      @if (activeTab() === 'history') {
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">2. {{ child.firstName }} – Incident History</h3>
+              <p class="text-xs sm:text-sm text-slate-500">
+                Create, update, or delete documented incidents • Updates rankings in Section 3 via SQL joins
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select
+                [value]="severityFilter()"
+                (change)="onSeverityFilterChange($event)"
+                class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="ALL">All Severities</option>
+                <option value="High">High Severity Only</option>
+                <option value="Medium">Medium Severity Only</option>
+                <option value="Low">Low Severity Only</option>
+              </select>
+
+              <button
+                type="button"
+                (click)="openIncidentModal(null)"
+                class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer flex items-center gap-1.5">
+                <span>+ Record New Incident</span>
+              </button>
+            </div>
+          </div>
+
+          @if (filteredIncidents().length === 0) {
+            <div class="card-elevated rounded-2xl p-10 text-center space-y-2">
+              <p class="text-sm font-semibold text-slate-700">No incidents match the current filter.</p>
+              <button type="button" (click)="openIncidentModal(null)" class="text-xs font-bold text-teal-600 hover:underline cursor-pointer">
+                + Record first incident for {{ child.firstName }}
+              </button>
+            </div>
+          }
+
+          <div class="space-y-4">
+            @for (inc of filteredIncidents(); track inc.incidentId) {
+              <div class="card-elevated rounded-2xl p-5 transition-all hover:border-slate-300">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-mono text-xs font-bold">{{ inc.incidentCode }}</span>
+                    <span class="text-sm font-bold text-slate-900">{{ inc.displayDate }}</span>
+                    <span class="text-xs text-slate-500 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200">📍 {{ inc.context }}</span>
+                    <span class="text-xs text-slate-500 font-medium">⏱ {{ inc.durationMinutes }} mins</span>
+                    <span [class]="getSeverityBadgeClass(inc.severity)" class="px-2.5 py-0.5 rounded-full text-xs font-bold">{{ inc.severity }} severity</span>
+                  </div>
+
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" (click)="openIncidentModal(inc)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">✎ Edit</button>
+                    <button type="button" (click)="requestDelete('incident', inc.incidentId, inc.incidentCode + ' (' + inc.displayDate + ')')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">🗑 Delete</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3.5">
+                  <div class="md:col-span-2 space-y-2">
+                    <div>
+                      <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Observed Behaviours:</span>
+                      <div class="flex flex-wrap gap-1.5 mt-1">
+                        @for (b of inc.behaviours; track b) {
+                          <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-100">{{ b }}</span>
+                        }
+                      </div>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">{{ inc.description }}</p>
+                    <div class="text-xs text-slate-600 pt-1">
+                      <strong class="text-slate-800">Possible Trigger:</strong> {{ inc.primaryTrigger || 'Unknown' }}
+                      @if (inc.primaryTrigger) {
+                        <span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold" [class]="inc.triggerConfirmed ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'">
+                          {{ inc.triggerConfirmed ? 'Confirmed' : 'Suspected' }}
+                        </span>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Interventions & Outcomes</div>
+                    <div class="space-y-2">
+                      @for (intv of inc.interventions; track intv.incidentInterventionId) {
+                        <div class="flex items-center justify-between gap-2 text-xs bg-white p-2 rounded-lg border border-slate-200/60">
+                          <span class="font-medium text-slate-800">{{ intv.interventionName }}</span>
+                          <span [class]="getOutcomeBadgeClass(intv.outcomeName)" class="px-2 py-0.5 rounded font-semibold shrink-0">{{ intv.outcomeName }}</span>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- ========================================================= -->
+      <!-- SECTION 3: RANKED PROBLEMS & SUCCESSFUL SOLUTIONS         -->
+      <!-- ========================================================= -->
+      @if (activeTab() === 'analytics') {
+        <div class="space-y-6">
+          <div class="card-elevated rounded-2xl p-5 bg-gradient-to-r from-teal-50/70 via-white to-indigo-50/50">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Computed server-side via EF Core joins</span>
+                <h3 class="text-lg font-bold text-slate-900 mt-0.5">3. {{ child.firstName }} – Ranked Behaviours & Proven Solutions</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                  Automatically derived from {{ child.incidents.length }} incident records (GET /api/Analytics/ranked-*).
+                </p>
+              </div>
+              <button type="button" (click)="openIncidentModal(null)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer shrink-0">
+                + Add Incident to Test Ranking
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="card-elevated rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h4 class="text-base font-bold text-slate-900">A. Ranked Behavioural Problems</h4>
+                  <p class="text-xs text-slate-500">Prioritised by frequency, recency & safety severity</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">Safety-Weighted</span>
+              </div>
+
+              <div class="space-y-4">
+                @for (item of rankedBehaviours(); track item.name; let idx = $index) {
+                  <div class="p-3.5 rounded-xl border border-slate-100 bg-slate-50/60">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">{{ idx + 1 }}</span>
+                        <span class="font-bold text-sm text-slate-900">{{ item.name }}</span>
+                        @if (item.safetyAlert) {
+                          <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-rose-100 text-rose-800 border border-rose-200">High Safety Priority</span>
+                        }
+                      </div>
+                      <span class="text-xs font-bold text-slate-700">{{ item.count }} {{ item.count === 1 ? 'incident' : 'incidents' }}</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                      <div class="h-2 rounded-full transition-all duration-500" [class]="item.safetyAlert ? 'bg-rose-500' : 'bg-indigo-600'" [style.width.%]="(item.count / maxBehaviourCount()) * 100"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-500 mt-2">
+                      <span>High-severity: <strong class="text-slate-700">{{ item.highSeverityCount }}</strong></span>
+                      <span>Priority score: <strong class="text-slate-700">{{ item.priorityScore }} pts</strong></span>
+                    </div>
+                  </div>
+                } @empty {
+                  <p class="text-sm text-slate-500 text-center py-6">No behaviours ranked yet. Record an incident to see analytics.</p>
+                }
+              </div>
+            </div>
+
+            <div class="card-elevated rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h4 class="text-base font-bold text-slate-900">B. Most Successful Interventions</h4>
+                  <p class="text-xs text-slate-500">Derived from documented outcomes & sustained calm</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-xs font-semibold text-teal-800 border border-teal-200">Outcome-Verified</span>
+              </div>
+
+              <div class="space-y-4">
+                @for (sol of rankedInterventions(); track sol.name; let idx = $index) {
+                  <div class="p-3.5 rounded-xl border border-slate-100 bg-slate-50/60">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-teal-600 text-white text-xs font-bold flex items-center justify-center">{{ idx + 1 }}</span>
+                        <span class="font-bold text-sm text-slate-900">{{ sol.name }}</span>
+                      </div>
+                      <span class="text-xs font-bold px-2 py-0.5 rounded-md" [class]="sol.successRate >= 70 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'">
+                        {{ sol.successes }}/{{ sol.attempts }} ({{ sol.successRate }}%)
+                      </span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                      <div class="bg-teal-600 h-2 rounded-full transition-all duration-500" [style.width.%]="sol.successRate"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-500 mt-2">
+                      <span>Best in: <strong class="text-slate-700">{{ sol.bestForContext }}</strong></span>
+                      <span>Adverse: <strong [class]="sol.adverseCount > 0 ? 'text-rose-600' : 'text-slate-700'">{{ sol.adverseCount }}</strong></span>
+                    </div>
+                  </div>
+                } @empty {
+                  <p class="text-sm text-slate-500 text-center py-6">No interventions ranked yet.</p>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- ========================================================= -->
+      <!-- SECTION 4: PATIENT-SPECIFIC DOs AND DON'Ts (CRUD)         -->
+      <!-- ========================================================= -->
+      @if (activeTab() === 'dos-donts') {
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">4. {{ child.firstName }} – Behaviour Support Instructions (DOs & DON'Ts)</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Create, update, or remove support rules stored in <code>dbo.ChildSupportInstructions</code></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" (click)="openInstructionModal(null, 'DO')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">+ Add DO Rule</button>
+              <button type="button" (click)="openInstructionModal(null, 'DONT')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">+ Add DON'T Rule</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="card-elevated rounded-2xl overflow-hidden border-t-4 border-t-emerald-600">
+              <div class="px-6 py-4 bg-emerald-50/70 border-b border-emerald-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-base">✓</span>
+                  <div>
+                    <h4 class="text-base font-bold text-emerald-950">DO – Recommended Actions</h4>
+                    <p class="text-xs text-emerald-700">What helps {{ child.firstName }} feel safe and regulated</p>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-emerald-800 bg-white px-2.5 py-1 rounded-lg border border-emerald-200">{{ doInstructions().length }} actions</span>
+              </div>
+
+              <div class="p-5 space-y-3">
+                @for (item of doInstructions(); track item.instructionId) {
+                  <div class="p-4 rounded-xl bg-white border border-slate-200/90 flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                      <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                      <div>
+                        <p class="text-sm sm:text-base font-semibold text-slate-900">{{ item.instructionText }}</p>
+                        <div class="flex flex-wrap items-center gap-2 mt-2 text-[11px]">
+                          <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">{{ item.source }}</span>
+                          <span class="text-slate-500">Validated: {{ item.validatedBy || '—' }}</span>
+                          <span class="text-slate-400">Reviewed: {{ item.lastReviewedDisplay || '—' }}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" (click)="openInstructionModal(item, 'DO')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 text-xs cursor-pointer" title="Edit">✎</button>
+                      <button type="button" (click)="requestDelete('instruction', item.instructionId, item.instructionText)" class="p-1.5 rounded-lg hover:bg-rose-50 text-rose-600 text-xs cursor-pointer" title="Delete">🗑</button>
+                    </div>
+                  </div>
+                } @empty {
+                  <p class="text-sm text-slate-500 text-center py-4">No DO rules yet.</p>
+                }
+              </div>
+            </div>
+
+            <div class="card-elevated rounded-2xl overflow-hidden border-t-4 border-t-rose-600">
+              <div class="px-6 py-4 bg-rose-50/70 border-b border-rose-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold text-base">✕</span>
+                  <div>
+                    <h4 class="text-base font-bold text-rose-950">DON'T – Avoid These Actions</h4>
+                    <p class="text-xs text-rose-700">Actions known to escalate distress or trigger crisis</p>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-rose-800 bg-white px-2.5 py-1 rounded-lg border border-rose-200">{{ dontInstructions().length }} restrictions</span>
+              </div>
+
+              <div class="p-5 space-y-3">
+                @for (item of dontInstructions(); track item.instructionId) {
+                  <div class="p-4 rounded-xl bg-white border border-slate-200/90 flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                      <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✕</span>
+                      <div>
+                        <p class="text-sm sm:text-base font-semibold text-slate-900">{{ item.instructionText }}</p>
+                        <div class="flex flex-wrap items-center gap-2 mt-2 text-[11px]">
+                          @if (item.priority === 'Critical') {
+                            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold uppercase">Critical</span>
+                          }
+                          <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">{{ item.source }}</span>
+                          <span class="text-slate-400">Reviewed: {{ item.lastReviewedDisplay || '—' }}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" (click)="openInstructionModal(item, 'DONT')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 text-xs cursor-pointer" title="Edit">✎</button>
+                      <button type="button" (click)="requestDelete('instruction', item.instructionId, item.instructionText)" class="p-1.5 rounded-lg hover:bg-rose-50 text-rose-600 text-xs cursor-pointer" title="Delete">🗑</button>
+                    </div>
+                  </div>
+                } @empty {
+                  <p class="text-sm text-slate-500 text-center py-4">No DON'T rules yet.</p>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- ========================================================= -->
+      <!-- SECTION 5: CURRENT SITUATION – QUICK ASSESSMENT (CRUD)    -->
+      <!-- ========================================================= -->
+      @if (activeTab() === 'assessment') {
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">5. {{ child.firstName }} – Current Situation & Quick Assessment</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Record real-time observations to <code>dbo.CurrentObservations</code> and get immediate contextual de-escalation steps.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="card-elevated rounded-2xl p-5">
+                <label class="block text-sm font-bold text-slate-900 mb-3">1. What are you observing right now?</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  @for (obs of observationOptions; track obs.id) {
+                    <button type="button" (click)="selectedObservation.set(obs.id)" [class]="selectedObservation() === obs.id ? (obs.id === 'danger' ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'bg-teal-600 text-white border-teal-600 shadow-sm') : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200'" class="p-3.5 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-3">
+                      <span class="text-lg">{{ obs.icon }}</span>
+                      <div>
+                        <div class="text-xs sm:text-sm font-bold">{{ obs.label }}</div>
+                        <div class="text-[11px] opacity-80">{{ obs.sub }}</div>
+                      </div>
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <div class="card-elevated rounded-2xl p-5">
+                <label class="block text-sm font-bold text-slate-900 mb-3">2. What is happening around {{ child.firstName }}?</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  @for (env of environmentOptions; track env.id) {
+                    <button type="button" (click)="selectedEnvironment.set(env.id)" [class]="selectedEnvironment() === env.id ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200'" class="p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-2.5">
+                      <span class="text-base">{{ env.icon }}</span>
+                      <span class="text-xs sm:text-sm font-semibold">{{ env.label }}</span>
+                    </button>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              @if (selectedObservation() === 'danger') {
+                <div class="rounded-2xl bg-rose-600 text-white p-6 shadow-lg border-2 border-rose-700 space-y-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center text-2xl shrink-0">🚨</div>
+                    <div>
+                      <span class="text-xs font-bold uppercase tracking-wider text-rose-100">Safeguarding Priority</span>
+                      <h4 class="text-lg font-extrabold">Immediate Safety Protocol</h4>
+                    </div>
+                  </div>
+                  <p class="text-sm text-rose-50 leading-relaxed">
+                    Do <strong>not</strong> continue filling in forms. Prioritise immediate physical safety for {{ child.firstName }} and others nearby.
+                  </p>
+                  <div class="bg-rose-950/40 rounded-xl p-4 space-y-2.5 text-sm">
+                    <div class="font-bold text-white">Immediate Steps:</div>
+                    <ul class="space-y-1.5 text-rose-100 text-xs sm:text-sm list-disc pl-4">
+                      <li>Clear bystanders and remove hazardous objects from reach.</li>
+                      <li>Maintain a safe distance; <strong>do not make sudden physical contact</strong>.</li>
+                      <li>Call on-site safeguarding lead / emergency support immediately.</li>
+                      <li>Authorised Contact: <strong>{{ child.emergencyContactRef }}</strong></li>
+                    </ul>
+                  </div>
+                  <button type="button" (click)="recordQuickObservation()" class="w-full py-2.5 rounded-xl bg-white text-rose-700 font-bold text-xs sm:text-sm cursor-pointer hover:bg-rose-50">
+                    Log Safeguarding Alert Timestamp
+                  </button>
+                </div>
+              } @else {
+                <div class="card-elevated rounded-2xl p-6 border-t-4 border-t-teal-600 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 text-xs font-bold uppercase tracking-wider">Personalised Guidance</span>
+                    <span class="text-xs text-slate-400">Non-diagnostic support</span>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-bold text-slate-900">{{ liveGuidance().headline }}</h4>
+                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">{{ liveGuidance().summary }}</p>
+                  </div>
+                  <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Recommended Actions Now</div>
+                    <ul class="space-y-2">
+                      @for (step of liveGuidance().recommendedSteps; track step) {
+                        <li class="text-xs sm:text-sm text-emerald-950 flex items-start gap-2">
+                          <span class="font-bold text-emerald-600">✓</span>
+                          <span>{{ step }}</span>
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                  <div class="bg-rose-50/80 border border-rose-200 rounded-xl p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-rose-900 mb-1.5">Avoid Right Now</div>
+                    <ul class="space-y-1.5">
+                      @for (avoid of liveGuidance().avoidSteps; track avoid) {
+                        <li class="text-xs sm:text-sm text-rose-950 flex items-start gap-2">
+                          <span class="font-bold text-rose-600">✕</span>
+                          <span>{{ avoid }}</span>
+                        </li>
+                      } @empty {
+                        <li class="text-xs text-slate-500">No DON'T rules defined.</li>
+                      }
+                    </ul>
+                  </div>
+                  <div class="pt-2 flex items-center justify-between gap-3">
+                    <span class="text-xs text-slate-500">Top proven strategy: <strong>{{ rankedInterventions()[0]?.name || 'Quiet environment' }}</strong></span>
+                    <button type="button" (click)="recordQuickObservation()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer transition-colors">
+                      Save Observation Log
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="card-elevated rounded-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Recorded Session Observations (dbo.CurrentObservations)</h4>
+                <p class="text-xs text-slate-500">Live log of observations recorded for {{ child.firstName }}</p>
+              </div>
+              <span class="text-xs font-semibold text-slate-600">{{ child.observations.length }} records</span>
+            </div>
+            @if (child.observations.length === 0) {
+              <div class="p-6 text-xs text-slate-500 text-center">No session observations recorded yet. Click "Save Observation Log" above.</div>
+            } @else {
+              <div class="divide-y divide-slate-100">
+                @for (obs of child.observations; track obs.observationId) {
+                  <div class="px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div class="space-y-0.5">
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono font-bold text-slate-700">#{{ obs.observationId }}</span>
+                        <span class="font-bold text-slate-900">{{ obs.observedState }}</span>
+                        <span class="text-slate-400">•</span>
+                        <span class="text-slate-600">{{ obs.environmentContext }}</span>
+                        @if (obs.isImmediateDanger) {
+                          <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">SAFEGUARDING ALERT</span>
+                        }
+                      </div>
+                      <p class="text-slate-500">{{ obs.recommendedGuidance || 'No guidance text' }} ({{ obs.recordedAtDisplay }})</p>
+                    </div>
+                    <button type="button" (click)="deleteObservation(obs.observationId)" class="px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold cursor-pointer self-start sm:self-center">🗑 Remove</button>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- ========================================================= -->
+      <!-- SECTION 6: SQL RELATIONAL DATA INSPECTOR (LIVE JSON/ROWS) -->
+      <!-- ========================================================= -->
+      @if (activeTab() === 'inspector') {
+        <div class="space-y-6">
+          <div class="card-elevated rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">6. Live SQL Relational Data Inspector</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Inspect rows generated by your CRUD actions across <code>ChildProfiles</code>, <code>Incidents</code>, <code>IncidentBehaviours</code>, and <code>IncidentInterventions</code>.</p>
+            </div>
+            <button type="button" (click)="reloadAll()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold cursor-pointer shrink-0">↻ Reload From API</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="card-elevated rounded-xl p-4">
+              <div class="text-xs text-slate-500 font-semibold">dbo.ChildProfiles</div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-1">{{ profiles().length }}</div>
+            </div>
+            <div class="card-elevated rounded-xl p-4">
+              <div class="text-xs text-slate-500 font-semibold">dbo.Incidents (Selected Child)</div>
+              <div class="text-2xl font-extrabold text-teal-700 mt-1">{{ child.incidents.length }}</div>
+            </div>
+            <div class="card-elevated rounded-xl p-4">
+              <div class="text-xs text-slate-500 font-semibold">dbo.ChildSupportInstructions</div>
+              <div class="text-2xl font-extrabold text-indigo-700 mt-1">{{ child.instructions.length }}</div>
+            </div>
+            <div class="card-elevated rounded-xl p-4">
+              <div class="text-xs text-slate-500 font-semibold">dbo.CurrentObservations</div>
+              <div class="text-2xl font-extrabold text-amber-700 mt-1">{{ child.observations.length }}</div>
+            </div>
+          </div>
+
+          <div class="card-elevated rounded-2xl overflow-hidden">
+            <div class="px-6 py-3.5 bg-slate-900 text-white">
+              <span class="text-xs font-mono font-bold">SELECT * FROM dbo.vw_IncidentInterventions WHERE ChildId = '{{ child.childId }}'</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+                    <th class="py-2.5 px-4">IncidentCode</th>
+                    <th class="py-2.5 px-4">Date</th>
+                    <th class="py-2.5 px-4">Context</th>
+                    <th class="py-2.5 px-4">Behaviours</th>
+                    <th class="py-2.5 px-4">InterventionName</th>
+                    <th class="py-2.5 px-4">OutcomeName</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  @for (inc of child.incidents; track inc.incidentId) {
+                    @for (intv of inc.interventions; track intv.incidentInterventionId) {
+                      <tr class="hover:bg-slate-50">
+                        <td class="py-2.5 px-4 font-mono font-semibold text-slate-800">{{ inc.incidentCode }}</td>
+                        <td class="py-2.5 px-4 text-slate-600">{{ inc.displayDate }}</td>
+                        <td class="py-2.5 px-4 text-slate-700">{{ inc.context }}</td>
+                        <td class="py-2.5 px-4 text-indigo-700 font-medium">{{ inc.behaviours.join(', ') }}</td>
+                        <td class="py-2.5 px-4 font-semibold text-slate-900">{{ intv.interventionName }}</td>
+                        <td class="py-2.5 px-4">
+                          <span [class]="getOutcomeBadgeClass(intv.outcomeName)" class="px-2 py-0.5 rounded font-semibold">{{ intv.outcomeName }}</span>
+                        </td>
+                      </tr>
+                    } @empty {
+                      <tr><td colspan="6" class="py-4 px-4 text-center text-slate-500">No interventions recorded for this incident.</td></tr>
+                    }
+                  } @empty {
+                    <tr><td colspan="6" class="py-4 px-4 text-center text-slate-500">No incidents found.</td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="card-elevated rounded-2xl p-12 text-center space-y-3">
+        <p class="text-base font-semibold text-slate-700">Loading child profiles from API…</p>
+        <p class="text-xs text-slate-500">Make sure the ASP.NET Core Web API is running at <code>http://localhost:5000</code></p>
+        <button type="button" (click)="loadProfiles()" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-semibold cursor-pointer">Retry</button>
+      </div>
+    }
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: CREATE / EDIT CHILD PROFILE                      -->
+  <!-- ========================================================= -->
+  @if (showChildModal()) {
+    <div class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+      <form [formGroup]="childForm" (ngSubmit)="saveChildProfile()" class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h4 class="text-lg font-bold text-slate-900">{{ editingChildId() ? 'Edit Child Profile (' + editingChildId() + ')' : 'Create New Child Profile' }}</h4>
+          <button type="button" (click)="showChildModal.set(false)" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">×</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">First Name *</label>
+            <input formControlName="firstName" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" placeholder="e.g., Noah" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Last Name *</label>
+            <input formControlName="lastName" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" placeholder="e.g., Bernard" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Date of Birth *</label>
+          <input formControlName="dateOfBirth" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Communication Style *</label>
+          <input formControlName="communicationType" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" placeholder="e.g., Verbal (short phrases)" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Developmental Needs</label>
+          <textarea formControlName="developmentalNotes" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Known Conditions</label>
+          <input formControlName="knownConditions" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Known Triggers (comma-separated)</label>
+          <input formControlName="knownTriggersSummary" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" placeholder="Noise, Unexpected changes" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Emergency Contact Ref *</label>
+            <input formControlName="emergencyContactRef" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Care Plan Reference</label>
+            <input formControlName="carePlanReference" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="isActiveChk" formControlName="isActive" type="checkbox" class="rounded border-slate-300 text-teal-600" />
+          <label for="isActiveChk" class="text-xs font-semibold text-slate-700">Profile is Active</label>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" (click)="showChildModal.set(false)" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer">Cancel</button>
+          <button type="submit" [disabled]="childForm.invalid" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+            {{ editingChildId() ? 'Update Profile' : 'Create Profile' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: CREATE / EDIT INCIDENT RECORD                    -->
+  <!-- ========================================================= -->
+  @if (showIncidentModal()) {
+    <div class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+      <form [formGroup]="incidentForm" (ngSubmit)="saveIncident()" class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h4 class="text-lg font-bold text-slate-900">{{ editingIncidentId() ? 'Edit Incident' : 'Record New Incident' }}</h4>
+          <button type="button" (click)="showIncidentModal.set(false)" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">×</button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Observed Behaviours (Select one or more) *</label>
+          <div class="flex flex-wrap gap-2">
+            @for (b of behaviourCatalogue; track b) {
+              <button type="button" (click)="toggleIncidentBehaviour(b)" [class]="selectedModalBehaviours().includes(b) ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'" class="px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition-colors">
+                {{ selectedModalBehaviours().includes(b) ? '✓ ' : '+ ' }}{{ b }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Date *</label>
+            <input formControlName="incidentDate" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Context *</label>
+            <input formControlName="context" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" placeholder="School, Home, Transport" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Duration (mins) *</label>
+            <input formControlName="durationMinutes" type="number" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Severity *</label>
+            <select formControlName="severity" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Possible Trigger *</label>
+            <select formControlName="trigger" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+              <option value="Noisy environment">Noisy environment</option>
+              <option value="Unexpected change">Unexpected change</option>
+              <option value="Waiting / transition">Waiting / transition</option>
+              <option value="Crowded hallways">Crowded hallways</option>
+              <option value="Unknown">Unknown</option>
+            </select>
+          </div>
+          <div class="flex items-end pb-2">
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input formControlName="triggerConfirmed" type="checkbox" class="rounded border-slate-300 text-teal-600" />
+              <span>Trigger Confirmed</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Incident Description *</label>
+          <textarea formControlName="description" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" placeholder="Describe what happened clearly and objectively..."></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Intervention Attempted *</label>
+            <select formControlName="interventionName" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+              @for (iv of interventionCatalogue; track iv) {
+                <option [value]="iv">{{ iv }}</option>
+              }
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Measured Outcome *</label>
+            <select formControlName="outcomeName" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+              @for (out of outcomeCatalogue; track out) {
+                <option [value]="out">{{ out }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" (click)="showIncidentModal.set(false)" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer">Cancel</button>
+          <button type="submit" [disabled]="incidentForm.invalid || selectedModalBehaviours().length === 0" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+            {{ editingIncidentId() ? 'Update Incident' : 'Save Incident' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: CREATE / EDIT DO OR DON'T INSTRUCTION           -->
+  <!-- ========================================================= -->
+  @if (showInstructionModal()) {
+    <div class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+      <form [formGroup]="instructionForm" (ngSubmit)="saveInstruction()" class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h4 class="text-lg font-bold text-slate-900">{{ editingInstructionId() ? 'Edit Support Instruction' : 'Add Support Instruction' }}</h4>
+          <button type="button" (click)="showInstructionModal.set(false)" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">×</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Rule Type *</label>
+            <select formControlName="instructionType" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+              <option value="DO">DO – Recommended Action</option>
+              <option value="DONT">DON'T – Avoid Action</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Priority *</label>
+            <select formControlName="priority" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Standard">Standard</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Instruction Text *</label>
+          <textarea formControlName="instructionText" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" placeholder="Clear, practical instruction for an unfamiliar adult..."></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Source *</label>
+            <select formControlName="source" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+              <option value="Clinical Care Plan">Clinical Care Plan</option>
+              <option value="Specialist">Specialist</option>
+              <option value="Parent / Carer">Parent / Carer</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Validated By *</label>
+            <input formControlName="validatedBy" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" (click)="showInstructionModal.set(false)" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer">Cancel</button>
+          <button type="submit" [disabled]="instructionForm.invalid" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+            {{ editingInstructionId() ? 'Update Instruction' : 'Save Instruction' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <!-- ========================================================= -->
+  <!-- MODAL 4: CUSTOM DELETE CONFIRMATION (No window.confirm!)  -->
+  <!-- ========================================================= -->
+  @if (pendingDelete(); as del) {
+    <div class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+        <div class="flex items-center gap-3 text-rose-600">
+          <div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-lg font-bold">🗑</div>
+          <h4 class="text-base font-bold text-slate-900">Confirm Deletion</h4>
+        </div>
+        <p class="text-sm text-slate-600">
+          Are you sure you want to permanently delete <strong class="text-slate-900">{{ del.label }}</strong>? This will update all linked views and rankings immediately.
+        </p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" (click)="pendingDelete.set(null)" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer">Cancel</button>
+          <button type="button" (click)="confirmDelete()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold cursor-pointer">Yes, Delete</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
