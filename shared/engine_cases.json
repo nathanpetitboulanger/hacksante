@@ -1,0 +1,1481 @@
+{
+ "_doc": "Cross-language guidance engine fixtures. library/tips 'seed' = backend/app/seed/*.json (tips promoted via tips_to_cards). expect.* are hand-written assertions; expect.snapshot is the exact output both implementations must produce.",
+ "cases": [
+  {
+   "name": "yellow / lien=yes / home / 7-10",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "safety_active": false,
+    "snapshot": {
+     "next": "lower_voice",
+     "alternates": [
+      "announce_action",
+      "get_level"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "yellow / lien=no / home / 7-10",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "no",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "hand_on_shoulder"
+    ],
+    "safety_active": true,
+    "snapshot": {
+     "next": "stop_talking_stay",
+     "alternates": [
+      "give_space"
+     ],
+     "adult_care": null,
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "orange / lien=yes / home / 7-10",
+   "input": {
+    "age_band": "7-10",
+    "level": "orange",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "safety_active": false,
+    "snapshot": {
+     "next": "lower_voice",
+     "alternates": [
+      "short_sentence_wait",
+      "few_words_calm"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "orange / lien=no / home / 7-10",
+   "input": {
+    "age_band": "7-10",
+    "level": "orange",
+    "lien": "no",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "hand_on_shoulder"
+    ],
+    "safety_active": true,
+    "snapshot": {
+     "next": "stop_talking_stay",
+     "alternates": [
+      "few_words_calm",
+      "call_referent"
+     ],
+     "adult_care": null,
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "red / lien=yes / home / 7-10",
+   "input": {
+    "age_band": "7-10",
+    "level": "red",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "hand_on_shoulder"
+    ],
+    "safety_active": true,
+    "snapshot": {
+     "next": "call_emergency",
+     "alternates": [
+      "protect_exit",
+      "few_words_calm"
+     ],
+     "adult_care": null,
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "red / lien=no / home / 7-10",
+   "input": {
+    "age_band": "7-10",
+    "level": "red",
+    "lien": "no",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "hand_on_shoulder"
+    ],
+    "safety_active": true,
+    "snapshot": {
+     "next": "call_emergency",
+     "alternates": [
+      "protect_exit",
+      "stop_talking_stay"
+     ],
+     "adult_care": null,
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "yellow / lien=yes / transport moving",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "transport",
+    "vehicle_moving": true,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "next": "pull_over",
+    "snapshot": {
+     "next": "pull_over",
+     "alternates": [
+      "lower_voice",
+      "announce_action"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "yellow / lien=no / transport moving",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "no",
+    "setting": "transport",
+    "vehicle_moving": true,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "next": "pull_over",
+    "snapshot": {
+     "next": "pull_over",
+     "alternates": [
+      "stop_talking_stay",
+      "give_space"
+     ],
+     "adult_care": null,
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "orange / lien=yes / transport moving",
+   "input": {
+    "age_band": "7-10",
+    "level": "orange",
+    "lien": "yes",
+    "setting": "transport",
+    "vehicle_moving": true,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "next": "pull_over",
+    "snapshot": {
+     "next": "pull_over",
+     "alternates": [
+      "lower_voice",
+      "short_sentence_wait"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "orange / lien=no / transport moving",
+   "input": {
+    "age_band": "7-10",
+    "level": "orange",
+    "lien": "no",
+    "setting": "transport",
+    "vehicle_moving": true,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "next": "pull_over",
+    "snapshot": {
+     "next": "pull_over",
+     "alternates": [
+      "stop_talking_stay",
+      "few_words_calm"
+     ],
+     "adult_care": null,
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "red / lien=yes / transport moving",
+   "input": {
+    "age_band": "7-10",
+    "level": "red",
+    "lien": "yes",
+    "setting": "transport",
+    "vehicle_moving": true,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "next": "pull_over",
+    "snapshot": {
+     "next": "pull_over",
+     "alternates": [
+      "call_emergency",
+      "protect_exit"
+     ],
+     "adult_care": null,
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "red / lien=no / transport moving",
+   "input": {
+    "age_band": "7-10",
+    "level": "red",
+    "lien": "no",
+    "setting": "transport",
+    "vehicle_moving": true,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "next": "pull_over",
+    "snapshot": {
+     "next": "pull_over",
+     "alternates": [
+      "call_emergency",
+      "protect_exit"
+     ],
+     "adult_care": null,
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "transport stopped, yellow: pull_over not pinned",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "transport",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "pull_over"
+    ],
+    "snapshot": {
+     "next": "lower_voice",
+     "alternates": [
+      "announce_action",
+      "give_space"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "transport moving, pull_over already shown",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "transport",
+    "vehicle_moving": true,
+    "already_shown": [
+     "pull_over"
+    ],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "pull_over"
+    ],
+    "snapshot": {
+     "next": "lower_voice",
+     "alternates": [
+      "announce_action",
+      "give_space"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "lien=no restricts to safety cards",
+   "input": {
+    "age_band": "7-10",
+    "level": "orange",
+    "lien": "no",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "lower_voice",
+     "offer_choice",
+     "offer_bubble"
+    ],
+    "safety_active": true,
+    "snapshot": {
+     "next": "stop_talking_stay",
+     "alternates": [
+      "few_words_calm",
+      "call_referent"
+     ],
+     "adult_care": null,
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "red 4-6 home can show gentle containment",
+   "input": {
+    "age_band": "4-6",
+    "level": "red",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "snapshot": {
+     "next": "call_emergency",
+     "alternates": [
+      "protect_exit",
+      "few_words_calm"
+     ],
+     "adult_care": null,
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "red 11-14: no restraint card, never containment",
+   "input": {
+    "age_band": "11-14",
+    "level": "red",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "contain_gently"
+    ],
+    "snapshot": {
+     "next": "call_emergency",
+     "alternates": [
+      "protect_exit",
+      "no_restraint"
+     ],
+     "adult_care": null,
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "red 4-6 with avoid touch suppresses containment",
+   "input": {
+    "age_band": "4-6",
+    "level": "red",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": {
+    "first_name": "Nina",
+    "avoid": [
+     "touch"
+    ]
+   },
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "contain_gently"
+    ],
+    "snapshot": {
+     "next": "call_emergency",
+     "alternates": [
+      "protect_exit",
+      "few_words_calm"
+     ],
+     "adult_care": null,
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "avoid touch suppresses hand_on_shoulder (yellow 4-6)",
+   "input": {
+    "age_band": "4-6",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": {
+    "first_name": "Nina",
+    "avoid": [
+     {
+      "text": "Ne pas toucher",
+      "tags": [
+       "touch"
+      ]
+     }
+    ]
+   },
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "hand_on_shoulder",
+     "offer_hug"
+    ],
+    "snapshot": {
+     "next": "lower_voice",
+     "alternates": [
+      "announce_action",
+      "get_level"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "avoid eye_contact_demand suppresses seek_gaze",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": {
+    "first_name": "Sami",
+    "avoid": [
+     {
+      "text": "Pas de regard imposé",
+      "tag": "eye_contact_demand"
+     }
+    ]
+   },
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "seek_gaze"
+    ],
+    "snapshot": {
+     "next": "lower_voice",
+     "alternates": [
+      "announce_action",
+      "get_level"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "avoid crowding suppresses quiet_place / get_level",
+   "input": {
+    "age_band": "4-6",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": {
+    "first_name": "Lina",
+    "avoid": [
+     "crowding"
+    ]
+   },
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "quiet_place",
+     "get_level"
+    ],
+    "snapshot": {
+     "next": "lower_voice",
+     "alternates": [
+      "announce_action",
+      "give_space"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "child override: Léo's soother first",
+   "input": {
+    "age_band": "7-10",
+    "level": "orange",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": {
+    "first_name": "Léo",
+    "link_signal": "Il répond quand on dit son prénom",
+    "soothers": [
+     {
+      "key": "headphones_music",
+      "text": "Proposez son casque et sa musique.",
+      "icon": "🎧"
+     },
+     {
+      "key": "walk_alongside",
+      "text": "Marchez à côté de lui sans parler.",
+      "icon": "🚶"
+     }
+    ],
+    "avoid": [
+     {
+      "text": "Ne pas toucher l'épaule",
+      "tags": [
+       "touch"
+      ]
+     },
+     {
+      "text": "Ne pas exiger qu'il vous regarde",
+      "tags": [
+       "eye_contact_demand"
+      ]
+     }
+    ]
+   },
+   "stats": {
+    "headphones_music": {
+     "tried": 10,
+     "helped": 8
+    },
+    "walk_alongside": {
+     "tried": 7,
+     "helped": 5
+    }
+   },
+   "context": null,
+   "expect": {
+    "not_in": [
+     "headphones_music",
+     "walk_alongside",
+     "hand_on_shoulder",
+     "seek_gaze"
+    ],
+    "next": "child:headphones_music",
+    "why_contains": "Spécifique à Léo · a aidé 8 fois sur 10",
+    "link_signal": "Il répond quand on dit son prénom",
+    "snapshot": {
+     "next": "child:headphones_music",
+     "alternates": [
+      "child:walk_alongside",
+      "lower_voice"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "child soother marked no_effect -> next soother",
+   "input": {
+    "age_band": "7-10",
+    "level": "orange",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": [
+     "child:headphones_music"
+    ]
+   },
+   "library": "seed",
+   "tips": null,
+   "card": {
+    "first_name": "Léo",
+    "link_signal": "Il répond quand on dit son prénom",
+    "soothers": [
+     {
+      "key": "headphones_music",
+      "text": "Proposez son casque et sa musique.",
+      "icon": "🎧"
+     },
+     {
+      "key": "walk_alongside",
+      "text": "Marchez à côté de lui sans parler.",
+      "icon": "🚶"
+     }
+    ],
+    "avoid": [
+     {
+      "text": "Ne pas toucher l'épaule",
+      "tags": [
+       "touch"
+      ]
+     },
+     {
+      "text": "Ne pas exiger qu'il vous regarde",
+      "tags": [
+       "eye_contact_demand"
+      ]
+     }
+    ]
+   },
+   "stats": {
+    "headphones_music": {
+     "tried": 10,
+     "helped": 8
+    },
+    "walk_alongside": {
+     "tried": 7,
+     "helped": 5
+    }
+   },
+   "context": null,
+   "expect": {
+    "not_in": [
+     "child:headphones_music"
+    ],
+    "next": "child:walk_alongside",
+    "snapshot": {
+     "next": "child:walk_alongside",
+     "alternates": [
+      "lower_voice",
+      "short_sentence_wait"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "child soothers ignored in safety mode",
+   "input": {
+    "age_band": "7-10",
+    "level": "red",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": {
+    "first_name": "Léo",
+    "link_signal": "Il répond quand on dit son prénom",
+    "soothers": [
+     {
+      "key": "headphones_music",
+      "text": "Proposez son casque et sa musique.",
+      "icon": "🎧"
+     },
+     {
+      "key": "walk_alongside",
+      "text": "Marchez à côté de lui sans parler.",
+      "icon": "🚶"
+     }
+    ],
+    "avoid": [
+     {
+      "text": "Ne pas toucher l'épaule",
+      "tags": [
+       "touch"
+      ]
+     },
+     {
+      "text": "Ne pas exiger qu'il vous regarde",
+      "tags": [
+       "eye_contact_demand"
+      ]
+     }
+    ]
+   },
+   "stats": {
+    "headphones_music": {
+     "tried": 10,
+     "helped": 8
+    },
+    "walk_alongside": {
+     "tried": 7,
+     "helped": 5
+    }
+   },
+   "context": null,
+   "expect": {
+    "not_in": [
+     "child:headphones_music",
+     "child:walk_alongside"
+    ],
+    "safety_active": true,
+    "snapshot": {
+     "next": "call_emergency",
+     "alternates": [
+      "protect_exit",
+      "few_words_calm"
+     ],
+     "adult_care": null,
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "string soothers get generated keys",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": {
+    "first_name": "Zoé",
+    "soothers": [
+     "Chanter sa comptine préférée."
+    ]
+   },
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "next": "child:s0",
+    "snapshot": {
+     "next": "child:s0",
+     "alternates": [
+      "lower_voice",
+      "announce_action"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "stats boost a generic card",
+   "input": {
+    "age_band": "7-10",
+    "level": "orange",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": {
+    "offer_choice": {
+     "tried": 9,
+     "helped": 9
+    }
+   },
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "contains": [
+     "offer_choice"
+    ],
+    "snapshot": {
+     "next": "lower_voice",
+     "alternates": [
+      "short_sentence_wait",
+      "offer_choice"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "stats with failures demote a card",
+   "input": {
+    "age_band": "7-10",
+    "level": "orange",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": {
+    "lower_voice": {
+     "tried": 10,
+     "helped": 0
+    }
+   },
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "next": "short_sentence_wait",
+    "contains": [
+     "lower_voice"
+    ],
+    "snapshot": {
+     "next": "short_sentence_wait",
+     "alternates": [
+      "few_words_calm",
+      "lower_voice"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "context nuit_difficile boosts sensory cards",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": {
+    "level": "orange",
+    "tags": [
+     "nuit_difficile"
+    ]
+   },
+   "expect": {
+    "not_in": [],
+    "why_contains": "Retenu car : nuit difficile signalée ce matin",
+    "snapshot": {
+     "next": "lower_voice",
+     "alternates": [
+      "quiet_place",
+      "reduce_stimuli"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "already_shown and no_effect are dropped",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [
+     "lower_voice"
+    ],
+    "no_effect": [
+     "offer_choice"
+    ]
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "lower_voice",
+     "offer_choice"
+    ],
+    "snapshot": {
+     "next": "announce_action",
+     "alternates": [
+      "get_level",
+      "give_space"
+     ],
+     "adult_care": "ac_doing_well",
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "adult care on step 3",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [
+     "lower_voice",
+     "offer_choice"
+    ],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "adult_care": "ac_doing_well",
+    "snapshot": {
+     "next": "announce_action",
+     "alternates": [
+      "get_level",
+      "give_space"
+     ],
+     "adult_care": "ac_doing_well",
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "adult care rotates on step 6",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [
+     "lower_voice",
+     "offer_choice",
+     "reduce_stimuli",
+     "get_level",
+     "announce_action"
+    ],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "adult_care": "ac_exhale",
+    "snapshot": {
+     "next": "give_space",
+     "alternates": [
+      "name_emotion",
+      "offer_bubble"
+     ],
+     "adult_care": "ac_exhale",
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "no adult care on step 1",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "adult_care": null,
+    "snapshot": {
+     "next": "lower_voice",
+     "alternates": [
+      "announce_action",
+      "get_level"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "teen yellow gets adult_tone, no young-only cards",
+   "input": {
+    "age_band": "15-18",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "get_level",
+     "hand_on_shoulder",
+     "offer_hug",
+     "look_outside"
+    ],
+    "snapshot": {
+     "next": "lower_voice",
+     "alternates": [
+      "adult_tone",
+      "announce_action"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "unknown child, no age band: still answers",
+   "input": {
+    "level": "yellow",
+    "lien": "yes"
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "pull_over"
+    ],
+    "next": "lower_voice",
+    "snapshot": {
+     "next": "lower_voice",
+     "alternates": [
+      "adult_tone",
+      "announce_action"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "promoted tips enter the pool, unpromoted do not",
+   "input": {
+    "age_band": "11-14",
+    "level": "orange",
+    "lien": "yes",
+    "setting": "institution",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": [
+     "lower_voice"
+    ]
+   },
+   "library": "seed",
+   "tips": "seed",
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "tip:tip-007",
+     "tip:tip-009",
+     "tip:tip-012",
+     "tip:tip-015"
+    ],
+    "contains": [
+     "tip:tip-008"
+    ],
+    "snapshot": {
+     "next": "short_sentence_wait",
+     "alternates": [
+      "few_words_calm",
+      "tip:tip-008"
+     ],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "red teen: call_referent remains when others shown",
+   "input": {
+    "age_band": "15-18",
+    "level": "red",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [
+     "call_emergency",
+     "protect_exit",
+     "no_restraint",
+     "remove_objects",
+     "few_words_calm"
+    ],
+    "no_effect": []
+   },
+   "library": "seed",
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "next": "call_referent",
+    "snapshot": {
+     "next": "call_referent",
+     "alternates": [],
+     "adult_care": "ac_exhale",
+     "safety_active": true
+    }
+   }
+  },
+  {
+   "name": "exhausted pool falls back to call_referent (outside filters)",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": [
+     "ok_one"
+    ]
+   },
+   "library": [
+    {
+     "key": "ok_one",
+     "text": "Valide",
+     "levels": [
+      "yellow"
+     ],
+     "lien": "any",
+     "age_bands": [
+      "any"
+     ],
+     "settings": [
+      "any"
+     ],
+     "tags": [],
+     "conflicts_with": [],
+     "source": "terrain",
+     "status": "validated",
+     "weight": 1
+    },
+    {
+     "key": "call_referent",
+     "text": "Appelez le référent d'astreinte.",
+     "levels": [
+      "red"
+     ],
+     "lien": "any",
+     "age_bands": [
+      "any"
+     ],
+     "settings": [
+      "any"
+     ],
+     "tags": [
+      "safety"
+     ],
+     "conflicts_with": [],
+     "source": "terrain",
+     "status": "validated",
+     "weight": 2
+    }
+   ],
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "next": "call_referent",
+    "why_contains": "appeler un humain",
+    "snapshot": {
+     "next": "call_referent",
+     "alternates": [],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "draft cards are ignored",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": [
+    {
+     "key": "draft_one",
+     "text": "Brouillon",
+     "levels": [
+      "yellow"
+     ],
+     "lien": "any",
+     "age_bands": [
+      "any"
+     ],
+     "settings": [
+      "any"
+     ],
+     "tags": [],
+     "conflicts_with": [],
+     "source": "terrain",
+     "status": "draft",
+     "weight": 9
+    },
+    {
+     "key": "ok_one",
+     "text": "Valide",
+     "levels": [
+      "yellow"
+     ],
+     "lien": "any",
+     "age_bands": [
+      "any"
+     ],
+     "settings": [
+      "any"
+     ],
+     "tags": [],
+     "conflicts_with": [],
+     "source": "terrain",
+     "status": "validated",
+     "weight": 1
+    }
+   ],
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [
+     "draft_one"
+    ],
+    "next": "ok_one",
+    "snapshot": {
+     "next": "ok_one",
+     "alternates": [],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  },
+  {
+   "name": "empty library gives null next",
+   "input": {
+    "age_band": "7-10",
+    "level": "yellow",
+    "lien": "yes",
+    "setting": "home",
+    "vehicle_moving": false,
+    "already_shown": [],
+    "no_effect": []
+   },
+   "library": [],
+   "tips": null,
+   "card": null,
+   "stats": null,
+   "context": null,
+   "expect": {
+    "not_in": [],
+    "next": null,
+    "snapshot": {
+     "next": null,
+     "alternates": [],
+     "adult_care": null,
+     "safety_active": false
+    }
+   }
+  }
+ ]
+}
