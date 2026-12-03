@@ -1,0 +1,13 @@
+.git
+.env
+*.env
+data
+.deploy-build
+**/node_modules
+**/__pycache__
+**/.venv
+**/.pytest_cache
+frontend/dist
+raw_sources
+docs
+.claude

@@ -1,0 +1,9 @@
+services:
+  web:
+    image: relais-web:latest
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:${APP_PORT}:8000"
+    restart: unless-stopped
