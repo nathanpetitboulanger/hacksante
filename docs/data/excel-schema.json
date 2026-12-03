@@ -1,0 +1,2167 @@
+{
+ "source": "Ditep_Defi2_jeu_de_donnees_v2.xlsx",
+ "note": "All cells are stored as text in the workbook; \"kind\" is the logical type to parse into. Missing values are intentional (see LISEZMOI).",
+ "sheets": {
+  "LISEZMOI": {
+   "rows": 19,
+   "kind": "readme",
+   "text": [
+    "Ditep fictif « Les Crêtes » — jeu de données du Défi 2 (prévenir la violence et les interactions à risque)",
+    "Toutes les données sont SYNTHÉTIQUES : aucune personne, aucun dossier ni aucun incident réels. Les prénoms sont fictifs et choisis au hasard.",
+    "Les ordres de grandeur de l'établissement s'inspirent de données publiques d'un Ditep de Haute-Garonne (6-18 ans, 47 places d'accueil de nuit séquencé, 31 places d'accueil de jour).",
+    "Modalités d'accueil : accueil de nuit selon les besoins de façon séquencée, accueil de jour, ambulatoire, prestation en milieu ordinaire (PMO). Réunion clinique d'équipe chaque jeudi.",
+    "CONTENU",
+    "jeunes : 78 dossiers de jeunes (accueil de jour et internat), avec dossier partiel et parfois erroné, comme dans la réalité",
+    "incidents : journal de ~420 incidents sur l'année scolaire fictive 2025-2026, avec champs structurés et récit libre",
+    "evenements : événements de vie et d'établissement (visites annulées, audiences, absences d'équipe...) à croiser avec les incidents",
+    "unites, lieux, rythme_hebdomadaire, equipe, calendrier : contexte de l'établissement (le « terrain »)",
+    "codes : tous les codes utilisés ; dictionnaire : description de chaque champ",
+    "POINTS D'ATTENTION POUR LES ÉQUIPES",
+    "Les dossiers sont incomplets : les déclencheurs, signes et stratégies « connus » ne sont qu'une partie de la réalité, avec quelques erreurs.",
+    "Certaines saisies d'incidents sont partielles ; des valeurs manquent volontairement.",
+    "Aucune donnée n'indique la « bonne réponse » : les hypothèses sont à construire à partir des données et des récits.",
+    "La contenance physique brève reste un dernier recours, exceptionnel et tracé ; le jeu de données ne décrit aucune technique.",
+    "Fichiers CSV : séparateur point-virgule, encodage UTF-8. Dates au format AAAA-MM-JJ."
+   ]
+  },
+  "jeunes": {
+   "rows": 78,
+   "columns": [
+    {
+     "name": "id_jeune",
+     "kind": "id",
+     "non_null": 78,
+     "distinct": 78,
+     "description": "Identifiant du jeune (clé primaire, utilisée dans toutes les tables)",
+     "remarks": "J001 à J078",
+     "min": "J001",
+     "max": "J078"
+    },
+    {
+     "name": "prenom_fictif",
+     "kind": "text",
+     "non_null": 78,
+     "distinct": 78,
+     "description": "Prénom fictif ; aucune personne réelle",
+     "examples": [
+      "Nino",
+      "Martin",
+      "Kelly"
+     ]
+    },
+    {
+     "name": "sexe",
+     "kind": "enum",
+     "non_null": 78,
+     "distinct": 2,
+     "description": "Sexe",
+     "remarks": "G / F",
+     "values": {
+      "G": 58,
+      "F": 20
+     }
+    },
+    {
+     "name": "annee_naissance",
+     "kind": "int",
+     "non_null": 78,
+     "distinct": 13,
+     "description": "Année de naissance (pas de date exacte)",
+     "min": 2007.0,
+     "max": 2019.0
+    },
+    {
+     "name": "age_au_01_09_2025",
+     "kind": "int",
+     "non_null": 78,
+     "distinct": 13,
+     "description": "Âge au début de l'année étudiée (6 à 18 ans)",
+     "min": 6.0,
+     "max": 18.0
+    },
+    {
+     "name": "date_admission",
+     "kind": "date",
+     "non_null": 78,
+     "distinct": 65,
+     "description": "Date d'admission au Ditep, après notification MDPH et orientation vers le Ditep ; les admissions de l'année scolaire sont des arrivées récentes (période d'adaptation)",
+     "min": "2020-09-02",
+     "max": "2026-01-04"
+    },
+    {
+     "name": "anciennete_mois_au_01_09_2025",
+     "kind": "int",
+     "non_null": 78,
+     "distinct": 40,
+     "description": "Ancienneté au Ditep en mois au 01/09/2025 (calculée depuis la date d'admission)",
+     "min": 0.0,
+     "max": 60.0
+    },
+    {
+     "name": "modalite_accueil",
+     "kind": "enum",
+     "non_null": 78,
+     "distinct": 5,
+     "description": "Modalité d'accueil : accueil de nuit selon les besoins, de façon séquencée (avec accueil de jour), accueil de jour, ambulatoire, ou prestation en milieu ordinaire (PMO)",
+     "remarks": "ACCUEIL_NUIT_SEQUENCE / JOUR_TEMPS_PLEIN / JOUR_TEMPS_PARTIEL / AMBULATOIRE / PMO",
+     "values": {
+      "ACCUEIL_NUIT_SEQUENCE": 47,
+      "JOUR_TEMPS_PLEIN": 15,
+      "JOUR_TEMPS_PARTIEL": 8,
+      "PMO": 4,
+      "AMBULATOIRE": 4
+     }
+    },
+    {
+     "name": "jours_presence",
+     "kind": "code_list(;)",
+     "non_null": 78,
+     "distinct": 5,
+     "description": "Jours de présence hebdomadaire au Ditep (1 à 2 jours en ambulatoire et PMO)",
+     "remarks": "LUN;MAR;MER;JEU;VEN",
+     "values": {
+      "MAR": 72,
+      "MER": 61,
+      "JEU": 61,
+      "VEN": 58,
+      "LUN": 52
+     }
+    },
+    {
+     "name": "nuits_internat",
+     "kind": "code_list(;)",
+     "non_null": 47,
+     "distinct": 4,
+     "description": "Nuits d'accueil de nuit séquencé (de 1 à 4 par semaine, variables selon le jeune ; vide sinon)",
+     "remarks": "LUN;MAR;MER;JEU",
+     "values": {
+      "LUN": 28,
+      "MAR": 28,
+      "MER": 26,
+      "JEU": 26
+     }
+    },
+    {
+     "name": "id_unite",
+     "kind": "enum",
+     "non_null": 78,
+     "distinct": 5,
+     "description": "Unité principale d'accueil (jointure avec unites)",
+     "remarks": "INT-1, INT-2, INT-3, JOUR-1, JOUR-2",
+     "values": {
+      "INT-2": 18,
+      "JOUR-2": 17,
+      "INT-3": 17,
+      "JOUR-1": 14,
+      "INT-1": 12
+     }
+    },
+    {
+     "name": "groupe_ue",
+     "kind": "enum",
+     "non_null": 78,
+     "distinct": 2,
+     "description": "Groupe de l'unité d'enseignement",
+     "remarks": "UE-1 (≤ 11 ans) / UE-2",
+     "values": {
+      "UE-2": 49,
+      "UE-1": 29
+     }
+    },
+    {
+     "name": "secteur_domicile",
+     "kind": "enum",
+     "non_null": 78,
+     "distinct": 4,
+     "description": "Secteur géographique du domicile",
+     "remarks": "COMMINGES_RURAL / PIEMONT / HAUTE_MONTAGNE / AGGLO_ST_GAUDENS",
+     "values": {
+      "COMMINGES_RURAL": 33,
+      "PIEMONT": 23,
+      "AGGLO_ST_GAUDENS": 13,
+      "HAUTE_MONTAGNE": 9
+     }
+    },
+    {
+     "name": "temps_trajet_min",
+     "kind": "int",
+     "non_null": 76,
+     "distinct": 43,
+     "description": "Temps de trajet domicile-établissement (minutes)",
+     "min": 10.0,
+     "max": 83.0
+    },
+    {
+     "name": "statut_ase",
+     "kind": "enum",
+     "non_null": 78,
+     "distinct": 5,
+     "description": "Statut au regard de l'aide sociale à l'enfance",
+     "remarks": "AUCUNE / AEMO / ACCUEIL_PROVISOIRE / PLACEMENT_MECS / PLACEMENT_FAMILLE_ACCUEIL",
+     "values": {
+      "AUCUNE": 41,
+      "PLACEMENT_MECS": 24,
+      "AEMO": 6,
+      "PLACEMENT_FAMILLE_ACCUEIL": 4,
+      "ACCUEIL_PROVISOIRE": 3
+     }
+    },
+    {
+     "name": "nb_changements_lieu_vie",
+     "kind": "int",
+     "non_null": 66,
+     "distinct": 6,
+     "description": "Nombre de changements de lieu de vie documentés ; peut être vide (dépend de l'anamnèse, pas toujours recueillie)",
+     "values": {
+      "0": 40,
+      "2": 7,
+      "4": 7,
+      "1": 6,
+      "5": 5,
+      "3": 1
+     }
+    },
+    {
+     "name": "contexte_familial",
+     "kind": "text",
+     "non_null": 78,
+     "distinct": 17,
+     "description": "Texte libre : contexte familial et mesure de protection",
+     "values": {
+      "Vit avec sa mère (famille monoparentale) ; père peu présent. Situation socio-économique précaire ; parent investi mais en difficulté face aux crises.": 9,
+      "Parents séparés, résidence alternée conflictuelle ; tensions parentales régulièrement rejouées autour des changements de lieu.": 8,
+      "Confié à l'ASE (placement judiciaire) ; exposition précoce à des violences intrafamiliales ; contacts parentaux encadrés.": 8,
+      "Parents très investis, en demande forte de communication quotidienne ; vécu de culpabilité marqué.": 7,
+      "Placé à l'ASE depuis plusieurs années après des carences éducatives repérées ; droits de visite médiatisés, présence parentale irrégulière.": 6,
+      "Mère isolée en zone rurale, éloignée des soins ; mobilisable par téléphone, peu de venues sur site.": 6,
+      "Mesure d'AEMO ; maintien à domicile avec étayage éducatif ; incertitude sur la poursuite de la mesure.": 6,
+      "Famille éprouvée par un deuil récent dans l'entourage proche ; fragilité parentale, reprise de contact avec les soins en cours.": 5,
+      "Placée à l'ASE et accueillie en MECS ; plusieurs changements de lieu de vie depuis la première mesure ; fratrie séparée entre établissements.": 4,
+      "Placé à l'ASE et accueilli en MECS ; plusieurs changements de lieu de vie depuis la première mesure ; fratrie séparée entre établissements.": 4,
+      "Famille recomposée ; relation difficile avec le beau-parent ; épisodes de tension au domicile pendant les week-ends.": 3,
+      "Vit avec ses deux parents et une fratrie ; famille mobilisée mais épuisée par les comportements à la maison ; relais difficile le week-end.": 3,
+      "Accueil provisoire à la demande des parents, en désaccord actuel avec le projet ; relation ambivalente avec l'institution.": 3,
+      "Placement en famille d'accueil depuis plusieurs années, fragilisé par une rupture récente ; assistante familiale très investie mais en limite de ressources.": 2,
+      "Confié à une assistante familiale ; liens maintenus avec la fratrie ; visites parentales irrégulières.": 2,
+      "Placée à l'ASE depuis plusieurs années après des carences éducatives repérées ; droits de visite médiatisés, présence parentale irrégulière.": 1,
+      "Confiée à l'ASE (placement judiciaire) ; exposition précoce à des violences intrafamiliales ; contacts parentaux encadrés.": 1
+     }
+    },
+    {
+     "name": "fratrie",
+     "kind": "text",
+     "non_null": 78,
+     "distinct": 10,
+     "description": "Texte court sur la fratrie",
+     "values": {
+      "Fratrie de 3": 16,
+      "Demi-fratrie recomposée": 16,
+      "Fratrie de 2": 10,
+      "Fratrie de 4 ou plus": 8,
+      "Enfant unique": 7,
+      "Fratrie de 2 (fratrie séparée par les placements)": 6,
+      "Enfant unique (fratrie séparée par les placements)": 4,
+      "Fratrie de 4 ou plus (fratrie séparée par les placements)": 4,
+      "Fratrie de 3 (fratrie séparée par les placements)": 4,
+      "Demi-fratrie recomposée (fratrie séparée par les placements)": 3
+     }
+    },
+    {
+     "name": "antecedents_documentes",
+     "kind": "text",
+     "non_null": 67,
+     "distinct": 40,
+     "description": "Antécédents documentés (parcours scolaire, soins, événements) ; peut être vide (dépend de l'anamnèse, pas toujours recueillie)",
+     "examples": [
+      "Exclusions scolaires répétées en milieu ordinaire; Plusieurs changements d'école avant l'admission",
+      "Suivi en CMP depuis plusieurs années; Exclusions scolaires répétées en milieu ordinaire",
+      "Rupture de scolarité de plus de six mois"
+     ]
+    },
+    {
+     "name": "diagnostics_poses",
+     "kind": "text",
+     "non_null": 64,
+     "distinct": 17,
+     "description": "Diagnostics posés ; renseigné seulement si un bilan a été réalisé (bilan_realise = OUI), peut rester vide",
+     "values": {
+      "Trouble oppositionnel avec provocation": 8,
+      "Troubles de la régulation émotionnelle en contexte de carences précoces": 6,
+      "Trouble de l'attachement": 5,
+      "TDAH associé à un trouble oppositionnel": 5,
+      "Trouble du spectre de l'autisme avec hypersensibilité auditive": 5,
+      "Troubles de l'humeur avec dévalorisation massive": 5,
+      "Trouble dépressif de l'enfant et de l'adolescent": 5,
+      "Trouble des conduites débutant": 4,
+      "Difficultés de régulation avec vécu d'exclusion": 4,
+      "Stress post-traumatique complexe (évalué en pédopsychiatrie)": 3,
+      "Troubles dys multiples avec retentissement émotionnel": 3,
+      "Trouble des conduites avec sensibilité marquée à l'injustice": 3,
+      "TDAH, forme mixte": 2,
+      "Déficience intellectuelle légère associée à des troubles du comportement": 2,
+      "Trouble anxieux généralisé": 2,
+      "Trouble du spectre de l'autisme associé à un TDAH": 1,
+      "Trouble du spectre de l'autisme, niveau 1": 1
+     }
+    },
+    {
+     "name": "hypotheses_diagnostiques",
+     "kind": "text",
+     "non_null": 40,
+     "distinct": 13,
+     "description": "Hypothèses encore en cours d'évaluation ; renseigné seulement si un bilan a été réalisé, peut rester vide",
+     "values": {
+      "Trouble de l'attachement à explorer": 7,
+      "Particularités de traitement sensoriel à objectiver par ergothérapeute": 5,
+      "Dissociation en situation de tension à explorer": 4,
+      "Difficultés de régulation émotionnelle à évaluer": 4,
+      "Dyslexie non compensée, source de honte scolaire à vérifier": 4,
+      "Trouble de l'attachement secondaire": 4,
+      "Trouble anxieux associé": 3,
+      "Anxiété de performance à évaluer": 3,
+      "TDAH possible, à distinguer de l'hypervigilance": 2,
+      "Trouble anxieux associé à évaluer": 1,
+      "Retard de langage ancien, compréhension fine à vérifier": 1,
+      "Phobie scolaire associée": 1,
+      "TDAH associé possible": 1
+     }
+    },
+    {
+     "name": "traitement_medicamenteux",
+     "kind": "enum",
+     "non_null": 78,
+     "distinct": 2,
+     "description": "Un traitement médicamenteux est prescrit",
+     "remarks": "OUI / NON",
+     "values": {
+      "NON": 57,
+      "OUI": 21
+     }
+    },
+    {
+     "name": "suivi_soins_externes",
+     "kind": "enum",
+     "non_null": 78,
+     "distinct": 4,
+     "description": "Suivi de soins externe",
+     "remarks": "CMP / LIBERAL / PEDOPSYCHIATRIE_HOPITAL_DE_JOUR / AUCUN",
+     "values": {
+      "CMP": 30,
+      "LIBERAL": 25,
+      "AUCUN": 13,
+      "PEDOPSYCHIATRIE_HOPITAL_DE_JOUR": 10
+     }
+    },
+    {
+     "name": "scolarite",
+     "kind": "enum",
+     "non_null": 78,
+     "distinct": 4,
+     "description": "Modalité de scolarisation : classe Ditep dans l'établissement, classe Ditep externalisée dans un établissement scolaire, inclusion en classe en milieu ordinaire, stages et formation professionnelle (dès 16 ans)",
+     "remarks": "CLASSE_DITEP_SITE / CLASSE_DITEP_EXTERNALISEE / INCLUSION_CLASSE_ORDINAIRE / STAGES_ET_FORMATION_PRO",
+     "values": {
+      "CLASSE_DITEP_SITE": 51,
+      "INCLUSION_CLASSE_ORDINAIRE": 14,
+      "CLASSE_DITEP_EXTERNALISEE": 10,
+      "STAGES_ET_FORMATION_PRO": 3
+     }
+    },
+    {
+     "name": "niveau_scolaire",
+     "kind": "enum",
+     "non_null": 78,
+     "distinct": 4,
+     "description": "Niveau de scolarité",
+     "remarks": "CYCLE_2 / CYCLE_3 / CYCLE_4 / PRE_PRO_16_18",
+     "values": {
+      "CYCLE_4": 29,
+      "PRE_PRO_16_18": 20,
+      "CYCLE_2": 16,
+      "CYCLE_3": 13
+     }
+    },
+    {
+     "name": "bilan_realise",
+     "kind": "enum",
+     "non_null": 78,
+     "distinct": 2,
+     "description": "Un bilan a été réalisé (conditionne diagnostics, hypothèses et diagnostic fonctionnel)",
+     "remarks": "OUI / NON",
+     "values": {
+      "OUI": 68,
+      "NON": 10
+     }
+    },
+    {
+     "name": "diagnostic_fonctionnel",
+     "kind": "text",
+     "non_null": 68,
+     "distinct": 59,
+     "description": "Texte : fonctionnement du jeune (régulation, communication, lecture des intentions d'autrui) ; renseigné seulement si un bilan a été réalisé",
+     "examples": [
+      "Bonne capacité de récupération une fois sorti de la situation ; demande souvent à s'excuser. Lecture hostile des intentions d'autrui en situation ambiguë (bousculade, remarque) avec réponse physique immédiate.",
+      "Lecture hostile des intentions d'autrui en situation ambiguë (bousculade, remarque) avec réponse physique immédiate. Bonne capacité de récupération une fois sorti de la situation ; demande souvent à s'excuser. Faible tolérance à la frustration ; passage à l'acte rapide quand la consigne est vécue comme une contrainte.",
+      "Hypervigilance aux signaux de menace ; interprète une voix forte ou un geste brusque comme une agression. Régulation possible en co-régulation avec un adulte connu et prévisible."
+     ]
+    },
+    {
+     "name": "besoins",
+     "kind": "text",
+     "non_null": 78,
+     "distinct": 66,
+     "description": "Texte : besoins repérés. Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+     "examples": [
+      "Valorisation régulière des réussites ; Pauses motrices programmées dans la journée ; Apprentissage de la reconnaissance précoce des signaux corporels de colère",
+      "Pauses motrices programmées dans la journée ; Cadre prévisible et consignes courtes",
+      "Espace de repli sécurisant, non punitif ; Relation stable avec un nombre limité d'adultes"
+     ]
+    },
+    {
+     "name": "fragilites",
+     "kind": "text",
+     "non_null": 78,
+     "distinct": 45,
+     "description": "Texte : fragilités. Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+     "examples": [
+      "Retard d'apprentissages lié aux exclusions de cours ; Rejet par les pairs lié aux conflits répétés",
+      "Rejet par les pairs lié aux conflits répétés",
+      "Peur de l'abandon ; réactions fortes aux changements de personnel ; Sommeil perturbé, endormissement difficile ; Ruptures multiples de lieux de vie"
+     ]
+    },
+    {
+     "name": "facteurs_protecteurs",
+     "kind": "text",
+     "non_null": 78,
+     "distinct": 45,
+     "description": "Texte : facteurs protecteurs. Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+     "examples": [
+      "Famille mobilisable et coopérante ; Investissement du sport collectif",
+      "Attachement à un adulte référent",
+      "Fratrie maintenue en contact ; Goût pour la musique ou les animaux"
+     ]
+    },
+    {
+     "name": "declencheurs_connus",
+     "kind": "code_list(;)",
+     "non_null": 78,
+     "distinct": 20,
+     "description": "Déclencheurs connus de l'équipe (PARTIELS, parfois erronés) ; codes de la table codes. Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+     "remarks": "séparés par ;",
+     "values": {
+      "DEC_VOIX_FORTE_ADULTE": 27,
+      "DEC_CONSIGNE_CONTRAINTE": 21,
+      "DEC_MOQUERIE_PAIRS": 20,
+      "DEC_FRUSTRATION_SCOLAIRE": 18,
+      "DEC_SEPARATION_FAMILLE": 17,
+      "DEC_TRANSITION": 14,
+      "DEC_SOIR_COUCHER": 14,
+      "DEC_NOUVELLES_DEFAVORABLES": 14,
+      "DEC_RETOUR_WE": 13,
+      "DEC_CHANGEMENT_REFERENT": 11,
+      "DEC_CONFLIT_PAIR": 10,
+      "DEC_REFUS_DEMANDE": 9,
+      "DEC_ANNIVERSAIRE_EVENEMENT": 9,
+      "DEC_PRIVATION_OBJET": 8,
+      "DEC_SENTIMENT_INJUSTICE": 8,
+      "DEC_CHANGEMENT_PLANNING": 7,
+      "DEC_SANCTION_PERCUE_INJUSTE": 7,
+      "DEC_CONTACT_PHYSIQUE": 6,
+      "DEC_BRUIT_SENSORIEL": 3,
+      "DEC_ATTENTE": 2
+     }
+    },
+    {
+     "name": "signes_precurseurs_connus",
+     "kind": "code_list(;)",
+     "non_null": 78,
+     "distinct": 16,
+     "description": "Signes précurseurs connus de l'équipe (PARTIELS, parfois erronés). Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+     "remarks": "séparés par ;",
+     "values": {
+      "PRE_MUTISME_REPLI": 27,
+      "PRE_QUITTE_PLACE": 24,
+      "PRE_AGITATION_MOTRICE": 16,
+      "PRE_PROVOCATION_VERBALE": 16,
+      "PRE_REGARD_FIXE": 16,
+      "PRE_PLEURS": 14,
+      "PRE_REFUS_ALIMENTAIRE": 11,
+      "PRE_RIRE_NERVEUX": 9,
+      "PRE_ISOLEMENT": 9,
+      "PRE_VOIX_MONTE": 7,
+      "PRE_ENTREE_EN_DEFI": 7,
+      "PRE_STEREOTYPIES_ACCRUES": 6,
+      "PRE_HYPERVIGILANCE": 6,
+      "PRE_PROPOS_DEVALORISANTS": 6,
+      "PRE_LANCE_OBJET_PETIT": 5,
+      "PRE_MAINS_OREILLES": 4
+     }
+    },
+    {
+     "name": "strategies_efficaces_connues",
+     "kind": "code_list(;)",
+     "non_null": 78,
+     "distinct": 12,
+     "description": "Stratégies de désescalade connues comme efficaces (PARTIELLES). Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+     "remarks": "séparés par ;",
+     "values": {
+      "STR_CHANGEMENT_INTERLOCUTEUR": 21,
+      "STR_NEGOCIATION": 18,
+      "STR_ECOUTE_REFORMULATION": 16,
+      "STR_CHOIX_LIMITE": 16,
+      "STR_ACTIVITE_DERIVATIVE": 15,
+      "STR_PRESENCE_CALME": 15,
+      "STR_DISTANCE_ESPACE": 12,
+      "STR_PAUSE_ACCOMPAGNEE": 10,
+      "STR_ANTICIPATION_VISUELLE": 10,
+      "STR_RECONNAISSANCE_EMOTION": 7,
+      "STR_HUMOUR": 6,
+      "STR_REDUCTION_STIMULI": 4
+     }
+    },
+    {
+     "name": "strategies_a_eviter_connues",
+     "kind": "code_list(;)",
+     "non_null": 78,
+     "distinct": 6,
+     "description": "Stratégies connues comme à éviter (PARTIELLES). Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+     "remarks": "séparés par ;",
+     "values": {
+      "STR_CONFRONTATION_PUBLIQUE": 45,
+      "STR_MENACE_SANCTION": 27,
+      "STR_RAPPEL_REGLE_FERME": 23,
+      "STR_ISOLEMENT_FORCE": 14,
+      "STR_TOUCHER": 7,
+      "STR_ECOUTE_REFORMULATION": 4
+     }
+    },
+    {
+     "name": "date_maj_plan_de_crise",
+     "kind": "date",
+     "non_null": 78,
+     "distinct": 18,
+     "description": "Date de dernière mise à jour du plan de crise individuel (chaque jeune en a un)",
+     "min": "2024-10-06",
+     "max": "2026-02-13"
+    },
+    {
+     "name": "id_referent",
+     "kind": "enum",
+     "non_null": 78,
+     "distinct": 21,
+     "description": "Professionnel référent (jointure avec equipe)",
+     "values": {
+      "P10": 7,
+      "P20": 6,
+      "P11": 5,
+      "P01": 5,
+      "P03": 5,
+      "P05": 5,
+      "P09": 5,
+      "P17": 4,
+      "P14": 4,
+      "P18": 4,
+      "P04": 4,
+      "P07": 4,
+      "P15": 3,
+      "P21": 3,
+      "P08": 3,
+      "P12": 3,
+      "P13": 2,
+      "P19": 2,
+      "P06": 2,
+      "P16": 1,
+      "P02": 1
+     }
+    },
+    {
+     "name": "date_derniere_maj_dossier",
+     "kind": "date",
+     "non_null": 78,
+     "distinct": 19,
+     "description": "Date de dernière mise à jour du dossier (indicateur de fraîcheur)",
+     "min": "2024-02-19",
+     "max": "2026-01-23"
+    }
+   ],
+   "example_row": {
+    "id_jeune": "J001",
+    "prenom_fictif": "Nino",
+    "sexe": "G",
+    "annee_naissance": "2013",
+    "age_au_01_09_2025": "12",
+    "date_admission": "2022-05-14",
+    "anciennete_mois_au_01_09_2025": "40",
+    "modalite_accueil": "PMO",
+    "jours_presence": "MAR",
+    "nuits_internat": null,
+    "id_unite": "JOUR-2",
+    "groupe_ue": "UE-2",
+    "secteur_domicile": "COMMINGES_RURAL",
+    "temps_trajet_min": "47",
+    "statut_ase": "AUCUNE",
+    "nb_changements_lieu_vie": null,
+    "contexte_familial": "Famille recomposée ; relation difficile avec le beau-parent ; épisodes de tension au domicile pendant les week-ends.",
+    "fratrie": "Fratrie de 3",
+    "antecedents_documentes": "Exclusions scolaires répétées en milieu ordinaire; Plusieurs changements d'école avant l'admission",
+    "diagnostics_poses": "TDAH, forme mixte",
+    "hypotheses_diagnostiques": null,
+    "traitement_medicamenteux": "NON",
+    "suivi_soins_externes": "CMP",
+    "scolarite": "CLASSE_DITEP_SITE",
+    "niveau_scolaire": "CYCLE_4",
+    "bilan_realise": "OUI",
+    "diagnostic_fonctionnel": "Bonne capacité de récupération une fois sorti de la situation ; demande souvent à s'excuser. Lecture hostile des intentions d'autrui en situation ambiguë (bousculade, remarque) avec réponse physique immédiate.",
+    "besoins": "Valorisation régulière des réussites ; Pauses motrices programmées dans la journée ; Apprentissage de la reconnaissance précoce des signaux corporels de colère",
+    "fragilites": "Retard d'apprentissages lié aux exclusions de cours ; Rejet par les pairs lié aux conflits répétés",
+    "facteurs_protecteurs": "Famille mobilisable et coopérante ; Investissement du sport collectif",
+    "declencheurs_connus": "DEC_CONSIGNE_CONTRAINTE;DEC_TRANSITION;DEC_MOQUERIE_PAIRS",
+    "signes_precurseurs_connus": "PRE_QUITTE_PLACE",
+    "strategies_efficaces_connues": "STR_ACTIVITE_DERIVATIVE;STR_PAUSE_ACCOMPAGNEE",
+    "strategies_a_eviter_connues": "STR_CONFRONTATION_PUBLIQUE;STR_MENACE_SANCTION",
+    "date_maj_plan_de_crise": "2025-08-17",
+    "id_referent": "P11",
+    "date_derniere_maj_dossier": "2024-02-19"
+   }
+  },
+  "incidents": {
+   "rows": 416,
+   "columns": [
+    {
+     "name": "id_incident",
+     "kind": "id",
+     "non_null": 416,
+     "distinct": 416,
+     "description": "Identifiant de l'incident (clé primaire)",
+     "remarks": "INC0001...",
+     "min": "INC0001",
+     "max": "INC0416"
+    },
+    {
+     "name": "date",
+     "kind": "date",
+     "non_null": 416,
+     "distinct": 161,
+     "description": "Date de l'incident (année scolaire 2025-2026 fictive)",
+     "min": "2025-09-01",
+     "max": "2026-06-30"
+    },
+    {
+     "name": "heure",
+     "kind": "time",
+     "non_null": 416,
+     "distinct": 321,
+     "description": "Heure de début (HH:MM)",
+     "min": "00:01",
+     "max": "22:23"
+    },
+    {
+     "name": "jour_semaine",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 5,
+     "description": "Jour de la semaine",
+     "values": {
+      "mardi": 104,
+      "mercredi": 85,
+      "vendredi": 77,
+      "jeudi": 76,
+      "lundi": 74
+     }
+    },
+    {
+     "name": "mois",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 10,
+     "description": "Mois (AAAA-MM)",
+     "values": {
+      "2026-06": 65,
+      "2025-11": 54,
+      "2026-01": 47,
+      "2026-05": 47,
+      "2025-09": 46,
+      "2026-03": 44,
+      "2025-12": 36,
+      "2025-10": 29,
+      "2026-02": 29,
+      "2026-04": 19
+     }
+    },
+    {
+     "name": "id_jeune",
+     "kind": "id",
+     "non_null": 416,
+     "distinct": 62,
+     "description": "Jeune concerné (jointure avec jeunes)",
+     "min": "J002",
+     "max": "J078"
+    },
+    {
+     "name": "id_unite_jeune",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 5,
+     "description": "Unité principale du jeune",
+     "values": {
+      "INT-2": 122,
+      "INT-3": 88,
+      "JOUR-1": 86,
+      "INT-1": 80,
+      "JOUR-2": 40
+     }
+    },
+    {
+     "name": "creneau",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 9,
+     "description": "Créneau de la journée (voir rythme_hebdomadaire)",
+     "remarks": "S1 à S9",
+     "values": {
+      "S3": 114,
+      "S5": 84,
+      "S4": 70,
+      "S6": 38,
+      "S7": 35,
+      "S2": 32,
+      "S8": 18,
+      "S1": 17,
+      "S9": 8
+     }
+    },
+    {
+     "name": "lieu_id",
+     "kind": "enum",
+     "non_null": 403,
+     "distinct": 11,
+     "description": "Lieu de l'incident (jointure avec lieux ; parfois vide)",
+     "values": {
+      "L01": 103,
+      "L05": 69,
+      "L04": 53,
+      "L02": 49,
+      "L03": 35,
+      "L08": 25,
+      "L10": 22,
+      "L09": 18,
+      "L07": 11,
+      "L06": 11,
+      "L13": 7
+     }
+    },
+    {
+     "name": "activite_en_cours",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 9,
+     "description": "Activité en cours au moment de l'incident",
+     "values": {
+      "temps de classe ou d'atelier le matin": 114,
+      "classe, atelier ou activité de l'après-midi": 84,
+      "repas du midi et temps libre": 70,
+      "goûter, départs et transports de fin de journée": 38,
+      "soirée à l'internat (devoirs, dîner, temps libre)": 35,
+      "arrivée, transport ou accueil du matin": 32,
+      "rituels du coucher": 18,
+      "lever et petit-déjeuner à l'internat": 17,
+      "nuit (veilleur)": 8
+     }
+    },
+    {
+     "name": "nb_jeunes_dans_groupe",
+     "kind": "int",
+     "non_null": 394,
+     "distinct": 4,
+     "description": "Nombre de jeunes dans le groupe au moment des faits (3 à 6 ; un grand groupe compte 5 à 6 jeunes) ; parfois vide",
+     "values": {
+      "5": 162,
+      "6": 137,
+      "4": 77,
+      "3": 18
+     }
+    },
+    {
+     "name": "effectif_theorique",
+     "kind": "int",
+     "non_null": 416,
+     "distinct": 2,
+     "description": "Nombre d'adultes prévus sur le créneau : dépend du nombre de jeunes présents dans le groupe (1 professionnel pour 3 à 4 jeunes)",
+     "values": {
+      "2": 312,
+      "1": 104
+     }
+    },
+    {
+     "name": "effectif_present",
+     "kind": "int",
+     "non_null": 400,
+     "distinct": 2,
+     "description": "Nombre d'adultes effectivement présents (parfois vide), jamais supérieur au théorique ; inférieur au théorique = sous-effectif",
+     "values": {
+      "2": 222,
+      "1": 178
+     }
+    },
+    {
+     "name": "id_pro_premier_intervenant",
+     "kind": "id",
+     "non_null": 416,
+     "distinct": 44,
+     "description": "Premier professionnel intervenu (jointure avec equipe) ; en temps scolaire, des professionnels des unités de jour peuvent intervenir auprès des internes (unité d'enseignement commune)",
+     "min": "P01",
+     "max": "P51"
+    },
+    {
+     "name": "role_premier_intervenant",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 5,
+     "description": "Rôle du premier intervenant",
+     "remarks": "ES / ME / AES / ENS / VEILLEUR",
+     "values": {
+      "ES": 125,
+      "ENS": 123,
+      "ME": 102,
+      "AES": 59,
+      "VEILLEUR": 7
+     }
+    },
+    {
+     "name": "pro_connait_jeune",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 2,
+     "description": "Le premier intervenant connaissait bien le jeune",
+     "remarks": "OUI / NON",
+     "values": {
+      "OUI": 300,
+      "NON": 116
+     }
+    },
+    {
+     "name": "declencheur_identifie_equipe",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 22,
+     "description": "Déclencheur noté par l'équipe (parfois non identifié ou inexact)",
+     "remarks": "codes DEC_* ou NON_IDENTIFIE",
+     "values": {
+      "NON_IDENTIFIE": 117,
+      "DEC_MOQUERIE_PAIRS": 42,
+      "DEC_CHANGEMENT_REFERENT": 31,
+      "DEC_TRANSITION": 24,
+      "DEC_SEPARATION_FAMILLE": 24,
+      "DEC_CONFLIT_PAIR": 23,
+      "DEC_REFUS_DEMANDE": 23,
+      "DEC_CONSIGNE_CONTRAINTE": 20,
+      "DEC_FRUSTRATION_SCOLAIRE": 20,
+      "DEC_VOIX_FORTE_ADULTE": 16,
+      "DEC_NOUVELLES_DEFAVORABLES": 13,
+      "DEC_BRUIT_SENSORIEL": 12,
+      "DEC_ANNIVERSAIRE_EVENEMENT": 12,
+      "DEC_CONTACT_PHYSIQUE": 9,
+      "DEC_ATTENTE": 7,
+      "DEC_PRIVATION_OBJET": 6,
+      "DEC_RETOUR_WE": 5,
+      "DEC_SOIR_COUCHER": 5,
+      "DEC_SANCTION_PERCUE_INJUSTE": 3,
+      "DEC_CHANGEMENT_PLANNING": 2,
+      "DEC_CONTAGION_GROUPE": 1,
+      "DEC_SENTIMENT_INJUSTICE": 1
+     }
+    },
+    {
+     "name": "signes_precurseurs_observes",
+     "kind": "code_list(;)",
+     "non_null": 302,
+     "distinct": 16,
+     "description": "Signes précurseurs observés avant l'incident (peut être vide)",
+     "remarks": "codes PRE_*, séparés par ;",
+     "values": {
+      "PRE_MUTISME_REPLI": 106,
+      "PRE_QUITTE_PLACE": 71,
+      "PRE_REGARD_FIXE": 64,
+      "PRE_AGITATION_MOTRICE": 43,
+      "PRE_PLEURS": 41,
+      "PRE_PROVOCATION_VERBALE": 37,
+      "PRE_RIRE_NERVEUX": 36,
+      "PRE_ISOLEMENT": 32,
+      "PRE_HYPERVIGILANCE": 32,
+      "PRE_REFUS_ALIMENTAIRE": 31,
+      "PRE_STEREOTYPIES_ACCRUES": 26,
+      "PRE_VOIX_MONTE": 22,
+      "PRE_PROPOS_DEVALORISANTS": 21,
+      "PRE_MAINS_OREILLES": 16,
+      "PRE_LANCE_OBJET_PETIT": 12,
+      "PRE_ENTREE_EN_DEFI": 9
+     }
+    },
+    {
+     "name": "delai_signes_acte_min",
+     "kind": "int",
+     "non_null": 133,
+     "distinct": 5,
+     "description": "Minutes estimées entre les premiers signes et l'incident : noté seulement parfois par le professionnel qui remplit la fiche, toujours approximatif (jamais chronométré) ; vide sinon",
+     "values": {
+      "10": 42,
+      "5": 42,
+      "15": 24,
+      "30": 13,
+      "20": 12
+     }
+    },
+    {
+     "name": "desescalade_tentee",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 2,
+     "description": "Une désescalade a été tentée",
+     "remarks": "OUI / NON",
+     "values": {
+      "OUI": 354,
+      "NON": 62
+     }
+    },
+    {
+     "name": "techniques_desescalade",
+     "kind": "code_list(;)",
+     "non_null": 289,
+     "distinct": 17,
+     "description": "Techniques utilisées",
+     "remarks": "codes STR_*, séparés par ;",
+     "values": {
+      "STR_ECOUTE_REFORMULATION": 53,
+      "STR_PRESENCE_CALME": 46,
+      "STR_NEGOCIATION": 46,
+      "STR_CHANGEMENT_INTERLOCUTEUR": 39,
+      "STR_DISTANCE_ESPACE": 38,
+      "STR_CHOIX_LIMITE": 32,
+      "STR_ANTICIPATION_VISUELLE": 25,
+      "STR_CONFRONTATION_PUBLIQUE": 24,
+      "STR_ACTIVITE_DERIVATIVE": 20,
+      "STR_MENACE_SANCTION": 17,
+      "STR_ISOLEMENT_FORCE": 17,
+      "STR_PAUSE_ACCOMPAGNEE": 16,
+      "STR_TOUCHER": 15,
+      "STR_RAPPEL_REGLE_FERME": 15,
+      "STR_HUMOUR": 9,
+      "STR_RECONNAISSANCE_EMOTION": 5,
+      "STR_REDUCTION_STIMULI": 1
+     }
+    },
+    {
+     "name": "evolution",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 3,
+     "description": "Issue de l'incident",
+     "remarks": "DESESCALADE_REUSSIE / CRISE_SANS_ATTEINTE / PASSAGE_A_LACTE",
+     "values": {
+      "DESESCALADE_REUSSIE": 242,
+      "PASSAGE_A_LACTE": 148,
+      "CRISE_SANS_ATTEINTE": 26
+     }
+    },
+    {
+     "name": "type_violence_principal",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 8,
+     "description": "Type principal de violence ou de crise (pour une désescalade réussie : le type évité)",
+     "remarks": "codes VIO_* / CRISE_SENSORIELLE / FUGUE",
+     "values": {
+      "VIO_PAIR": 81,
+      "VIO_VERBALE": 68,
+      "VIO_OBJET": 61,
+      "VIO_ADULTE": 60,
+      "VIO_SOI": 56,
+      "VIO_SYMBOLIQUE": 36,
+      "FUGUE": 33,
+      "CRISE_SENSORIELLE": 21
+     }
+    },
+    {
+     "name": "cible",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 6,
+     "description": "Cible de la violence",
+     "remarks": "PAIR / ADULTE / SOI / OBJET / INSTITUTION / AUCUNE",
+     "values": {
+      "ADULTE": 110,
+      "PAIR": 101,
+      "OBJET": 64,
+      "SOI": 58,
+      "AUCUNE": 47,
+      "INSTITUTION": 36
+     }
+    },
+    {
+     "name": "passage_a_lacte",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 2,
+     "description": "Passage à l'acte effectif",
+     "remarks": "OUI / NON",
+     "values": {
+      "NON": 268,
+      "OUI": 148
+     }
+    },
+    {
+     "name": "contenance_mesures",
+     "kind": "code_list(;)",
+     "non_null": 281,
+     "distinct": 9,
+     "description": "Mesures de contenance mises en œuvre",
+     "remarks": "codes CON_*, séparés par ;",
+     "values": {
+      "CON_PAROLE_APAISANTE": 242,
+      "CON_RETRAIT_SALLE_APAISEMENT": 140,
+      "CON_PRESENCE_CONTINUE": 89,
+      "CON_APPEL_RENFORT": 73,
+      "CON_INFIRMERIE_SOINS": 54,
+      "CON_CONTENANCE_PHYSIQUE_BREF": 36,
+      "CON_EVACUATION_GROUPE": 35,
+      "CON_ACCOMPAGNEMENT_PHYSIQUE_GUIDAGE": 28,
+      "CON_MEDICAMENT_SI_BESOIN": 6
+     }
+    },
+    {
+     "name": "recours_contenance_physique",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 2,
+     "description": "Contenance physique brève utilisée (dernier recours)",
+     "remarks": "OUI / NON",
+     "values": {
+      "NON": 380,
+      "OUI": 36
+     }
+    },
+    {
+     "name": "duree_contenance_physique_min",
+     "kind": "int",
+     "non_null": 36,
+     "distinct": 11,
+     "description": "Durée de la contenance physique en minutes",
+     "values": {
+      "12": 6,
+      "7": 6,
+      "5": 4,
+      "10": 4,
+      "11": 3,
+      "4": 3,
+      "6": 3,
+      "3": 2,
+      "8": 2,
+      "2": 2,
+      "9": 1
+     }
+    },
+    {
+     "name": "duree_crise_min",
+     "kind": "int",
+     "non_null": 399,
+     "distinct": 83,
+     "description": "Durée totale de la crise en minutes (parfois vide)",
+     "min": 3.0,
+     "max": 166.0
+    },
+    {
+     "name": "gravite",
+     "kind": "int",
+     "non_null": 416,
+     "distinct": 4,
+     "description": "Gravité des conséquences",
+     "remarks": "0 à 3 (voir codes) ; 3 = événement très critique, 4 à 5 par an",
+     "values": {
+      "0": 268,
+      "1": 92,
+      "2": 51,
+      "3": 5
+     }
+    },
+    {
+     "name": "blessure_jeune",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 3,
+     "description": "Blessure du jeune",
+     "remarks": "NON / LEGERE / GRAVE",
+     "values": {
+      "NON": 400,
+      "LEGERE": 14,
+      "GRAVE": 2
+     }
+    },
+    {
+     "name": "blessure_pair",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 3,
+     "description": "Blessure d'un pair",
+     "remarks": "NON / LEGERE / GRAVE",
+     "values": {
+      "NON": 395,
+      "LEGERE": 20,
+      "GRAVE": 1
+     }
+    },
+    {
+     "name": "blessure_professionnel",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 3,
+     "description": "Blessure d'un professionnel",
+     "remarks": "NON / LEGERE / AVEC_ARRET",
+     "values": {
+      "NON": 399,
+      "LEGERE": 13,
+      "AVEC_ARRET": 4
+     }
+    },
+    {
+     "name": "degats_materiels",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 4,
+     "description": "Dégâts matériels",
+     "remarks": "AUCUN / FAIBLE / MOYEN / IMPORTANT",
+     "values": {
+      "AUCUN": 379,
+      "FAIBLE": 18,
+      "MOYEN": 15,
+      "IMPORTANT": 4
+     }
+    },
+    {
+     "name": "soins",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 3,
+     "description": "Soins nécessaires",
+     "remarks": "AUCUN / INFIRMERIE / MEDECIN / URGENCES",
+     "values": {
+      "AUCUN": 362,
+      "INFIRMERIE": 51,
+      "URGENCES": 3
+     }
+    },
+    {
+     "name": "intervention_exterieure",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 3,
+     "description": "Intervention extérieure (forces de l'ordre, secours médicaux)",
+     "remarks": "AUCUNE / FORCES_DE_L_ORDRE / SECOURS_MEDICAUX",
+     "values": {
+      "AUCUNE": 411,
+      "SECOURS_MEDICAUX": 3,
+      "FORCES_DE_L_ORDRE": 2
+     }
+    },
+    {
+     "name": "debriefing_equipe",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 2,
+     "description": "Un débriefing d'équipe a eu lieu, à la réunion clinique suivante (réunion hebdomadaire du jeudi) ; jamais dans les 24 h",
+     "remarks": "OUI / NON",
+     "values": {
+      "OUI": 255,
+      "NON": 161
+     }
+    },
+    {
+     "name": "delai_debriefing_equipe_j",
+     "kind": "int",
+     "non_null": 255,
+     "distinct": 11,
+     "description": "Délai en jours entre l'incident et le débriefing d'équipe (vide si pas de débriefing)",
+     "values": {
+      "2": 59,
+      "3": 45,
+      "6": 44,
+      "8": 43,
+      "7": 38,
+      "21": 9,
+      "22": 8,
+      "20": 5,
+      "9": 2,
+      "14": 1,
+      "10": 1
+     }
+    },
+    {
+     "name": "debriefing_jeune",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 2,
+     "description": "Un débriefing avec le jeune a eu lieu, après le débriefing d'équipe (éventuellement avec la famille)",
+     "remarks": "OUI / NON",
+     "values": {
+      "NON": 272,
+      "OUI": 144
+     }
+    },
+    {
+     "name": "delai_debriefing_jeune_j",
+     "kind": "int",
+     "non_null": 144,
+     "distinct": 18,
+     "description": "Délai en jours entre l'incident et le débriefing avec le jeune (vide si pas de débriefing)",
+     "min": 3.0,
+     "max": 26.0
+    },
+    {
+     "name": "decision_cadre",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 6,
+     "description": "Décision de suites acté par le cadre dans la base : toute fiche passe par le cadre pour relecture, décision et transmission à la qualité",
+     "remarks": "codes DECISION_CADRE",
+     "values": {
+      "AUCUNE_SUITE_PARTICULIERE": 224,
+      "REPRISE_EN_REUNION_CLINIQUE": 103,
+      "REVISION_PLAN_DE_CRISE": 30,
+      "ENTRETIEN_FAMILLE": 26,
+      "RENFORT_EQUIPE_TEMPORAIRE": 24,
+      "SAISINE_PSY_PEDOPSY": 9
+     }
+    },
+    {
+     "name": "famille_informee",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 2,
+     "description": "La famille a été informée",
+     "remarks": "OUI / NON",
+     "values": {
+      "NON": 271,
+      "OUI": 145
+     }
+    },
+    {
+     "name": "ase_informee",
+     "kind": "enum",
+     "non_null": 223,
+     "distinct": 2,
+     "description": "L'ASE a été informée (vide si le jeune n'est pas concerné)",
+     "remarks": "OUI / NON",
+     "values": {
+      "NON": 173,
+      "OUI": 50
+     }
+    },
+    {
+     "name": "fei_remplie",
+     "kind": "enum",
+     "non_null": 416,
+     "distinct": 2,
+     "description": "Une fiche d'événement indésirable a été remplie (toujours OUI en cas de contenance physique, de blessure, de gravité 2 ou 3, ou de passage à l'acte physique contre une personne)",
+     "remarks": "OUI / NON",
+     "values": {
+      "NON": 214,
+      "OUI": 202
+     }
+    },
+    {
+     "name": "incident_precedent_id",
+     "kind": "enum",
+     "non_null": 4,
+     "distinct": 4,
+     "description": "Identifiant d'un autre incident de la même journée dont celui-ci est la suite (effet de groupe) ; sans rapport avec la fiche d'événement indésirable (colonne fei_remplie, qui n'a pas de numéro)",
+     "values": {
+      "INC0091": 1,
+      "INC0167": 1,
+      "INC0299": 1,
+      "INC0412": 1
+     }
+    },
+    {
+     "name": "recit_libre",
+     "kind": "text",
+     "non_null": 416,
+     "distinct": 416,
+     "description": "Récit rédigé par l'équipe (texte libre, style variable)",
+     "examples": [
+      "La visite prévue a été annulée ; Dylan l'apprend en fin de matinée. On note pleurs ou yeux qui s'embuent. Christelle (ES) passe le relais à un adulte que Dylan connaît mieux; Christelle (ES) reste à proximité, présence calme, sans solliciter. Dylan insulte Christelle (ES) puis porte un coup. Accompagné en salle d'apaisement, porte ouverte. Le groupe est évacué pour protéger les pairs. Présence rapprochée maintenue ensuite. Durée totale de la crise : 37 min. Repris en réunion clinique à J+3. Fiche d'événement indésirable remplie.",
+      "Au retour du week-end, Lenny ne veut pas dire ce qui s'est passé et rejette les sollicitations. On note voix qui monte, provocations verbales. Joris (ES) négocie un aménagement de la consigne; Joris (ES) propose deux options (continuer ici ou faire une pause). Lenny s'apprêtait à dégrader l'affichage. Lenny s'apaise en quelques minutes et rejoint le groupe. Repris en réunion clinique à J+3.",
+      "Rien de particulier n'est identifié ; Ismaël est décrit comme « ailleurs » depuis le matin. On note s'isole du groupe, mutisme et repli. Isabelle (ME) négocie un aménagement de la consigne; Isabelle (ME) reste à proximité, présence calme, sans solliciter. Ismaël parlait de se faire du mal sans passer à l'acte. Ismaël finit par s'asseoir et accepte de parler plus tard. Référent ASE informé."
+     ]
+    },
+    {
+     "name": "parole_du_jeune_debrief",
+     "kind": "text",
+     "non_null": 74,
+     "distinct": 14,
+     "description": "Parole du jeune, issue du compte rendu d'entretien ou de réunion ; vide si pas de débriefing avec le jeune ou si la parole n'a pas été recueillie",
+     "values": {
+      "« J'ai pas pu me retenir. »": 16,
+      "« Je sais pas pourquoi j'ai fait ça. »": 15,
+      "« Je voulais juste qu'on me laisse. »": 13,
+      "« Ils se moquent tout le temps de moi. »": 6,
+      "« Trop de bruit, j'arrivais plus à penser. »": 4,
+      "« J'y arrive pas et tout le monde regarde. »": 4,
+      "« Je voulais pas qu'elle parte. »": 3,
+      "« Je le connais pas, lui. »": 3,
+      "« Personne m'explique rien. »": 3,
+      "« Y a jamais personne quand j'ai besoin. »": 2,
+      "« Ils m'ont encore oublié. »": 2,
+      "« On décide pour moi sans me demander. »": 1,
+      "« Ils m'ont encore oubliée. »": 1,
+      "« Je le connais pas, elle. »": 1
+     }
+    }
+   ],
+   "example_row": {
+    "id_incident": "INC0001",
+    "date": "2025-09-01",
+    "heure": "16:33",
+    "jour_semaine": "lundi",
+    "mois": "2025-09",
+    "id_jeune": "J070",
+    "id_unite_jeune": "INT-1",
+    "creneau": "S6",
+    "lieu_id": "L04",
+    "activite_en_cours": "goûter, départs et transports de fin de journée",
+    "nb_jeunes_dans_groupe": "6",
+    "effectif_theorique": "2",
+    "effectif_present": "1",
+    "id_pro_premier_intervenant": "P09",
+    "role_premier_intervenant": "ES",
+    "pro_connait_jeune": "OUI",
+    "declencheur_identifie_equipe": "DEC_TRANSITION",
+    "signes_precurseurs_observes": "PRE_PLEURS",
+    "delai_signes_acte_min": null,
+    "desescalade_tentee": "OUI",
+    "techniques_desescalade": "STR_CHANGEMENT_INTERLOCUTEUR;STR_PRESENCE_CALME",
+    "evolution": "PASSAGE_A_LACTE",
+    "type_violence_principal": "VIO_ADULTE",
+    "cible": "ADULTE",
+    "passage_a_lacte": "OUI",
+    "contenance_mesures": "CON_PAROLE_APAISANTE;CON_RETRAIT_SALLE_APAISEMENT;CON_EVACUATION_GROUPE;CON_PRESENCE_CONTINUE",
+    "recours_contenance_physique": "NON",
+    "duree_contenance_physique_min": null,
+    "duree_crise_min": "37",
+    "gravite": "1",
+    "blessure_jeune": "NON",
+    "blessure_pair": "NON",
+    "blessure_professionnel": "NON",
+    "degats_materiels": "AUCUN",
+    "soins": "AUCUN",
+    "intervention_exterieure": "AUCUNE",
+    "debriefing_equipe": "OUI",
+    "delai_debriefing_equipe_j": "3",
+    "debriefing_jeune": "NON",
+    "delai_debriefing_jeune_j": null,
+    "decision_cadre": "RENFORT_EQUIPE_TEMPORAIRE",
+    "famille_informee": "NON",
+    "ase_informee": "NON",
+    "fei_remplie": "OUI",
+    "incident_precedent_id": null,
+    "recit_libre": "La visite prévue a été annulée ; Dylan l'apprend en fin de matinée. On note pleurs ou yeux qui s'embuent. Christelle (ES) passe le relais à un adulte que Dylan connaît mieux; Christelle (ES) reste à proximité, présence calme, sans solliciter. Dylan insulte Christelle (ES) puis porte un coup. Accompagné en salle d'apaisement, porte ouverte. Le groupe est évacué pour protéger les pairs. Présence rapprochée maintenue ensuite. Durée totale de la crise : 37 min. Repris en réunion clinique à J+3. Fiche d'événement indésirable remplie.",
+    "parole_du_jeune_debrief": null
+   }
+  },
+  "evenements": {
+   "rows": 472,
+   "columns": [
+    {
+     "name": "id_evenement",
+     "kind": "id",
+     "non_null": 472,
+     "distinct": 472,
+     "description": "Identifiant",
+     "min": "EV0001",
+     "max": "EV0473"
+    },
+    {
+     "name": "date",
+     "kind": "date",
+     "non_null": 472,
+     "distinct": 159,
+     "description": "Date de l'événement",
+     "min": "2025-09-01",
+     "max": "2026-06-30"
+    },
+    {
+     "name": "portee",
+     "kind": "enum",
+     "non_null": 472,
+     "distinct": 3,
+     "description": "Portée",
+     "remarks": "INDIVIDUEL / UNITE / ETABLISSEMENT",
+     "values": {
+      "INDIVIDUEL": 441,
+      "ETABLISSEMENT": 20,
+      "UNITE": 11
+     }
+    },
+    {
+     "name": "id_jeune",
+     "kind": "id",
+     "non_null": 441,
+     "distinct": 75,
+     "description": "Jeune concerné (si individuel)",
+     "min": "J001",
+     "max": "J078"
+    },
+    {
+     "name": "id_unite",
+     "kind": "enum",
+     "non_null": 452,
+     "distinct": 5,
+     "description": "Unité concernée (si individuel ou collectif d'unité)",
+     "values": {
+      "INT-2": 113,
+      "INT-3": 110,
+      "JOUR-1": 79,
+      "JOUR-2": 76,
+      "INT-1": 74
+     }
+    },
+    {
+     "name": "type_evenement",
+     "kind": "enum",
+     "non_null": 472,
+     "distinct": 18,
+     "description": "Type d'événement (visite annulée, audience, changement de référent, absence d'équipe, etc.)",
+     "values": {
+      "VISITE_PARENTALE_ANNULEE": 132,
+      "VISITE_PARENTALE_DIFFICILE": 76,
+      "ABSENCE_REFERENT_EDUCATIF": 75,
+      "SYNTHESE_PROJET_PERSONNALISE": 48,
+      "CHANGEMENT_TRAITEMENT": 28,
+      "AUDIENCE_JUGE_ENFANTS": 26,
+      "CONFLIT_ENTRE_PAIRS_DOCUMENTE": 26,
+      "ANNONCE_ORIENTATION": 12,
+      "CHANGEMENT_REFERENT_ASE": 11,
+      "ARRIVEE_NOUVEAU_JEUNE": 9,
+      "ABSENCES_EQUIPE": 7,
+      "ANNONCE_CHANGEMENT_LIEU_VIE": 7,
+      "SORTIE_COLLECTIVE": 5,
+      "REPRISE_APRES_VACANCES": 4,
+      "FETE_FIN_DANNEE": 2,
+      "DEPART_JEUNE": 2,
+      "RENTREE": 1,
+      "TRAVAUX_BRUIT": 1
+     }
+    },
+    {
+     "name": "issue",
+     "kind": "enum",
+     "non_null": 472,
+     "distinct": 5,
+     "description": "Issue ou tonalité",
+     "remarks": "FAVORABLE / DEFAVORABLE / NEUTRE / ANNULEE / REPORTEE",
+     "values": {
+      "DEFAVORABLE": 212,
+      "ANNULEE": 132,
+      "NEUTRE": 110,
+      "FAVORABLE": 11,
+      "REPORTEE": 7
+     }
+    },
+    {
+     "name": "description",
+     "kind": "text",
+     "non_null": 472,
+     "distinct": 19,
+     "description": "Description courte",
+     "values": {
+      "Visite médiatisée annulée ou reportée par la famille ou le service": 132,
+      "Visite tendue, fin de rencontre difficile": 76,
+      "Absence de plusieurs jours de l'éducateur référent": 75,
+      "Réunion de synthèse du projet personnalisé d'accompagnement": 48,
+      "Audience devant le juge des enfants (renouvellement de mesure)": 26,
+      "Conflit entre jeunes repéré et noté en réunion d'équipe": 26,
+      "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue": 20,
+      "Annonce d'une décision d'orientation ou de stage": 12,
+      "Nouveau référent ASE désigné": 11,
+      "Arrivée d'un nouveau jeune dans le groupe": 9,
+      "Ajustement du traitement par le pédopsychiatre": 8,
+      "Plusieurs absences simultanées dans l'équipe éducative (arrêts, formation), remplacements partiels": 7,
+      "Annonce d'un changement de lieu de vie envisagé": 7,
+      "Reprise des accueils après une période de fermeture": 5,
+      "Sortie collective hors site (activité, rencontre sportive)": 5,
+      "Départ d'un jeune du groupe (orientation, fin de prise en charge)": 2,
+      "Fête de fin de trimestre": 1,
+      "Travaux de toiture bruyants dans l'aile de l'internat pendant la journée": 1,
+      "Fête de fin d'année et départs de jeunes": 1
+     }
+    }
+   ],
+   "example_row": {
+    "id_evenement": "EV0001",
+    "date": "2025-09-01",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "RENTREE",
+    "issue": "NEUTRE",
+    "description": "Reprise des accueils après une période de fermeture"
+   }
+  },
+  "unites": {
+   "rows": 5,
+   "columns": [
+    {
+     "name": "id_unite",
+     "kind": "enum",
+     "non_null": 5,
+     "distinct": 5,
+     "values": {
+      "INT-1": 1,
+      "INT-2": 1,
+      "INT-3": 1,
+      "JOUR-1": 1,
+      "JOUR-2": 1
+     }
+    },
+    {
+     "name": "nom",
+     "kind": "text",
+     "non_null": 5,
+     "distinct": 5,
+     "values": {
+      "Les Isards": 1,
+      "Les Gentianes": 1,
+      "Les Bruyères": 1,
+      "Les Sources": 1,
+      "Les Cimes": 1
+     }
+    },
+    {
+     "name": "type",
+     "kind": "enum",
+     "non_null": 5,
+     "distinct": 2,
+     "values": {
+      "ACCUEIL_DE_NUIT_SEQUENCE": 3,
+      "ACCUEIL_DE_JOUR": 2
+     }
+    },
+    {
+     "name": "age_min",
+     "kind": "int",
+     "non_null": 5,
+     "distinct": 4,
+     "values": {
+      "6": 2,
+      "11": 1,
+      "15": 1,
+      "12": 1
+     }
+    },
+    {
+     "name": "age_max",
+     "kind": "int",
+     "non_null": 5,
+     "distinct": 4,
+     "values": {
+      "18": 2,
+      "10": 1,
+      "14": 1,
+      "11": 1
+     }
+    },
+    {
+     "name": "capacite",
+     "kind": "int",
+     "non_null": 5,
+     "distinct": 4,
+     "values": {
+      "17": 2,
+      "12": 1,
+      "18": 1,
+      "14": 1
+     }
+    },
+    {
+     "name": "effectif_simule",
+     "kind": "int",
+     "non_null": 5,
+     "distinct": 4,
+     "values": {
+      "17": 2,
+      "12": 1,
+      "18": 1,
+      "14": 1
+     }
+    },
+    {
+     "name": "rythme",
+     "kind": "text",
+     "non_null": 5,
+     "distinct": 2,
+     "values": {
+      "Accueil de nuit séquencé selon les besoins (nuits du lundi au jeudi, de 1 à 4 par semaine) ; jour du lundi au vendredi": 3,
+      "Lundi-vendredi 8h45 - 16h45 (mercredi matin)": 2
+     }
+    },
+    {
+     "name": "particularites",
+     "kind": "text",
+     "non_null": 5,
+     "distinct": 5,
+     "values": {
+      "Petits ; rituels de coucher très encadrés": 1,
+      "Préadolescents ; unité la plus nombreuse": 1,
+      "Adolescents ; préparation à l'orientation et aux stages": 1,
+      "Accueil de jour primaire ; accueille aussi des jeunes en ambulatoire et en prestation en milieu ordinaire (PMO) ; transports par taxi collectif": 1,
+      "Accueil de jour collège / pré-professionnel ; accueille aussi des jeunes en ambulatoire et en PMO": 1
+     }
+    }
+   ],
+   "example_row": {
+    "id_unite": "INT-1",
+    "nom": "Les Isards",
+    "type": "ACCUEIL_DE_NUIT_SEQUENCE",
+    "age_min": "6",
+    "age_max": "10",
+    "capacite": "12",
+    "effectif_simule": "12",
+    "rythme": "Accueil de nuit séquencé selon les besoins (nuits du lundi au jeudi, de 1 à 4 par semaine) ; jour du lundi au vendredi",
+    "particularites": "Petits ; rituels de coucher très encadrés"
+   }
+  },
+  "lieux": {
+   "rows": 13,
+   "columns": [
+    {
+     "name": "lieu_id",
+     "kind": "enum",
+     "non_null": 13,
+     "distinct": 13,
+     "values": {
+      "L01": 1,
+      "L02": 1,
+      "L03": 1,
+      "L04": 1,
+      "L05": 1,
+      "L06": 1,
+      "L07": 1,
+      "L08": 1,
+      "L09": 1,
+      "L10": 1,
+      "L11": 1,
+      "L12": 1,
+      "L13": 1
+     }
+    },
+    {
+     "name": "libelle",
+     "kind": "text",
+     "non_null": 13,
+     "distinct": 13,
+     "values": {
+      "Salle de classe (unité d'enseignement)": 1,
+      "Atelier pré-professionnel / activité": 1,
+      "Gymnase / terrain de sport": 1,
+      "Cour extérieure": 1,
+      "Réfectoire": 1,
+      "Hall d'accueil / couloirs de jour": 1,
+      "Salle de vie de l'internat": 1,
+      "Chambre": 1,
+      "Couloir / sanitaires de l'internat": 1,
+      "Transport (minibus / taxi collectif)": 1,
+      "Salle d'apaisement": 1,
+      "Bureau éducatif / infirmerie": 1,
+      "Sortie extérieure (hors site)": 1
+     }
+    },
+    {
+     "name": "type_espace",
+     "kind": "enum",
+     "non_null": 13,
+     "distinct": 4,
+     "values": {
+      "COLLECTIF": 6,
+      "TRANSIT": 3,
+      "INDIVIDUEL": 3,
+      "EXTERIEUR": 1
+     }
+    },
+    {
+     "name": "caracteristiques",
+     "kind": "text",
+     "non_null": 13,
+     "distinct": 13,
+     "values": {
+      "Calme relatif, adultes présents en permanence": 1,
+      "Outils et matériel, encadrement rapproché": 1,
+      "Espace ouvert, bruit, rivalités entre pairs": 1,
+      "Surveillance partielle, zones peu visibles": 1,
+      "Fort niveau sonore, promiscuité, file d'attente": 1,
+      "Zone de transition, croisements de groupes": 1,
+      "Soirée, tensions de fin de journée": 1,
+      "Espace intime, adulte souvent seul": 1,
+      "Peu de visibilité, passage de nuit": 1,
+      "Trajets de 20 à 70 min, un seul adulte ou chauffeur": 1,
+      "Espace de retrait porte ouverte, non punitif": 1,
+      "Entretiens, soins": 1,
+      "Activité hors établissement": 1
+     }
+    }
+   ],
+   "example_row": {
+    "lieu_id": "L01",
+    "libelle": "Salle de classe (unité d'enseignement)",
+    "type_espace": "COLLECTIF",
+    "caracteristiques": "Calme relatif, adultes présents en permanence"
+   }
+  },
+  "rythme_hebdomadaire": {
+   "rows": 166,
+   "columns": [
+    {
+     "name": "id_unite",
+     "kind": "enum",
+     "non_null": 166,
+     "distinct": 5,
+     "values": {
+      "INT-1": 40,
+      "INT-2": 40,
+      "INT-3": 40,
+      "JOUR-1": 23,
+      "JOUR-2": 23
+     }
+    },
+    {
+     "name": "jour",
+     "kind": "enum",
+     "non_null": 166,
+     "distinct": 5,
+     "values": {
+      "MAR": 37,
+      "JEU": 37,
+      "LUN": 34,
+      "MER": 33,
+      "VEN": 25
+     }
+    },
+    {
+     "name": "creneau",
+     "kind": "enum",
+     "non_null": 166,
+     "distinct": 9,
+     "values": {
+      "S2": 25,
+      "S3": 25,
+      "S4": 25,
+      "S5": 23,
+      "S6": 20,
+      "S7": 12,
+      "S8": 12,
+      "S9": 12,
+      "S1": 12
+     }
+    },
+    {
+     "name": "libelle",
+     "kind": "text",
+     "non_null": 166,
+     "distinct": 9,
+     "values": {
+      "Accueil / transport du matin": 25,
+      "Classe / ateliers du matin": 25,
+      "Repas du midi": 25,
+      "Classe / ateliers de l'après-midi": 23,
+      "Goûter / retours": 20,
+      "Soirée à l'internat": 12,
+      "Coucher": 12,
+      "Nuit": 12,
+      "Lever / petit-déjeuner": 12
+     }
+    },
+    {
+     "name": "debut",
+     "kind": "time",
+     "non_null": 166,
+     "distinct": 9,
+     "min": "07:00",
+     "max": "22:30"
+    },
+    {
+     "name": "fin",
+     "kind": "time",
+     "non_null": 166,
+     "distinct": 9,
+     "min": "07:00",
+     "max": "22:30"
+    },
+    {
+     "name": "activite_type",
+     "kind": "enum",
+     "non_null": 166,
+     "distinct": 9,
+     "values": {
+      "arrivée, transport ou accueil du matin": 25,
+      "temps de classe ou d'atelier le matin": 25,
+      "repas du midi et temps libre": 25,
+      "classe, atelier ou activité de l'après-midi": 23,
+      "goûter, départs et transports de fin de journée": 20,
+      "soirée à l'internat (devoirs, dîner, temps libre)": 12,
+      "rituels du coucher": 12,
+      "nuit (veilleur)": 12,
+      "lever et petit-déjeuner à l'internat": 12
+     }
+    },
+    {
+     "name": "taille_groupe_reference",
+     "kind": "int",
+     "non_null": 166,
+     "distinct": 2,
+     "values": {
+      "6": 154,
+      "4": 12
+     }
+    },
+    {
+     "name": "effectif_theorique",
+     "kind": "int",
+     "non_null": 166,
+     "distinct": 2,
+     "values": {
+      "2": 154,
+      "1": 12
+     }
+    },
+    {
+     "name": "ratio_jeunes_par_adulte",
+     "kind": "decimal",
+     "non_null": 166,
+     "distinct": 2,
+     "min": 3.0,
+     "max": 4.0
+    }
+   ],
+   "example_row": {
+    "id_unite": "INT-1",
+    "jour": "LUN",
+    "creneau": "S2",
+    "libelle": "Accueil / transport du matin",
+    "debut": "08:30",
+    "fin": "09:15",
+    "activite_type": "arrivée, transport ou accueil du matin",
+    "taille_groupe_reference": "6",
+    "effectif_theorique": "2",
+    "ratio_jeunes_par_adulte": "3.0"
+   }
+  },
+  "equipe": {
+   "rows": 51,
+   "columns": [
+    {
+     "name": "id_pro",
+     "kind": "id",
+     "non_null": 51,
+     "distinct": 51,
+     "min": "P01",
+     "max": "P51"
+    },
+    {
+     "name": "prenom_fictif",
+     "kind": "text",
+     "non_null": 51,
+     "distinct": 51,
+     "examples": [
+      "Joris",
+      "Audrey",
+      "Sophie"
+     ]
+    },
+    {
+     "name": "genre",
+     "kind": "enum",
+     "non_null": 51,
+     "distinct": 2,
+     "values": {
+      "M": 26,
+      "F": 25
+     }
+    },
+    {
+     "name": "role",
+     "kind": "enum",
+     "non_null": 51,
+     "distinct": 8,
+     "values": {
+      "ES": 14,
+      "ME": 11,
+      "AES": 8,
+      "ENS": 6,
+      "VEILLEUR": 5,
+      "CHEF_SERVICE": 3,
+      "PSY": 2,
+      "INF": 2
+     }
+    },
+    {
+     "name": "unite_affectation",
+     "kind": "enum",
+     "non_null": 51,
+     "distinct": 8,
+     "values": {
+      "JOUR-2": 8,
+      "INT-2": 7,
+      "JOUR-1": 7,
+      "TRANSVERSE": 7,
+      "INT-3": 6,
+      "REMPLACEMENT": 6,
+      "INT-1": 5,
+      "NUIT_INTERNAT": 5
+     }
+    },
+    {
+     "name": "statut",
+     "kind": "enum",
+     "non_null": 51,
+     "distinct": 3,
+     "values": {
+      "CDI": 43,
+      "INTERIM": 6,
+      "CDD": 2
+     }
+    },
+    {
+     "name": "anciennete_mois",
+     "kind": "int",
+     "non_null": 51,
+     "distinct": 40,
+     "min": 2.0,
+     "max": 161.0
+    },
+    {
+     "name": "formation_desescalade",
+     "kind": "enum",
+     "non_null": 51,
+     "distinct": 2,
+     "values": {
+      "OUI": 29,
+      "NON": 22
+     }
+    },
+    {
+     "name": "temps_travail",
+     "kind": "enum",
+     "non_null": 51,
+     "distinct": 2,
+     "values": {
+      "TEMPS_PLEIN": 43,
+      "TEMPS_PARTIEL": 8
+     }
+    }
+   ],
+   "example_row": {
+    "id_pro": "P01",
+    "prenom_fictif": "Joris",
+    "genre": "M",
+    "role": "ES",
+    "unite_affectation": "INT-1",
+    "statut": "CDI",
+    "anciennete_mois": "11",
+    "formation_desescalade": "OUI",
+    "temps_travail": "TEMPS_PARTIEL"
+   }
+  },
+  "calendrier": {
+   "rows": 217,
+   "columns": [
+    {
+     "name": "date",
+     "kind": "date",
+     "non_null": 217,
+     "distinct": 217,
+     "min": "2025-09-01",
+     "max": "2026-06-30"
+    },
+    {
+     "name": "jour_semaine",
+     "kind": "enum",
+     "non_null": 217,
+     "distinct": 5,
+     "values": {
+      "lundi": 44,
+      "mardi": 44,
+      "mercredi": 43,
+      "jeudi": 43,
+      "vendredi": 43
+     }
+    },
+    {
+     "name": "statut",
+     "kind": "enum",
+     "non_null": 217,
+     "distinct": 2,
+     "values": {
+      "OUVERT": 171,
+      "FERME": 46
+     }
+    },
+    {
+     "name": "motif",
+     "kind": "text",
+     "non_null": 46,
+     "distinct": 7,
+     "values": {
+      "Vacances scolaires (zone C)": 40,
+      "Armistice": 1,
+      "Lundi de Pâques": 1,
+      "8 mai": 1,
+      "Ascension": 1,
+      "Pont de l'Ascension": 1,
+      "Lundi de Pentecôte": 1
+     }
+    },
+    {
+     "name": "post_vacances_7j",
+     "kind": "enum",
+     "non_null": 217,
+     "distinct": 2,
+     "values": {
+      "NON": 192,
+      "OUI": 25
+     }
+    }
+   ],
+   "example_row": {
+    "date": "2025-09-01",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+   }
+  },
+  "codes": {
+   "rows": 88,
+   "columns": [
+    {
+     "name": "famille",
+     "kind": "enum",
+     "non_null": 88,
+     "distinct": 9,
+     "values": {
+      "DECLENCHEUR": 22,
+      "DESESCALADE": 17,
+      "SIGNE_PRECURSEUR": 16,
+      "CONTENANCE": 9,
+      "TYPE_VIOLENCE": 8,
+      "DECISION_CADRE": 6,
+      "GRAVITE": 4,
+      "EVOLUTION": 3,
+      "INTERVENTION_EXTERIEURE": 3
+     }
+    },
+    {
+     "name": "code",
+     "kind": "text",
+     "non_null": 88,
+     "distinct": 88,
+     "examples": [
+      "DEC_FRUSTRATION_SCOLAIRE",
+      "DEC_CONSIGNE_CONTRAINTE",
+      "DEC_MOQUERIE_PAIRS"
+     ]
+    },
+    {
+     "name": "libelle",
+     "kind": "text",
+     "non_null": 88,
+     "distinct": 88,
+     "examples": [
+      "Échec ou difficulté scolaire vécus devant les pairs",
+      "Consigne perçue comme une contrainte (ranger, arrêter une activité)",
+      "Moquerie ou remarque d'un pair"
+     ]
+    }
+   ],
+   "example_row": {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_FRUSTRATION_SCOLAIRE",
+    "libelle": "Échec ou difficulté scolaire vécus devant les pairs"
+   }
+  },
+  "dictionnaire": {
+   "rows": 98,
+   "columns": [
+    {
+     "name": "table",
+     "kind": "enum",
+     "non_null": 98,
+     "distinct": 9,
+     "values": {
+      "incidents": 47,
+      "jeunes": 37,
+      "evenements": 8,
+      "unites": 1,
+      "lieux": 1,
+      "rythme_hebdomadaire": 1,
+      "equipe": 1,
+      "calendrier": 1,
+      "codes": 1
+     }
+    },
+    {
+     "name": "champ",
+     "kind": "text",
+     "non_null": 98,
+     "distinct": 94,
+     "examples": [
+      "id_jeune",
+      "prenom_fictif",
+      "sexe"
+     ]
+    },
+    {
+     "name": "description",
+     "kind": "text",
+     "non_null": 98,
+     "distinct": 98,
+     "examples": [
+      "Identifiant du jeune (clé primaire, utilisée dans toutes les tables)",
+      "Prénom fictif ; aucune personne réelle",
+      "Sexe"
+     ]
+    },
+    {
+     "name": "valeurs_ou_remarques",
+     "kind": "text",
+     "non_null": 47,
+     "distinct": 33,
+     "examples": [
+      "J001 à J078",
+      "G / F",
+      "ACCUEIL_NUIT_SEQUENCE / JOUR_TEMPS_PLEIN / JOUR_TEMPS_PARTIEL / AMBULATOIRE / PMO"
+     ]
+    }
+   ],
+   "example_row": {
+    "table": "jeunes",
+    "champ": "id_jeune",
+    "description": "Identifiant du jeune (clé primaire, utilisée dans toutes les tables)",
+    "valeurs_ou_remarques": "J001 à J078"
+   }
+  }
+ },
+ "relationships": [
+  "jeunes.id_unite -> unites.id_unite",
+  "jeunes.id_referent -> equipe.id_pro",
+  "incidents.id_jeune -> jeunes.id_jeune",
+  "incidents.id_unite_jeune -> unites.id_unite",
+  "incidents.lieu_id -> lieux.lieu_id (nullable)",
+  "incidents.id_pro_premier_intervenant -> equipe.id_pro",
+  "incidents.creneau + id_unite_jeune + jour_semaine -> rythme_hebdomadaire(creneau,id_unite,jour)",
+  "incidents.incident_precedent_id -> incidents.id_incident (nullable, 4 rows)",
+  "incidents.date -> calendrier.date",
+  "incidents.{declencheur_identifie_equipe,signes_precurseurs_observes,techniques_desescalade,contenance_mesures,type_violence_principal,evolution,gravite,intervention_exterieure,decision_cadre} -> codes.code",
+  "jeunes.{declencheurs_connus,signes_precurseurs_connus,strategies_efficaces_connues,strategies_a_eviter_connues} -> codes.code",
+  "evenements.id_jeune -> jeunes.id_jeune (nullable)",
+  "evenements.id_unite -> unites.id_unite (nullable)",
+  "evenements.date -> calendrier.date",
+  "rythme_hebdomadaire.id_unite -> unites.id_unite",
+  "equipe.unite_affectation -> unites.id_unite | TRANSVERSE | REMPLACEMENT | NUIT_INTERNAT"
+ ]
+}
