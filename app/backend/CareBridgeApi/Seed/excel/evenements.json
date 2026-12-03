@@ -1,0 +1,4722 @@
+[
+  {
+    "id_evenement": "EV0001",
+    "date": "2025-09-01",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "RENTREE",
+    "issue": "NEUTRE",
+    "description": "Reprise des accueils après une période de fermeture"
+  },
+  {
+    "id_evenement": "EV0002",
+    "date": "2025-09-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J008",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0003",
+    "date": "2025-09-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J070",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0004",
+    "date": "2025-09-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J073",
+    "id_unite": "JOUR-2",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "FAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0005",
+    "date": "2025-09-02",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J070",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0006",
+    "date": "2025-09-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J002",
+    "id_unite": "INT-2",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0007",
+    "date": "2025-09-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J009",
+    "id_unite": "INT-2",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Ajustement du traitement par le pédopsychiatre"
+  },
+  {
+    "id_evenement": "EV0008",
+    "date": "2025-09-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J012",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0009",
+    "date": "2025-09-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J005",
+    "id_unite": "JOUR-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0010",
+    "date": "2025-09-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J019",
+    "id_unite": "INT-3",
+    "type_evenement": "CHANGEMENT_REFERENT_ASE",
+    "issue": "NEUTRE",
+    "description": "Nouveau référent ASE désigné"
+  },
+  {
+    "id_evenement": "EV0011",
+    "date": "2025-09-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0012",
+    "date": "2025-09-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0013",
+    "date": "2025-09-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0014",
+    "date": "2025-09-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J013",
+    "id_unite": "INT-3",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0015",
+    "date": "2025-09-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J016",
+    "id_unite": "JOUR-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0016",
+    "date": "2025-09-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J019",
+    "id_unite": "INT-3",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0017",
+    "date": "2025-09-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J033",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0018",
+    "date": "2025-09-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0019",
+    "date": "2025-09-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J028",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0021",
+    "date": "2025-09-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J073",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0022",
+    "date": "2025-09-12",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "ABSENCES_EQUIPE",
+    "issue": "DEFAVORABLE",
+    "description": "Plusieurs absences simultanées dans l'équipe éducative (arrêts, formation), remplacements partiels"
+  },
+  {
+    "id_evenement": "EV0023",
+    "date": "2025-09-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J019",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0024",
+    "date": "2025-09-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J025",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0025",
+    "date": "2025-09-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J038",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0026",
+    "date": "2025-09-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J051",
+    "id_unite": "INT-2",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0027",
+    "date": "2025-09-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J056",
+    "id_unite": "INT-3",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0028",
+    "date": "2025-09-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J064",
+    "id_unite": "JOUR-1",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "FAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0029",
+    "date": "2025-09-16",
+    "portee": "UNITE",
+    "id_jeune": null,
+    "id_unite": "INT-3",
+    "type_evenement": "ARRIVEE_NOUVEAU_JEUNE",
+    "issue": "NEUTRE",
+    "description": "Arrivée d'un nouveau jeune dans le groupe"
+  },
+  {
+    "id_evenement": "EV0030",
+    "date": "2025-09-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0031",
+    "date": "2025-09-18",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0032",
+    "date": "2025-09-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0033",
+    "date": "2025-09-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J019",
+    "id_unite": "INT-3",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "REPORTEE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0034",
+    "date": "2025-09-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J031",
+    "id_unite": "INT-3",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0035",
+    "date": "2025-09-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J058",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0036",
+    "date": "2025-09-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J070",
+    "id_unite": "INT-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0037",
+    "date": "2025-09-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J014",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0038",
+    "date": "2025-09-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J014",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0039",
+    "date": "2025-09-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J048",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0040",
+    "date": "2025-09-23",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0041",
+    "date": "2025-09-24",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J024",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0042",
+    "date": "2025-09-24",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J071",
+    "id_unite": "INT-3",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0043",
+    "date": "2025-09-25",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J021",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0044",
+    "date": "2025-09-25",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J044",
+    "id_unite": "INT-3",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0045",
+    "date": "2025-09-26",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0046",
+    "date": "2025-09-26",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J068",
+    "id_unite": "INT-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0047",
+    "date": "2025-09-26",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J069",
+    "id_unite": "INT-3",
+    "type_evenement": "ANNONCE_ORIENTATION",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'une décision d'orientation ou de stage"
+  },
+  {
+    "id_evenement": "EV0048",
+    "date": "2025-09-29",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J064",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0049",
+    "date": "2025-09-29",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J065",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Ajustement du traitement par le pédopsychiatre"
+  },
+  {
+    "id_evenement": "EV0050",
+    "date": "2025-09-30",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J010",
+    "id_unite": "INT-1",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0051",
+    "date": "2025-09-30",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J024",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0052",
+    "date": "2025-09-30",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J058",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0053",
+    "date": "2025-10-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J013",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0054",
+    "date": "2025-10-02",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J033",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0055",
+    "date": "2025-10-02",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J050",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0056",
+    "date": "2025-10-02",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J068",
+    "id_unite": "INT-1",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0057",
+    "date": "2025-10-02",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J072",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0058",
+    "date": "2025-10-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J009",
+    "id_unite": "INT-2",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "FAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0059",
+    "date": "2025-10-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J015",
+    "id_unite": "JOUR-1",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0060",
+    "date": "2025-10-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J020",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0061",
+    "date": "2025-10-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J022",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0062",
+    "date": "2025-10-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J038",
+    "id_unite": "INT-2",
+    "type_evenement": "CHANGEMENT_REFERENT_ASE",
+    "issue": "NEUTRE",
+    "description": "Nouveau référent ASE désigné"
+  },
+  {
+    "id_evenement": "EV0063",
+    "date": "2025-10-06",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J045",
+    "id_unite": "INT-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0064",
+    "date": "2025-10-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J033",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0065",
+    "date": "2025-10-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J078",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0066",
+    "date": "2025-10-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J021",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0067",
+    "date": "2025-10-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J054",
+    "id_unite": "INT-2",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0068",
+    "date": "2025-10-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J012",
+    "id_unite": "JOUR-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0069",
+    "date": "2025-10-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J020",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0070",
+    "date": "2025-10-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0071",
+    "date": "2025-10-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J058",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0072",
+    "date": "2025-10-10",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "SORTIE_COLLECTIVE",
+    "issue": "NEUTRE",
+    "description": "Sortie collective hors site (activité, rencontre sportive)"
+  },
+  {
+    "id_evenement": "EV0073",
+    "date": "2025-10-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J013",
+    "id_unite": "INT-3",
+    "type_evenement": "ANNONCE_ORIENTATION",
+    "issue": "FAVORABLE",
+    "description": "Annonce d'une décision d'orientation ou de stage"
+  },
+  {
+    "id_evenement": "EV0074",
+    "date": "2025-10-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J016",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0075",
+    "date": "2025-10-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J052",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0076",
+    "date": "2025-10-13",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "ABSENCES_EQUIPE",
+    "issue": "DEFAVORABLE",
+    "description": "Plusieurs absences simultanées dans l'équipe éducative (arrêts, formation), remplacements partiels"
+  },
+  {
+    "id_evenement": "EV0077",
+    "date": "2025-10-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J026",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0078",
+    "date": "2025-10-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0079",
+    "date": "2025-10-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J037",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0080",
+    "date": "2025-10-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J037",
+    "id_unite": "JOUR-1",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0081",
+    "date": "2025-10-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J076",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0082",
+    "date": "2025-10-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J021",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0083",
+    "date": "2025-10-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J028",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ANNONCE_ORIENTATION",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'une décision d'orientation ou de stage"
+  },
+  {
+    "id_evenement": "EV0084",
+    "date": "2025-10-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J054",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0085",
+    "date": "2025-10-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J058",
+    "id_unite": "JOUR-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0086",
+    "date": "2025-10-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J009",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0087",
+    "date": "2025-10-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J019",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0088",
+    "date": "2025-10-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J007",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0089",
+    "date": "2025-10-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J027",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0090",
+    "date": "2025-10-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J019",
+    "id_unite": "INT-3",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0091",
+    "date": "2025-10-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J033",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0092",
+    "date": "2025-10-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J034",
+    "id_unite": "INT-3",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0093",
+    "date": "2025-10-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J052",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0094",
+    "date": "2025-11-03",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "REPRISE_APRES_VACANCES",
+    "issue": "NEUTRE",
+    "description": "Reprise des accueils après une période de fermeture"
+  },
+  {
+    "id_evenement": "EV0095",
+    "date": "2025-11-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J072",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0096",
+    "date": "2025-11-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J003",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0097",
+    "date": "2025-11-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J021",
+    "id_unite": "INT-2",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "REPORTEE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0098",
+    "date": "2025-11-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J045",
+    "id_unite": "INT-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0099",
+    "date": "2025-11-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J048",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0100",
+    "date": "2025-11-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J027",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0101",
+    "date": "2025-11-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J046",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0102",
+    "date": "2025-11-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J060",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0103",
+    "date": "2025-11-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J074",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0104",
+    "date": "2025-11-06",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0105",
+    "date": "2025-11-06",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J072",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0106",
+    "date": "2025-11-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J037",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ANNONCE_CHANGEMENT_LIEU_VIE",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'un changement de lieu de vie envisagé"
+  },
+  {
+    "id_evenement": "EV0107",
+    "date": "2025-11-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0108",
+    "date": "2025-11-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J046",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0109",
+    "date": "2025-11-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J053",
+    "id_unite": "JOUR-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0110",
+    "date": "2025-11-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J068",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0111",
+    "date": "2025-11-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J071",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0112",
+    "date": "2025-11-12",
+    "portee": "UNITE",
+    "id_jeune": null,
+    "id_unite": "JOUR-2",
+    "type_evenement": "ARRIVEE_NOUVEAU_JEUNE",
+    "issue": "NEUTRE",
+    "description": "Arrivée d'un nouveau jeune dans le groupe"
+  },
+  {
+    "id_evenement": "EV0113",
+    "date": "2025-11-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0114",
+    "date": "2025-11-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0115",
+    "date": "2025-11-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J012",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0116",
+    "date": "2025-11-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J043",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0117",
+    "date": "2025-11-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J066",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0118",
+    "date": "2025-11-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J027",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0119",
+    "date": "2025-11-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J058",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0120",
+    "date": "2025-11-18",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J066",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0121",
+    "date": "2025-11-18",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J077",
+    "id_unite": "INT-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0122",
+    "date": "2025-11-18",
+    "portee": "UNITE",
+    "id_jeune": null,
+    "id_unite": "INT-2",
+    "type_evenement": "ARRIVEE_NOUVEAU_JEUNE",
+    "issue": "NEUTRE",
+    "description": "Arrivée d'un nouveau jeune dans le groupe"
+  },
+  {
+    "id_evenement": "EV0123",
+    "date": "2025-11-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J002",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0124",
+    "date": "2025-11-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0125",
+    "date": "2025-11-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J052",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0126",
+    "date": "2025-11-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J053",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0127",
+    "date": "2025-11-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J078",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0128",
+    "date": "2025-11-21",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J002",
+    "id_unite": "INT-2",
+    "type_evenement": "CHANGEMENT_REFERENT_ASE",
+    "issue": "NEUTRE",
+    "description": "Nouveau référent ASE désigné"
+  },
+  {
+    "id_evenement": "EV0129",
+    "date": "2025-11-21",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0130",
+    "date": "2025-11-24",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0131",
+    "date": "2025-11-24",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J012",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0132",
+    "date": "2025-11-24",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J019",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0133",
+    "date": "2025-11-25",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0134",
+    "date": "2025-11-26",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J013",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0135",
+    "date": "2025-11-26",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J029",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0136",
+    "date": "2025-11-26",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J072",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0137",
+    "date": "2025-11-27",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "SORTIE_COLLECTIVE",
+    "issue": "NEUTRE",
+    "description": "Sortie collective hors site (activité, rencontre sportive)"
+  },
+  {
+    "id_evenement": "EV0138",
+    "date": "2025-11-27",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J020",
+    "id_unite": "INT-1",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "REPORTEE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0139",
+    "date": "2025-11-27",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J028",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0140",
+    "date": "2025-11-27",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0141",
+    "date": "2025-11-28",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "ABSENCES_EQUIPE",
+    "issue": "DEFAVORABLE",
+    "description": "Plusieurs absences simultanées dans l'équipe éducative (arrêts, formation), remplacements partiels"
+  },
+  {
+    "id_evenement": "EV0142",
+    "date": "2025-11-28",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J072",
+    "id_unite": "INT-3",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0143",
+    "date": "2025-12-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "CHANGEMENT_REFERENT_ASE",
+    "issue": "NEUTRE",
+    "description": "Nouveau référent ASE désigné"
+  },
+  {
+    "id_evenement": "EV0144",
+    "date": "2025-12-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J050",
+    "id_unite": "INT-1",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0145",
+    "date": "2025-12-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J050",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0146",
+    "date": "2025-12-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J066",
+    "id_unite": "INT-2",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0147",
+    "date": "2025-12-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J025",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0148",
+    "date": "2025-12-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J038",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0149",
+    "date": "2025-12-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J075",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0150",
+    "date": "2025-12-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J076",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0151",
+    "date": "2025-12-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J078",
+    "id_unite": "JOUR-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0152",
+    "date": "2025-12-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J067",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0153",
+    "date": "2025-12-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J013",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0154",
+    "date": "2025-12-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J026",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0155",
+    "date": "2025-12-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0156",
+    "date": "2025-12-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J043",
+    "id_unite": "JOUR-1",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0157",
+    "date": "2025-12-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J010",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0158",
+    "date": "2025-12-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J052",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0159",
+    "date": "2025-12-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J077",
+    "id_unite": "INT-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0160",
+    "date": "2025-12-12",
+    "portee": "UNITE",
+    "id_jeune": null,
+    "id_unite": "INT-3",
+    "type_evenement": "ARRIVEE_NOUVEAU_JEUNE",
+    "issue": "NEUTRE",
+    "description": "Arrivée d'un nouveau jeune dans le groupe"
+  },
+  {
+    "id_evenement": "EV0161",
+    "date": "2025-12-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J026",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0162",
+    "date": "2025-12-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0163",
+    "date": "2025-12-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J047",
+    "id_unite": "INT-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0164",
+    "date": "2025-12-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J052",
+    "id_unite": "INT-3",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0165",
+    "date": "2025-12-16",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "SORTIE_COLLECTIVE",
+    "issue": "NEUTRE",
+    "description": "Sortie collective hors site (activité, rencontre sportive)"
+  },
+  {
+    "id_evenement": "EV0166",
+    "date": "2025-12-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J024",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0167",
+    "date": "2025-12-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J068",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0168",
+    "date": "2025-12-18",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "FETE_FIN_DANNEE",
+    "issue": "NEUTRE",
+    "description": "Fête de fin de trimestre"
+  },
+  {
+    "id_evenement": "EV0169",
+    "date": "2025-12-18",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J033",
+    "id_unite": "INT-2",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "FAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0170",
+    "date": "2025-12-18",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J078",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0171",
+    "date": "2025-12-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J033",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0172",
+    "date": "2025-12-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J048",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0173",
+    "date": "2025-12-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J073",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0174",
+    "date": "2026-01-05",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "REPRISE_APRES_VACANCES",
+    "issue": "NEUTRE",
+    "description": "Reprise des accueils après une période de fermeture"
+  },
+  {
+    "id_evenement": "EV0175",
+    "date": "2026-01-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J013",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0176",
+    "date": "2026-01-05",
+    "portee": "UNITE",
+    "id_jeune": null,
+    "id_unite": "INT-1",
+    "type_evenement": "ARRIVEE_NOUVEAU_JEUNE",
+    "issue": "NEUTRE",
+    "description": "Arrivée d'un nouveau jeune dans le groupe"
+  },
+  {
+    "id_evenement": "EV0177",
+    "date": "2026-01-06",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J002",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0178",
+    "date": "2026-01-06",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J002",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0179",
+    "date": "2026-01-06",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J009",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0180",
+    "date": "2026-01-06",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0181",
+    "date": "2026-01-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J024",
+    "id_unite": "INT-2",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "DEFAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0182",
+    "date": "2026-01-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J054",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0183",
+    "date": "2026-01-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J073",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CHANGEMENT_REFERENT_ASE",
+    "issue": "NEUTRE",
+    "description": "Nouveau référent ASE désigné"
+  },
+  {
+    "id_evenement": "EV0184",
+    "date": "2026-01-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0185",
+    "date": "2026-01-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J065",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0186",
+    "date": "2026-01-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "CHANGEMENT_REFERENT_ASE",
+    "issue": "NEUTRE",
+    "description": "Nouveau référent ASE désigné"
+  },
+  {
+    "id_evenement": "EV0187",
+    "date": "2026-01-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J019",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0188",
+    "date": "2026-01-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J047",
+    "id_unite": "INT-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0189",
+    "date": "2026-01-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J073",
+    "id_unite": "JOUR-2",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "FAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0190",
+    "date": "2026-01-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J075",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0191",
+    "date": "2026-01-09",
+    "portee": "UNITE",
+    "id_jeune": null,
+    "id_unite": "JOUR-1",
+    "type_evenement": "ARRIVEE_NOUVEAU_JEUNE",
+    "issue": "NEUTRE",
+    "description": "Arrivée d'un nouveau jeune dans le groupe"
+  },
+  {
+    "id_evenement": "EV0192",
+    "date": "2026-01-12",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "SORTIE_COLLECTIVE",
+    "issue": "NEUTRE",
+    "description": "Sortie collective hors site (activité, rencontre sportive)"
+  },
+  {
+    "id_evenement": "EV0193",
+    "date": "2026-01-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J013",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0194",
+    "date": "2026-01-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J027",
+    "id_unite": "JOUR-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0195",
+    "date": "2026-01-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J029",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0196",
+    "date": "2026-01-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J021",
+    "id_unite": "INT-2",
+    "type_evenement": "ANNONCE_CHANGEMENT_LIEU_VIE",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'un changement de lieu de vie envisagé"
+  },
+  {
+    "id_evenement": "EV0197",
+    "date": "2026-01-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J045",
+    "id_unite": "INT-1",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Ajustement du traitement par le pédopsychiatre"
+  },
+  {
+    "id_evenement": "EV0198",
+    "date": "2026-01-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J073",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0199",
+    "date": "2026-01-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J062",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Ajustement du traitement par le pédopsychiatre"
+  },
+  {
+    "id_evenement": "EV0200",
+    "date": "2026-01-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J078",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0201",
+    "date": "2026-01-15",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "TRAVAUX_BRUIT",
+    "issue": "DEFAVORABLE",
+    "description": "Travaux de toiture bruyants dans l'aile de l'internat pendant la journée"
+  },
+  {
+    "id_evenement": "EV0202",
+    "date": "2026-01-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J016",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0203",
+    "date": "2026-01-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J075",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0204",
+    "date": "2026-01-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J026",
+    "id_unite": "INT-3",
+    "type_evenement": "ANNONCE_ORIENTATION",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'une décision d'orientation ou de stage"
+  },
+  {
+    "id_evenement": "EV0205",
+    "date": "2026-01-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J037",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0206",
+    "date": "2026-01-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J062",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0207",
+    "date": "2026-01-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J074",
+    "id_unite": "JOUR-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0208",
+    "date": "2026-01-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J078",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0209",
+    "date": "2026-01-20",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J037",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0210",
+    "date": "2026-01-20",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J058",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0211",
+    "date": "2026-01-21",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J070",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0212",
+    "date": "2026-01-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J010",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0213",
+    "date": "2026-01-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J025",
+    "id_unite": "INT-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0214",
+    "date": "2026-01-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J033",
+    "id_unite": "INT-2",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0215",
+    "date": "2026-01-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0216",
+    "date": "2026-01-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J042",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0217",
+    "date": "2026-01-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J047",
+    "id_unite": "INT-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0218",
+    "date": "2026-01-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J048",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0219",
+    "date": "2026-01-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J064",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0220",
+    "date": "2026-01-23",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J009",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0221",
+    "date": "2026-01-23",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J012",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0222",
+    "date": "2026-01-23",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J022",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0223",
+    "date": "2026-01-23",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J072",
+    "id_unite": "INT-3",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0224",
+    "date": "2026-01-28",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J007",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0225",
+    "date": "2026-01-28",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J029",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0226",
+    "date": "2026-01-28",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J048",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0227",
+    "date": "2026-01-29",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J016",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0228",
+    "date": "2026-02-02",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J026",
+    "id_unite": "INT-3",
+    "type_evenement": "ANNONCE_CHANGEMENT_LIEU_VIE",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'un changement de lieu de vie envisagé"
+  },
+  {
+    "id_evenement": "EV0229",
+    "date": "2026-02-02",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J073",
+    "id_unite": "JOUR-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0230",
+    "date": "2026-02-02",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J078",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0231",
+    "date": "2026-02-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J051",
+    "id_unite": "INT-2",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0232",
+    "date": "2026-02-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J064",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0233",
+    "date": "2026-02-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J071",
+    "id_unite": "INT-3",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0234",
+    "date": "2026-02-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J078",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0235",
+    "date": "2026-02-04",
+    "portee": "UNITE",
+    "id_jeune": null,
+    "id_unite": "INT-1",
+    "type_evenement": "ARRIVEE_NOUVEAU_JEUNE",
+    "issue": "NEUTRE",
+    "description": "Arrivée d'un nouveau jeune dans le groupe"
+  },
+  {
+    "id_evenement": "EV0236",
+    "date": "2026-02-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J002",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0237",
+    "date": "2026-02-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J014",
+    "id_unite": "JOUR-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0238",
+    "date": "2026-02-06",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J010",
+    "id_unite": "INT-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0239",
+    "date": "2026-02-06",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0240",
+    "date": "2026-02-06",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J066",
+    "id_unite": "INT-2",
+    "type_evenement": "CHANGEMENT_REFERENT_ASE",
+    "issue": "NEUTRE",
+    "description": "Nouveau référent ASE désigné"
+  },
+  {
+    "id_evenement": "EV0241",
+    "date": "2026-02-06",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J075",
+    "id_unite": "INT-2",
+    "type_evenement": "CHANGEMENT_REFERENT_ASE",
+    "issue": "NEUTRE",
+    "description": "Nouveau référent ASE désigné"
+  },
+  {
+    "id_evenement": "EV0242",
+    "date": "2026-02-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0243",
+    "date": "2026-02-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J075",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0244",
+    "date": "2026-02-10",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "ABSENCES_EQUIPE",
+    "issue": "DEFAVORABLE",
+    "description": "Plusieurs absences simultanées dans l'équipe éducative (arrêts, formation), remplacements partiels"
+  },
+  {
+    "id_evenement": "EV0245",
+    "date": "2026-02-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J033",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0246",
+    "date": "2026-02-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J061",
+    "id_unite": "INT-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0247",
+    "date": "2026-02-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J072",
+    "id_unite": "INT-3",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0248",
+    "date": "2026-02-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J002",
+    "id_unite": "INT-2",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "DEFAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0249",
+    "date": "2026-02-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J050",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0250",
+    "date": "2026-02-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J051",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0251",
+    "date": "2026-02-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J069",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0252",
+    "date": "2026-02-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J074",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0253",
+    "date": "2026-02-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J003",
+    "id_unite": "INT-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0254",
+    "date": "2026-02-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J033",
+    "id_unite": "INT-2",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "DEFAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0255",
+    "date": "2026-02-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0256",
+    "date": "2026-02-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J044",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0257",
+    "date": "2026-02-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J045",
+    "id_unite": "INT-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0258",
+    "date": "2026-02-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J065",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0259",
+    "date": "2026-02-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J065",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0260",
+    "date": "2026-02-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J069",
+    "id_unite": "INT-3",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0261",
+    "date": "2026-02-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J078",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0262",
+    "date": "2026-02-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J029",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0263",
+    "date": "2026-02-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0264",
+    "date": "2026-02-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J052",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0265",
+    "date": "2026-02-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J059",
+    "id_unite": "JOUR-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0266",
+    "date": "2026-02-16",
+    "portee": "UNITE",
+    "id_jeune": null,
+    "id_unite": "JOUR-2",
+    "type_evenement": "ARRIVEE_NOUVEAU_JEUNE",
+    "issue": "NEUTRE",
+    "description": "Arrivée d'un nouveau jeune dans le groupe"
+  },
+  {
+    "id_evenement": "EV0267",
+    "date": "2026-02-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J024",
+    "id_unite": "INT-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0268",
+    "date": "2026-02-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J031",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0269",
+    "date": "2026-02-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J066",
+    "id_unite": "INT-2",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0270",
+    "date": "2026-02-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J074",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0271",
+    "date": "2026-02-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J057",
+    "id_unite": "INT-1",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Ajustement du traitement par le pédopsychiatre"
+  },
+  {
+    "id_evenement": "EV0272",
+    "date": "2026-02-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J064",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0273",
+    "date": "2026-02-20",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J036",
+    "id_unite": "JOUR-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0274",
+    "date": "2026-02-20",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J068",
+    "id_unite": "INT-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0275",
+    "date": "2026-03-09",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "REPRISE_APRES_VACANCES",
+    "issue": "NEUTRE",
+    "description": "Reprise des accueils après une période de fermeture"
+  },
+  {
+    "id_evenement": "EV0276",
+    "date": "2026-03-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J024",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0277",
+    "date": "2026-03-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J034",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0278",
+    "date": "2026-03-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J073",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0279",
+    "date": "2026-03-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J004",
+    "id_unite": "JOUR-1",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0280",
+    "date": "2026-03-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J055",
+    "id_unite": "INT-1",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0281",
+    "date": "2026-03-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0282",
+    "date": "2026-03-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J055",
+    "id_unite": "INT-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0283",
+    "date": "2026-03-12",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "ABSENCES_EQUIPE",
+    "issue": "DEFAVORABLE",
+    "description": "Plusieurs absences simultanées dans l'équipe éducative (arrêts, formation), remplacements partiels"
+  },
+  {
+    "id_evenement": "EV0284",
+    "date": "2026-03-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "REPORTEE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0285",
+    "date": "2026-03-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J024",
+    "id_unite": "INT-2",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "DEFAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0286",
+    "date": "2026-03-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J038",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0287",
+    "date": "2026-03-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J042",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0288",
+    "date": "2026-03-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J013",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0289",
+    "date": "2026-03-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J010",
+    "id_unite": "INT-1",
+    "type_evenement": "ANNONCE_CHANGEMENT_LIEU_VIE",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'un changement de lieu de vie envisagé"
+  },
+  {
+    "id_evenement": "EV0290",
+    "date": "2026-03-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J020",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0291",
+    "date": "2026-03-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J061",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0292",
+    "date": "2026-03-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J072",
+    "id_unite": "INT-3",
+    "type_evenement": "ANNONCE_ORIENTATION",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'une décision d'orientation ou de stage"
+  },
+  {
+    "id_evenement": "EV0293",
+    "date": "2026-03-17",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "SORTIE_COLLECTIVE",
+    "issue": "NEUTRE",
+    "description": "Sortie collective hors site (activité, rencontre sportive)"
+  },
+  {
+    "id_evenement": "EV0294",
+    "date": "2026-03-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J038",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0295",
+    "date": "2026-03-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J048",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0296",
+    "date": "2026-03-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J060",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0297",
+    "date": "2026-03-18",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J064",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0298",
+    "date": "2026-03-18",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J076",
+    "id_unite": "JOUR-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0299",
+    "date": "2026-03-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0300",
+    "date": "2026-03-20",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J011",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0301",
+    "date": "2026-03-20",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J074",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0302",
+    "date": "2026-03-23",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J021",
+    "id_unite": "INT-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0303",
+    "date": "2026-03-23",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0304",
+    "date": "2026-03-23",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J050",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0305",
+    "date": "2026-03-23",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J067",
+    "id_unite": "JOUR-1",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0306",
+    "date": "2026-03-23",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J078",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0307",
+    "date": "2026-03-24",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "ABSENCES_EQUIPE",
+    "issue": "DEFAVORABLE",
+    "description": "Plusieurs absences simultanées dans l'équipe éducative (arrêts, formation), remplacements partiels"
+  },
+  {
+    "id_evenement": "EV0308",
+    "date": "2026-03-24",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J010",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0309",
+    "date": "2026-03-24",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J021",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0310",
+    "date": "2026-03-24",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J021",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0311",
+    "date": "2026-03-24",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J052",
+    "id_unite": "INT-3",
+    "type_evenement": "ANNONCE_ORIENTATION",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'une décision d'orientation ou de stage"
+  },
+  {
+    "id_evenement": "EV0312",
+    "date": "2026-03-25",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0313",
+    "date": "2026-03-25",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J029",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0314",
+    "date": "2026-03-25",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "ANNONCE_CHANGEMENT_LIEU_VIE",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'un changement de lieu de vie envisagé"
+  },
+  {
+    "id_evenement": "EV0315",
+    "date": "2026-03-26",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J027",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0316",
+    "date": "2026-03-27",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0317",
+    "date": "2026-03-27",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J020",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0318",
+    "date": "2026-03-27",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "REPORTEE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0319",
+    "date": "2026-03-27",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J064",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0320",
+    "date": "2026-03-30",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0321",
+    "date": "2026-03-30",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J058",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0322",
+    "date": "2026-03-30",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J073",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0323",
+    "date": "2026-04-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J017",
+    "id_unite": "JOUR-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0324",
+    "date": "2026-04-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J037",
+    "id_unite": "JOUR-1",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "FAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0325",
+    "date": "2026-04-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J048",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0326",
+    "date": "2026-04-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J052",
+    "id_unite": "INT-3",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "FAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0327",
+    "date": "2026-04-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J076",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0328",
+    "date": "2026-04-02",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J029",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0329",
+    "date": "2026-04-02",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0330",
+    "date": "2026-04-02",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J064",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0331",
+    "date": "2026-04-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J024",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0332",
+    "date": "2026-04-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J026",
+    "id_unite": "INT-3",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0333",
+    "date": "2026-04-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J029",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0334",
+    "date": "2026-04-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J038",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0335",
+    "date": "2026-04-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J021",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0336",
+    "date": "2026-04-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J024",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0337",
+    "date": "2026-04-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J076",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0338",
+    "date": "2026-04-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J048",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0339",
+    "date": "2026-04-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J064",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0340",
+    "date": "2026-04-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J065",
+    "id_unite": "JOUR-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0341",
+    "date": "2026-04-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "DEFAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0342",
+    "date": "2026-04-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0343",
+    "date": "2026-04-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J058",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0344",
+    "date": "2026-04-10",
+    "portee": "UNITE",
+    "id_jeune": null,
+    "id_unite": "JOUR-2",
+    "type_evenement": "ARRIVEE_NOUVEAU_JEUNE",
+    "issue": "NEUTRE",
+    "description": "Arrivée d'un nouveau jeune dans le groupe"
+  },
+  {
+    "id_evenement": "EV0345",
+    "date": "2026-04-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J018",
+    "id_unite": "INT-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0346",
+    "date": "2026-04-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0347",
+    "date": "2026-04-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J052",
+    "id_unite": "INT-3",
+    "type_evenement": "CHANGEMENT_REFERENT_ASE",
+    "issue": "NEUTRE",
+    "description": "Nouveau référent ASE désigné"
+  },
+  {
+    "id_evenement": "EV0348",
+    "date": "2026-04-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J064",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0349",
+    "date": "2026-04-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J071",
+    "id_unite": "INT-3",
+    "type_evenement": "ANNONCE_ORIENTATION",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'une décision d'orientation ou de stage"
+  },
+  {
+    "id_evenement": "EV0350",
+    "date": "2026-04-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J001",
+    "id_unite": "JOUR-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0351",
+    "date": "2026-04-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0352",
+    "date": "2026-04-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J010",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0353",
+    "date": "2026-04-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J028",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0354",
+    "date": "2026-04-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J028",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0355",
+    "date": "2026-04-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0356",
+    "date": "2026-04-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0357",
+    "date": "2026-04-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J041",
+    "id_unite": "INT-3",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0358",
+    "date": "2026-04-14",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J058",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0359",
+    "date": "2026-04-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J009",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0360",
+    "date": "2026-04-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "REPORTEE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0361",
+    "date": "2026-04-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0362",
+    "date": "2026-04-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J025",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0363",
+    "date": "2026-04-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J045",
+    "id_unite": "INT-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0364",
+    "date": "2026-04-17",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J075",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0365",
+    "date": "2026-05-04",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "REPRISE_APRES_VACANCES",
+    "issue": "NEUTRE",
+    "description": "Reprise des accueils après une période de fermeture"
+  },
+  {
+    "id_evenement": "EV0366",
+    "date": "2026-05-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0367",
+    "date": "2026-05-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J052",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0368",
+    "date": "2026-05-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J056",
+    "id_unite": "INT-3",
+    "type_evenement": "ANNONCE_ORIENTATION",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'une décision d'orientation ou de stage"
+  },
+  {
+    "id_evenement": "EV0369",
+    "date": "2026-05-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J009",
+    "id_unite": "INT-2",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "DEFAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0370",
+    "date": "2026-05-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J044",
+    "id_unite": "INT-3",
+    "type_evenement": "ANNONCE_ORIENTATION",
+    "issue": "FAVORABLE",
+    "description": "Annonce d'une décision d'orientation ou de stage"
+  },
+  {
+    "id_evenement": "EV0371",
+    "date": "2026-05-06",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J029",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0372",
+    "date": "2026-05-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J013",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0373",
+    "date": "2026-05-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J013",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0374",
+    "date": "2026-05-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J056",
+    "id_unite": "INT-3",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0375",
+    "date": "2026-05-07",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J078",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0376",
+    "date": "2026-05-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J011",
+    "id_unite": "INT-3",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0377",
+    "date": "2026-05-11",
+    "portee": "UNITE",
+    "id_jeune": null,
+    "id_unite": "INT-2",
+    "type_evenement": "DEPART_JEUNE",
+    "issue": "NEUTRE",
+    "description": "Départ d'un jeune du groupe (orientation, fin de prise en charge)"
+  },
+  {
+    "id_evenement": "EV0378",
+    "date": "2026-05-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J016",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0379",
+    "date": "2026-05-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J052",
+    "id_unite": "INT-3",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0380",
+    "date": "2026-05-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J066",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0381",
+    "date": "2026-05-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J076",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0382",
+    "date": "2026-05-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J076",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ANNONCE_ORIENTATION",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'une décision d'orientation ou de stage"
+  },
+  {
+    "id_evenement": "EV0383",
+    "date": "2026-05-13",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J028",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0384",
+    "date": "2026-05-18",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J002",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0385",
+    "date": "2026-05-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J008",
+    "id_unite": "JOUR-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0386",
+    "date": "2026-05-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J009",
+    "id_unite": "INT-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0387",
+    "date": "2026-05-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J055",
+    "id_unite": "INT-1",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0388",
+    "date": "2026-05-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J066",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0389",
+    "date": "2026-05-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J072",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0390",
+    "date": "2026-05-20",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J012",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CHANGEMENT_REFERENT_ASE",
+    "issue": "NEUTRE",
+    "description": "Nouveau référent ASE désigné"
+  },
+  {
+    "id_evenement": "EV0391",
+    "date": "2026-05-20",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J022",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0392",
+    "date": "2026-05-20",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0393",
+    "date": "2026-05-20",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J048",
+    "id_unite": "INT-2",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0394",
+    "date": "2026-05-20",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J050",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0395",
+    "date": "2026-05-21",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J019",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0396",
+    "date": "2026-05-21",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J029",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0397",
+    "date": "2026-05-21",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J034",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0398",
+    "date": "2026-05-21",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J037",
+    "id_unite": "JOUR-1",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "DEFAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0399",
+    "date": "2026-05-21",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0400",
+    "date": "2026-05-21",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J059",
+    "id_unite": "JOUR-1",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0401",
+    "date": "2026-05-21",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J075",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0402",
+    "date": "2026-05-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J063",
+    "id_unite": "INT-3",
+    "type_evenement": "ANNONCE_ORIENTATION",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'une décision d'orientation ou de stage"
+  },
+  {
+    "id_evenement": "EV0403",
+    "date": "2026-05-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J067",
+    "id_unite": "JOUR-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0404",
+    "date": "2026-05-26",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J050",
+    "id_unite": "INT-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0405",
+    "date": "2026-05-27",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J038",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0406",
+    "date": "2026-05-27",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J051",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0407",
+    "date": "2026-05-27",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J074",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0408",
+    "date": "2026-05-28",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J041",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0409",
+    "date": "2026-05-28",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J047",
+    "id_unite": "INT-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0410",
+    "date": "2026-05-29",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J020",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0411",
+    "date": "2026-05-29",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J022",
+    "id_unite": "JOUR-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0412",
+    "date": "2026-05-29",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J029",
+    "id_unite": "JOUR-1",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0413",
+    "date": "2026-05-29",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J031",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0414",
+    "date": "2026-05-29",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J072",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0415",
+    "date": "2026-05-29",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J075",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0416",
+    "date": "2026-06-01",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "ABSENCES_EQUIPE",
+    "issue": "DEFAVORABLE",
+    "description": "Plusieurs absences simultanées dans l'équipe éducative (arrêts, formation), remplacements partiels"
+  },
+  {
+    "id_evenement": "EV0417",
+    "date": "2026-06-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J028",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0418",
+    "date": "2026-06-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J035",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0419",
+    "date": "2026-06-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J049",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Ajustement du traitement par le pédopsychiatre"
+  },
+  {
+    "id_evenement": "EV0420",
+    "date": "2026-06-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J050",
+    "id_unite": "INT-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0421",
+    "date": "2026-06-01",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J058",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0422",
+    "date": "2026-06-02",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J029",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0423",
+    "date": "2026-06-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J028",
+    "id_unite": "JOUR-2",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "REPORTEE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0424",
+    "date": "2026-06-03",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J076",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0425",
+    "date": "2026-06-04",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J029",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0426",
+    "date": "2026-06-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J024",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0427",
+    "date": "2026-06-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J033",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0428",
+    "date": "2026-06-05",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J058",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0429",
+    "date": "2026-06-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J004",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0430",
+    "date": "2026-06-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J027",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0431",
+    "date": "2026-06-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J029",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0432",
+    "date": "2026-06-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0433",
+    "date": "2026-06-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J050",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0434",
+    "date": "2026-06-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J052",
+    "id_unite": "INT-3",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "DEFAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0435",
+    "date": "2026-06-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J070",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0436",
+    "date": "2026-06-08",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J074",
+    "id_unite": "JOUR-2",
+    "type_evenement": "CHANGEMENT_REFERENT_ASE",
+    "issue": "NEUTRE",
+    "description": "Nouveau référent ASE désigné"
+  },
+  {
+    "id_evenement": "EV0437",
+    "date": "2026-06-08",
+    "portee": "UNITE",
+    "id_jeune": null,
+    "id_unite": "JOUR-2",
+    "type_evenement": "DEPART_JEUNE",
+    "issue": "NEUTRE",
+    "description": "Départ d'un jeune du groupe (orientation, fin de prise en charge)"
+  },
+  {
+    "id_evenement": "EV0438",
+    "date": "2026-06-09",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J073",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0439",
+    "date": "2026-06-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J003",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0440",
+    "date": "2026-06-10",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J020",
+    "id_unite": "INT-1",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "DEFAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0441",
+    "date": "2026-06-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J037",
+    "id_unite": "JOUR-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0442",
+    "date": "2026-06-11",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J044",
+    "id_unite": "INT-3",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0443",
+    "date": "2026-06-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J046",
+    "id_unite": "INT-3",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0444",
+    "date": "2026-06-12",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J066",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0445",
+    "date": "2026-06-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J009",
+    "id_unite": "INT-2",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0446",
+    "date": "2026-06-15",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J033",
+    "id_unite": "INT-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0447",
+    "date": "2026-06-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J006",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0448",
+    "date": "2026-06-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J019",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0449",
+    "date": "2026-06-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0450",
+    "date": "2026-06-16",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J053",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ANNONCE_ORIENTATION",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'une décision d'orientation ou de stage"
+  },
+  {
+    "id_evenement": "EV0451",
+    "date": "2026-06-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J019",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0452",
+    "date": "2026-06-19",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J064",
+    "id_unite": "JOUR-1",
+    "type_evenement": "ANNONCE_CHANGEMENT_LIEU_VIE",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'un changement de lieu de vie envisagé"
+  },
+  {
+    "id_evenement": "EV0453",
+    "date": "2026-06-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J020",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0454",
+    "date": "2026-06-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J052",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0455",
+    "date": "2026-06-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J076",
+    "id_unite": "JOUR-2",
+    "type_evenement": "VISITE_PARENTALE_DIFFICILE",
+    "issue": "DEFAVORABLE",
+    "description": "Visite tendue, fin de rencontre difficile"
+  },
+  {
+    "id_evenement": "EV0456",
+    "date": "2026-06-22",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J078",
+    "id_unite": "JOUR-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0457",
+    "date": "2026-06-23",
+    "portee": "ETABLISSEMENT",
+    "id_jeune": null,
+    "id_unite": null,
+    "type_evenement": "FETE_FIN_DANNEE",
+    "issue": "NEUTRE",
+    "description": "Fête de fin d'année et départs de jeunes"
+  },
+  {
+    "id_evenement": "EV0458",
+    "date": "2026-06-23",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J047",
+    "id_unite": "INT-1",
+    "type_evenement": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+    "issue": "DEFAVORABLE",
+    "description": "Conflit entre jeunes repéré et noté en réunion d'équipe"
+  },
+  {
+    "id_evenement": "EV0459",
+    "date": "2026-06-23",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J068",
+    "id_unite": "INT-1",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "DEFAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0460",
+    "date": "2026-06-23",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J068",
+    "id_unite": "INT-1",
+    "type_evenement": "ANNONCE_CHANGEMENT_LIEU_VIE",
+    "issue": "DEFAVORABLE",
+    "description": "Annonce d'un changement de lieu de vie envisagé"
+  },
+  {
+    "id_evenement": "EV0461",
+    "date": "2026-06-24",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J026",
+    "id_unite": "INT-3",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0462",
+    "date": "2026-06-24",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J041",
+    "id_unite": "INT-3",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0463",
+    "date": "2026-06-24",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J058",
+    "id_unite": "JOUR-1",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Consultation pédopsychiatrique : réévaluation de l'indication d'un traitement, pas de prescription retenue"
+  },
+  {
+    "id_evenement": "EV0464",
+    "date": "2026-06-25",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J040",
+    "id_unite": "INT-3",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "FAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0465",
+    "date": "2026-06-25",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J060",
+    "id_unite": "JOUR-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0466",
+    "date": "2026-06-26",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J007",
+    "id_unite": "JOUR-2",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0467",
+    "date": "2026-06-26",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J053",
+    "id_unite": "JOUR-2",
+    "type_evenement": "ABSENCE_REFERENT_EDUCATIF",
+    "issue": "DEFAVORABLE",
+    "description": "Absence de plusieurs jours de l'éducateur référent"
+  },
+  {
+    "id_evenement": "EV0468",
+    "date": "2026-06-26",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J068",
+    "id_unite": "INT-1",
+    "type_evenement": "AUDIENCE_JUGE_ENFANTS",
+    "issue": "FAVORABLE",
+    "description": "Audience devant le juge des enfants (renouvellement de mesure)"
+  },
+  {
+    "id_evenement": "EV0469",
+    "date": "2026-06-29",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J032",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0470",
+    "date": "2026-06-29",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J047",
+    "id_unite": "INT-1",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Ajustement du traitement par le pédopsychiatre"
+  },
+  {
+    "id_evenement": "EV0471",
+    "date": "2026-06-30",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J015",
+    "id_unite": "JOUR-1",
+    "type_evenement": "SYNTHESE_PROJET_PERSONNALISE",
+    "issue": "NEUTRE",
+    "description": "Réunion de synthèse du projet personnalisé d'accompagnement"
+  },
+  {
+    "id_evenement": "EV0472",
+    "date": "2026-06-30",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J020",
+    "id_unite": "INT-1",
+    "type_evenement": "VISITE_PARENTALE_ANNULEE",
+    "issue": "ANNULEE",
+    "description": "Visite médiatisée annulée ou reportée par la famille ou le service"
+  },
+  {
+    "id_evenement": "EV0473",
+    "date": "2026-06-30",
+    "portee": "INDIVIDUEL",
+    "id_jeune": "J064",
+    "id_unite": "JOUR-1",
+    "type_evenement": "CHANGEMENT_TRAITEMENT",
+    "issue": "NEUTRE",
+    "description": "Ajustement du traitement par le pédopsychiatre"
+  }
+]

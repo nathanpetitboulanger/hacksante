@@ -1,0 +1,1521 @@
+[
+  {
+    "date": "2025-09-01",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2025-09-02",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2025-09-03",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2025-09-04",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2025-09-05",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2025-09-08",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-09",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-10",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-11",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-12",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-15",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-16",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-17",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-18",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-19",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-22",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-23",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-24",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-25",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-26",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-29",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-09-30",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-01",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-02",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-03",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-06",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-07",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-08",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-09",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-10",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-13",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-14",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-15",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-16",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-17",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-20",
+    "jour_semaine": "lundi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-21",
+    "jour_semaine": "mardi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-22",
+    "jour_semaine": "mercredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-23",
+    "jour_semaine": "jeudi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-24",
+    "jour_semaine": "vendredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-27",
+    "jour_semaine": "lundi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-28",
+    "jour_semaine": "mardi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-29",
+    "jour_semaine": "mercredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-30",
+    "jour_semaine": "jeudi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-10-31",
+    "jour_semaine": "vendredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-03",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2025-11-04",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2025-11-05",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2025-11-06",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2025-11-07",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2025-11-10",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-11",
+    "jour_semaine": "mardi",
+    "statut": "FERME",
+    "motif": "Armistice",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-12",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-13",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-14",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-17",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-18",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-19",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-20",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-21",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-24",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-25",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-26",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-27",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-11-28",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-01",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-02",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-03",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-04",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-05",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-08",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-09",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-10",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-11",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-12",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-15",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-16",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-17",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-18",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-19",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-22",
+    "jour_semaine": "lundi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-23",
+    "jour_semaine": "mardi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-24",
+    "jour_semaine": "mercredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-25",
+    "jour_semaine": "jeudi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-26",
+    "jour_semaine": "vendredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-29",
+    "jour_semaine": "lundi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-30",
+    "jour_semaine": "mardi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2025-12-31",
+    "jour_semaine": "mercredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-01",
+    "jour_semaine": "jeudi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-02",
+    "jour_semaine": "vendredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-05",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-01-06",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-01-07",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-01-08",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-01-09",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-01-12",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-13",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-14",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-15",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-16",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-19",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-20",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-21",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-22",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-23",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-26",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-27",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-28",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-29",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-01-30",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-02",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-03",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-04",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-05",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-06",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-09",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-10",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-11",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-12",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-13",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-16",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-17",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-18",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-19",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-20",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-23",
+    "jour_semaine": "lundi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-24",
+    "jour_semaine": "mardi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-25",
+    "jour_semaine": "mercredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-26",
+    "jour_semaine": "jeudi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-02-27",
+    "jour_semaine": "vendredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-02",
+    "jour_semaine": "lundi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-03",
+    "jour_semaine": "mardi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-04",
+    "jour_semaine": "mercredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-05",
+    "jour_semaine": "jeudi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-06",
+    "jour_semaine": "vendredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-09",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-03-10",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-03-11",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-03-12",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-03-13",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-03-16",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-17",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-18",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-19",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-20",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-23",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-24",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-25",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-26",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-27",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-30",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-03-31",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-01",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-02",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-03",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-06",
+    "jour_semaine": "lundi",
+    "statut": "FERME",
+    "motif": "Lundi de Pâques",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-07",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-08",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-09",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-10",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-13",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-14",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-15",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-16",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-17",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-20",
+    "jour_semaine": "lundi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-21",
+    "jour_semaine": "mardi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-22",
+    "jour_semaine": "mercredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-23",
+    "jour_semaine": "jeudi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-24",
+    "jour_semaine": "vendredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-27",
+    "jour_semaine": "lundi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-28",
+    "jour_semaine": "mardi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-29",
+    "jour_semaine": "mercredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-04-30",
+    "jour_semaine": "jeudi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-01",
+    "jour_semaine": "vendredi",
+    "statut": "FERME",
+    "motif": "Vacances scolaires (zone C)",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-04",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-05-05",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-05-06",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-05-07",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-05-08",
+    "jour_semaine": "vendredi",
+    "statut": "FERME",
+    "motif": "8 mai",
+    "post_vacances_7j": "OUI"
+  },
+  {
+    "date": "2026-05-11",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-12",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-13",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-14",
+    "jour_semaine": "jeudi",
+    "statut": "FERME",
+    "motif": "Ascension",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-15",
+    "jour_semaine": "vendredi",
+    "statut": "FERME",
+    "motif": "Pont de l'Ascension",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-18",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-19",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-20",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-21",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-22",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-25",
+    "jour_semaine": "lundi",
+    "statut": "FERME",
+    "motif": "Lundi de Pentecôte",
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-26",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-27",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-28",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-05-29",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-01",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-02",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-03",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-04",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-05",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-08",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-09",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-10",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-11",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-12",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-15",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-16",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-17",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-18",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-19",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-22",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-23",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-24",
+    "jour_semaine": "mercredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-25",
+    "jour_semaine": "jeudi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-26",
+    "jour_semaine": "vendredi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-29",
+    "jour_semaine": "lundi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  },
+  {
+    "date": "2026-06-30",
+    "jour_semaine": "mardi",
+    "statut": "OUVERT",
+    "motif": null,
+    "post_vacances_7j": "NON"
+  }
+]

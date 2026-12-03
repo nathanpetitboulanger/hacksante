@@ -1,0 +1,590 @@
+[
+  {
+    "table": "jeunes",
+    "champ": "id_jeune",
+    "description": "Identifiant du jeune (clé primaire, utilisée dans toutes les tables)",
+    "valeurs_ou_remarques": "J001 à J078"
+  },
+  {
+    "table": "jeunes",
+    "champ": "prenom_fictif",
+    "description": "Prénom fictif ; aucune personne réelle",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "sexe",
+    "description": "Sexe",
+    "valeurs_ou_remarques": "G / F"
+  },
+  {
+    "table": "jeunes",
+    "champ": "annee_naissance",
+    "description": "Année de naissance (pas de date exacte)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "age_au_01_09_2025",
+    "description": "Âge au début de l'année étudiée (6 à 18 ans)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "date_admission",
+    "description": "Date d'admission au Ditep, après notification MDPH et orientation vers le Ditep ; les admissions de l'année scolaire sont des arrivées récentes (période d'adaptation)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "anciennete_mois_au_01_09_2025",
+    "description": "Ancienneté au Ditep en mois au 01/09/2025 (calculée depuis la date d'admission)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "modalite_accueil",
+    "description": "Modalité d'accueil : accueil de nuit selon les besoins, de façon séquencée (avec accueil de jour), accueil de jour, ambulatoire, ou prestation en milieu ordinaire (PMO)",
+    "valeurs_ou_remarques": "ACCUEIL_NUIT_SEQUENCE / JOUR_TEMPS_PLEIN / JOUR_TEMPS_PARTIEL / AMBULATOIRE / PMO"
+  },
+  {
+    "table": "jeunes",
+    "champ": "jours_presence",
+    "description": "Jours de présence hebdomadaire au Ditep (1 à 2 jours en ambulatoire et PMO)",
+    "valeurs_ou_remarques": "LUN;MAR;MER;JEU;VEN"
+  },
+  {
+    "table": "jeunes",
+    "champ": "nuits_internat",
+    "description": "Nuits d'accueil de nuit séquencé (de 1 à 4 par semaine, variables selon le jeune ; vide sinon)",
+    "valeurs_ou_remarques": "LUN;MAR;MER;JEU"
+  },
+  {
+    "table": "jeunes",
+    "champ": "id_unite",
+    "description": "Unité principale d'accueil (jointure avec unites)",
+    "valeurs_ou_remarques": "INT-1, INT-2, INT-3, JOUR-1, JOUR-2"
+  },
+  {
+    "table": "jeunes",
+    "champ": "groupe_ue",
+    "description": "Groupe de l'unité d'enseignement",
+    "valeurs_ou_remarques": "UE-1 (≤ 11 ans) / UE-2"
+  },
+  {
+    "table": "jeunes",
+    "champ": "secteur_domicile",
+    "description": "Secteur géographique du domicile",
+    "valeurs_ou_remarques": "COMMINGES_RURAL / PIEMONT / HAUTE_MONTAGNE / AGGLO_ST_GAUDENS"
+  },
+  {
+    "table": "jeunes",
+    "champ": "temps_trajet_min",
+    "description": "Temps de trajet domicile-établissement (minutes)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "statut_ase",
+    "description": "Statut au regard de l'aide sociale à l'enfance",
+    "valeurs_ou_remarques": "AUCUNE / AEMO / ACCUEIL_PROVISOIRE / PLACEMENT_MECS / PLACEMENT_FAMILLE_ACCUEIL"
+  },
+  {
+    "table": "jeunes",
+    "champ": "nb_changements_lieu_vie",
+    "description": "Nombre de changements de lieu de vie documentés ; peut être vide (dépend de l'anamnèse, pas toujours recueillie)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "contexte_familial",
+    "description": "Texte libre : contexte familial et mesure de protection",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "fratrie",
+    "description": "Texte court sur la fratrie",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "antecedents_documentes",
+    "description": "Antécédents documentés (parcours scolaire, soins, événements) ; peut être vide (dépend de l'anamnèse, pas toujours recueillie)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "diagnostics_poses",
+    "description": "Diagnostics posés ; renseigné seulement si un bilan a été réalisé (bilan_realise = OUI), peut rester vide",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "hypotheses_diagnostiques",
+    "description": "Hypothèses encore en cours d'évaluation ; renseigné seulement si un bilan a été réalisé, peut rester vide",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "traitement_medicamenteux",
+    "description": "Un traitement médicamenteux est prescrit",
+    "valeurs_ou_remarques": "OUI / NON"
+  },
+  {
+    "table": "jeunes",
+    "champ": "suivi_soins_externes",
+    "description": "Suivi de soins externe",
+    "valeurs_ou_remarques": "CMP / LIBERAL / PEDOPSYCHIATRIE_HOPITAL_DE_JOUR / AUCUN"
+  },
+  {
+    "table": "jeunes",
+    "champ": "scolarite",
+    "description": "Modalité de scolarisation : classe Ditep dans l'établissement, classe Ditep externalisée dans un établissement scolaire, inclusion en classe en milieu ordinaire, stages et formation professionnelle (dès 16 ans)",
+    "valeurs_ou_remarques": "CLASSE_DITEP_SITE / CLASSE_DITEP_EXTERNALISEE / INCLUSION_CLASSE_ORDINAIRE / STAGES_ET_FORMATION_PRO"
+  },
+  {
+    "table": "jeunes",
+    "champ": "niveau_scolaire",
+    "description": "Niveau de scolarité",
+    "valeurs_ou_remarques": "CYCLE_2 / CYCLE_3 / CYCLE_4 / PRE_PRO_16_18"
+  },
+  {
+    "table": "jeunes",
+    "champ": "bilan_realise",
+    "description": "Un bilan a été réalisé (conditionne diagnostics, hypothèses et diagnostic fonctionnel)",
+    "valeurs_ou_remarques": "OUI / NON"
+  },
+  {
+    "table": "jeunes",
+    "champ": "diagnostic_fonctionnel",
+    "description": "Texte : fonctionnement du jeune (régulation, communication, lecture des intentions d'autrui) ; renseigné seulement si un bilan a été réalisé",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "besoins",
+    "description": "Texte : besoins repérés. Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "fragilites",
+    "description": "Texte : fragilités. Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "facteurs_protecteurs",
+    "description": "Texte : facteurs protecteurs. Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "declencheurs_connus",
+    "description": "Déclencheurs connus de l'équipe (PARTIELS, parfois erronés) ; codes de la table codes. Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+    "valeurs_ou_remarques": "séparés par ;"
+  },
+  {
+    "table": "jeunes",
+    "champ": "signes_precurseurs_connus",
+    "description": "Signes précurseurs connus de l'équipe (PARTIELS, parfois erronés). Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+    "valeurs_ou_remarques": "séparés par ;"
+  },
+  {
+    "table": "jeunes",
+    "champ": "strategies_efficaces_connues",
+    "description": "Stratégies de désescalade connues comme efficaces (PARTIELLES). Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+    "valeurs_ou_remarques": "séparés par ;"
+  },
+  {
+    "table": "jeunes",
+    "champ": "strategies_a_eviter_connues",
+    "description": "Stratégies connues comme à éviter (PARTIELLES). Rédigé dans le compte rendu d'admission et le contrat de séjour.",
+    "valeurs_ou_remarques": "séparés par ;"
+  },
+  {
+    "table": "jeunes",
+    "champ": "date_maj_plan_de_crise",
+    "description": "Date de dernière mise à jour du plan de crise individuel (chaque jeune en a un)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "id_referent",
+    "description": "Professionnel référent (jointure avec equipe)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "jeunes",
+    "champ": "date_derniere_maj_dossier",
+    "description": "Date de dernière mise à jour du dossier (indicateur de fraîcheur)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "id_incident",
+    "description": "Identifiant de l'incident (clé primaire)",
+    "valeurs_ou_remarques": "INC0001..."
+  },
+  {
+    "table": "incidents",
+    "champ": "date",
+    "description": "Date de l'incident (année scolaire 2025-2026 fictive)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "heure",
+    "description": "Heure de début (HH:MM)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "jour_semaine",
+    "description": "Jour de la semaine",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "mois",
+    "description": "Mois (AAAA-MM)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "id_jeune",
+    "description": "Jeune concerné (jointure avec jeunes)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "id_unite_jeune",
+    "description": "Unité principale du jeune",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "creneau",
+    "description": "Créneau de la journée (voir rythme_hebdomadaire)",
+    "valeurs_ou_remarques": "S1 à S9"
+  },
+  {
+    "table": "incidents",
+    "champ": "lieu_id",
+    "description": "Lieu de l'incident (jointure avec lieux ; parfois vide)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "activite_en_cours",
+    "description": "Activité en cours au moment de l'incident",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "effectif_theorique",
+    "description": "Nombre d'adultes prévus sur le créneau : dépend du nombre de jeunes présents dans le groupe (1 professionnel pour 3 à 4 jeunes)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "effectif_present",
+    "description": "Nombre d'adultes effectivement présents (parfois vide), jamais supérieur au théorique ; inférieur au théorique = sous-effectif",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "nb_jeunes_dans_groupe",
+    "description": "Nombre de jeunes dans le groupe au moment des faits (3 à 6 ; un grand groupe compte 5 à 6 jeunes) ; parfois vide",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "id_pro_premier_intervenant",
+    "description": "Premier professionnel intervenu (jointure avec equipe) ; en temps scolaire, des professionnels des unités de jour peuvent intervenir auprès des internes (unité d'enseignement commune)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "role_premier_intervenant",
+    "description": "Rôle du premier intervenant",
+    "valeurs_ou_remarques": "ES / ME / AES / ENS / VEILLEUR"
+  },
+  {
+    "table": "incidents",
+    "champ": "pro_connait_jeune",
+    "description": "Le premier intervenant connaissait bien le jeune",
+    "valeurs_ou_remarques": "OUI / NON"
+  },
+  {
+    "table": "incidents",
+    "champ": "declencheur_identifie_equipe",
+    "description": "Déclencheur noté par l'équipe (parfois non identifié ou inexact)",
+    "valeurs_ou_remarques": "codes DEC_* ou NON_IDENTIFIE"
+  },
+  {
+    "table": "incidents",
+    "champ": "signes_precurseurs_observes",
+    "description": "Signes précurseurs observés avant l'incident (peut être vide)",
+    "valeurs_ou_remarques": "codes PRE_*, séparés par ;"
+  },
+  {
+    "table": "incidents",
+    "champ": "delai_signes_acte_min",
+    "description": "Minutes estimées entre les premiers signes et l'incident : noté seulement parfois par le professionnel qui remplit la fiche, toujours approximatif (jamais chronométré) ; vide sinon",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "desescalade_tentee",
+    "description": "Une désescalade a été tentée",
+    "valeurs_ou_remarques": "OUI / NON"
+  },
+  {
+    "table": "incidents",
+    "champ": "techniques_desescalade",
+    "description": "Techniques utilisées",
+    "valeurs_ou_remarques": "codes STR_*, séparés par ;"
+  },
+  {
+    "table": "incidents",
+    "champ": "evolution",
+    "description": "Issue de l'incident",
+    "valeurs_ou_remarques": "DESESCALADE_REUSSIE / CRISE_SANS_ATTEINTE / PASSAGE_A_LACTE"
+  },
+  {
+    "table": "incidents",
+    "champ": "type_violence_principal",
+    "description": "Type principal de violence ou de crise (pour une désescalade réussie : le type évité)",
+    "valeurs_ou_remarques": "codes VIO_* / CRISE_SENSORIELLE / FUGUE"
+  },
+  {
+    "table": "incidents",
+    "champ": "cible",
+    "description": "Cible de la violence",
+    "valeurs_ou_remarques": "PAIR / ADULTE / SOI / OBJET / INSTITUTION / AUCUNE"
+  },
+  {
+    "table": "incidents",
+    "champ": "passage_a_lacte",
+    "description": "Passage à l'acte effectif",
+    "valeurs_ou_remarques": "OUI / NON"
+  },
+  {
+    "table": "incidents",
+    "champ": "contenance_mesures",
+    "description": "Mesures de contenance mises en œuvre",
+    "valeurs_ou_remarques": "codes CON_*, séparés par ;"
+  },
+  {
+    "table": "incidents",
+    "champ": "recours_contenance_physique",
+    "description": "Contenance physique brève utilisée (dernier recours)",
+    "valeurs_ou_remarques": "OUI / NON"
+  },
+  {
+    "table": "incidents",
+    "champ": "duree_contenance_physique_min",
+    "description": "Durée de la contenance physique en minutes",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "duree_crise_min",
+    "description": "Durée totale de la crise en minutes (parfois vide)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "gravite",
+    "description": "Gravité des conséquences",
+    "valeurs_ou_remarques": "0 à 3 (voir codes) ; 3 = événement très critique, 4 à 5 par an"
+  },
+  {
+    "table": "incidents",
+    "champ": "blessure_jeune",
+    "description": "Blessure du jeune",
+    "valeurs_ou_remarques": "NON / LEGERE / GRAVE"
+  },
+  {
+    "table": "incidents",
+    "champ": "blessure_pair",
+    "description": "Blessure d'un pair",
+    "valeurs_ou_remarques": "NON / LEGERE / GRAVE"
+  },
+  {
+    "table": "incidents",
+    "champ": "blessure_professionnel",
+    "description": "Blessure d'un professionnel",
+    "valeurs_ou_remarques": "NON / LEGERE / AVEC_ARRET"
+  },
+  {
+    "table": "incidents",
+    "champ": "degats_materiels",
+    "description": "Dégâts matériels",
+    "valeurs_ou_remarques": "AUCUN / FAIBLE / MOYEN / IMPORTANT"
+  },
+  {
+    "table": "incidents",
+    "champ": "soins",
+    "description": "Soins nécessaires",
+    "valeurs_ou_remarques": "AUCUN / INFIRMERIE / MEDECIN / URGENCES"
+  },
+  {
+    "table": "incidents",
+    "champ": "intervention_exterieure",
+    "description": "Intervention extérieure (forces de l'ordre, secours médicaux)",
+    "valeurs_ou_remarques": "AUCUNE / FORCES_DE_L_ORDRE / SECOURS_MEDICAUX"
+  },
+  {
+    "table": "incidents",
+    "champ": "debriefing_equipe",
+    "description": "Un débriefing d'équipe a eu lieu, à la réunion clinique suivante (réunion hebdomadaire du jeudi) ; jamais dans les 24 h",
+    "valeurs_ou_remarques": "OUI / NON"
+  },
+  {
+    "table": "incidents",
+    "champ": "delai_debriefing_equipe_j",
+    "description": "Délai en jours entre l'incident et le débriefing d'équipe (vide si pas de débriefing)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "debriefing_jeune",
+    "description": "Un débriefing avec le jeune a eu lieu, après le débriefing d'équipe (éventuellement avec la famille)",
+    "valeurs_ou_remarques": "OUI / NON"
+  },
+  {
+    "table": "incidents",
+    "champ": "delai_debriefing_jeune_j",
+    "description": "Délai en jours entre l'incident et le débriefing avec le jeune (vide si pas de débriefing)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "decision_cadre",
+    "description": "Décision de suites acté par le cadre dans la base : toute fiche passe par le cadre pour relecture, décision et transmission à la qualité",
+    "valeurs_ou_remarques": "codes DECISION_CADRE"
+  },
+  {
+    "table": "incidents",
+    "champ": "famille_informee",
+    "description": "La famille a été informée",
+    "valeurs_ou_remarques": "OUI / NON"
+  },
+  {
+    "table": "incidents",
+    "champ": "ase_informee",
+    "description": "L'ASE a été informée (vide si le jeune n'est pas concerné)",
+    "valeurs_ou_remarques": "OUI / NON"
+  },
+  {
+    "table": "incidents",
+    "champ": "fei_remplie",
+    "description": "Une fiche d'événement indésirable a été remplie (toujours OUI en cas de contenance physique, de blessure, de gravité 2 ou 3, ou de passage à l'acte physique contre une personne)",
+    "valeurs_ou_remarques": "OUI / NON"
+  },
+  {
+    "table": "incidents",
+    "champ": "incident_precedent_id",
+    "description": "Identifiant d'un autre incident de la même journée dont celui-ci est la suite (effet de groupe) ; sans rapport avec la fiche d'événement indésirable (colonne fei_remplie, qui n'a pas de numéro)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "recit_libre",
+    "description": "Récit rédigé par l'équipe (texte libre, style variable)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "incidents",
+    "champ": "parole_du_jeune_debrief",
+    "description": "Parole du jeune, issue du compte rendu d'entretien ou de réunion ; vide si pas de débriefing avec le jeune ou si la parole n'a pas été recueillie",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "evenements",
+    "champ": "id_evenement",
+    "description": "Identifiant",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "evenements",
+    "champ": "date",
+    "description": "Date de l'événement",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "evenements",
+    "champ": "portee",
+    "description": "Portée",
+    "valeurs_ou_remarques": "INDIVIDUEL / UNITE / ETABLISSEMENT"
+  },
+  {
+    "table": "evenements",
+    "champ": "id_jeune",
+    "description": "Jeune concerné (si individuel)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "evenements",
+    "champ": "id_unite",
+    "description": "Unité concernée (si individuel ou collectif d'unité)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "evenements",
+    "champ": "type_evenement",
+    "description": "Type d'événement (visite annulée, audience, changement de référent, absence d'équipe, etc.)",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "evenements",
+    "champ": "issue",
+    "description": "Issue ou tonalité",
+    "valeurs_ou_remarques": "FAVORABLE / DEFAVORABLE / NEUTRE / ANNULEE / REPORTEE"
+  },
+  {
+    "table": "evenements",
+    "champ": "description",
+    "description": "Description courte",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "unites",
+    "champ": "id_unite / nom / type / age_min / age_max / capacite / effectif_simule / rythme / particularites",
+    "description": "Les 5 unités du Ditep fictif ; capacités 47 places d'accueil de nuit séquencé et 31 places de jour (inspirées de données publiques d'un Ditep de Haute-Garonne) ; l'ambulatoire et la PMO sont rattachés aux unités de jour",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "lieux",
+    "champ": "lieu_id / libelle / type_espace / caracteristiques",
+    "description": "Lieux où surviennent les incidents ; caractéristiques de risque",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "rythme_hebdomadaire",
+    "champ": "id_unite / jour / creneau / libelle / debut / fin / activite_type / taille_groupe_reference / effectif_theorique / ratio_jeunes_par_adulte",
+    "description": "Planning type par unité, jour et créneau ; groupe de référence de 6 jeunes avec 2 adultes (1 pour 3), et 1 veilleur pour 4 jeunes la nuit",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "equipe",
+    "champ": "id_pro / prenom_fictif / genre / role / unite_affectation / statut / anciennete_mois / formation_desescalade / temps_travail",
+    "description": "Professionnels fictifs : statut CDI/CDD/INTERIM, ancienneté, formation à la désescalade",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "calendrier",
+    "champ": "date / jour_semaine / statut / motif / post_vacances_7j",
+    "description": "Jours ouverts et fermés de l'année (calendrier officiel de la zone C, année scolaire 2025-2026) ; post_vacances_7j = semaine suivant une reprise",
+    "valeurs_ou_remarques": null
+  },
+  {
+    "table": "codes",
+    "champ": "famille / code / libelle",
+    "description": "Tous les codes utilisés (déclencheurs, signes, désescalade, contenance, types de violence, gravité, intervention extérieure, décision du cadre)",
+    "valeurs_ou_remarques": null
+  }
+]

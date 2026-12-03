@@ -1,0 +1,57 @@
+[
+  {
+    "id_unite": "INT-1",
+    "nom": "Les Isards",
+    "type": "ACCUEIL_DE_NUIT_SEQUENCE",
+    "age_min": "6",
+    "age_max": "10",
+    "capacite": "12",
+    "effectif_simule": "12",
+    "rythme": "Accueil de nuit séquencé selon les besoins (nuits du lundi au jeudi, de 1 à 4 par semaine) ; jour du lundi au vendredi",
+    "particularites": "Petits ; rituels de coucher très encadrés"
+  },
+  {
+    "id_unite": "INT-2",
+    "nom": "Les Gentianes",
+    "type": "ACCUEIL_DE_NUIT_SEQUENCE",
+    "age_min": "11",
+    "age_max": "14",
+    "capacite": "18",
+    "effectif_simule": "18",
+    "rythme": "Accueil de nuit séquencé selon les besoins (nuits du lundi au jeudi, de 1 à 4 par semaine) ; jour du lundi au vendredi",
+    "particularites": "Préadolescents ; unité la plus nombreuse"
+  },
+  {
+    "id_unite": "INT-3",
+    "nom": "Les Bruyères",
+    "type": "ACCUEIL_DE_NUIT_SEQUENCE",
+    "age_min": "15",
+    "age_max": "18",
+    "capacite": "17",
+    "effectif_simule": "17",
+    "rythme": "Accueil de nuit séquencé selon les besoins (nuits du lundi au jeudi, de 1 à 4 par semaine) ; jour du lundi au vendredi",
+    "particularites": "Adolescents ; préparation à l'orientation et aux stages"
+  },
+  {
+    "id_unite": "JOUR-1",
+    "nom": "Les Sources",
+    "type": "ACCUEIL_DE_JOUR",
+    "age_min": "6",
+    "age_max": "11",
+    "capacite": "14",
+    "effectif_simule": "14",
+    "rythme": "Lundi-vendredi 8h45 - 16h45 (mercredi matin)",
+    "particularites": "Accueil de jour primaire ; accueille aussi des jeunes en ambulatoire et en prestation en milieu ordinaire (PMO) ; transports par taxi collectif"
+  },
+  {
+    "id_unite": "JOUR-2",
+    "nom": "Les Cimes",
+    "type": "ACCUEIL_DE_JOUR",
+    "age_min": "12",
+    "age_max": "18",
+    "capacite": "17",
+    "effectif_simule": "17",
+    "rythme": "Lundi-vendredi 8h45 - 16h45 (mercredi matin)",
+    "particularites": "Accueil de jour collège / pré-professionnel ; accueille aussi des jeunes en ambulatoire et en PMO"
+  }
+]

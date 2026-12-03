@@ -1,0 +1,21 @@
+[
+  "Ditep fictif « Les Crêtes » — jeu de données du Défi 2 (prévenir la violence et les interactions à risque)",
+  "",
+  "Toutes les données sont SYNTHÉTIQUES : aucune personne, aucun dossier ni aucun incident réels. Les prénoms sont fictifs et choisis au hasard.",
+  "Les ordres de grandeur de l'établissement s'inspirent de données publiques d'un Ditep de Haute-Garonne (6-18 ans, 47 places d'accueil de nuit séquencé, 31 places d'accueil de jour).",
+  "Modalités d'accueil : accueil de nuit selon les besoins de façon séquencée, accueil de jour, ambulatoire, prestation en milieu ordinaire (PMO). Réunion clinique d'équipe chaque jeudi.",
+  "",
+  "CONTENU",
+  "jeunes : 78 dossiers de jeunes (accueil de jour et internat), avec dossier partiel et parfois erroné, comme dans la réalité",
+  "incidents : journal de ~420 incidents sur l'année scolaire fictive 2025-2026, avec champs structurés et récit libre",
+  "evenements : événements de vie et d'établissement (visites annulées, audiences, absences d'équipe...) à croiser avec les incidents",
+  "unites, lieux, rythme_hebdomadaire, equipe, calendrier : contexte de l'établissement (le « terrain »)",
+  "codes : tous les codes utilisés ; dictionnaire : description de chaque champ",
+  "",
+  "POINTS D'ATTENTION POUR LES ÉQUIPES",
+  "Les dossiers sont incomplets : les déclencheurs, signes et stratégies « connus » ne sont qu'une partie de la réalité, avec quelques erreurs.",
+  "Certaines saisies d'incidents sont partielles ; des valeurs manquent volontairement.",
+  "Aucune donnée n'indique la « bonne réponse » : les hypothèses sont à construire à partir des données et des récits.",
+  "La contenance physique brève reste un dernier recours, exceptionnel et tracé ; le jeu de données ne décrit aucune technique.",
+  "Fichiers CSV : séparateur point-virgule, encodage UTF-8. Dates au format AAAA-MM-JJ."
+]

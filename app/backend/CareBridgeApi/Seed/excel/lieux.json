@@ -1,0 +1,80 @@
+[
+  {
+    "lieu_id": "L01",
+    "libelle": "Salle de classe (unité d'enseignement)",
+    "type_espace": "COLLECTIF",
+    "caracteristiques": "Calme relatif, adultes présents en permanence"
+  },
+  {
+    "lieu_id": "L02",
+    "libelle": "Atelier pré-professionnel / activité",
+    "type_espace": "COLLECTIF",
+    "caracteristiques": "Outils et matériel, encadrement rapproché"
+  },
+  {
+    "lieu_id": "L03",
+    "libelle": "Gymnase / terrain de sport",
+    "type_espace": "COLLECTIF",
+    "caracteristiques": "Espace ouvert, bruit, rivalités entre pairs"
+  },
+  {
+    "lieu_id": "L04",
+    "libelle": "Cour extérieure",
+    "type_espace": "COLLECTIF",
+    "caracteristiques": "Surveillance partielle, zones peu visibles"
+  },
+  {
+    "lieu_id": "L05",
+    "libelle": "Réfectoire",
+    "type_espace": "COLLECTIF",
+    "caracteristiques": "Fort niveau sonore, promiscuité, file d'attente"
+  },
+  {
+    "lieu_id": "L06",
+    "libelle": "Hall d'accueil / couloirs de jour",
+    "type_espace": "TRANSIT",
+    "caracteristiques": "Zone de transition, croisements de groupes"
+  },
+  {
+    "lieu_id": "L07",
+    "libelle": "Salle de vie de l'internat",
+    "type_espace": "COLLECTIF",
+    "caracteristiques": "Soirée, tensions de fin de journée"
+  },
+  {
+    "lieu_id": "L08",
+    "libelle": "Chambre",
+    "type_espace": "INDIVIDUEL",
+    "caracteristiques": "Espace intime, adulte souvent seul"
+  },
+  {
+    "lieu_id": "L09",
+    "libelle": "Couloir / sanitaires de l'internat",
+    "type_espace": "TRANSIT",
+    "caracteristiques": "Peu de visibilité, passage de nuit"
+  },
+  {
+    "lieu_id": "L10",
+    "libelle": "Transport (minibus / taxi collectif)",
+    "type_espace": "TRANSIT",
+    "caracteristiques": "Trajets de 20 à 70 min, un seul adulte ou chauffeur"
+  },
+  {
+    "lieu_id": "L11",
+    "libelle": "Salle d'apaisement",
+    "type_espace": "INDIVIDUEL",
+    "caracteristiques": "Espace de retrait porte ouverte, non punitif"
+  },
+  {
+    "lieu_id": "L12",
+    "libelle": "Bureau éducatif / infirmerie",
+    "type_espace": "INDIVIDUEL",
+    "caracteristiques": "Entretiens, soins"
+  },
+  {
+    "lieu_id": "L13",
+    "libelle": "Sortie extérieure (hors site)",
+    "type_espace": "EXTERIEUR",
+    "caracteristiques": "Activité hors établissement"
+  }
+]

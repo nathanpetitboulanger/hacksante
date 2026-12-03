@@ -1,0 +1,442 @@
+[
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_FRUSTRATION_SCOLAIRE",
+    "libelle": "Échec ou difficulté scolaire vécus devant les pairs"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_CONSIGNE_CONTRAINTE",
+    "libelle": "Consigne perçue comme une contrainte (ranger, arrêter une activité)"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_MOQUERIE_PAIRS",
+    "libelle": "Moquerie ou remarque d'un pair"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_TRANSITION",
+    "libelle": "Changement d'activité ou de lieu (transition)"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_CHANGEMENT_PLANNING",
+    "libelle": "Changement de planning non anticipé"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_SEPARATION_FAMILLE",
+    "libelle": "Séparation familiale (fin de visite, visite annulée)"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_RETOUR_WE",
+    "libelle": "Retour de week-end ou de vacances"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_CHANGEMENT_REFERENT",
+    "libelle": "Absence ou changement de l'adulte référent"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_CONTACT_PHYSIQUE",
+    "libelle": "Contact physique inattendu d'un adulte ou d'un pair"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_VOIX_FORTE_ADULTE",
+    "libelle": "Adulte qui hausse le ton"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_SENTIMENT_INJUSTICE",
+    "libelle": "Sentiment d'injustice ou de traitement inégal"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_SANCTION_PERCUE_INJUSTE",
+    "libelle": "Sanction perçue comme disproportionnée"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_NOUVELLES_DEFAVORABLES",
+    "libelle": "Annonce défavorable (décision judiciaire, orientation, refus)"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_BRUIT_SENSORIEL",
+    "libelle": "Surcharge sensorielle (bruit, foule, lumière)"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_SOIR_COUCHER",
+    "libelle": "Moment du coucher, angoisse du soir"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_CONFLIT_PAIR",
+    "libelle": "Conflit avec un autre jeune"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_REFUS_DEMANDE",
+    "libelle": "Refus d'une demande par un adulte"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_ATTENTE",
+    "libelle": "Attente prolongée"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_PRIVATION_OBJET",
+    "libelle": "Retrait d'un objet (téléphone, console)"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_ANNIVERSAIRE_EVENEMENT",
+    "libelle": "Date anniversaire d'un événement douloureux (non repérée par l'équipe)"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "DEC_CONTAGION_GROUPE",
+    "libelle": "Effet de groupe après l'incident d'un pair"
+  },
+  {
+    "famille": "DECLENCHEUR",
+    "code": "NON_IDENTIFIE",
+    "libelle": "Aucun déclencheur identifié par l'équipe"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_AGITATION_MOTRICE",
+    "libelle": "agitation motrice croissante"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_VOIX_MONTE",
+    "libelle": "voix qui monte"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_PROVOCATION_VERBALE",
+    "libelle": "provocations verbales"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_MUTISME_REPLI",
+    "libelle": "mutisme et repli"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_REGARD_FIXE",
+    "libelle": "regard fixe, mâchoires serrées"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_QUITTE_PLACE",
+    "libelle": "se lève et quitte sa place"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_HYPERVIGILANCE",
+    "libelle": "hypervigilance (surveille les adultes et la porte)"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_RIRE_NERVEUX",
+    "libelle": "rire nerveux inadapté"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_PLEURS",
+    "libelle": "pleurs ou yeux qui s'embuent"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_STEREOTYPIES_ACCRUES",
+    "libelle": "stéréotypies qui s'intensifient"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_MAINS_OREILLES",
+    "libelle": "mains sur les oreilles"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_PROPOS_DEVALORISANTS",
+    "libelle": "propos dévalorisants sur soi"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_REFUS_ALIMENTAIRE",
+    "libelle": "refus de manger"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_ENTREE_EN_DEFI",
+    "libelle": "entrée en défi (« c'est pas juste », ironie)"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_ISOLEMENT",
+    "libelle": "s'isole du groupe"
+  },
+  {
+    "famille": "SIGNE_PRECURSEUR",
+    "code": "PRE_LANCE_OBJET_PETIT",
+    "libelle": "lance ou frappe de petits objets"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_PRESENCE_CALME",
+    "libelle": "présence calme à proximité, sans sollicitation verbale"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_REDUCTION_STIMULI",
+    "libelle": "réduction des stimulations (sortie du groupe, lumière, bruit)"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_CHOIX_LIMITE",
+    "libelle": "choix limité entre deux options"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_PAUSE_ACCOMPAGNEE",
+    "libelle": "pause accompagnée hors du groupe"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_ECOUTE_REFORMULATION",
+    "libelle": "écoute et reformulation"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_ANTICIPATION_VISUELLE",
+    "libelle": "anticipation visuelle (emploi du temps, annonce de la suite)"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_HUMOUR",
+    "libelle": "humour pour désamorcer"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_DISTANCE_ESPACE",
+    "libelle": "mise à distance et espace laissé"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_NEGOCIATION",
+    "libelle": "négociation d'un aménagement de la consigne"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_RECONNAISSANCE_EMOTION",
+    "libelle": "nomination de l'émotion et reconnaissance du vécu d'injustice"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_CHANGEMENT_INTERLOCUTEUR",
+    "libelle": "relais par un adulte mieux connu du jeune"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_ACTIVITE_DERIVATIVE",
+    "libelle": "activité de décharge (marche, dessin, sport)"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_RAPPEL_REGLE_FERME",
+    "libelle": "rappel ferme de la règle"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_MENACE_SANCTION",
+    "libelle": "évocation d'une sanction"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_CONFRONTATION_PUBLIQUE",
+    "libelle": "reprise du jeune devant le groupe"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_TOUCHER",
+    "libelle": "tentative de contact physique pour calmer"
+  },
+  {
+    "famille": "DESESCALADE",
+    "code": "STR_ISOLEMENT_FORCE",
+    "libelle": "demande de s'isoler immédiatement"
+  },
+  {
+    "famille": "CONTENANCE",
+    "code": "CON_PAROLE_APAISANTE",
+    "libelle": "parole apaisante, ton bas"
+  },
+  {
+    "famille": "CONTENANCE",
+    "code": "CON_RETRAIT_SALLE_APAISEMENT",
+    "libelle": "retrait accompagné en salle d'apaisement (porte ouverte)"
+  },
+  {
+    "famille": "CONTENANCE",
+    "code": "CON_ACCOMPAGNEMENT_PHYSIQUE_GUIDAGE",
+    "libelle": "guidage physique léger"
+  },
+  {
+    "famille": "CONTENANCE",
+    "code": "CON_CONTENANCE_PHYSIQUE_BREF",
+    "libelle": "contenance physique brève, dernier recours"
+  },
+  {
+    "famille": "CONTENANCE",
+    "code": "CON_EVACUATION_GROUPE",
+    "libelle": "évacuation du groupe pour protéger les pairs"
+  },
+  {
+    "famille": "CONTENANCE",
+    "code": "CON_APPEL_RENFORT",
+    "libelle": "appel à un renfort (chef de service / collègue)"
+  },
+  {
+    "famille": "CONTENANCE",
+    "code": "CON_PRESENCE_CONTINUE",
+    "libelle": "présence rapprochée maintenue après la crise"
+  },
+  {
+    "famille": "CONTENANCE",
+    "code": "CON_INFIRMERIE_SOINS",
+    "libelle": "passage à l'infirmerie"
+  },
+  {
+    "famille": "CONTENANCE",
+    "code": "CON_MEDICAMENT_SI_BESOIN",
+    "libelle": "prise de la réserve prescrite (selon protocole médical)"
+  },
+  {
+    "famille": "TYPE_VIOLENCE",
+    "code": "VIO_VERBALE",
+    "libelle": "Insultes ou menaces verbales"
+  },
+  {
+    "famille": "TYPE_VIOLENCE",
+    "code": "VIO_OBJET",
+    "libelle": "Dégradation ou projection d'objets"
+  },
+  {
+    "famille": "TYPE_VIOLENCE",
+    "code": "VIO_PAIR",
+    "libelle": "Violence physique contre un pair"
+  },
+  {
+    "famille": "TYPE_VIOLENCE",
+    "code": "VIO_ADULTE",
+    "libelle": "Violence physique contre un adulte"
+  },
+  {
+    "famille": "TYPE_VIOLENCE",
+    "code": "VIO_SOI",
+    "libelle": "Violence contre soi (auto-agression, idées de mort verbalisées)"
+  },
+  {
+    "famille": "TYPE_VIOLENCE",
+    "code": "VIO_SYMBOLIQUE",
+    "libelle": "Violence symbolique / opposition à l'institution (défi, refus ritualisé, dégradation symbolique)"
+  },
+  {
+    "famille": "TYPE_VIOLENCE",
+    "code": "CRISE_SENSORIELLE",
+    "libelle": "Crise de surcharge sensorielle"
+  },
+  {
+    "famille": "TYPE_VIOLENCE",
+    "code": "FUGUE",
+    "libelle": "Fugue ou sortie non autorisée"
+  },
+  {
+    "famille": "EVOLUTION",
+    "code": "DESESCALADE_REUSSIE",
+    "libelle": "La désescalade a évité le passage à l'acte"
+  },
+  {
+    "famille": "EVOLUTION",
+    "code": "CRISE_SANS_ATTEINTE",
+    "libelle": "Crise non maîtrisée mais sans atteinte physique ni dégradation"
+  },
+  {
+    "famille": "EVOLUTION",
+    "code": "PASSAGE_A_LACTE",
+    "libelle": "Atteinte à une personne, à soi, dégradation ou fugue"
+  },
+  {
+    "famille": "GRAVITE",
+    "code": "0",
+    "libelle": "Aucune conséquence"
+  },
+  {
+    "famille": "GRAVITE",
+    "code": "1",
+    "libelle": "Dégâts matériels ou fugue brève, sans soin"
+  },
+  {
+    "famille": "GRAVITE",
+    "code": "2",
+    "libelle": "Blessure légère avec soins infirmiers"
+  },
+  {
+    "famille": "GRAVITE",
+    "code": "3",
+    "libelle": "Événement très critique : secours médicaux, urgences ou forces de l'ordre"
+  },
+  {
+    "famille": "INTERVENTION_EXTERIEURE",
+    "code": "AUCUNE",
+    "libelle": "Aucune intervention extérieure"
+  },
+  {
+    "famille": "INTERVENTION_EXTERIEURE",
+    "code": "FORCES_DE_L_ORDRE",
+    "libelle": "Police ou gendarmerie intervenue"
+  },
+  {
+    "famille": "INTERVENTION_EXTERIEURE",
+    "code": "SECOURS_MEDICAUX",
+    "libelle": "SAMU, pompiers ou transfert aux urgences"
+  },
+  {
+    "famille": "DECISION_CADRE",
+    "code": "AUCUNE_SUITE_PARTICULIERE",
+    "libelle": "Pas de suite particulière décidée"
+  },
+  {
+    "famille": "DECISION_CADRE",
+    "code": "REPRISE_EN_REUNION_CLINIQUE",
+    "libelle": "Situation à reprendre en réunion clinique"
+  },
+  {
+    "famille": "DECISION_CADRE",
+    "code": "REVISION_PLAN_DE_CRISE",
+    "libelle": "Révision du plan de crise du jeune"
+  },
+  {
+    "famille": "DECISION_CADRE",
+    "code": "ENTRETIEN_FAMILLE",
+    "libelle": "Entretien avec la famille"
+  },
+  {
+    "famille": "DECISION_CADRE",
+    "code": "SAISINE_PSY_PEDOPSY",
+    "libelle": "Saisine du psychologue ou du pédopsychiatre"
+  },
+  {
+    "famille": "DECISION_CADRE",
+    "code": "RENFORT_EQUIPE_TEMPORAIRE",
+    "libelle": "Renfort temporaire de l'équipe"
+  }
+]
