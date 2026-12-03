@@ -84,7 +84,7 @@ export function Register() {
   const [params] = useSearchParams();
   const nav = useNavigate();
   const reg = useRegister();
-  const [f, setF] = useState({ identifier: '', display_name: '', password: '', role_hint: 'Professionnel·le' });
+  const [f, setF] = useState({ identifier: '', display_name: '', password: '', role_hint: 'pro' });
   const next = params.get('next');
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -119,8 +119,8 @@ export function Register() {
           <span className="label">Vous êtes…</span>
           <div className="flex flex-wrap gap-2">
             {ROLE_HINTS.map((r) => (
-              <button type="button" key={r} className={f.role_hint === r ? 'chip-on' : 'chip'} aria-pressed={f.role_hint === r} onClick={() => setF({ ...f, role_hint: r })}>
-                {r}
+              <button type="button" key={r.key} className={f.role_hint === r.key ? 'chip-on' : 'chip'} aria-pressed={f.role_hint === r.key} onClick={() => setF({ ...f, role_hint: r.key })}>
+                {r.label}
               </button>
             ))}
           </div>

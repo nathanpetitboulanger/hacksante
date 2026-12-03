@@ -13,7 +13,14 @@ export const SETTINGS: { key: Setting; label: string; icon: string }[] = [
 ];
 export const settingLabel = (s?: string) => SETTINGS.find((x) => x.key === s)?.label ?? s ?? '';
 
-export const ROLE_HINTS = ['Professionnel·le', 'Parent', 'Transport', 'Remplaçant·e', 'Animateur·rice', 'Autre'];
+export const ROLE_HINTS: { key: string; label: string }[] = [
+  { key: 'pro', label: 'Professionnel·le' },
+  { key: 'parent', label: 'Parent' },
+  { key: 'transport', label: 'Transport' },
+  { key: 'remplacant', label: 'Remplaçant·e' },
+  { key: 'animateur', label: 'Animateur·rice' },
+  { key: 'autre', label: 'Autre' },
+];
 
 export const VIGILANCE: Record<Vigilance, { emoji: string; label: string; cls: string }> = {
   green: { emoji: '🟢', label: 'Journée normale', cls: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100' },
@@ -23,7 +30,7 @@ export const VIGILANCE: Record<Vigilance, { emoji: string; label: string; cls: s
 
 export const CONTEXT_TAGS: { key: string; label: string }[] = [
   { key: 'nuit_difficile', label: 'Nuit difficile' },
-  { key: 'douleur', label: 'Douleur / malade' },
+  { key: 'douleur_malade', label: 'Douleur / malade' },
   { key: 'changement_routine', label: 'Changement de routine' },
   { key: 'evenement_familial', label: 'Événement familial' },
   { key: 'traitement_modifie', label: 'Traitement modifié' },
@@ -42,7 +49,7 @@ export const DURATIONS = [
   { key: 'today', label: "Aujourd'hui" },
   { key: '48h', label: '48 h' },
   { key: '7d', label: '7 jours' },
-  { key: 'until_revoked', label: 'Jusqu’à révocation (30 j max)' },
+  { key: 'revocation', label: 'Jusqu’à révocation (30 j max)' },
 ];
 
 export const COMM_MODES: Record<string, string> = {
@@ -88,7 +95,14 @@ export function ageToBand(age: number | null | undefined): AgeBand | null {
   return '15-18';
 }
 
-export const childBand = (c: Child) => c.age_band ?? ageToBand(childAge(c));
+/** Engine bands: '4-6' | '7-10' | '11-14' | '15-18' (backend may send '15-17' / '18+'). */
+export const childBand = (c: Child): AgeBand | null => {
+  const b = ageToBand(childAge(c));
+  if (b) return b;
+  const raw = c.age_band as string | undefined;
+  if (raw === '15-17' || raw === '18+') return '15-18';
+  return (raw as AgeBand) ?? null;
+};
 export const childName = (c: { first_name: string; last_initial?: string }) =>
   c.last_initial ? `${c.first_name} ${c.last_initial.replace(/\.$/, '')}.` : c.first_name;
 

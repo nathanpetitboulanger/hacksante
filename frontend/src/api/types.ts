@@ -55,12 +55,24 @@ export interface Child {
   context?: ContextNote | null;
   context_level?: Vigilance | null;
   card_status?: 'draft' | 'validated' | null;
+  has_validated_card?: boolean;
+  avatar?: string | null;
+  display_name?: string;
 }
 
 /** Card list items may be plain strings or keyed objects. */
 export type CardItem =
   | string
-  | { key?: string; text?: string; label?: string; icon?: string; tags?: string[]; helped?: number; tried?: number };
+  | {
+      key?: string;
+      text?: string;
+      label?: string;
+      icon?: string;
+      tags?: string[];
+      helped?: number;
+      tried?: number;
+      stats?: { tried?: number; helped?: number };
+    };
 
 export interface Bulle {
   url?: string;
@@ -101,6 +113,8 @@ export interface Card {
   audience?: string;
   stats?: StrategyStat[];
   child?: Child;
+  context?: ContextNote | null;
+  who_to_call?: { oncall?: OncallNow | null };
 }
 
 export interface OncallNow {

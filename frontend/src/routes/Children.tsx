@@ -17,13 +17,13 @@ function ChildRow({ c }: { c: Child }) {
           aria-hidden
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-relais-100 text-lg font-bold text-relais-900"
         >
-          {c.first_name[0]}
+          {c.avatar ?? c.first_name[0]}
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-semibold">{childName(c)}</span>
           <span className="block text-sm muted">
             {age != null ? `${age} ans` : band ? ageBandLabel(band) : ''}
-            {c.card_status === 'draft' ? ' · carte en brouillon' : ''}
+            {c.has_validated_card === false ? ' · carte à valider' : ''}
           </span>
         </span>
         <VigilanceBadge level={level} small />

@@ -33,7 +33,9 @@ function statsFromCard(card?: Card | null): Record<string, { tried: number; help
   const out: Record<string, { tried: number; helped: number }> = {};
   for (const s of card?.stats ?? []) out[s.strategy_key] = { tried: s.tried, helped: s.helped };
   (card?.content.soothers ?? []).forEach((s, i) => {
-    if (typeof s !== 'string' && typeof s.tried === 'number') out[s.key ?? `s${i}`] ??= { tried: s.tried, helped: s.helped ?? 0 };
+    if (typeof s === 'string') return;
+    const tried = s.stats?.tried ?? s.tried;
+    if (typeof tried === 'number') out[s.key ?? `s${i}`] ??= { tried, helped: s.stats?.helped ?? s.helped ?? 0 };
   });
   return out;
 }
@@ -212,7 +214,8 @@ export function ModeRelais() {
   };
 
   // ---- call: tap = tel:, long press = SMS ----
-  const phone = oncall.data?.phone;
+  const oc = oncall.data ?? card.data?.who_to_call?.oncall ?? null;
+  const phone = oc?.phone;
   const press = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressed = useRef(false);
   const smsBody = `Relais : besoin d'aide${name ? ` avec ${name}` : ''}. Niveau ${LEVELS.find((l) => l.key === level)?.label ?? '?'}.`;
@@ -398,7 +401,7 @@ export function ModeRelais() {
           onContextMenu={(e) => e.preventDefault()}
         >
           <span aria-hidden>📞</span>
-          <span className="text-sm">{oncall.data?.name ? `Appeler ${oncall.data.name.split(' ')[0]}` : 'Appeler'}</span>
+          <span className="text-sm">{oc?.name ? `Appeler ${oc.name.split(' ')[0]}` : 'Appeler'}</span>
         </a>
         <button
           className="flex min-h-[72px] flex-col items-center justify-center rounded-2xl bg-indigo-700 text-lg font-bold text-white"

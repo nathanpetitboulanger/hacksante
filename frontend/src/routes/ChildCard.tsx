@@ -7,7 +7,10 @@ import { OncallLine } from './Children';
 import { COMM_MODES, ageBandLabel, childAge, childBand, childName, fmtDate, fmtDateTime, itemKey, itemText, settingLabel } from '../fr';
 
 export function statFor(card: Card | null | undefined, it: CardItem): { helped: number; tried: number } | null {
-  if (typeof it !== 'string' && typeof it.tried === 'number' && it.tried > 0) return { helped: it.helped ?? 0, tried: it.tried };
+  if (typeof it !== 'string') {
+    const tried = it.stats?.tried ?? it.tried;
+    if (typeof tried === 'number' && tried > 0) return { helped: it.stats?.helped ?? it.helped ?? 0, tried };
+  }
   const s = card?.stats?.find((x: StrategyStat) => x.strategy_key === itemKey(it));
   return s && s.tried > 0 ? { helped: s.helped, tried: s.tried } : null;
 }
@@ -53,7 +56,7 @@ export function ChildCard() {
     <Page back="/children">
       <header className="mb-4 flex items-center gap-4">
         <span aria-hidden className="flex h-16 w-16 items-center justify-center rounded-full bg-relais-100 text-3xl font-bold text-relais-900">
-          {c.first_name[0]}
+          {c.avatar ?? c.first_name[0]}
         </span>
         <div>
           <h1>{childName(c)}</h1>

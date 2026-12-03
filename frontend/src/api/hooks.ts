@@ -165,7 +165,13 @@ export function useChild(cid?: string) {
 export function fetchCard(cid: string) {
   return cached(`card:${cid}`, async () => {
     try {
-      return await get<Card>(`/children/${cid}/card`);
+      const d = await get<any>(`/children/${cid}/card`);
+      // Backend returns an envelope {child, audience, card, context, who_to_call, pass}.
+      if (d && 'card' in d && !('content' in d)) {
+        if (!d.card) return null;
+        return { ...d.card, child: d.child, audience: d.audience, context: d.context, who_to_call: d.who_to_call } as Card;
+      }
+      return d as Card;
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) return null;
       throw e;
