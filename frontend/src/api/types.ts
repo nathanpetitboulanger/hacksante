@@ -163,7 +163,7 @@ export interface GuidanceCard {
   subline?: string;
   icon?: string;
   levels?: string[];
-  lien?: string[];
+  lien?: string;
   age_bands?: string[];
   settings?: string[];
   tags?: string[];

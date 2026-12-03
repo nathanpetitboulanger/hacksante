@@ -118,7 +118,7 @@ export const SETTING_LABELS: Record<string, string> = {
 };
 export const CONTEXT_TAG_MAP: Record<string, string[]> = {
   nuit_difficile: ['sensory', 'low_demand', 'rest'],
-  douleur: ['sensory', 'low_demand', 'rest'],
+  douleur_malade: ['sensory', 'low_demand', 'rest'],
   changement_routine: ['predictability', 'explain'],
   evenement_familial: ['low_demand', 'presence', 'validation'],
   traitement_modifie: ['low_demand', 'sensory'],
@@ -126,7 +126,7 @@ export const CONTEXT_TAG_MAP: Record<string, string[]> = {
 };
 export const CONTEXT_LABELS: Record<string, string> = {
   nuit_difficile: 'nuit difficile signalée ce matin',
-  douleur: 'douleur ou maladie signalée',
+  douleur_malade: 'douleur ou maladie signalée',
   changement_routine: 'changement de routine signalé',
   evenement_familial: 'événement familial signalé',
   traitement_modifie: 'traitement modifié signalé',

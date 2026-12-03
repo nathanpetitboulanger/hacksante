@@ -48,7 +48,7 @@ SETTING_LABELS = {
 # Mot du jour tag -> card tags it boosts, and the FR reason shown in "why".
 CONTEXT_TAG_MAP = {
     "nuit_difficile": ["sensory", "low_demand", "rest"],
-    "douleur": ["sensory", "low_demand", "rest"],
+    "douleur_malade": ["sensory", "low_demand", "rest"],
     "changement_routine": ["predictability", "explain"],
     "evenement_familial": ["low_demand", "presence", "validation"],
     "traitement_modifie": ["low_demand", "sensory"],
@@ -56,7 +56,7 @@ CONTEXT_TAG_MAP = {
 }
 CONTEXT_LABELS = {
     "nuit_difficile": "nuit difficile signalée ce matin",
-    "douleur": "douleur ou maladie signalée",
+    "douleur_malade": "douleur ou maladie signalée",
     "changement_routine": "changement de routine signalé",
     "evenement_familial": "événement familial signalé",
     "traitement_modifie": "traitement modifié signalé",

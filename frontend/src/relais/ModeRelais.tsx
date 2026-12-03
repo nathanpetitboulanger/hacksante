@@ -119,12 +119,12 @@ export function ModeRelais() {
 
   const engineCard = useMemo(() => {
     if (!card.data) return null;
-    return { ...card.data.content, first_name: name ?? null };
+    return { ...card.data.content, first_name: name ?? null } as any;
   }, [card.data, name]);
 
   const library = useMemo(() => {
     const base = lib.data && lib.data.length ? lib.data : DEFAULT_LIBRARY;
-    return [...base, ...tipsToCards(tips.data ?? [])];
+    return [...(base as any[]), ...tipsToCards((tips.data ?? []) as any[])];
   }, [lib.data, tips.data]);
 
   const out = useMemo(() => {
