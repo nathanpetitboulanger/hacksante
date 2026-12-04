@@ -94,6 +94,11 @@ export const routes: Routes = [
         ],
       },
       {
+        path: 'videos',
+        title: 'Vidéos',
+        loadComponent: () => import('./features/videos/videos.page').then((m) => m.VideosPage),
+      },
+      {
         // Establishment insights, referent persona only (P2-1).
         path: 'equipe',
         title: 'L’équipe',

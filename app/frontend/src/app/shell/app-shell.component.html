@@ -137,7 +137,7 @@
 @if (showNav()) {
   <!-- Mobile bottom bar (< 1024 px) -->
   <nav class="bottom-bar fixed inset-x-0 bottom-0 z-nav border-t border-border px-2 backdrop-blur-md lg:hidden" aria-label="Navigation principale">
-    <ul class="mx-auto grid h-nav max-w-[560px] grid-cols-5 items-end" role="list">
+    <ul class="mx-auto grid h-nav max-w-[560px] grid-cols-6 items-end" role="list">
       @for (item of nav; track item.path) {
         <li class="flex justify-center">
           @if (item.primary) {
@@ -162,7 +162,7 @@
               [attr.aria-current]="rla.isActive ? 'page' : null"
               class="tab press flex min-h-touch w-full flex-col items-center justify-end gap-1 pb-2.5 pt-2 text-ink-2"
             >
-              <span class="tab-icon inline-flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-base">
+              <span class="tab-icon inline-flex h-8 w-12 items-center justify-center rounded-full transition-colors duration-base">
                 <ui-icon [name]="item.icon" [size]="24" />
               </span>
               <span class="tab-label whitespace-nowrap text-caption font-semibold leading-none">{{ item.label }}</span>

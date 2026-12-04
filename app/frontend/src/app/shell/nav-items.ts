@@ -13,6 +13,7 @@ export const NAV_ITEMS: NavItem[] = [
   { path: '/ca-monte', label: 'Ça monte', icon: 'hand-heart', primary: true },
   { path: '/entraide', label: 'Entraide', icon: 'users-round' },
   { path: '/suivi', label: 'Suivi', icon: 'book-heart' },
+  { path: '/videos', label: 'Vidéos', icon: 'play' },
 ];
 
 /** Establishment insights, shown only to the referent persona (rail + mobile header), outside the 5 tabs. */
