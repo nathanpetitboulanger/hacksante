@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { ActionDto } from '../../core/api/models';
-import { capitalize, quote } from '../../core/fr';
+import { capitalize, frPunct, quote } from '../../core/fr';
 import { VocabService } from '../../core/vocab.service';
 import { EvidenceComponent } from '../../ui/evidence.component';
 import { IconComponent } from '../../ui/icon.component';
@@ -93,7 +93,7 @@ export class ActionCardComponent {
   protected readonly vocab = inject(VocabService);
   protected readonly copy = RISING_COPY;
 
-  protected readonly say = computed(() => quote(this.action().say ?? ''));
+  protected readonly say = computed(() => quote(frPunct(this.action().say ?? '')));
   protected readonly whyLines = computed(() => {
     const a = this.action();
     const lines = a.why.split(' · ').map((l) => capitalize(l.trim())).filter(Boolean);
