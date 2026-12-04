@@ -182,6 +182,7 @@ public class CrisisService : ICrisisService
         var script = CrisisScript.Value;
         var adapt = Adapter(child, script.ChildFirstName);
         var d = script.Draft;
+        var (lat, lng) = await PositionAsync(s, d.PlaceLabel, ct);
         return new CrisisAnalysisDto
         {
             // The analysis is a mock of the (mock) recording: the script's duration matches the draft's minutes.
@@ -200,12 +201,29 @@ public class CrisisService : ICrisisService
                 TypeCode = d.TypeCode,
                 Minutes = d.Minutes,
                 PlaceLabel = d.PlaceLabel,
-                // Location: the one sent with the session (consented), else the scripted home for the demo child.
-                Lat = s.Lat ?? (s.ChildId == script.ChildId ? d.Lat : null),
-                Lng = s.Lng ?? (s.ChildId == script.ChildId ? d.Lng : null),
+                // Location: the one sent with the session, else the simulated phone position (consented only).
+                Lat = lat,
+                Lng = lng,
             },
             ConfidenceNote = script.ConfidenceNote,
         };
+    }
+
+    /// <summary>
+    /// Where the session happened: the position sent by the phone, else, for the demo child, the simulated phone
+    /// position of the script (fictional, near the home of geo.json) when the persona consented to « Position
+    /// pendant une crise ». A manual session (Ça monte → Après) only gets it when the journal says it was at home.
+    /// </summary>
+    private async Task<(double? Lat, double? Lng)> PositionAsync(CrisisSession s, string? placeLabel, CancellationToken ct)
+    {
+        if (s.Lat is not null && s.Lng is not null) return (s.Lat, s.Lng);
+        var d = CrisisScript.Value.Draft;
+        if (s.ChildId != CrisisScript.Value.ChildId || d.Lat is null || d.Lng is null) return (null, null);
+        if (s.Source == "manual" && (placeLabel is null || !placeLabel.Contains("maison", StringComparison.OrdinalIgnoreCase)))
+            return (null, null);
+        var consented = s.PersonaId is not null && await _db.PersonaSettings.AsNoTracking()
+            .AnyAsync(p => p.PersonaId == s.PersonaId && p.ConsentLocation, ct);
+        return consented ? (d.Lat, d.Lng) : (null, null);
     }
 
     public async Task<EpisodeDto?> SaveJournalAsync(int sessionId, EpisodeDraftDto draft, CancellationToken ct = default)
@@ -244,6 +262,10 @@ public class CrisisService : ICrisisService
             : (await _db.Places.AsNoTracking().ToListAsync(ct)).FirstOrDefault(p =>
                 string.Equals(p.Label, placeLabel, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(p.LabelSimple, placeLabel, StringComparison.OrdinalIgnoreCase));
+
+        var position = draft.Lat is not null && draft.Lng is not null
+            ? (draft.Lat, draft.Lng)
+            : await PositionAsync(s, placeLabel, ct);
 
         var gravity = outcome switch
         {
@@ -300,8 +322,8 @@ public class CrisisService : ICrisisService
             FamilyInformed = true,
             Source = "APP",
             PlaceLabel = placeLabel,
-            Lat = draft.Lat ?? s.Lat,
-            Lng = draft.Lng ?? s.Lng,
+            Lat = position.Lat,
+            Lng = position.Lng,
             CrisisSessionId = s.Id,
         };
         await AddJunctionsAsync(_db, _vocab, incident, trigger, strategies, type, outcome, ct);

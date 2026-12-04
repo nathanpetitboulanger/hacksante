@@ -10,7 +10,7 @@ public enum ZoneDeleteResult
 {
     Deleted,
     NotFound,
-    /// <summary>Seeded or automatic zones cannot be deleted (spec §3.4: user zones only).</summary>
+    /// <summary>Seeded zones cannot be deleted (user and auto zones can, spec §3.4, §4.3).</summary>
     NotUserZone,
 }
 
@@ -29,6 +29,12 @@ public interface IMapService
     Task<string?> GetZoneChildIdAsync(int zoneId, CancellationToken ct = default);
 
     Task<ZoneDeleteResult> DeleteZoneAsync(int zoneId, CancellationToken ct = default);
+
+    /// <summary>
+    /// Spec §4.3 (P1-3): ≥ 2 located episodes within ~150 m of the point and no zone covering it → a difficult place
+    /// to propose. Without a point, around the latest located app episode. Null when there is nothing to propose.
+    /// </summary>
+    Task<ZoneProposalDto?> GetZoneProposalAsync(string childId, double? lat, double? lng, CancellationToken ct = default);
 }
 
 public class MapService : IMapService
@@ -339,7 +345,7 @@ public class MapService : IMapService
             Lng = request.Lng,
             RadiusM = Math.Clamp(request.RadiusM <= 0 ? 80 : request.RadiusM, 10, 2000),
             Note = string.IsNullOrWhiteSpace(request.Note) ? null : request.Note.Trim(),
-            Source = "user",
+            Source = request.Source == "auto" ? "auto" : "user",
             CreatedAt = _clock.LiveNow,
         };
         _db.Zones.Add(zone);
@@ -358,9 +364,79 @@ public class MapService : IMapService
     {
         var zone = await _db.Zones.FirstOrDefaultAsync(z => z.Id == zoneId, ct);
         if (zone is null) return ZoneDeleteResult.NotFound;
-        if (zone.Source != "user") return ZoneDeleteResult.NotUserZone;
+        if (zone.Source is not ("user" or "auto")) return ZoneDeleteResult.NotUserZone;
         _db.Zones.Remove(zone);
         await _db.SaveChangesAsync(ct);
         return ZoneDeleteResult.Deleted;
+    }
+
+    // ------------------------------------------------------------------
+    // Automatic zone proposal (spec §4.3, P1-3)
+    // ------------------------------------------------------------------
+
+    /// <summary>"~150 m": episodes this close to the point count as "ici".</summary>
+    public const double ProposalRadiusM = 150;
+    public const int ProposalMinEpisodes = 2;
+
+    public async Task<ZoneProposalDto?> GetZoneProposalAsync(string childId, double? lat, double? lng, CancellationToken ct = default)
+    {
+        var located = await Rows(_db.Incidents.AsNoTracking()
+                .Where(i => i.ChildId == childId && i.Lat != null && i.Lng != null && (i.Source == "APP" || i.Source == "FAMILLE")))
+            .ToListAsync(ct);
+        if (located.Count == 0) return null;
+
+        double pLat, pLng;
+        if (lat is double la && lng is double ln)
+        {
+            (pLat, pLng) = (la, ln);
+        }
+        else
+        {
+            var last = located.Where(r => r.Source == "APP").OrderByDescending(r => r.Date).ThenByDescending(r => r.Id).FirstOrDefault();
+            if (last is null) return null;
+            (pLat, pLng) = (last.Lat!.Value, last.Lng!.Value);
+        }
+
+        var zones = await _db.Zones.AsNoTracking().Where(z => z.ChildId == childId).ToListAsync(ct);
+        // Already on the map (a calm place included: never propose a difficult place over it).
+        if (zones.Any(z => DistanceM(z.Lat, z.Lng, pLat, pLng) <= z.RadiusM)) return null;
+
+        // Episodes already explained by a difficult place (e.g. the taxi stop) are not "ici".
+        var stress = zones.Where(z => z.Kind == "stress").ToList();
+        var nearby = located
+            .Where(r => DistanceM(pLat, pLng, r.Lat!.Value, r.Lng!.Value) <= ProposalRadiusM)
+            .Where(r => !stress.Any(z => DistanceM(z.Lat, z.Lng, r.Lat!.Value, r.Lng!.Value) <= z.RadiusM))
+            .OrderByDescending(r => r.Date).ThenByDescending(r => r.Id)
+            .ToList();
+        if (nearby.Count < ProposalMinEpisodes) return null;
+
+        // A circle that does not overlap the zones around it (25–60 m).
+        var room = zones.Select(z => DistanceM(z.Lat, z.Lng, pLat, pLng) - z.RadiusM - 5).DefaultIfEmpty(60).Min();
+        var radius = Math.Round(Math.Clamp(room, 25, 60));
+
+        var anchor = nearby.OrderBy(r => DistanceM(pLat, pLng, r.Lat!.Value, r.Lng!.Value)).ThenByDescending(r => r.Date).First();
+        var place = nearby.Select(r => r.PlaceLabel).FirstOrDefault(l => !string.IsNullOrWhiteSpace(l));
+        var evening = nearby.Count(r => r.Slot is "S7" or "S8" or "S9") * 2 > nearby.Count;
+        var label = place is null
+            ? "Lieu repéré par Relais"
+            : FrenchText.Capitalize(place.Trim()) + (evening ? ", le soir" : string.Empty);
+
+        var trigger = GuidanceService.TopTrigger(nearby.Select(ToEpisode));
+        var triggerText = trigger is null || trigger == "NON_IDENTIFIE"
+            ? null
+            : FrenchText.LowerFirst(_vocab.Code(trigger, "DECLENCHEUR").Label);
+        var note = $"Repéré par Relais{FrenchText.Nbsp}: {nearby.Count} épisodes notés ici" +
+                   (triggerText is null ? "." : $", souvent {triggerText}.");
+
+        return new ZoneProposalDto
+        {
+            Lat = Math.Round(pLat, 6),
+            Lng = Math.Round(pLng, 6),
+            RadiusM = radius,
+            Episodes = nearby.Count,
+            Label = FrenchText.Apostrophes(label.Length > 60 ? label[..60] : label),
+            Note = FrenchText.Apostrophes(note),
+            EpisodeId = anchor.Id,
+        };
     }
 }

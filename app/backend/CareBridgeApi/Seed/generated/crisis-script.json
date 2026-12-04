@@ -3,7 +3,7 @@
     "GENERATED CONTENT (spec G9). Mock output of the on-device crisis detector for Axel (J067): bedtime scenario at home.",
     "transcript, summary and draft are copied as is from docs/SPEC.md section 5.6. Codes are Excel codes only (his file trigger DEC_SOIR_COUCHER, his signs, his best strategy).",
     "atSeconds = offset from the start of the recording; durationSeconds = 6 minutes, matching draft.minutes.",
-    "draft.typeCode is not given by the spec: VIO_SYMBOLIQUE (opposition, refus) is the Excel type closest to « Laisse-moi ! J'veux pas ! ». lat/lng = home position of geo.json.",
+    "draft.typeCode is not given by the spec: VIO_SYMBOLIQUE (opposition, refus) is the Excel type closest to « Laisse-moi ! J'veux pas ! ». lat/lng = simulated phone position (fictional), 50 m from the home of geo.json on the bedroom side, outside the calm garden zone Z1, so the 3 home episodes around it trigger the automatic difficult-place proposal (spec 4.3, P1-3). Used only with the location consent.",
     "severity: reason lines shown when the session is simulated as 'benign' or 'severe' (section 4.4). Nothing is ever dialled automatically."
   ],
   "childId": "J067",
@@ -33,8 +33,8 @@
     "typeCode": "VIO_SYMBOLIQUE",
     "minutes": 6,
     "placeLabel": "Maison",
-    "lat": 43.0142,
-    "lng": 0.8021
+    "lat": 43.0139,
+    "lng": 0.8016
   },
   "confidenceNote": "Brouillon préparé par IA à partir de l'enregistrement simulé · à vérifier avant d'enregistrer"
 }

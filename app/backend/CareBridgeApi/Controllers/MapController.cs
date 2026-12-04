@@ -37,7 +37,19 @@ public class MapController : RelaisControllerBase
         return Ok(await _map.CreateZoneAsync(id, request, ct));
     }
 
-    /// <summary>Deletes a user zone (seeded zones cannot be deleted).</summary>
+    /// <summary>
+    /// "2 épisodes ici. En faire un lieu difficile ?" (spec §4.3): 204 when no zone is worth proposing around that
+    /// point (or, without a point, around the latest located app episode).
+    /// </summary>
+    [HttpGet("children/{id}/zones/proposal")]
+    public async Task<ActionResult<ZoneProposalDto>> ZoneProposal(string id, [FromQuery] double? lat, [FromQuery] double? lng, CancellationToken ct)
+    {
+        if (ForbidChild(id) is { } denied) return denied;
+        var proposal = await _map.GetZoneProposalAsync(id, lat, lng, ct);
+        return proposal is null ? NoContent() : Ok(proposal);
+    }
+
+    /// <summary>Deletes a user or automatic zone (seeded zones cannot be deleted).</summary>
     [HttpDelete("zones/{zoneId:int}")]
     public async Task<IActionResult> DeleteZone(int zoneId, CancellationToken ct)
     {
@@ -47,7 +59,7 @@ public class MapController : RelaisControllerBase
         {
             ZoneDeleteResult.Deleted => NoContent(),
             ZoneDeleteResult.NotUserZone => Problem(statusCode: StatusCodes.Status409Conflict, title: "Lieu protégé",
-                detail: "Seuls les lieux ajoutés à la main peuvent être supprimés."),
+                detail: "Seuls les lieux que vous avez ajoutés peuvent être supprimés."),
             _ => NotFoundProblem("Lieu introuvable."),
         };
     }
