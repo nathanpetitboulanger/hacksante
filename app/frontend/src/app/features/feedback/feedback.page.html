@@ -15,15 +15,19 @@
       </div>
     </div>
   } @else if (showDone()) {
-    <!-- Already done today (SPEC §7.6) -->
-    <div class="done rounded-lg border border-border bg-surface shadow-1">
-      <ui-empty icon="circle-check-big" [title]="copy.doneTitle(personaName())" [text]="copy.doneText(childName())">
-        <div class="mt-2 flex flex-col items-center gap-2 sm:flex-row">
-          <ui-button icon="sun" link="/aujourdhui">{{ copy.close }}</ui-button>
-          <ui-button variant="ghost" icon="square-pen" (click)="edit()">{{ copy.doneEdit }}</ui-button>
-        </div>
-      </ui-empty>
-    </div>
+    <!-- Already done today (SPEC §7.6): a calm full-height confirmation, same drawn check as the result. -->
+    <section class="done result-head flex min-h-[calc(100dvh-280px)] flex-col items-center justify-center py-6 text-center md:min-h-[480px]">
+      <svg class="check mb-4 text-calm" width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+        <circle class="check-ring" cx="44" cy="44" r="40" stroke="currentColor" stroke-width="4" />
+        <path class="check-mark" d="M28 45.5 39 56l21-23" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <h1 class="t-h1 max-w-[22ch]" tabindex="-1">{{ copy.doneTitle(personaName()) }}</h1>
+      <p class="mt-2 max-w-[34ch] text-body-lg text-ink-2">{{ copy.doneText(childName()) }}</p>
+      <div class="done-actions mt-8 flex w-full max-w-[360px] flex-col gap-2">
+        <ui-button size="lg" [block]="true" icon="sun" link="/aujourdhui">{{ copy.close }}</ui-button>
+        <ui-button variant="ghost" [block]="true" icon="square-pen" (click)="edit()">{{ copy.doneEdit }}</ui-button>
+      </div>
+    </section>
   } @else if (step() === 'result') {
     <!-- Result -->
     @if (result(); as r) {

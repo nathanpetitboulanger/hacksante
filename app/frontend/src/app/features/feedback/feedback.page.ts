@@ -22,7 +22,6 @@ import { SessionStore } from '../../core/session.store';
 import { VocabService } from '../../core/vocab.service';
 import { ButtonComponent } from '../../ui/button.component';
 import { ChipComponent } from '../../ui/chip.component';
-import { EmptyComponent } from '../../ui/empty.component';
 import { EvidenceComponent } from '../../ui/evidence.component';
 import { IconComponent } from '../../ui/icon.component';
 import { ProgressDotsComponent } from '../../ui/progress-dots.component';
@@ -63,7 +62,6 @@ interface Context {
     ButtonComponent,
     ChipComponent,
     DayCardComponent,
-    EmptyComponent,
     EvidenceComponent,
     IconComponent,
     MoodFaceComponent,

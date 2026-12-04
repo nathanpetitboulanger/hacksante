@@ -4,7 +4,7 @@
 @keyframes face-pop { 0% { transform: scale(1); } 50% { transform: scale(1.22) rotate(-4deg); } 100% { transform: scale(1.08); } }
 .details { animation: relais-rise-in var(--d-slow) var(--e-standard) both; }
 .actions { animation: relais-fade-in var(--d-base) var(--e-standard) both; }
-.done { animation: relais-rise-in var(--d-slow) var(--e-standard) both; }
+.done-actions { animation: relais-rise-in var(--d-slow) var(--e-standard) 850ms both; }
 
 textarea.is-dictating { border-color: var(--c-tension); }
 .mic.is-on { animation: mic-pulse 1.4s var(--e-standard) infinite; }
