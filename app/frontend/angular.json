@@ -2,10 +2,18 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "newProjectRoot": "projects",
+  "cli": {
+    "analytics": false
+  },
   "projects": {
     "carebridge-frontend": {
       "projectType": "application",
-      "schematics": {},
+      "schematics": {
+        "@schematics/angular:component": {
+          "standalone": true,
+          "changeDetection": "OnPush"
+        }
+      },
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -18,8 +26,16 @@
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
-            "assets": [],
-            "styles": ["src/styles.css"],
+            "assets": [
+              { "glob": "**/*", "input": "src/assets", "output": "assets" }
+            ],
+            "styles": [
+              "node_modules/@fontsource-variable/plus-jakarta-sans/index.css",
+              "node_modules/@fontsource/atkinson-hyperlegible/400.css",
+              "node_modules/@fontsource/atkinson-hyperlegible/700.css",
+              "node_modules/maplibre-gl/dist/maplibre-gl.css",
+              "src/styles.css"
+            ],
             "scripts": []
           },
           "configurations": {
@@ -28,7 +44,8 @@
                 { "type": "initial", "maximumWarning": "1mb", "maximumError": "3mb" },
                 { "type": "anyComponentStyle", "maximumWarning": "20kb", "maximumError": "60kb" }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": { "scripts": true, "styles": { "minify": true, "inlineCritical": false }, "fonts": false }
             },
             "development": {
               "optimization": false,
@@ -48,7 +65,7 @@
           "options": {
             "host": "localhost",
             "port": 4200,
-            "proxyConfig": "proxy.conf.json"
+            "proxyConfig": "proxy.conf.js"
           }
         },
         "extract-i18n": {

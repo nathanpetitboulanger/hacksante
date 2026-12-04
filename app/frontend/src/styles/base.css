@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Relais — base layer: reset, typography, focus ring, a few utilities.
+   Every value comes from tokens.css (no hex here).
+
+   Theme hooks (set by the shell from the session settings):
+   - <html data-theme="calm-dark">  dark, discreet theme (Ça monte, Veille, Plan B)
+   - <html data-text="large">       text 112.5 % (scales every rem)
+   - <body data-font="legible">     Atkinson Hyperlegible. It must sit on <body>, not
+                                    <html>: on :root the two font variables would
+                                    reference each other (cycle) and both become invalid.
+   - <html data-motion="reduced">   in-app reduced motion toggle
+   ========================================================================== */
+
+/* Layout constants that are not design tokens (structure only). */
+:root {
+  --content-max: 1120px;
+  --header-h: 64px;
+  --banner-h: 28px;
+  --nav-h: 72px;
+  --rail-w: 248px;
+  /* Text on solid fills (derived from tokens): white in light, adapted in calm-dark. */
+  --c-on-primary: var(--c-surface);
+  --c-on-solid: var(--c-surface);
+  color-scheme: light;
+}
+[data-theme='calm-dark'] {
+  --c-on-primary: var(--c-bg);
+  --c-on-solid: var(--c-ink);
+  color-scheme: dark;
+}
+
+/* ---------- reset (modern, small; Tailwind preflight is disabled) ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--c-border);
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  tab-size: 4;
+  -webkit-tap-highlight-color: transparent;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+ul[role='list'],
+ol[role='list'],
+ul.list-none,
+ol.list-none {
+  list-style: none;
+  padding: 0;
+}
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+svg {
+  flex-shrink: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: transparent;
+  margin: 0;
+}
+button,
+[role='button'] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+table {
+  border-collapse: collapse;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- document ---------- */
+html,
+body {
+  min-height: 100%;
+}
+body {
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-ink);
+  background-color: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color var(--d-slow) var(--e-standard),
+    color var(--d-slow) var(--e-standard);
+}
+app-root {
+  display: block;
+  min-height: 100dvh;
+}
+
+/* ---------- typography ---------- */
+h1,
+.t-h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  font-weight: var(--fw-h1);
+  letter-spacing: -0.01em;
+  color: var(--c-ink);
+}
+.t-display {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  font-weight: var(--fw-display);
+  letter-spacing: -0.02em;
+}
+h2,
+.t-h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-h2);
+  color: var(--c-ink);
+}
+h3,
+.t-h3 {
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+  font-weight: 700;
+}
+.t-body-lg {
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+}
+.t-caption {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+.t-muted {
+  color: var(--c-ink-2);
+}
+.t-eyebrow {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-primary-700);
+}
+.t-num {
+  font-variant-numeric: tabular-nums;
+}
+::selection {
+  background: var(--c-primary-100);
+  color: var(--c-ink);
+}
+
+/* ---------- focus ---------- */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* ---------- utilities ---------- */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.skip-link {
+  position: fixed;
+  left: var(--sp-4);
+  top: var(--sp-2);
+  z-index: calc(var(--z-toast) + 1);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--c-primary-700);
+  color: var(--c-surface);
+  font-weight: 700;
+  box-shadow: var(--sh-3);
+  transform: translateY(-200%);
+  transition: transform var(--d-fast) var(--e-standard);
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+.content-wrap {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--sp-4);
+}
+@media (min-width: 768px) {
+  .content-wrap {
+    padding-inline: var(--sp-8);
+  }
+}
+.hero-glow {
+  background-image: radial-gradient(120% 90% at 0% 0%, var(--c-primary-50) 0%, var(--c-surface) 60%);
+}
+[data-theme='calm-dark'] .hero-glow {
+  background-image: radial-gradient(120% 90% at 0% 0%, var(--c-surface-2) 0%, var(--c-surface) 60%);
+}
+.press {
+  transition: transform var(--d-instant) var(--e-standard);
+}
+.press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- motion ---------- */
+@keyframes relais-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+@keyframes relais-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes relais-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes relais-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes relais-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.35;
+  }
+}
+.animate-rise-in {
+  animation: relais-rise-in var(--d-base) var(--e-standard) both;
+}
+
+/* Page change: cross-fade + 8 px rise on the main content only (router View Transitions). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(relais-main) {
+  animation: relais-fade-out var(--d-fast) var(--e-exit) both;
+}
+::view-transition-new(relais-main) {
+  animation: relais-rise-in var(--d-base) var(--e-standard) both;
+}
+
+/* Reduced motion: system setting or in-app toggle. No translate/scale/loops, short fades. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: var(--d-fast) !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--d-fast) !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation-duration: var(--d-fast) !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: var(--d-fast) !important;
+  scroll-behavior: auto !important;
+}

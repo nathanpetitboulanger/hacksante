@@ -1,32 +1,44 @@
 {
   "name": "carebridge-frontend",
   "version": "1.0.0",
-  "description": "Angular frontend for CareBridge Support - Child Behaviour Support Plan (full CRUD against ASP.NET Core Web API)",
+  "description": "Relais — Angular 17 front end (built on the CareBridge Support frontend)",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve --port 4200",
+    "start": "ng serve",
     "build": "ng build",
-    "watch": "ng build --watch --configuration development"
+    "watch": "ng build --watch --configuration development",
+    "check-icons": "node scripts/check-icons.cjs"
   },
   "private": true,
+  "engines": {
+    "node": "^18.13.0 || >=20.9.0"
+  },
   "dependencies": {
-    "@angular/animations": "^17.3.0",
-    "@angular/common": "^17.3.0",
-    "@angular/compiler": "^17.3.0",
-    "@angular/core": "^17.3.0",
-    "@angular/forms": "^17.3.0",
-    "@angular/platform-browser": "^17.3.0",
-    "@angular/platform-browser-dynamic": "^17.3.0",
-    "@angular/router": "^17.3.0",
+    "@angular/animations": "~17.3.12",
+    "@angular/common": "~17.3.12",
+    "@angular/compiler": "~17.3.12",
+    "@angular/core": "~17.3.12",
+    "@angular/forms": "~17.3.12",
+    "@angular/platform-browser": "~17.3.12",
+    "@angular/platform-browser-dynamic": "~17.3.12",
+    "@angular/router": "~17.3.12",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.0",
+    "@fontsource/atkinson-hyperlegible": "5.3.0",
+    "lucide-angular": "0.577.0",
+    "maplibre-gl": "5.20.0",
+    "motion": "12.43.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.3"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^17.3.0",
-    "@angular/cli": "^17.3.0",
-    "@angular/compiler-cli": "^17.3.0",
+    "@angular-devkit/build-angular": "~17.3.17",
+    "@angular/cli": "~17.3.17",
+    "@angular/compiler-cli": "~17.3.12",
     "@types/node": "^20.0.0",
+    "autoprefixer": "10.4.21",
+    "postcss": "8.5.6",
+    "tailwindcss": "3.4.19",
     "typescript": "~5.4.0"
   }
 }

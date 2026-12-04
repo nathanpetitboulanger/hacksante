@@ -1,0 +1,48 @@
+:root {
+  /* brand and surfaces */
+  --c-bg: #FBF8F3;            /* warm paper */
+  --c-surface: #FFFFFF;
+  --c-surface-2: #F3EEE6;
+  --c-border: #E6DFD3;
+  --c-ink: #1B2B2A;           /* 13.9:1 on bg */
+  --c-ink-2: #4A5A58;         /* 6.9:1 */
+  --c-ink-3: #5C6B68;         /* ≥ 4.6:1 on bg and surface-2; smallest text only ≥ 14 px */
+  --c-primary-50: #EEF7F6;  --c-primary-100: #D5ECE9;  --c-primary-300: #8CCFC6;
+  --c-primary-500: #1F8A7D; --c-primary-600: #17736A;  --c-primary-700: #125C55;  --c-primary-900: #0B3632;
+  --c-accent: #F2A65A;        /* apricot: warmth, highlights, never text on white */
+  --c-accent-soft: #FFF1E0; --c-accent-ink: #8A4B0F;
+  /* tension scale (always paired with an icon and a word, never colour alone) */
+  --c-calm: #23805A;    --c-calm-soft: #E4F4EC;    --c-calm-ink: #1E6B49;
+  --c-watch: #F0B429;   --c-watch-soft: #FFF3D1;   --c-watch-ink: #7A5400;
+  --c-tension: #C2551F; --c-tension-soft: #FFE6D6; --c-tension-ink: #9A3F12;
+  --c-danger: #B93227;  --c-danger-soft: #FDE3E0;  --c-danger-ink: #9B2219;
+  --c-zone-calm: #2E9E6B; --c-zone-stress: #D9534A;
+  --c-focus: #125C55;
+  /* typography */
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-legible: "Atkinson Hyperlegible", var(--font-sans);
+  --fs-display: 2rem;     --lh-display: 2.375rem;  --fw-display: 800;
+  --fs-h1: 1.625rem;      --lh-h1: 2rem;           --fw-h1: 700;
+  --fs-h2: 1.25rem;       --lh-h2: 1.75rem;        --fw-h2: 700;
+  --fs-body-lg: 1.125rem; --lh-body-lg: 1.75rem;
+  --fs-body: 1rem;        --lh-body: 1.5rem;
+  --fs-caption: 0.875rem; --lh-caption: 1.25rem;   /* minimum size in the app */
+  /* spacing (4-pt), radii, elevation */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-xl: 32px; --r-full: 999px;
+  --sh-1: 0 1px 2px rgba(11,54,50,.06), 0 1px 1px rgba(11,54,50,.04);
+  --sh-2: 0 6px 16px rgba(11,54,50,.08), 0 2px 4px rgba(11,54,50,.05);
+  --sh-3: 0 18px 40px rgba(11,54,50,.14), 0 4px 10px rgba(11,54,50,.06);
+  --touch: 48px; --touch-lg: 64px;
+  /* motion */
+  --d-instant: 80ms; --d-fast: 140ms; --d-base: 220ms; --d-slow: 360ms; --d-hero: 560ms;
+  --e-standard: cubic-bezier(.2,.8,.2,1); --e-exit: cubic-bezier(.4,0,1,1); --e-spring: cubic-bezier(.34,1.56,.64,1);
+  --z-banner: 10; --z-nav: 20; --z-sheet: 40; --z-toast: 60;
+}
+[data-theme="calm-dark"] {      /* Ça monte, Veille, Plan B */
+  --c-bg: #0F1F1E; --c-surface: #172B29; --c-surface-2: #1F3835; --c-border: #2B4643;
+  --c-ink: #F2EFEA; --c-ink-2: #B4C2BF; --c-ink-3: #93A4A1;
+  --c-primary-500: #5BB8AC; --c-primary-600: #7FD1C6; --c-primary-700: #A6E3DB; --c-focus: #A6E3DB;
+}
+[data-text="large"]  { font-size: 112.5%; }
+[data-font="legible"] { --font-sans: var(--font-legible); }
