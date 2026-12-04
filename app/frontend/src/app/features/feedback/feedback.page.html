@@ -1,0 +1,319 @@
+<div class="content-wrap flow mx-auto pb-6 pt-4 md:max-w-[720px] md:pt-10">
+  @if (loading()) {
+    <!-- Skeleton matching question 1 -->
+    <div aria-hidden="true">
+      <div class="mb-8 flex items-center justify-between">
+        <ui-skeleton variant="line" width="88px" />
+        <ui-skeleton variant="line" width="72px" />
+      </div>
+      <ui-skeleton variant="line" width="40%" />
+      <ui-skeleton class="mt-4" variant="line" [lines]="2" />
+      <div class="mt-10 grid grid-cols-5 gap-2">
+        @for (m of moods; track m) {
+          <ui-skeleton variant="block" height="112px" />
+        }
+      </div>
+    </div>
+  } @else if (showDone()) {
+    <!-- Already done today (SPEC §7.6) -->
+    <div class="done rounded-lg border border-border bg-surface shadow-1">
+      <ui-empty icon="circle-check-big" [title]="copy.doneTitle(personaName())" [text]="copy.doneText(childName())">
+        <div class="mt-2 flex flex-col items-center gap-2 sm:flex-row">
+          <ui-button icon="sun" link="/aujourdhui">{{ copy.close }}</ui-button>
+          <ui-button variant="ghost" icon="square-pen" (click)="edit()">{{ copy.doneEdit }}</ui-button>
+        </div>
+      </ui-empty>
+    </div>
+  } @else if (step() === 'result') {
+    <!-- Result -->
+    @if (result(); as r) {
+      <div class="flex flex-col gap-5">
+        <header class="result-head flex flex-col items-center pt-2 text-center">
+          <svg class="check mb-2 text-calm" width="72" height="72" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+            <circle class="check-ring" cx="44" cy="44" r="40" stroke="currentColor" stroke-width="4" />
+            <path class="check-mark" d="M28 45.5 39 56l21-23" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <h1 class="t-h1 max-w-[24ch]" tabindex="-1">{{ r.thanks }}</h1>
+          @if (tipTeaser()) {
+            <p class="mt-1.5 max-w-[32ch] text-body-lg font-semibold text-primary-700">
+              <ui-icon name="lightbulb" [size]="20" class="mr-1 align-[-3px]" />{{ tipTeaser() }}
+            </p>
+          }
+        </header>
+
+        <div class="ribbon-in">
+          @if (resultDay(); as d) {
+            <app-day-card
+              [day]="d"
+              [childName]="childName()"
+              [childSex]="child()?.sex"
+              [animateFeedback]="true"
+              [title]="copy.resultRibbon"
+              
+            />
+          } @else {
+            <div class="rounded-lg border border-border bg-surface p-5" aria-hidden="true">
+              <ui-skeleton variant="line" width="50%" />
+              <ui-skeleton class="mt-5" variant="block" height="120px" />
+            </div>
+          }
+        </div>
+
+        <section class="tip-card rounded-lg bg-primary-700 p-5 text-on-primary shadow-2 md:p-6" aria-labelledby="tomorrow-title">
+          <h2 id="tomorrow-title" class="mb-2 flex items-center gap-2 text-body font-bold uppercase tracking-wide text-on-primary">
+            <ui-icon [name]="r.tomorrowTip.icon" [size]="20" />
+            {{ copy.tomorrowTitle }}
+          </h2>
+          <p class="text-body-lg font-semibold">{{ r.tomorrowTip.text }}</p>
+          @if (tipLines().length) {
+            <ul class="mt-3 flex flex-col gap-1 border-t border-primary-500 pt-3" role="list">
+              @for (line of tipLines(); track $index) {
+                <li class="flex gap-2 text-body opacity-95"><ui-icon name="check" [size]="18" class="mt-0.5" />{{ line }}</li>
+              }
+            </ul>
+          }
+        </section>
+
+        @if (r.memoryProposal; as m) {
+          <section class="memory rounded-lg border border-border bg-surface p-5 shadow-1 md:p-6" aria-labelledby="memory-title">
+            <h2 id="memory-title" class="mb-1 flex items-center gap-2 text-body font-bold text-accent-ink">
+              <ui-icon name="sparkles" [size]="20" />
+              {{ copy.memoryTitle }}&#8239;:
+            </h2>
+            <p class="text-body-lg font-semibold text-ink">{{ m.text }}</p>
+            <p class="mt-1 text-caption text-ink-2">{{ m.source }}</p>
+            @switch (memoryAnswer()) {
+              @case ('yes') {
+                <p class="mt-4 flex items-center gap-2 text-body font-semibold text-calm-ink" role="status">
+                  <ui-icon name="circle-check-big" [size]="20" />{{ copy.memorySaved }}
+                </p>
+              }
+              @case ('no') {
+                <p class="mt-4 text-body text-ink-2" role="status">{{ copy.memorySkipped }}</p>
+              }
+              @default {
+                <p class="mt-4 text-body font-bold text-ink">{{ copy.memoryAsk }}</p>
+                <div class="mt-2 grid grid-cols-2 gap-3">
+                  <ui-button icon="check" [block]="true" (click)="answerMemory(true)">{{ copy.memoryYes }}</ui-button>
+                  <ui-button variant="secondary" icon="x" [block]="true" (click)="answerMemory(false)">{{ copy.memoryNo }}</ui-button>
+                </div>
+              }
+            }
+          </section>
+        }
+
+        <ui-button variant="secondary" size="lg" icon="sun" [block]="true" link="/aujourdhui">{{ copy.close }}</ui-button>
+      </div>
+    }
+  } @else {
+    <!-- Flow header: back + progress -->
+    <div class="mb-6 flex min-h-touch items-center justify-between gap-3">
+      @if (step() !== 1) {
+        <button
+          type="button"
+          class="press -ml-2 inline-flex min-h-touch items-center gap-1 rounded-full px-2 text-body font-semibold text-ink-2 hover:bg-surface-2 hover:text-ink"
+          (click)="back()"
+        >
+          <ui-icon name="chevron-left" [size]="22" />
+          {{ copy.back }}
+        </button>
+      } @else {
+        <span class="text-caption font-bold text-ink-2">{{ copy.step(1, total) }}</span>
+      }
+      <div class="flex items-center gap-3">
+        <ui-progress-dots [total]="total" [current]="stepNumber()" />
+      </div>
+    </div>
+
+    @switch (step()) {
+      <!-- 1. Mood -->
+      @case (1) {
+        <section class="question" aria-labelledby="q1">
+          <p class="t-eyebrow mb-2">{{ copy.eyebrow }}</p>
+          <h1 id="q1" class="t-display">{{ copy.moodQuestion(childName()) }}</h1>
+          <p class="mt-2 text-body text-ink-2">{{ copy.moodHint }}</p>
+          <div class="mt-8 grid grid-cols-5 gap-2 sm:gap-3" role="radiogroup" aria-labelledby="q1">
+            @for (m of moods; track m; let i = $index) {
+              <button
+                type="button"
+                role="radio"
+                [attr.aria-checked]="mood() === m"
+                [attr.aria-label]="moodLabel(m)"
+                class="face press flex min-h-[120px] flex-col items-center justify-start gap-2 rounded-lg border-2 px-1 pb-3 pt-4 transition-colors duration-fast"
+                [class]="mood() === m ? moodTone(m) + ' is-on shadow-2' : 'border-border bg-surface text-ink-2 hover:bg-surface-2 shadow-1'"
+                [style.--i]="i"
+                (click)="pickMood(m)"
+              >
+                <app-mood-face [mood]="m" [size]="44" [stroke]="mood() === m ? 2 : 1.75" />
+                <span class="text-caption font-bold leading-tight" [class.text-ink]="mood() !== m">{{ moodLabel(m) }}</span>
+              </button>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- 2. Tired -->
+      @case (2) {
+        <section class="question" aria-labelledby="q2">
+          <p class="t-eyebrow mb-2">{{ copy.eyebrow }}</p>
+          <h1 id="q2" class="t-display">{{ copy.tiredQuestion(pronouns()) }}</h1>
+          <p class="mt-2 text-body text-ink-2">{{ copy.tiredHint }}</p>
+          <div class="mt-6 grid grid-cols-2 gap-2.5">
+            @for (s of daySlots(); track s.id) {
+              <ui-chip class="slot-chip" [icon]="s.icon" [selected]="tired().includes(s.id)" [toggle]="false" (click)="toggleTired(s.id)">
+                {{ s.label }}
+              </ui-chip>
+            }
+          </div>
+          <div class="mt-4 border-t border-border pt-4">
+            <ui-chip class="slot-chip" icon="smile" [selected]="noTired()" [toggle]="false" (click)="pickNoTired()">{{ copy.tiredNone }}</ui-chip>
+          </div>
+        </section>
+      }
+
+      <!-- 3. Low moment / tension -->
+      @case (3) {
+        <section class="question" aria-labelledby="q3">
+          <p class="t-eyebrow mb-2">{{ copy.eyebrow }}</p>
+          <h1 id="q3" class="t-display">{{ copy.lowQuestion }}</h1>
+          <div class="mt-6 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-labelledby="q3">
+            @for (o of copy.lowOptions; track o.value) {
+              <button
+                type="button"
+                role="radio"
+                [attr.aria-checked]="low() === o.value"
+                class="press flex min-h-touch-lg items-center gap-4 rounded-lg border-2 px-4 py-3 text-left transition-colors duration-fast sm:flex-col sm:items-start"
+                [class]="low() === o.value ? 'border-primary-700 bg-primary-50 shadow-2' : 'border-border bg-surface shadow-1 hover:bg-surface-2'"
+                (click)="pickLow(o.value)"
+              >
+                <span
+                  class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+                  [class]="low() === o.value ? 'bg-primary-700 text-on-primary' : 'bg-surface-2 text-ink-2'"
+                >
+                  <ui-icon [name]="o.icon" [size]="24" />
+                </span>
+                <span>
+                  <span class="block text-body-lg font-bold text-ink">{{ o.label }}</span>
+                  <span class="block text-caption text-ink-2">{{ o.sub }}</span>
+                </span>
+              </button>
+            }
+          </div>
+
+          @if (low() === 'small' || low() === 'big') {
+            <div class="details mt-6 flex flex-col gap-6">
+              <p class="flex items-center gap-2 text-body text-primary-700">
+                <ui-icon name="heart-handshake" [size]="20" />{{ copy.lowReassure }}
+              </p>
+              <fieldset class="m-0 min-w-0 border-0 p-0">
+                <legend class="mb-2.5 text-body-lg font-bold text-ink">{{ copy.lowWhen }}</legend>
+                <div class="grid grid-cols-2 gap-2" role="radiogroup">
+                  @for (s of daySlots(); track s.id) {
+                    <ui-chip class="slot-chip" mode="radio" [icon]="s.icon" [selected]="lowSlot() === s.id" [toggle]="false" (click)="lowSlot.set(s.id)">{{ s.label }}</ui-chip>
+                  }
+                </div>
+              </fieldset>
+              @if (triggerChoices().length) {
+                <fieldset class="m-0 min-w-0 border-0 p-0">
+                  <legend class="mb-2.5 text-body-lg font-bold text-ink">{{ copy.lowWhat }}</legend>
+                  <div class="flex flex-wrap gap-2">
+                    @for (t of triggerChoices(); track t.code) {
+                      <ui-chip [icon]="vocab.icon(t)" [selected]="tags().includes(t.code)" [toggle]="false" (click)="toggleTag(t.code)">
+                        {{ chipLabel(t) }}
+                        @if (fileTriggers().has(t.code)) {
+                          <span class="sr-only">({{ copy.lowWhatFile }})</span>
+                        }
+                      </ui-chip>
+                    }
+                  </div>
+                </fieldset>
+              }
+              @if (helpChoices().length) {
+                <fieldset class="m-0 min-w-0 border-0 p-0">
+                  <legend class="mb-2.5 text-body-lg font-bold text-ink">{{ copy.lowHelped }}</legend>
+                  <div class="flex flex-wrap gap-2">
+                    @for (h of helpChoices(); track h.code) {
+                      <ui-chip [icon]="vocab.icon(h)" [selected]="helped().includes(h.code)" [toggle]="false" (click)="toggleHelped(h.code)">
+                        {{ chipLabel(h) }}
+                      </ui-chip>
+                    }
+                  </div>
+                </fieldset>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      <!-- 4. Anything else + sleep -->
+      @case (4) {
+        <section class="question" aria-labelledby="q4">
+          <p class="t-eyebrow mb-2">{{ copy.eyebrow }}</p>
+          <h1 id="q4" class="t-display">{{ copy.noteQuestion }}</h1>
+          <div class="mt-6">
+            <label for="fb-note" class="mb-2 block text-body font-bold text-ink">{{ copy.noteLabel }}</label>
+            <div class="relative">
+              <textarea
+                id="fb-note"
+                rows="4"
+                class="block w-full resize-none rounded-lg border-2 border-border bg-surface px-4 pb-16 pt-3 text-body-lg text-ink shadow-1 transition-colors duration-fast focus:border-primary-700"
+                [class.is-dictating]="dictating()"
+                [value]="note()"
+                (input)="onNoteInput($any($event.target).value)"
+                aria-describedby="fb-note-hint"
+              ></textarea>
+              <button
+                type="button"
+                class="mic press absolute bottom-3 right-3 inline-flex min-h-touch items-center gap-2 rounded-full px-4 text-body font-bold shadow-1"
+                [class]="dictating() ? 'bg-tension text-on-solid is-on' : 'bg-primary-700 text-on-primary'"
+                [attr.aria-pressed]="dictating()"
+                (click)="dictate()"
+              >
+                <ui-icon name="mic" [size]="20" />
+                {{ dictating() ? copy.dictating : copy.dictate }}
+              </button>
+            </div>
+            <p id="fb-note-hint" class="mt-1.5 text-caption text-ink-2">
+              {{ viaVoice() && note() && !dictating() ? copy.dictated : copy.notePlaceholderHint }}
+            </p>
+          </div>
+
+          <fieldset class="m-0 mt-7 min-w-0 border-0 p-0">
+            <legend class="mb-2.5 text-body-lg font-bold text-ink">{{ copy.sleepQuestion }}</legend>
+            <div class="grid grid-cols-3 gap-2.5" role="radiogroup">
+              @for (o of copy.sleep; track o.value) {
+                <button
+                  type="button"
+                  role="radio"
+                  [attr.aria-checked]="sleep() === o.value"
+                  class="press flex min-h-touch-lg flex-col items-center justify-center gap-1 rounded-lg border-2 px-2 py-2 transition-colors duration-fast"
+                  [class]="sleep() === o.value ? 'border-primary-700 bg-primary-50 text-primary-700 shadow-2' : 'border-border bg-surface text-ink shadow-1 hover:bg-surface-2'"
+                  (click)="sleep.set(o.value)"
+                >
+                  <ui-icon [name]="o.icon" [size]="24" />
+                  <span class="text-body font-bold">{{ o.label }}</span>
+                </button>
+              }
+            </div>
+          </fieldset>
+        </section>
+      }
+    }
+
+    <!-- Next / send: hidden while the answer auto-advances -->
+    @if (step() === 4 || (step() === 2 && !noTired()) || (step() === 3 && low() !== null && low() !== 'none')) {
+      <div class="actions sticky bottom-0 z-[1] -mx-4 mt-6 px-4 pb-4 pt-6 md:static md:mx-0 md:px-0">
+        <ui-button
+          size="lg"
+          [block]="true"
+          [disabled]="!canNext()"
+          [loading]="sending()"
+          [iconRight]="step() === 4 ? 'send' : 'arrow-right'"
+          (click)="next()"
+        >
+          {{ step() === 4 ? (sending() ? copy.sending : copy.send) : copy.next }}
+        </ui-button>
+      </div>
+    }
+  }
+</div>
