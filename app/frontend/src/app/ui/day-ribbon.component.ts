@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { DaySlotDto, Level } from '../core/api/models';
 import { ClockService } from '../core/clock.service';
+import { NNBSP } from '../core/fr';
 import { VocabService } from '../core/vocab.service';
 import { IconComponent } from './icon.component';
 
@@ -123,8 +124,9 @@ export class DayRibbonComponent {
   protected slotIcon(s: DaySlotDto): string {
     return s.where && s.where !== 'ditep' ? WHERE_ICON[s.where] : this.vocab.slotIcon(s.slot);
   }
+  /** "7 h" with a narrow no-break space: French typography, still fits nine columns at 390 px. */
   protected hour(hhmm: string): string {
-    return `${Number(hhmm.slice(0, 2))}h`;
+    return `${Number(hhmm.slice(0, 2))}${NNBSP}h`;
   }
   protected describe(s: DaySlotDto): string {
     const n = s.episodes.length;
