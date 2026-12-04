@@ -59,9 +59,40 @@ settings, children, privacy page · F3 Aujourd’hui + Retour du soir · F4 Cart
 F5 Ça monte, Plan B, Après, Veille · F6 Suivi (Résumé, Histoire, Rythme, Mémoire, Dossier, Retours de la maison) ·
 F7 Entraide · I1 · P1-1 demo reset · P1-2 · P1-3 generic guidance (« Un enfant que je ne connais pas ») and
 automatic difficult-place proposal · P1-4 « Retours de la maison », « À relire » review queue, Consignes editor ·
-P1-5 48 xUnit tests · P2-1 `/equipe` · P2-2 « Partager le résumé ».
-**Not done:** I2 deploy; P2-3 (LLM, PWA, phone frame). The P1-3 / P1-4 / P2-2 additions merged late were covered by
+P1-5 48 xUnit tests · P2-1 `/equipe` · P2-2 « Partager le résumé » · P2-3 PWA install, « Écouter » read-aloud,
+phone-frame presentation mode (see below).
+**Not done:** I2 deploy; P2-3 LLM rewrite of the brief. The P1-3 / P1-4 / P2-2 additions merged late were covered by
 the final smoke, walk and accessibility runs but are not part of the scripted demo.
+
+## Pitch extras (P2-3): phone frame, read-aloud, install
+
+- **Phone frame for a laptop / projector.** Open `http://localhost:8090/aujourdhui?cadre=telephone` (or Réglages →
+  « L’application » → **Présentation : cadre téléphone**). From 1024 px wide the app runs inside a centred 390 × 844
+  phone (a same-origin iframe, so sheets, the bottom bar, View Transitions and the Ça monte reveal behave exactly as on
+  a phone). The room around the phone dims when the screen inside goes calm-dark. Remembered per browser; turn it off
+  with « Quitter le cadre » (top right), the same switch inside the phone, or `?cadre=non`. Never active under
+  1024 px. Reloading keeps the current screen. Check once on the pitch laptop that no thin scrollbar strip shows on
+  the phone’s right edge (seen only in headless screenshots).
+- **« Écouter » (read-aloud, on the device, French voice).** On the brief card of Aujourd’hui (title + 5 items), the
+  Ça monte action card (the action, then « Vous pouvez dire : … »), Plan B (« Étape 1 : … »), and the Veille
+  transcript (« Vous : … », « Axel : … »). Second tap = « Arrêter »; leaving the screen stops it. Text is cleaned for
+  the ear (no « », ·, codes; « 12 h 13 » → « 12 heures 13 »). Hidden where the browser has no speech synthesis. Uses
+  the system’s French voices: on the pitch laptop, test the volume and the voice once (Chrome on Windows / macOS has
+  good fr-FR voices; Linux Chromium may have none, then nothing is heard).
+- **Install as an app.** Chrome / Edge / Android: Réglages → « L’application » → **Installer** (shown only when the
+  browser offers installation, i.e. over HTTPS or localhost and not yet installed), or the install icon in the address
+  bar. iPhone: Safari → Partager → « Sur l’écran d’accueil ». Opens on `/aujourdhui`, standalone, Relais icon;
+  long-press shortcuts « Ça monte » and « Veille ». The service worker (`src/sw.js`, production builds only) caches
+  the app shell and static files, **never `/api`**, and is network-first for pages, so a redeploy shows at once; offline,
+  the shell still opens. If an old version ever sticks: DevTools → Application → Service workers → Unregister.
+
+## Design system changes (for the pitch team)
+
+| Date | Component | Change |
+|---|---|---|
+| 2026-12-04 | `ui-read-aloud` (new, `ui/read-aloud.component.ts`) | Pill button « Écouter » / « Arrêter », 48 px, volume / stop icon, `aria-pressed`, three small level bars while reading (static under reduced motion). Inputs: `text` (string or parts), `label`, `stopLabel`, `what` (screen-reader complement), `variant` soft / ghost / outline, `compact` (icon-only round). Calm-dark tint built in. Exported from `ui/index.ts`. |
+| 2026-12-04 | `ui/icons.ts` | Added Lucide `square` (stop) and `monitor-smartphone` (frame switch). |
+| 2026-12-04 | `assets/favicon.svg` | Fixed: its comment contained `--`, which made the SVG invalid XML (no visual change). PWA icons in `assets/icons/` (192, 512, maskable, apple-touch) come from the same mark. |
 
 ## Definition of done (§11)
 
