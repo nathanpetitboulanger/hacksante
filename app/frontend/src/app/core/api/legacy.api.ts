@@ -1,6 +1,6 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, tap, catchError, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import {
   ChildProfileDto, ChildProfileCreateDto, ChildProfileDetailDto,
   IncidentDto, IncidentCreateDto,
@@ -8,17 +8,18 @@ import {
   ObservationDto, ObservationCreateDto,
   BehaviourTypeDto, InterventionDto, OutcomeDto,
   RankedBehaviourDto, RankedInterventionDto
-} from '../models';
+} from './legacy.models';
 
 /**
- * Central API service that talks to the ASP.NET Core Web API.
- * Base URL is /api (proxied to http://localhost:5000 via proxy.conf.json in dev,
+ * Colleague's original typed API service (CareBridge CRUD routes), kept for the
+ * "Formé·e" editing screens (P1). New features use the per-feature *.api.ts services.
+ * Base URL is /api (proxied to http://localhost:5000 via proxy.conf.js in dev,
  * or same-origin in production behind IIS/Nginx).
  *
  * All CRUD methods are wrappers around the matching controller endpoints.
  */
 @Injectable({ providedIn: 'root' })
-export class ApiService {
+export class LegacyApi {
   private http = inject(HttpClient);
   private readonly baseUrl = '/api';
 

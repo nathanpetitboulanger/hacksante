@@ -1,6 +1,6 @@
 // ============================================================================
 // CareBridge Support - Frontend Models
-// Mirror the backend DTOs (CareBridgeApi/DTOs/Dtos.cs)
+// Colleague's DTOs, mirror of CareBridgeApi/DTOs/Dtos.cs (legacy CRUD routes)
 // ============================================================================
 
 export type SeverityLevel = 'Low' | 'Medium' | 'High';
