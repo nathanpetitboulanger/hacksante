@@ -114,8 +114,8 @@ fetch karim /children/J067 profile_karim
 check "profile (transport): no restricted field" "$tmp/profile_karim.json" \
   'not any(k in raw for k in ("\"diagnoses\"", "\"diagnosticHypotheses\"", "\"familyContext\"", "\"aseStatus\"", "\"documentedHistory\"", "\"medication\"", "\"siblings\"", "\"functionalNotes\"", "\"externalCare\"", "\"documents\""))'
 fetch karim /children/J067/episodes episodes_karim
-check "episodes (transport): 27, no narrative, no child words, no GPS, no pro" "$tmp/episodes_karim.json" \
-  'len(j) == 27 and not any(k in raw for k in ("\"narrative\"", "\"childWords\"", "\"lat\"", "\"pro\""))'
+check "episodes (transport): 22 DITEP only (no family note), no narrative, no child words, no GPS, no pro" "$tmp/episodes_karim.json" \
+  'len(j) == 22 and all(e["source"] == "EXCEL" for e in j) and not any(k in raw for k in ("\"narrative\"", "\"childWords\"", "\"lat\"", "\"pro\""))'
 fetch karim /children/J067/brief brief_karim
 check "brief (transport): items 2, 3, 4 and who to call" "$tmp/brief_karim.json" \
   '[i["key"] for i in j["items"]] == ["signs", "helps", "avoid"] and "inTheirWords" not in j and len(j["whoToCall"]) >= 1'

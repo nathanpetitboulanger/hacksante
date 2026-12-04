@@ -55,7 +55,7 @@ public class InsightsService : IInsightsService
         var since = _clock.Now.AddDays(-30);
         foreach (var id in childIds)
         {
-            var f = await ChildFacts.LoadAsync(_db, _clock, id, ct);
+            var f = (await ChildFacts.LoadAsync(_db, _clock, id, ct))?.For(_persona);
             if (f is null) continue;
 
             var slots = new DayScorer(f, _vocab, _persona, _clock).Score(today);
@@ -91,7 +91,7 @@ public class InsightsService : IInsightsService
 
     public async Task<ChildProfileDto?> GetProfileAsync(string childId, CancellationToken ct = default)
     {
-        var f = await ChildFacts.LoadAsync(_db, _clock, childId, ct);
+        var f = (await ChildFacts.LoadAsync(_db, _clock, childId, ct))?.For(_persona);
         if (f is null) return null;
         var c = f.Child;
         var transport = _persona.IsTransport;
@@ -249,7 +249,7 @@ public class InsightsService : IInsightsService
 
     public async Task<InsightsDto?> GetInsightsAsync(string childId, string? source, CancellationToken ct = default)
     {
-        var f = await ChildFacts.LoadAsync(_db, _clock, childId, ct);
+        var f = (await ChildFacts.LoadAsync(_db, _clock, childId, ct))?.For(_persona);
         if (f is null) return null;
         var eps = f.FilterSource(source).ToList();
         var global = await GlobalStrategyStats.GetAsync(_db, ct);
@@ -443,7 +443,7 @@ public class InsightsService : IInsightsService
 
     public async Task<List<EpisodeDto>> GetEpisodesAsync(string childId, EpisodeQuery query, CancellationToken ct = default)
     {
-        var f = await ChildFacts.LoadAsync(_db, _clock, childId, ct);
+        var f = (await ChildFacts.LoadAsync(_db, _clock, childId, ct))?.For(_persona);
         if (f is null) return new List<EpisodeDto>();
         IEnumerable<Incident> eps = f.FilterSource(query.Source);
         if (query.From is DateOnly from) eps = eps.Where(e => ChildFacts.DateOf(e) >= from);
@@ -471,7 +471,7 @@ public class InsightsService : IInsightsService
 
     public async Task<CalendarDto?> GetCalendarAsync(string childId, string? month, CancellationToken ct = default)
     {
-        var f = await ChildFacts.LoadAsync(_db, _clock, childId, ct);
+        var f = (await ChildFacts.LoadAsync(_db, _clock, childId, ct))?.For(_persona);
         if (f is null) return null;
 
         var first = DateTime.TryParseExact(month?.Trim(), "yyyy-MM", CultureInfo.InvariantCulture, DateTimeStyles.None, out var m)

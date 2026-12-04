@@ -127,7 +127,7 @@ public class MapService : IMapService
             .FirstOrDefaultAsync(ct);
         if (child is null) return null;
 
-        var childRows = await Rows(_db.Incidents.AsNoTracking().Where(i => i.ChildId == childId)).ToListAsync(ct);
+        var childRows = await Rows(Visible(_db.Incidents.AsNoTracking().Where(i => i.ChildId == childId))).ToListAsync(ct);
         // DITEP-wide rows: Excel + live app episodes at a DITEP place.
         var siteRows = await Rows(_db.Incidents.AsNoTracking().Where(i => i.PlaceId != null && i.Source != "FAMILLE")).ToListAsync(ct);
 
@@ -136,6 +136,12 @@ public class MapService : IMapService
         var geo = await BuildGeoAsync(childId, childRows, ct);
         return new MapDto { Site = site, Geo = geo };
     }
+
+    /// <summary>The driver never sees family notes nor app episodes at home / off site (same rule as <see cref="ChildFacts.VisibleToDriver"/>).</summary>
+    private IQueryable<Incident> Visible(IQueryable<Incident> q) =>
+        _persona.IsTransport
+            ? q.Where(i => i.Source == "EXCEL" || (i.Source == "APP" && (i.PlaceId != null || i.RecordedByRole == "TRANSPORT")))
+            : q;
 
     private static IQueryable<Row> Rows(IQueryable<Incident> q) =>
         q.Select(i => new Row(i.IncidentId, i.ChildId, i.Source, i.PlaceId, i.PlaceLabel, i.Slot, i.TriggerCode,
@@ -351,7 +357,7 @@ public class MapService : IMapService
         _db.Zones.Add(zone);
         await _db.SaveChangesAsync(ct);
 
-        var located = await Rows(_db.Incidents.AsNoTracking()
+        var located = await Rows(Visible(_db.Incidents.AsNoTracking())
                 .Where(i => i.ChildId == childId && i.Lat != null && i.Lng != null && (i.Source == "APP" || i.Source == "FAMILLE")))
             .ToListAsync(ct);
         return ToDto(zone, located);
@@ -380,7 +386,7 @@ public class MapService : IMapService
 
     public async Task<ZoneProposalDto?> GetZoneProposalAsync(string childId, double? lat, double? lng, CancellationToken ct = default)
     {
-        var located = await Rows(_db.Incidents.AsNoTracking()
+        var located = await Rows(Visible(_db.Incidents.AsNoTracking())
                 .Where(i => i.ChildId == childId && i.Lat != null && i.Lng != null && (i.Source == "APP" || i.Source == "FAMILLE")))
             .ToListAsync(ct);
         if (located.Count == 0) return null;

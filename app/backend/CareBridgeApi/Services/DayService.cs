@@ -36,7 +36,7 @@ public class DayService : IDayService
 
     public async Task<DayDto?> GetDayAsync(string childId, DateOnly date, CancellationToken ct = default)
     {
-        var facts = await ChildFacts.LoadAsync(_db, _clock, childId, ct);
+        var facts = (await ChildFacts.LoadAsync(_db, _clock, childId, ct))?.For(_persona);
         if (facts is null) return null;
         return await BuildDayAsync(facts, date, ct);
     }
@@ -61,7 +61,7 @@ public class DayService : IDayService
 
     public async Task<TipDto?> GetTipAsync(string childId, DateOnly date, CancellationToken ct = default)
     {
-        var facts = await ChildFacts.LoadAsync(_db, _clock, childId, ct);
+        var facts = (await ChildFacts.LoadAsync(_db, _clock, childId, ct))?.For(_persona);
         if (facts is null) return null;
         var slots = new DayScorer(facts, _vocab, _persona, _clock).Score(date);
         return await _tips.BuildAsync(facts, date, slots, ct);

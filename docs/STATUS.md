@@ -140,9 +140,15 @@ defaults); `new Date()` only in `ClockService` and calendar-grid arithmetic.
 - **Aujourd’hui after the demo's Veille save**: the « Aujourd’hui au DITEP » card keeps only the DITEP (Excel)
   episode (« Ce midi, un moment de tension dans la cour. »); the Veille / Après save shows in its own card below,
   « Ce soir à la maison » · « Un moment de tension. » · « Apaisé en 6 minutes, avec vous. » · « Noté avec Relais ».
-  Never shown to the driver. Off-site places now read as phrases everywhere (« À la maison », « Dans la voiture »,
-  « au supermarché »), e.g. Histoire « Ce soir, à la maison : un moment de tension… ». Known gap: `/day` still returns
-  a home episode to the driver, so Karim’s « En soirée » ribbon sheet lists it (backend audience filter, not done).
+  Off-site places now read as phrases everywhere (« À la maison », « Dans la voiture », « au supermarché »), e.g.
+  Histoire « Ce soir, à la maison : un moment de tension… ».
+- **Driver minimisation (§3.3) for episodes**: for the transport audience (Karim), `/day`, `/episodes`, `/calendar`,
+  `/insights`, `/brief` and `/map` (points, Nos lieux proposal) only use the DITEP journal, app episodes at a DITEP
+  place and episodes a driver noted himself; never the family’s notes (`FAMILLE`) nor an app episode at home / off
+  site (`ChildFacts.VisibleToDriver`, test `AudienceFilterTests.Driver_never_gets_home_or_family_episodes`). Karim’s
+  figures therefore count DITEP episodes only: his brief says « Lui montrer la suite du programme (3 fois sur 3) »
+  where Nadia’s says « 5 fois sur 5 » (her home notes count too). The colleague’s legacy
+  `/api/Incidents` CRUD is not persona-aware and not used by the app (unchanged).
 - **« Pour vous » scoring**: the observed-trigger term is weighted by frequency (3 × count / max) instead of the
   spec's flat 3 for the top 3, so the adult's-absence post reliably ranks first for Axel.
 - **Karim**: the driver persona is generated; the Excel also has a young person named Karim (`J040`), unrelated.

@@ -79,6 +79,47 @@ public class AudienceFilterTests : IClassFixture<RelaisFactory>
         Assert.Contains("\"narrative\":", episodes);
     }
 
+    [Fact]
+    public async Task Driver_never_gets_home_or_family_episodes()
+    {
+        // Nadia saves a Veille episode at home, today (demo step 5).
+        var nadia = _factory.ClientAs("nadia");
+        var session = (await nadia.PostApiAsync("/children/J067/crisis-sessions",
+            new { source = "detector", simulate = "benign" })).EnsureOk().J;
+        var sid = session.Int("id");
+        (await nadia.PostApiAsync($"/crisis-sessions/{sid}/ack")).EnsureOk();
+        var draft = (await nadia.PostApiAsync($"/crisis-sessions/{sid}/end")).EnsureOk().J["draft"]!.DeepClone();
+        draft["placeLabel"] = "Maison";
+        var home = (await nadia.PostApiAsync($"/crisis-sessions/{sid}/journal", draft)).EnsureOk().J;
+        var homeId = home.Int("id");
+        var homeCode = home.Str("code")!;
+
+        // Guard: the parent sees it, and the family's own notes.
+        var nadiaEpisodes = (await nadia.GetApiAsync("/children/J067/episodes")).EnsureOk().J.Items().ToList();
+        Assert.Contains(nadiaEpisodes, e => e.Int("id") == homeId);
+        Assert.Contains(nadiaEpisodes, e => e.Str("source") == "FAMILLE");
+        // Map: the family's located notes are points for the parent, never for the driver.
+        static int Points(string raw) => raw.Split("\"episodeId\":").Length - 1;
+        var nadiaPoints = Points((await nadia.GetApiAsync("/children/J067/map")).EnsureOk().Raw);
+        var karimPoints = Points((await _karim.GetApiAsync("/children/J067/map")).EnsureOk().Raw);
+        Assert.True(nadiaPoints > karimPoints, $"map points: Nadia {nadiaPoints}, Karim {karimPoints}");
+
+        foreach (var suffix in new[] { "/day", "/day?date=2026-06-30", "/episodes", "/calendar?month=2026-06", "/insights", "/map", "/brief" })
+        {
+            var path = $"/children/J067{suffix}";
+            var raw = (await _karim.GetApiAsync(path)).EnsureOk().Raw;
+            Assert.False(raw.Contains(homeCode, StringComparison.Ordinal), $"{path} contains the home episode {homeCode}");
+            Assert.False(raw.Contains($"\"episodeId\":{homeId},", StringComparison.Ordinal), $"{path} maps the home episode");
+            Assert.False(raw.Contains("\"source\":\"FAMILLE\"", StringComparison.Ordinal), $"{path} contains a family note");
+            Assert.False(raw.Contains("À la maison", StringComparison.Ordinal), $"{path} mentions « À la maison »");
+        }
+
+        // The driver still gets the DITEP journal, including today's hero episode.
+        var karimEpisodes = (await _karim.GetApiAsync("/children/J067/episodes")).EnsureOk().J.Items().ToList();
+        Assert.Contains(karimEpisodes, e => e.Str("code") == "INC0414");
+        Assert.All(karimEpisodes, e => Assert.True(e.Str("source") is "EXCEL" or "APP"));
+    }
+
     [Theory]
     [InlineData("/children/J040")]
     [InlineData("/children/J040/brief")]

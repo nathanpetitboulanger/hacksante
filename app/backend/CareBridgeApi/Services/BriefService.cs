@@ -32,7 +32,7 @@ public class BriefService : IBriefService
 
     public async Task<BriefDto?> GetBriefAsync(string childId, CancellationToken ct = default)
     {
-        var f = await ChildFacts.LoadAsync(_db, _clock, childId, ct);
+        var f = (await ChildFacts.LoadAsync(_db, _clock, childId, ct))?.For(_persona);
         if (f is null) return null;
         var transport = _persona.IsTransport;
         var expert = _vocab.IsExpert;

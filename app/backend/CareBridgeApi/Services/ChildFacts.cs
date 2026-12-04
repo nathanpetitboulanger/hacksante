@@ -182,6 +182,25 @@ public sealed class ChildFacts
         return tone;
     }
 
+    /// <summary>
+    /// Episodes the driver (transport audience) may see (minimisation, spec §3.3): the DITEP journal, app episodes at a
+    /// DITEP place, and those a driver noted himself (in the taxi). Never the family's own notes, nor an app episode at
+    /// home or elsewhere off site.
+    /// </summary>
+    public static bool VisibleToDriver(string? source, string? placeId, string? recordedByRole) =>
+        source == "EXCEL"
+        || (source == "APP" && (!string.IsNullOrEmpty(placeId) || string.Equals(recordedByRole, "TRANSPORT", StringComparison.OrdinalIgnoreCase)));
+
+    public static bool VisibleTo(PersonaContext persona, Incident i) =>
+        !persona.IsTransport || VisibleToDriver(i.Source, i.PlaceId, i.RecordedByRole);
+
+    /// <summary>Drops the episodes the current audience must not see (the driver: see <see cref="VisibleToDriver"/>).</summary>
+    public ChildFacts For(PersonaContext persona)
+    {
+        if (persona.IsTransport) Episodes.RemoveAll(e => !VisibleTo(persona, e));
+        return this;
+    }
+
     /// <summary>Events visible to the current audience: the driver only sees group-level and neutral individual ones.</summary>
     public IEnumerable<LifeEvent> VisibleEvents(PersonaContext persona) =>
         persona.IsTransport ? Events.Where(e => e.Scope != "INDIVIDUEL" || TransportSafeEvents.Contains(e.Type)) : Events;
