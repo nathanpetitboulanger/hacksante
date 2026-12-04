@@ -289,7 +289,7 @@ public class CrisisService : ICrisisService
             IncidentCode = code,
             ChildId = s.ChildId,
             IncidentDate = when,
-            Context = placeLabel is null ? $"Noté {via}" : $"Noté {via} · {placeLabel}",
+            Context = placeLabel is null ? $"Noté {via}" : $"Noté {via} · {Fr.UpperFirst(Fr.PlacePhrase(placeLabel))}",
             DurationMinutes = minutes,
             Severity = gravity switch { 0 => "Low", 1 => "Medium", _ => "High" },
             Description = $"Épisode noté par {persona?.FirstName ?? "un proche"} {via}, {basis}",

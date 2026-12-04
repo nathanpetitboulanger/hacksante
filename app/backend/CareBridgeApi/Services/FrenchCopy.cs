@@ -62,6 +62,31 @@ public static class Fr
         return char.ToLowerInvariant(s[0]) + s[1..];
     }
 
+    private static readonly string[] PlacePrepositions = { "dans ", "chez ", "à ", "au ", "aux ", "en ", "sur ", "devant ", "près ", "pendant " };
+    private static readonly HashSet<string> FeminineNouns = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "maison", "piscine", "cour", "cantine", "classe", "gare", "plage", "pharmacie", "boulangerie", "salle d’attente",
+    };
+
+    /// <summary>
+    /// A free place label from the journal or the seed, as a phrase that follows "un moment de tension …":
+    /// "Maison" / "À la maison" → "à la maison", "Dans la voiture" → "dans la voiture", "Dehors" → "dehors",
+    /// "Supermarché" → "au supermarché", "Arrêt du taxi" → "à l’arrêt du taxi". Empty for a blank label.
+    /// </summary>
+    public static string PlacePhrase(string? label)
+    {
+        if (string.IsNullOrWhiteSpace(label)) return "";
+        var p = LowerFirst(label.Trim().TrimEnd('.'));
+        var lower = p.ToLowerInvariant();
+        if (lower == "dehors" || lower == "ailleurs" || PlacePrepositions.Any(x => lower.StartsWith(x, StringComparison.Ordinal))) return p;
+        if (lower.StartsWith("la ") || lower.StartsWith("l’") || lower.StartsWith("l'")) return "à " + p;
+        if (lower.StartsWith("le ")) return "au " + p[3..];
+        if (lower.StartsWith("les ")) return "aux " + p[4..];
+        if (lower is "voiture" or "rue") return "dans la " + p;
+        if (FeminineNouns.Contains(lower)) return "à la " + p;
+        return "aeiouyéèêàâîôh".Contains(lower[0]) ? "à l’" + p : "au " + p;
+    }
+
     /// <summary>Cuts a label at its first comma or parenthesis: "Un rire nerveux, pas à sa place" → "Un rire nerveux".</summary>
     public static string Core(string s)
     {

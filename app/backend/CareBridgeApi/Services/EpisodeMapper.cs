@@ -76,8 +76,9 @@ public sealed class EpisodeMapper
         return new CodeDto
         {
             Code = OffSiteCode,
-            Label = string.IsNullOrWhiteSpace(i.PlaceLabel) ? "Hors du DITEP" : i.PlaceLabel!,
-            Icon = string.Equals(i.PlaceLabel, "Maison", StringComparison.OrdinalIgnoreCase) ? "house" : "map-pin",
+            // A ready place phrase like the DITEP's plain labels ("Dans la cour"): "À la maison", "Dans la voiture".
+            Label = string.IsNullOrWhiteSpace(i.PlaceLabel) ? "Hors du DITEP" : Fr.UpperFirst(Fr.PlacePhrase(i.PlaceLabel)),
+            Icon = Fr.PlacePhrase(i.PlaceLabel) == "à la maison" ? "house" : "map-pin",
         };
     }
 
@@ -138,16 +139,8 @@ public sealed class EpisodeMapper
             var simple = _vocab.Find(i.PlaceId, "LIEU")?.Simple ?? i.PlaceId!;
             where = Fr.LowerFirst(simple);
         }
-        else if (string.Equals(i.PlaceLabel, "Maison", StringComparison.OrdinalIgnoreCase)) where = "à la maison";
-        else if (!string.IsNullOrWhiteSpace(i.PlaceLabel))
-        {
-            var p = Fr.LowerFirst(i.PlaceLabel!.Trim());
-            // Journal chips such as "Dans la voiture", "Dehors" or "Chez Mamie Jo" already read as a place phrase.
-            var hasPreposition = new[] { "dans ", "chez ", "à ", "au ", "aux ", "en ", "sur ", "devant " }
-                .Any(prefix => p.StartsWith(prefix, StringComparison.Ordinal)) || p == "dehors";
-            where = hasPreposition ? p : "aeiouyéèêàâîôh".Contains(p[0]) ? "à l’" + p : "au " + p;
-        }
-        else where = "";
+        // Journal chips such as "Maison", "Dans la voiture", "Dehors" or "Chez Mamie Jo" (Fr.PlacePhrase).
+        else where = Fr.PlacePhrase(i.PlaceLabel);
 
         var minutes = i.DurationMinutes;
         var who = ResponderOf(i);
