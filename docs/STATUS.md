@@ -1,0 +1,97 @@
+# Relais — status for the pitch team (2026-12-04, before 05:00)
+
+**Verdict:** every P0 is in, the §9 demo runs end to end at 390 px and 1440 px with **0 console errors**, smoke
+**45/45** and backend tests **42/42** green on the production container. **Not deployed yet** (I2).
+
+## Run it
+
+| What | Command |
+|---|---|
+| Production-like (only Docker needed) | `./serve.sh --docker` → **http://localhost:8090** (first build ~3 min) |
+| Dev (hot reload) | `./serve.sh` → http://localhost:4200 (API :5000, in Docker if no `dotnet`) |
+| Tests | `scripts/dotnet.sh test app/backend/CareBridge.sln` · `scripts/smoke.sh http://localhost:8090` (**smoke resets the demo DB**) |
+| Reset the demo | In the app: **Réglages → Réinitialiser la démo → Réinitialiser** (back to the profile picker). Or `curl -X POST -H 'X-Persona: nadia' localhost:8090/api/demo/reset` |
+
+Demo clock is fixed: **mardi 30 juin 2026, 18 h 30**. Data lives in `./data/relais-app.db`.
+
+## Demo path (exact taps, phone width)
+
+1. Reset. Open `/` → « Qui êtes-vous aujourd’hui ? » → tap **Nadia** → **Tout accepter**.
+2. **Aujourd’hui**: « Ce midi, un moment de tension dans la cour. Apaisé en 3 minutes avec Olivier. », ribbon flags midi.
+   Scroll to « Les 5 choses à savoir sur Axel » → **Pourquoi ?** on item 1 (« Nouveau · pas encore dans son dossier », 7 épisodes).
+3. Tab **Carte** → round play button (6 s sweep; cour + cantine light up at midi) → tap **La cour** (« 7 épisodes, surtout à midi »)
+   → close → **Nos lieux** (3 calm, 2 difficult zones; « Ajouter un lieu » works if time allows).
+4. Centre button **Ça monte** → **Premiers signes** (preselected) → chip **Il se tait et se referme** → **Pourquoi ?**
+   (« A aidé Axel 5 fois sur 5 ») → **Ça aide**. Avoid strip: « Ne l’obligez pas à s’isoler ».
+5. Close (×) → Aujourd’hui → shortcut **Veille** → **Activer la veille** → **Accepter et activer** → **Simuler** →
+   **Montée de tension**. Circle ticks appear; **a 20-second ring** runs on « Je gère ». In rehearsal let it run out
+   to show the mock call to Mamie Jo; in the pitch tap **Je gère** → **C’est redescendu** → transcript →
+   **Enregistrer dans le journal** → toast → **Voir son histoire** (new card « Noté avec Relais »).
+6. Aujourd’hui → **Comment s’est passée sa journée ?** → **Bien** → tick **« En soirée »** (this is what triggers the
+   « Relais a remarqué : Axel est souvent fatigué en soirée » memory proposal) → Suivant → **Non** → **Bonne** →
+   **Envoyer** → « Merci Nadia. C’est noté, et ça aidera Valérie demain. » + tip for tomorrow (memory card fades in after ~2 s).
+7. Tab **Entraide**: first card « Pour vous · Parce qu’Axel réagit quand son adulte habituel est absent ou remplacé. »
+   → heart. Open it: top reply by **Nathalie, éducatrice** « ça a apaisé la situation 5 fois sur 5 ».
+8. Header level chip (sprout icon on phones, labelled « Simple » on desktop) → **Professionnel**: labels change
+   (« mutisme et repli »). Then ⚙ **Réglages → Changer de profil → Karim**: 4 children, « Les 3 choses à savoir »,
+   « L’essentiel pour le trajet », no Dossier tab. **Valérie** → people icon / rail **L’équipe** (`/equipe`).
+
+Full walk with screenshots: `.claude/orchestra/shots/i1/` (`NN-step-390.png`, `NN-step-1440.png`, `demo-walk.md`).
+
+## Numbers safe for the pitch (all computed from the official Excel; shown on `/equipe` and in the brief)
+
+51 % of episodes break out when the first adult does not know the child (59/116) vs 30 % (89/300) · 170 of 299
+identified triggers are not in the child's file (57 %) · early signs seen before 73 % of incidents (302/416) ·
+median 9 min when de-escalated vs 35 min when it breaks out · family informed in 35 % (145/416) · Axel: 22 Excel
+episodes, 7 with the adult absent/replaced (not in his file), « Je le connais pas, lui. », showing what comes next
+helped 5/5 (6/6 after the demo tap « Ça aide »). Do **not** use the vision prompt's « 75 % » claim (no source).
+
+## Done (spec §8.2)
+
+T0-A/B/C foundation · B1 Excel + generated seed (78 children, 416 + 5 incidents, 472 events, 51 staff, 13 places,
+5 units, 166 rhythm rows, 217 calendar days, 88 codes) · B2–B4 APIs · F1 design system · F2 welcome, consent,
+settings, children, privacy page · F3 Aujourd’hui + Retour du soir · F4 Carte (site plan + Nos lieux MapLibre) ·
+F5 Ça monte, Plan B, Après, Veille · F6 Suivi (Résumé, Histoire, Rythme, Mémoire, Dossier, Retours de la maison) ·
+F7 Entraide · I1 · P1-1 demo reset · P1-2 · P1-3 generic guidance (« Un enfant que je ne connais pas ») · P1-4
+« Retours de la maison » · P1-5 42 xUnit tests · P2-1 `/equipe`.
+**Not done:** I2 deploy; P1-3 automatic zone proposal; P1-4 journal validation queue and instruction editor;
+P2-2 share sheet; P2-3 (LLM, PWA, phone frame).
+
+## Definition of done (§11)
+
+| Item | State |
+|---|---|
+| `./serve.sh --docker` with only Docker; smoke passes locally | **done** · on the public URL: **gap** (not deployed) |
+| `/api/health` counts | **done** (incidents 421 = 416 Excel + 5 generated home episodes) |
+| No invented child/place/strategy; Lucas & Emma (colleague) gone; advice shows evidence | **done** (the Excel itself has young people named Emma and Lucas: those are dataset rows, kept) |
+| §9 script < 5 min at 390 and laptop, no English, no emoji, 0 console errors, no dead end | **done** (also with reduced motion) |
+| Three personas + audience filter (driver never gets diagnosis, family context, narratives) | **done** (smoke + tests) |
+| Simple / Professionnel switch changes vocabulary and density live | **done** |
+| AI outputs labelled, no automatic emergency call, no restraint technique | **done** |
+| Tokens only, reduced motion, contrast/targets §7.8 | **done** for tokens (no hex outside `tokens.css`, no CDN / Google Fonts) and reduced motion; contrast/targets **partial** (not re-audited with Lighthouse in I1) |
+| Colleague's endpoints serve Excel data | **done** (`/api/childprofiles/J067/detail` → Axel, 27 incidents, 8 ranked interventions) |
+| « Données fictives » on every screen | **done** (the full-screen mock call shows « Simulation · aucun appel réel » instead) |
+| Deployed, rollback known, reset available, backup local instance | **partial**: reset + local instance ready; deploy and rollback documented in `docs/deploy.md`, **not run** |
+
+Grep checks: no `DateTime.Now` in business code (only `UtcNow` defaults in the colleague's legacy CRUD and entity
+defaults); `new Date()` only in `ClockService` and calendar-grid arithmetic.
+
+## Known gaps and deviations from the spec
+
+- **Suivi KPIs count all 27 episodes** (22 Excel + 5 generated home episodes): 16 of 27 calmed before it broke
+  out (28 after the Veille save in the demo). The spec example says 12/22, which is the Excel-only figure
+  (`/insights?source=EXCEL`). If asked: « 22 épisodes au DITEP et 5 notés à la maison ».
+- **« Pour vous » scoring**: the observed-trigger term is weighted by frequency (3 × count / max) instead of the
+  spec's flat 3 for the top 3, so the adult's-absence post reliably ranks first for Axel.
+- **Karim**: the driver persona is generated; the Excel also has a young person named Karim (`J040`), unrelated.
+- **INC0414** (today 12:13, the hero episode): its trigger is `NON_IDENTIFIE` in the Excel, so the card says
+  what happened and who calmed him, not why.
+- Veille no-answer delay is **20 s** (demo pacing), not the « 3 minutes » of the copy table.
+- Spec step 10 quotes « Nathalie · Éducatrice »: she is the top **reply** inside the first post (author Grégory, parent).
+- Map tiles (Nos lieux) need the network (OpenFreeMap); fallback: the « Au DITEP » tab works offline.
+- Smoke writes to the DB and resets it: never run it without `--read-only` on production.
+
+## Deployment
+
+**Not deployed.** Procedure, prerequisites and rollback: `docs/deploy.md` (same image/port/volume contract as the
+live mockup; the old image is kept as `relais-web:previous`). Keep `./serve.sh --docker` running locally as backup.
