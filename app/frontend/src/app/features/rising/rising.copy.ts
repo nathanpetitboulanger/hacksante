@@ -146,5 +146,7 @@ export const JOURNAL_COPY = {
   less: 'Une minute de moins',
   moreMin: 'Une minute de plus',
   prefilled: 'Prérempli par Relais',
-  places: ['À la maison', 'Dehors', 'Dans la voiture'],
+  // Stored values; 'Maison' is the backend's home place (house icon, « à la maison » in the episode sentence).
+  places: ['Maison', 'Dehors', 'Dans la voiture'],
+  placeText: (value: string) => (value.trim().toLowerCase() === 'maison' ? 'À la maison' : value),
 } as const;

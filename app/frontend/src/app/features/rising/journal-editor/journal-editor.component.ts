@@ -173,13 +173,13 @@ const unique = (list: (string | undefined | null)[]): string[] => {
             @if (editing()) {
               <div class="flex flex-wrap gap-2" role="radiogroup" [attr.aria-label]="copy.place">
                 @for (p of shown('place', placeOptions()); track p) {
-                  <ui-chip mode="radio" [toggle]="false" [selected]="draft().placeLabel === p" icon="map-pin" (click)="patch({ placeLabel: p })">{{ p }}</ui-chip>
+                  <ui-chip mode="radio" [toggle]="false" [selected]="draft().placeLabel === p" icon="map-pin" (click)="patch({ placeLabel: p })">{{ copy.placeText(p) }}</ui-chip>
                 }
                 <ng-container *ngTemplateOutlet="moreBtn; context: { key: 'place', total: placeOptions().length }" />
               </div>
             } @else {
               @if (draft().placeLabel) {
-                <span data-chip class="tag"><ui-icon name="map-pin" [size]="18" />{{ draft().placeLabel }}</span>
+                <span data-chip class="tag"><ui-icon name="map-pin" [size]="18" />{{ copy.placeText(draft().placeLabel!) }}</span>
               } @else {
                 <span data-chip class="tag tag-empty">{{ copy.unknown }}</span>
               }
