@@ -16,6 +16,7 @@ import { PillComponent } from '../ui/pill.component';
 import { SheetComponent } from '../ui/sheet.component';
 import { ToastHostComponent } from '../ui/toast/toast.component';
 import { BrandMarkComponent } from './brand-mark.component';
+import { ChatLauncherComponent } from './chat-launcher.component';
 import { NAV_ITEMS, ShellRouteData, TEAM_NAV_ITEM } from './nav-items';
 
 /**
@@ -39,6 +40,7 @@ import { NAV_ITEMS, ShellRouteData, TEAM_NAV_ITEM } from './nav-items';
     SheetComponent,
     ToastHostComponent,
     BrandMarkComponent,
+    ChatLauncherComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app-shell.component.html',

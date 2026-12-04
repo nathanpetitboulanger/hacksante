@@ -120,6 +120,9 @@
       }
       @if (!immersive()) {
         <ui-icon-button icon="settings" label="Réglages" link="/reglages" class="lg:hidden" />
+      } @else {
+        <!-- Immersive screens (Ça monte) have their own bottom dock: the assistant opens from here. -->
+        <ui-icon-button icon="message-circle" label="Ouvrir l’assistant" (click)="chat.openPanel()" />
       }
     </div>
   </header>
@@ -173,6 +176,8 @@
     </ul>
   </nav>
 }
+
+<app-chat-launcher #chat [withNav]="showNav()" [floating]="!immersive()" />
 
 <ui-toast />
 
