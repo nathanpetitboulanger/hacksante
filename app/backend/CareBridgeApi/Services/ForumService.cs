@@ -270,7 +270,7 @@ public class ForumService : IForumService
         if (text.Length > 4000) throw new ForumValidationException("La réponse est un peu longue (4 000 caractères au plus).");
         var strategy = string.IsNullOrWhiteSpace(request.StrategyCode) ? null : request.StrategyCode.Trim();
         if (strategy is not null && _vocab.Find(strategy, "DESESCALADE") is null)
-            throw new ForumValidationException("Cette idée n'est pas dans la liste des façons d'apaiser.");
+            throw new ForumValidationException("Cette idée n’est pas dans la liste des façons d’apaiser.");
         await GuardNamesAsync(text, ct);
 
         var reply = new ForumReply

@@ -141,7 +141,7 @@ public class CrisisService : ICrisisService
         if (s.Status is CrisisStates.Ended or CrisisStates.Saved)
             throw new CrisisRequestException(409, "Cette veille est déjà terminée.");
         if (s.Status == CrisisStates.Acknowledged)
-            throw new CrisisRequestException(409, "Vous avez indiqué gérer la situation : personne n'est appelé.");
+            throw new CrisisRequestException(409, "Vous avez indiqué gérer la situation : personne n’est appelé.");
 
         // Persona-aware (§4.4): the first contact by order with callIfNoFeedback, never the current user.
         // For Nadia that is Mamie Jo; for the driver or the referent it is the parent.
@@ -151,7 +151,7 @@ public class CrisisService : ICrisisService
                       ?? others.FirstOrDefault(c => c.Contact.NotifyOnCrisis)
                       ?? others.FirstOrDefault();
         if (calling is null)
-            throw new CrisisRequestException(409, "Aucun proche à appeler n'est enregistré dans le cercle.");
+            throw new CrisisRequestException(409, "Aucun proche à appeler n’est enregistré dans le cercle.");
 
         if (s.Status != CrisisStates.Calling)
         {
@@ -219,7 +219,7 @@ public class CrisisService : ICrisisService
         if (draft is null) throw new CrisisRequestException(400, "Le journal est vide.");
         var outcome = (draft.Outcome ?? string.Empty).Trim().ToUpperInvariant();
         if (!Outcomes.Contains(outcome))
-            throw new CrisisRequestException(400, "Indiquez comment ça s'est terminé.");
+            throw new CrisisRequestException(400, "Indiquez comment ça s’est terminé.");
 
         var child = await _db.ChildProfiles.AsNoTracking().FirstOrDefaultAsync(c => c.ChildId == s.ChildId, ct)
                     ?? throw new CrisisRequestException(404, "Enfant introuvable.");
@@ -261,7 +261,7 @@ public class CrisisService : ICrisisService
         var via = s.Source == "manual" ? "avec Ça monte" : "avec la veille de Relais";
         var basis = s.Source == "manual"
             ? "à partir des gestes notés pendant le moment difficile, puis vérifié."
-            : "à partir d'un brouillon préparé par IA puis vérifié.";
+            : "à partir d’un brouillon préparé par IA puis vérifié.";
         var incident = new Incident
         {
             IncidentCode = code,
@@ -406,7 +406,7 @@ public class CrisisService : ICrisisService
         defaults.Add(new CircleEntry(new ContactDto
         {
             Name = "DITEP " + RelaisPhrases.Quote("Les Crêtes"),
-            Relation = "Standard de l'établissement",
+            Relation = "Standard de l’établissement",
             Phone = "06 00 00 00 04",
             NotifyOnCrisis = false,
             CallIfNoFeedback = true,
@@ -487,15 +487,15 @@ public class CrisisService : ICrisisService
     private static Func<string, bool, string> Adapter(ChildProfile? child, string scriptName)
     {
         if (child is null || string.Equals(child.FirstName, scriptName, StringComparison.Ordinal))
-            return (text, _) => text;
+            return (text, _) => FrenchText.Apostrophes(text);
         var female = string.Equals(child.Sex, "F", StringComparison.OrdinalIgnoreCase);
         return (text, summary) =>
         {
-            var t = text.Replace(scriptName, child.FirstName);
+            var t = FrenchText.Apostrophes(text.Replace(scriptName, child.FirstName));
             if (summary && female)
             {
-                t = t.Replace("s'est tu,", "s'est tue,")
-                     .Replace(" il s'est apaisé", " elle s'est apaisée");
+                t = t.Replace("s’est tu,", "s’est tue,")
+                     .Replace(" il s’est apaisé", " elle s’est apaisée");
             }
             return t;
         };

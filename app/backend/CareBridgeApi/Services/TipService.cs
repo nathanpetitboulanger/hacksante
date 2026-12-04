@@ -61,7 +61,7 @@ public sealed class TipService
         {
             var forEvent = Pick(f, ranked, global, EventTags(ev.Type)) ?? top;
             var label = Fr.Gender(_vocab.Find(ev.Type, "TYPE_EVENEMENT")?.Simple ?? ev.Type, f.Sex);
-            var when = ev.Date == date ? "aujourd'hui" : "hier";
+            var when = ev.Date == date ? "aujourd’hui" : "hier";
             if (forEvent is not null)
             {
                 return new TipDto
@@ -97,7 +97,7 @@ public sealed class TipService
         return new TipDto
         {
             Text = "Une chose à la fois. Parlez peu, voix basse et lente.",
-            Why = "Conseil général, en attendant d'en savoir plus.",
+            Why = "Conseil général, en attendant d’en savoir plus.",
             Icon = "heart-handshake",
         };
     }

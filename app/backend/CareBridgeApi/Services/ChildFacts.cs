@@ -162,7 +162,7 @@ public sealed class ChildFacts
         if (d.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday) return ("WEEKEND", "Week-end", false);
         var c = CalendarOn(d);
         if (c is not null) return (c.Status, c.Status == "OUVERT" ? null : c.Reason ?? "Fermé", c.PostHoliday);
-        if (CalendarLast is DateOnly last && d > last && d.Month is 7 or 8) return ("FERME", "Vacances d'été", false);
+        if (CalendarLast is DateOnly last && d > last && d.Month is 7 or 8) return ("FERME", "Vacances d’été", false);
         return ("FERME", "Vacances", false);
     }
 
@@ -302,7 +302,7 @@ public sealed class ChildFacts
         {
             Id = -2,
             Name = "DITEP « Les Crêtes »",
-            Relation = "Standard de l'établissement",
+            Relation = "Standard de l’établissement",
             Phone = ditepPhone,
             Order = 2,
         });

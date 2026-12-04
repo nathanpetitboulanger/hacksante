@@ -193,7 +193,7 @@ public class InsightsService : IInsightsService
     {
         "JOUR_TEMPS_PLEIN" => "Accueil de jour, à temps plein",
         "JOUR_TEMPS_PARTIEL" => "Accueil de jour, à temps partiel",
-        "ACCUEIL_NUIT_SEQUENCE" => "Accueil de jour avec des nuits à l'internat",
+        "ACCUEIL_NUIT_SEQUENCE" => "Accueil de jour avec des nuits à l’internat",
         "PMO" => "Accompagnement en milieu ordinaire",
         "AMBULATOIRE" => "Suivi ambulatoire",
         _ => Humanize(code),
@@ -370,7 +370,7 @@ public class InsightsService : IInsightsService
         foreach (var g in eps.Where(e => !string.IsNullOrEmpty(e.TriggerCode) && e.TriggerCode != ChildFacts.Unidentified)
                      .GroupBy(e => e.TriggerCode!).Where(g => g.Count() >= 2 && !f.FileTriggers.Contains(g.Key))
                      .OrderByDescending(g => g.Count()))
-            list.Add($"« {f.GLabel(_vocab, g.Key, "DECLENCHEUR")} » revient dans {Fr.Plural(g.Count(), "épisode")}. Ce n'est pas encore noté dans son dossier.");
+            list.Add($"« {f.GLabel(_vocab, g.Key, "DECLENCHEUR")} » revient dans {Fr.Plural(g.Count(), "épisode")}. Ce n’est pas encore noté dans son dossier.");
 
         foreach (var g in eps.SelectMany(e => ChildFacts.Codes(e.SignCodes).Distinct()).GroupBy(x => x)
                      .Where(g => g.Count() >= 2 && !f.FileSigns.Contains(g.Key)).OrderByDescending(g => g.Count()))
@@ -379,13 +379,13 @@ public class InsightsService : IInsightsService
         foreach (var s in stats.Values.Where(s => s.Helped >= 2 && s.Rate >= 0.66 && !f.FileHelps.Contains(s.Code)
                                                  && _vocab.Find(s.Code, "DESESCALADE")?.Polarity != "avoid")
                      .OrderByDescending(s => s.Helped))
-            list.Add($"« {f.GLabel(_vocab, s.Code, "DESESCALADE")} » a aidé {Fr.Ratio(s.Helped, s.Tried, expert)}. Ce n'est pas encore dans son plan de crise.");
+            list.Add($"« {f.GLabel(_vocab, s.Code, "DESESCALADE")} » a aidé {Fr.Ratio(s.Helped, s.Tried, expert)}. Ce n’est pas encore dans son plan de crise.");
 
         foreach (var s in stats.Values.Where(s => f.FileHelps.Contains(s.Code) && s.Tried >= 2 && s.Rate < 0.5))
-            list.Add($"« {f.GLabel(_vocab, s.Code, "DESESCALADE")} » est dans son dossier mais n'a aidé que {Fr.Ratio(s.Helped, s.Tried, expert)}.");
+            list.Add($"« {f.GLabel(_vocab, s.Code, "DESESCALADE")} » est dans son dossier mais n’a aidé que {Fr.Ratio(s.Helped, s.Tried, expert)}.");
 
         foreach (var code in f.FileTriggers.Where(t => !eps.Any(e => e.TriggerCode == t)))
-            list.Add($"Son dossier note « {f.GLabel(_vocab, code, "DECLENCHEUR")} », mais ce n'est apparu dans aucun épisode cette année.");
+            list.Add($"Son dossier note « {f.GLabel(_vocab, code, "DECLENCHEUR")} », mais ce n’est apparu dans aucun épisode cette année.");
 
         return list;
     }

@@ -139,7 +139,7 @@ public sealed class EpisodeMapper
         else if (!string.IsNullOrWhiteSpace(i.PlaceLabel))
         {
             var p = Fr.LowerFirst(i.PlaceLabel!.Trim());
-            where = "aeiouyéèêàâîôh".Contains(p[0]) ? "à l'" + p : "au " + p;
+            where = "aeiouyéèêàâîôh".Contains(p[0]) ? "à l’" + p : "au " + p;
         }
         else where = "";
 

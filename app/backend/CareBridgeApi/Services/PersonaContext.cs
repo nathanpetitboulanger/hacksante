@@ -121,7 +121,7 @@ public sealed class PersonaContextMiddleware
                 Title = "Profil requis",
                 Detail = header.Length == 0
                     ? "Choisissez un profil de démonstration (en-tête X-Persona manquant)."
-                    : "Ce profil de démonstration n'existe pas.",
+                    : "Ce profil de démonstration n’existe pas.",
                 Type = "https://tools.ietf.org/html/rfc9110#section-15.5.2",
             };
             http.Response.StatusCode = StatusCodes.Status401Unauthorized;

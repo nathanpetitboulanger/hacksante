@@ -163,7 +163,7 @@ public class MapService : IMapService
             result.Places.Add(new SitePlaceDto
             {
                 Id = l.Id,
-                Label = _vocab.IsExpert ? l.Label : (l.LabelSimple ?? l.Label),
+                Label = FrenchText.Apostrophes(_vocab.IsExpert ? l.Label : (l.LabelSimple ?? l.Label)),
                 Icon = l.Icon ?? place?.Icon,
                 X = l.X, Y = l.Y, W = l.W, H = l.H,
                 // Outdoor rooms of the plan (cour, transport, sorties) are EXTERIEUR so the UI draws them dashed;
@@ -176,7 +176,7 @@ public class MapService : IMapService
                 BySlot = Slots.ToDictionary(s => s, s => here.Count(r => r.Slot == s)),
                 TopTrigger = topTrigger is null ? null : Gendered(_vocab.Code(topTrigger, "DECLENCHEUR"), sex),
                 Tip = PlaceTip(here, siteRows.Where(r => r.PlaceId == l.Id).ToList(), firstName, sex),
-                Characteristics = place?.Characteristics,
+                Characteristics = FrenchText.ApostrophesOrNull(place?.Characteristics),
             });
         }
         return result;

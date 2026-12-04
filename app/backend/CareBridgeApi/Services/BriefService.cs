@@ -102,7 +102,7 @@ public class BriefService : IBriefService
             {
                 Key = "triggers",
                 Title = title,
-                Text = $"{Fr.TriggerClause(code, f.GLabel(_vocab, code, "DECLENCHEUR"), f.Sex)}. C'est noté dans son dossier.",
+                Text = $"{Fr.TriggerClause(code, f.GLabel(_vocab, code, "DECLENCHEUR"), f.Sex)}. C’est noté dans son dossier.",
                 Evidence = $"Aucun épisode avec un déclencheur identifié. {fileLine}",
                 Icon = _vocab.Find(code, "DECLENCHEUR")?.Icon ?? "zap",
                 Tone = "watch",
@@ -114,7 +114,7 @@ public class BriefService : IBriefService
         var isNew = !f.FileTriggers.Contains(top.Key);
         var clause = Fr.TriggerClause(top.Key, f.GLabel(_vocab, top.Key, "DECLENCHEUR"), f.Sex);
         var text = $"{clause} ({Fr.Plural(n, "épisode")}). " +
-                   (isNew ? "Ce n'est pas encore noté dans son dossier." : "C'est noté dans son dossier.");
+                   (isNew ? "Ce n’est pas encore noté dans son dossier." : "C’est noté dans son dossier.");
         var dates = top.OrderByDescending(e => e.IncidentDate).Take(3).Select(e => Fr.Date(ChildFacts.DateOf(e), _clock.Today.Year));
         var others = observed.Skip(1).Take(2).Select(g => $"{Fr.LowerFirst(f.GLabel(_vocab, g.Key, "DECLENCHEUR"))} ({g.Count()})").ToList();
         var evidence = $"{Fr.Plural(n, "épisode")} sur {past.Count} {(n == 1 ? "a" : "ont")} commencé ainsi, dont le {string.Join(", le ", dates)}. " +
@@ -159,7 +159,7 @@ public class BriefService : IBriefService
         }).ToList();
         var delays = past.Where(e => e.SignsToActMinutes is not null).Select(e => e.SignsToActMinutes!.Value).OrderBy(x => x).ToList();
         if (delays.Count >= 3)
-            parts.Add($"En général, environ {delays[delays.Count / 2]} minutes entre les premiers signes et la crise : c'est le moment d'agir.");
+            parts.Add($"En général, environ {delays[delays.Count / 2]} minutes entre les premiers signes et la crise : c’est le moment d’agir.");
 
         return new BriefItemDto
         {
@@ -187,7 +187,7 @@ public class BriefService : IBriefService
                 : fromFile ? " (noté dans son dossier)" : "";
             phrases.Add($"{phrase}{count}.");
         }
-        var text = phrases.Count == 0 ? "On cherche encore ce qui l'apaise. Restez calme et près de lui." : string.Join(" ", phrases);
+        var text = phrases.Count == 0 ? "On cherche encore ce qui l’apaise. Restez calme et près de lui." : string.Join(" ", phrases);
         text = Fr.Gender(text, f.Sex);
 
         var evidence = string.Join(" ", picks.Select(p =>
@@ -201,9 +201,9 @@ public class BriefService : IBriefService
         return new BriefItemDto
         {
             Key = "helps",
-            Title = expert ? "Stratégies efficaces" : $"Ce qui l'apaise",
+            Title = expert ? "Stratégies efficaces" : $"Ce qui l’apaise",
             Text = text,
-            Evidence = evidence.Length > 0 ? evidence : "Pas encore assez d'épisodes pour le dire.",
+            Evidence = evidence.Length > 0 ? evidence : "Pas encore assez d’épisodes pour le dire.",
             Icon = picks.Count > 0 ? _vocab.Find(picks[0].Code, "DESESCALADE")?.Icon ?? "heart-handshake" : "heart-handshake",
             Tone = "calm",
         };
@@ -216,7 +216,7 @@ public class BriefService : IBriefService
         var stats = ChildFacts.StrategyStats(past);
         var codes = new List<(string Code, string Why)>();
         foreach (var c in f.FileAvoid)
-            codes.Add((c, "noté dans son dossier" + (stats.TryGetValue(c, out var s0) && s0.Tried > 0 ? $", n'a pas aidé ({Fr.Ratio(s0.Helped, s0.Tried, expert)})" : "")));
+            codes.Add((c, "noté dans son dossier" + (stats.TryGetValue(c, out var s0) && s0.Tried > 0 ? $", n’a pas aidé ({Fr.Ratio(s0.Helped, s0.Tried, expert)})" : "")));
         foreach (var s in stats.Values.Where(s => s.Tried >= 2 && s.Helped == 0).OrderByDescending(s => s.Tried))
             if (codes.All(x => x.Code != s.Code)) codes.Add((s.Code, $"essayé {Fr.Plural(s.Tried, "fois", "fois")}, sans effet"));
         foreach (var s in stats.Values.Where(s => s.Helped == 0 && _vocab.Find(s.Code, "DESESCALADE")?.Polarity == "avoid")
@@ -276,7 +276,7 @@ public class BriefService : IBriefService
             windowLabel = "ces 30 derniers jours";
             prevFrom = from.AddDays(-30);
             prevTo = from.AddDays(-1);
-            prevLabel = "les 30 jours d'avant";
+            prevLabel = "les 30 jours d’avant";
         }
 
         var window = ditep.Where(e => ChildFacts.DateOf(e) >= from && ChildFacts.DateOf(e) <= today).ToList();
@@ -298,15 +298,15 @@ public class BriefService : IBriefService
 
         var todays = past.Where(e => ChildFacts.DateOf(e) == today).OrderBy(e => e.IncidentDate).ToList();
         string tone = "neutral";
-        if (todays.Count == 1) parts.Add($"Aujourd'hui : {TodayPhrase(f, todays[0])}.");
+        if (todays.Count == 1) parts.Add($"Aujourd’hui : {TodayPhrase(f, todays[0])}.");
         else if (todays.Count > 1)
-            parts.Add($"Aujourd'hui : {todays.Count} moments difficiles, le dernier à {Fr.Time(todays[^1].IncidentDate)}.");
+            parts.Add($"Aujourd’hui : {todays.Count} moments difficiles, le dernier à {Fr.Time(todays[^1].IncidentDate)}.");
         if (todays.Count > 0)
             tone = todays.Any(e => !ChildFacts.IsCalmed(e)) ? "tension" : "watch";
 
         var todayEvents = f.VisibleEvents(_persona).Where(e => e.Date == today && (e.ChildId == f.Id || e.Scope != "INDIVIDUEL"))
             .Select(e => Fr.Gender(_vocab.Find(e.Type, "TYPE_EVENEMENT")?.Simple ?? e.Type, f.Sex)).ToList();
-        if (todayEvents.Count > 0) parts.Add($"Aujourd'hui aussi : {string.Join(", ", todayEvents.Select(Fr.LowerFirst))}.");
+        if (todayEvents.Count > 0) parts.Add($"Aujourd’hui aussi : {string.Join(", ", todayEvents.Select(Fr.LowerFirst))}.");
 
         var trend = window.Count > previous ? "en hausse" : window.Count < previous ? "en baisse" : "stable";
         var evidence = $"{Fr.Plural(window.Count, "épisode")} au DITEP {windowLabel}, {previous} {prevLabel} ({trend}). " +

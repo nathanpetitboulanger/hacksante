@@ -47,7 +47,7 @@ public class GuidanceService : IGuidanceService
     {
         new() { Number = "15", Label = "SAMU · urgence médicale" },
         new() { Number = "17", Label = "Police ou gendarmerie" },
-        new() { Number = "112", Label = "Numéro d'urgence européen" },
+        new() { Number = "112", Label = "Numéro d’urgence européen" },
     };
 
     private const int MinGlobalSample = 5;
@@ -308,7 +308,7 @@ public class GuidanceService : IGuidanceService
             if (why.Count == 0 && GlobalRate(s.Global) is double g)
                 why.Add($"Aide dans {FrenchText.Percent(g)} des situations au DITEP ({s.Global.Helped} sur {s.Global.Tried})");
             if (why.Count == 0 && s.Child.Tried > 0)
-                why.Add($"Essayé {s.Child.Tried} fois avec {ctx.FirstName}, sans effet net pour l'instant");
+                why.Add($"Essayé {s.Child.Tried} fois avec {ctx.FirstName}, sans effet net pour l’instant");
             if (why.Count == 0) why.Add("Un geste simple qui fait souvent baisser la tension");
         }
 
@@ -347,7 +347,7 @@ public class GuidanceService : IGuidanceService
         if (a.Child.Tried > 0 && a.Child.Helped == 0)
             why.Add(Expert
                 ? $"{name} 0/{a.Child.Tried}"
-                : (why.Count == 0 ? "N'a pas aidé " : "n'a pas aidé ") + $"{name} ({CountText(0, a.Child.Tried)})");
+                : (why.Count == 0 ? "N’a pas aidé " : "n’a pas aidé ") + $"{name} ({CountText(0, a.Child.Tried)})");
         if (why.Count == 0 && GlobalRate(a.Global) is double g)
             why.Add(Expert
                 ? $"DITEP {FrenchText.Percent(g)} ({a.Global.Helped}/{a.Global.Tried})"
@@ -356,7 +356,7 @@ public class GuidanceService : IGuidanceService
 
         var action = e.Polarity == "avoid" && e.Action is not null
             ? e.Action
-            : $"Évitez pour l'instant{FrenchText.Nbsp}: {FrenchText.LowerFirst(e.Simple)}.";
+            : $"Évitez pour l’instant{FrenchText.Nbsp}: {FrenchText.LowerFirst(e.Simple)}.";
         return new ActionDto
         {
             Code = e.Code,
@@ -416,7 +416,7 @@ public class GuidanceService : IGuidanceService
             else if (child.Tried > 0 && firstName is not null)
                 why = $"Déjà fait pour {firstName} ({child.Tried} fois)";
             else if (global.Tried > 0)
-                why = $"Ce que fait l'équipe du DITEP ({global.Tried} fois dans le journal)";
+                why = $"Ce que fait l’équipe du DITEP ({global.Tried} fois dans le journal)";
             else
                 why = "Le réflexe de sécurité";
             return new ActionDto
@@ -436,7 +436,7 @@ public class GuidanceService : IGuidanceService
 
     private (string Headline, string Reassurance) Headline(int level, string? firstName) => level switch
     {
-        3 => ("Sécurité d'abord.", "Mettez les autres à l'abri, appelez de l'aide. Vous n'êtes pas seul·e."),
+        3 => ("Sécurité d’abord.", "Mettez les autres à l’abri, appelez de l’aide. Vous n’êtes pas seul·e."),
         2 => (firstName is null ? "Ça monte. On baisse la pression." : $"Ça monte pour {firstName}. On baisse la pression.",
               "Parlez peu, lentement. Une seule chose à la fois."),
         _ => (firstName is null ? "Premiers signes. On agit tôt, en douceur." : $"Premiers signes chez {firstName}. On agit tôt, en douceur.",
@@ -489,12 +489,12 @@ public class GuidanceService : IGuidanceService
         var last = DateOnly.FromDateTime(selfHarm[^1].Date);
         if (Expert)
             return $"Vigilance auto-agressivité{FrenchText.Nbsp}: {selfHarm.Count} épisode{(selfHarm.Count > 1 ? "s" : "")} VIO_SOI " +
-                   $"(dernier le {FrenchText.Date(last)}). Présence continue, objets dangereux hors de portée, prévenir l'infirmerie et le cadre.";
+                   $"(dernier le {FrenchText.Date(last)}). Présence continue, objets dangereux hors de portée, prévenir l’infirmerie et le cadre.";
         if (_persona.IsTransport)
             return $"Vigilance{FrenchText.Nbsp}: il peut arriver à {ctx.FirstName} de se faire du mal. " +
-                   $"Ne {p.Object} laissez pas seul{p.AgreementE} et appelez de l'aide.";
-        return $"Vigilance{FrenchText.Nbsp}: {ctx.FirstName} s'est déjà fait du mal ou en a parlé ({selfHarm.Count} fois). " +
-               $"Ne {p.Object} laissez pas seul{p.AgreementE}, éloignez ce qui peut blesser et appelez de l'aide.";
+                   $"Ne {p.Object} laissez pas seul{p.AgreementE} et appelez de l’aide.";
+        return $"Vigilance{FrenchText.Nbsp}: {ctx.FirstName} s’est déjà fait du mal ou en a parlé ({selfHarm.Count} fois). " +
+               $"Ne {p.Object} laissez pas seul{p.AgreementE}, éloignez ce qui peut blesser et appelez de l’aide.";
     }
 
     // ------------------------------------------------------------------
@@ -600,7 +600,7 @@ public class GuidanceService : IGuidanceService
             if (GlobalRate(t) is double g)
                 a.Why = Expert
                     ? $"{bandLabel ?? "tous âges"} · {t.Helped}/{t.Tried} · {FrenchText.Percent(g)}"
-                    : $"N'a aidé que {t.Helped} fois sur {t.Tried}{(bandLabel is null ? "" : " à cet âge")}";
+                    : $"N’a aidé que {t.Helped} fois sur {t.Tried}{(bandLabel is null ? "" : " à cet âge")}";
         }
 
         var (headline, reassurance) = Headline(level, null);

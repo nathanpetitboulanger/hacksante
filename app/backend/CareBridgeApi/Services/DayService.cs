@@ -143,7 +143,7 @@ public sealed class DayScorer
             if (tensionEvent is not null)
             {
                 var label = Fr.Gender(_vocab.Find(tensionEvent.Type, "TYPE_EVENEMENT")?.Simple ?? tensionEvent.Type, _f.Sex);
-                var when = tensionEvent.Date == date ? "aujourd'hui" : Fr.Date(tensionEvent.Date);
+                var when = tensionEvent.Date == date ? "aujourd’hui" : Fr.Date(tensionEvent.Date);
                 terms.Add((1.0, $"{label} ({when})"));
             }
             if (postHoliday && status == "OUVERT") terms.Add((1.0, "Retour de vacances"));
@@ -154,11 +154,11 @@ public sealed class DayScorer
             slots.Add(new DaySlotDto
             {
                 Slot = s,
-                Label = SlotLabel(s, row),
+                Label = FrenchText.Apostrophes(SlotLabel(s, row)),
                 Start = hours.Item1.ToString("HH:mm"),
                 End = hours.Item2.ToString("HH:mm"),
                 Where = where,
-                Activity = where == "home" ? null : row?.Label,
+                Activity = where == "home" ? null : FrenchText.ApostrophesOrNull(row?.Label),
                 Level = LevelFor(score),
                 Score = score,
                 Reasons = terms.OrderByDescending(t => t.Weight).Select(t => t.Reason).ToList(),

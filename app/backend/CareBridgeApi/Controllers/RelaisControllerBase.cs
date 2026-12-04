@@ -18,7 +18,7 @@ public abstract class RelaisControllerBase : ControllerBase
         Persona.CanSee(childId)
             ? null
             : Problem(statusCode: StatusCodes.Status403Forbidden, title: "Accès refusé",
-                detail: "Ce profil n'a pas accès à cet enfant.");
+                detail: "Ce profil n’a pas accès à cet enfant.");
 
     protected ObjectResult NotFoundProblem(string detail) =>
         Problem(statusCode: StatusCodes.Status404NotFound, title: "Introuvable", detail: detail);

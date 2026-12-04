@@ -34,7 +34,7 @@ public static class RelaisPhrases
         ["DEC_FRUSTRATION_SCOLAIRE"] = "quand un exercice est raté devant les autres",
         ["DEC_CONSIGNE_CONTRAINTE"] = "aux consignes vécues comme une contrainte",
         ["DEC_MOQUERIE_PAIRS"] = "aux moqueries des autres enfants",
-        ["DEC_TRANSITION"] = "aux changements d'activité ou de lieu",
+        ["DEC_TRANSITION"] = "aux changements d’activité ou de lieu",
         ["DEC_CHANGEMENT_PLANNING"] = "aux changements de programme imprévus",
         ["DEC_SEPARATION_FAMILLE"] = "aux séparations avec sa famille",
         ["DEC_RETOUR_WE"] = "aux retours de week-end ou de vacances",
@@ -46,12 +46,12 @@ public static class RelaisPhrases
         ["DEC_NOUVELLES_DEFAVORABLES"] = "aux mauvaises nouvelles",
         ["DEC_BRUIT_SENSORIEL"] = "au bruit, au monde ou à la lumière",
         ["DEC_SOIR_COUCHER"] = "au moment du coucher",
-        ["DEC_CONFLIT_PAIR"] = "aux disputes avec d'autres enfants",
+        ["DEC_CONFLIT_PAIR"] = "aux disputes avec d’autres enfants",
         ["DEC_REFUS_DEMANDE"] = "quand un adulte lui dit non",
-        ["DEC_ATTENTE"] = "quand l'attente est trop longue",
+        ["DEC_ATTENTE"] = "quand l’attente est trop longue",
         ["DEC_PRIVATION_OBJET"] = "quand on lui retire un objet",
         ["DEC_ANNIVERSAIRE_EVENEMENT"] = "aux dates qui rappellent un moment douloureux",
-        ["DEC_CONTAGION_GROUPE"] = "quand l'agitation d'un autre enfant se propage",
+        ["DEC_CONTAGION_GROUPE"] = "quand l’agitation d’un autre enfant se propage",
     };
 
     /// <summary>"quand son adulte habituel est absent ou remplacé"; falls back to "à : {label}".</summary>
@@ -62,7 +62,7 @@ public static class RelaisPhrases
     public static string Elide(string word, string next)
     {
         if (next.Length > 0 && "aeiouyhâàéèêëîïôöûüAEIOUYHÂÀÉÈÊËÎÏÔÖÛÜ".IndexOf(next[0]) >= 0)
-            return word[..^1] + "'" + next;
+            return word[..^1] + "’" + next;
         return word + " " + next;
     }
 

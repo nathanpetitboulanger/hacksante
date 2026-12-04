@@ -51,7 +51,7 @@ public class MemoryController : RelaisControllerBase
             ? (persona.Audience == Audiences.Parent ? "parent" : "team")
             : request.Kind.Trim().ToLowerInvariant();
         if (!WritableKinds.Contains(kind))
-            return Invalid("Les notes du dossier viennent du DITEP : choisissez une note de la maison ou de l'équipe.");
+            return Invalid("Les notes du dossier viennent du DITEP : choisissez une note de la maison ou de l’équipe.");
 
         var note = new MemoryNote
         {

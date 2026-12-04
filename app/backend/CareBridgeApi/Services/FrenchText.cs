@@ -14,13 +14,14 @@ public static class FrenchText
 
     private static readonly (Regex Pattern, string Replacement)[] FeminineRules =
     {
-        (new Regex(@"\bs'il\b"), "si elle"),
-        (new Regex(@"\bS'il\b"), "Si elle"),
+        // Apostrophes may be straight (Excel text) or typographic (vocabulary, built sentences).
+        (new Regex(@"\bs['’]il\b"), "si elle"),
+        (new Regex(@"\bS['’]il\b"), "Si elle"),
         (new Regex(@"\bIl\b"), "Elle"),
         (new Regex(@"\bil\b"), "elle"),
         (new Regex(@"\blui-même\b"), "elle-même"),
-        (new Regex(@"\bde lui\b"), "d'elle"),
-        (new Regex(@"\bDe lui\b"), "D'elle"),
+        (new Regex(@"\bde lui\b"), "d’elle"),
+        (new Regex(@"\bDe lui\b"), "D’elle"),
         (new Regex(@"\b(avec|pour|sans|contre|chez|vers|après|devant|derrière|à côté de) lui\b"), "$1 elle"),
         (new Regex(@"\b([Nn]e) le\b"), "$1 la"),
         (new Regex(@"\b([Ll])e (?=(toucher|reprendre|guider|calmer|rassurer|laisser|forcer)\b)"), "${1}a "),
@@ -66,6 +67,12 @@ public static class FrenchText
 
     /// <summary>« text » with no-break spaces.</summary>
     public static string Quote(string text) => "«" + Nbsp + text + Nbsp + "»";
+
+    /// <summary>Typographic apostrophe: "l'acte" → "l’acte". For text shown as-is (never codes).</summary>
+    public static string Apostrophes(string text) => string.IsNullOrEmpty(text) ? text : text.Replace('\'', '’');
+
+    /// <inheritdoc cref="Apostrophes(string)"/>
+    public static string? ApostrophesOrNull(string? text) => text is null ? null : Apostrophes(text);
 
     public static string Capitalize(string text) =>
         string.IsNullOrEmpty(text) ? text : char.ToUpper(text[0], CultureInfo.GetCultureInfo("fr-FR")) + text[1..];

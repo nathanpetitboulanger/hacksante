@@ -115,10 +115,10 @@ public static class Fr
     public static string SlotWhen(string? slot) => slot switch
     {
         "S1" => "au lever",
-        "S2" => "à l'arrivée du matin",
+        "S2" => "à l’arrivée du matin",
         "S3" => "le matin, en classe",
         "S4" => "à midi",
-        "S5" => "l'après-midi",
+        "S5" => "l’après-midi",
         "S6" => "au goûter et au retour",
         "S7" => "en soirée",
         "S8" => "au coucher",
@@ -132,8 +132,8 @@ public static class Fr
         "S1" => "au lever",
         "S2" or "S3" => "le matin",
         "S4" => "à midi",
-        "S5" => "l'après-midi",
-        "S6" => "en fin d'après-midi",
+        "S5" => "l’après-midi",
+        "S6" => "en fin d’après-midi",
         "S7" => "en soirée",
         "S8" => "au coucher",
         "S9" => "la nuit",
@@ -143,10 +143,10 @@ public static class Fr
     public static string SlotNoun(string? slot) => slot switch
     {
         "S1" => "Le lever",
-        "S2" => "L'arrivée du matin",
+        "S2" => "L’arrivée du matin",
         "S3" => "La matinée en classe",
         "S4" => "Midi",
-        "S5" => "L'après-midi",
+        "S5" => "L’après-midi",
         "S6" => "Le goûter et le retour",
         "S7" => "La soirée",
         "S8" => "Le coucher",
@@ -162,7 +162,7 @@ public static class Fr
         "S5" or "S6" => "Cet après-midi",
         "S7" or "S8" => "Ce soir",
         "S9" => "Cette nuit",
-        _ => "Aujourd'hui",
+        _ => "Aujourd’hui",
     };
 
     // ------------------------------------------------------------------
@@ -178,7 +178,7 @@ public static class Fr
         ["DEC_FRUSTRATION_SCOLAIRE"] = "Quand il rate un exercice devant les autres",
         ["DEC_CONSIGNE_CONTRAINTE"] = "Quand une consigne lui semble une contrainte (ranger, arrêter)",
         ["DEC_MOQUERIE_PAIRS"] = "Quand un autre enfant se moque de lui",
-        ["DEC_TRANSITION"] = "Quand on change d'activité ou de lieu",
+        ["DEC_TRANSITION"] = "Quand on change d’activité ou de lieu",
         ["DEC_CHANGEMENT_PLANNING"] = "Quand le programme change sans prévenir",
         ["DEC_CONTACT_PHYSIQUE"] = "Quand on le touche sans prévenir",
         ["DEC_VOIX_FORTE_ADULTE"] = "Quand un adulte hausse le ton",
@@ -191,7 +191,7 @@ public static class Fr
         ["DEC_ATTENTE"] = "Quand il doit attendre longtemps",
         ["DEC_PRIVATION_OBJET"] = "Quand on lui retire un objet (téléphone, console)",
         ["DEC_ANNIVERSAIRE_EVENEMENT"] = "Quand une date lui rappelle un moment douloureux",
-        ["DEC_CONTAGION_GROUPE"] = "Quand l'agitation d'un autre enfant se propage",
+        ["DEC_CONTAGION_GROUPE"] = "Quand l’agitation d’un autre enfant se propage",
     };
 
     public static string TriggerClause(string code, string fallbackLabel, string? sex) =>
@@ -205,13 +205,13 @@ public static class Fr
     {
         ["STR_ANTICIPATION_VISUELLE"] = "Lui montrer la suite du programme",
         ["STR_DISTANCE_ESPACE"] = "Prendre de la distance",
-        ["STR_ECOUTE_REFORMULATION"] = "L'écouter et redire ce qu'il ressent",
-        ["STR_CHANGEMENT_INTERLOCUTEUR"] = "Passer le relais à un adulte qu'il connaît bien",
+        ["STR_ECOUTE_REFORMULATION"] = "L’écouter et redire ce qu’il ressent",
+        ["STR_CHANGEMENT_INTERLOCUTEUR"] = "Passer le relais à un adulte qu’il connaît bien",
         ["STR_PRESENCE_CALME"] = "Rester près de lui, calme, sans parler",
         ["STR_REDUCTION_STIMULI"] = "Réduire le bruit et la lumière",
         ["STR_CHOIX_LIMITE"] = "Lui proposer un choix entre deux options",
-        ["STR_PAUSE_ACCOMPAGNEE"] = "Faire une pause avec lui, à l'écart",
-        ["STR_HUMOUR"] = "Détendre l'atmosphère avec un peu d'humour",
+        ["STR_PAUSE_ACCOMPAGNEE"] = "Faire une pause avec lui, à l’écart",
+        ["STR_HUMOUR"] = "Détendre l’atmosphère avec un peu d’humour",
         ["STR_NEGOCIATION"] = "Aménager la consigne avec lui",
         ["STR_RECONNAISSANCE_EMOTION"] = "Nommer son émotion",
         ["STR_ACTIVITE_DERIVATIVE"] = "Lui proposer de bouger (marcher, dessiner)",
@@ -222,5 +222,5 @@ public static class Fr
 
     /// <summary>Replaces {prenom} and {referent} in a vocab "say" sentence.</summary>
     public static string Fill(string text, string firstName, string? referentName) =>
-        text.Replace("{prenom}", firstName).Replace("{referent}", referentName ?? "un adulte qu'il connaît");
+        text.Replace("{prenom}", firstName).Replace("{referent}", referentName ?? "un adulte qu’il connaît");
 }

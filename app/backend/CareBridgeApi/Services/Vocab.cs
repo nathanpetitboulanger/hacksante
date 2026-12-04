@@ -163,6 +163,15 @@ public sealed class VocabCatalog
 
     private static void Add(Snapshot snap, VocabEntry e)
     {
+        // Every label of a code shown to a user comes from here: typographic apostrophes once.
+        e = e with
+        {
+            Label = FrenchText.Apostrophes(e.Label),
+            Simple = FrenchText.Apostrophes(e.Simple),
+            Short = FrenchText.ApostrophesOrNull(e.Short),
+            Action = FrenchText.ApostrophesOrNull(e.Action),
+            Say = FrenchText.ApostrophesOrNull(e.Say),
+        };
         if (!snap.ByFamily.TryGetValue(e.Family, out var fam))
             snap.ByFamily[e.Family] = fam = new Dictionary<string, VocabEntry>(StringComparer.OrdinalIgnoreCase);
         fam[e.Code] = e;

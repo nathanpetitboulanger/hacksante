@@ -44,7 +44,7 @@ public class AuthController : RelaisControllerBase
     {
         var persona = await _db.Personas.AsNoTracking()
             .FirstOrDefaultAsync(p => p.PersonaId == request.PersonaId, ct);
-        if (persona is null) return NotFoundProblem("Ce profil de démonstration n'existe pas.");
+        if (persona is null) return NotFoundProblem("Ce profil de démonstration n’existe pas.");
 
         var childIds = await PersonaContext.ResolveChildIdsAsync(_db, persona, ct);
         var settings = await _db.PersonaSettings.AsNoTracking()

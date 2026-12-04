@@ -81,8 +81,8 @@ public class MetaController : RelaisControllerBase
                 return new SlotDto
                 {
                     Id = g.Key,
-                    Label = typical.Label ?? g.Key,
-                    Simple = v?.Simple ?? typical.Label ?? g.Key,
+                    Label = FrenchText.Apostrophes(typical.Label ?? g.Key),
+                    Simple = FrenchText.Apostrophes(v?.Simple ?? typical.Label ?? g.Key),
                     Start = typical.Start?.ToString("HH:mm") ?? string.Empty,
                     End = typical.End?.ToString("HH:mm") ?? string.Empty,
                     Icon = v?.Icon ?? "clock",
@@ -97,11 +97,11 @@ public class MetaController : RelaisControllerBase
                 return new PlaceDto
                 {
                     Id = p.PlaceId,
-                    Label = p.Label,
-                    Simple = p.LabelSimple ?? v?.Simple ?? p.Label,
+                    Label = FrenchText.Apostrophes(p.Label),
+                    Simple = FrenchText.Apostrophes(p.LabelSimple ?? v?.Simple ?? p.Label),
                     Icon = p.Icon ?? v?.Icon,
                     SpaceType = p.SpaceType,
-                    Characteristics = p.Characteristics,
+                    Characteristics = FrenchText.ApostrophesOrNull(p.Characteristics),
                     Outdoor = p.Outdoor,
                 };
             })

@@ -100,11 +100,11 @@ public class FeedbackController : RelaisControllerBase
     private static string? Validate(FeedbackCreateDto? r)
     {
         if (r is null) return "Le retour est vide.";
-        if (r.Mood is < 1 or > 5) return "Choisissez comment s'est passée la journée.";
+        if (r.Mood is < 1 or > 5) return "Choisissez comment s’est passée la journée.";
         if (!LowMoments.Contains((r.LowMoment ?? string.Empty).Trim().ToLowerInvariant()))
-            return "Indiquez s'il y a eu un coup de mou ou une montée de tension.";
+            return "Indiquez s’il y a eu un coup de mou ou une montée de tension.";
         if (!SleepValues.Contains((r.Sleep ?? string.Empty).Trim().ToLowerInvariant()))
-            return "Indiquez comment s'est passée la nuit.";
+            return "Indiquez comment s’est passée la nuit.";
         if (r.LowSlot is { Length: > 0 } slot && !Slots.Contains(slot.Trim().ToUpperInvariant()))
             return "Ce moment de la journée est inconnu.";
         if (r.Note is { Length: > 2000 }) return "Le message est un peu long (2 000 caractères au plus).";
@@ -119,8 +119,8 @@ public class FeedbackController : RelaisControllerBase
     {
         var referent = child.ReferentId is null ? null
             : await _db.StaffMembers.AsNoTracking().FirstOrDefaultAsync(s => s.StaffId == child.ReferentId, ct);
-        var helps = referent is null || referent.StaffId == persona.StaffId ? "l'équipe" : referent.FirstName;
-        return $"Merci {persona.FirstName}. C'est noté, et ça aidera {helps} demain.";
+        var helps = referent is null || referent.StaffId == persona.StaffId ? "l’équipe" : referent.FirstName;
+        return $"Merci {persona.FirstName}. C’est noté, et ça aidera {helps} demain.";
     }
 
     /// <summary>Tomorrow's tip (spec §4.6), built by B2's TipService through the day service.</summary>
@@ -148,7 +148,7 @@ public class FeedbackController : RelaisControllerBase
             var label = _vocab.Label(repeated.Code, "DECLENCHEUR");
             var text = $"{UpperFirst(child.FirstName)} réagit souvent {ReactsTo(repeated.Code, label)}.";
             if (!await _db.MemoryNotes.AnyAsync(m => m.ChildId == child.ChildId && m.Text == text, ct))
-                return Proposal(text, $"Relais (IA) · d'après {repeated.Count} de vos {recent.Count} derniers retours");
+                return Proposal(text, $"Relais (IA) · d’après {repeated.Count} de vos {recent.Count} derniers retours");
         }
         return await TiredProposalAsync(child, tiredNow, ct);
     }
