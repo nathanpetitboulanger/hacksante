@@ -1,11 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
 import { MetaApi } from '../../core/api/meta.api';
 import { HealthCountsDto, SettingsDto, TrainingLevel } from '../../core/api/models';
 import { SettingsApi } from '../../core/api/settings.api';
+import { SettingsService } from '../../core/settings.service';
 import { capitalize, frPunct } from '../../core/fr';
 import { typo } from '../welcome/typo';
 import { MetaStore } from '../../core/meta.store';
@@ -34,7 +35,6 @@ interface AboutBlock {
 
 /** The sign used as a live example of the vocabulary switch (Axel's, SPEC §1.4). */
 const EXAMPLE_SIGN = 'PRE_MUTISME_REPLI';
-const SAVE_DEBOUNCE_MS = 400;
 
 /**
  * /reglages: vocabulary (Simple / Professionnel), reading comfort (large text, legible
@@ -262,6 +262,7 @@ export class SettingsPage {
   protected readonly vocab = inject(VocabService);
   private readonly meta = inject(MetaStore);
   private readonly api = inject(SettingsApi);
+  private readonly settingsService = inject(SettingsService);
   private readonly metaApi = inject(MetaApi);
   private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
@@ -295,29 +296,20 @@ export class SettingsPage {
   protected readonly confirmReset = signal(false);
   protected readonly resetting = signal(false);
 
-  private saveTimer: ReturnType<typeof setTimeout> | null = null;
-
-  constructor() {
-    inject(DestroyRef).onDestroy(() => this.flush());
-  }
-
   protected setLevel(level: string): void {
-    this.session.setTrainingLevel(level as TrainingLevel);
-    this.save();
+    this.settingsService.setTrainingLevel(level as TrainingLevel);
   }
 
   protected setDisplay(key: DisplayKey, value: boolean): void {
-    this.session.patchSettings({ [key]: value } as Partial<SettingsDto>);
-    this.save();
+    this.settingsService.patch({ [key]: value } as Partial<SettingsDto>);
   }
 
   protected setConsent(key: ConsentKey, value: boolean): void {
-    this.session.patchSettings({ consents: { ...this.session.settings().consents, [key]: value } });
-    this.save();
+    this.settingsService.patch({ consents: { ...this.session.settings().consents, [key]: value } });
   }
 
   protected changeProfile(): void {
-    this.flush();
+    this.settingsService.saveNow();
     this.session.clear();
     void this.router.navigateByUrl('/bienvenue');
   }
@@ -345,20 +337,6 @@ export class SettingsPage {
         }
       },
     });
-  }
-
-  /** Debounced PUT /me/settings (the UI already changed). */
-  private save(): void {
-    if (this.saveTimer) clearTimeout(this.saveTimer);
-    this.saveTimer = setTimeout(() => this.flush(), SAVE_DEBOUNCE_MS);
-  }
-
-  private flush(): void {
-    if (!this.saveTimer) return;
-    clearTimeout(this.saveTimer);
-    this.saveTimer = null;
-    if (!this.session.hasSession()) return;
-    this.api.update(this.session.settings()).subscribe({ error: () => undefined });
   }
 }
 

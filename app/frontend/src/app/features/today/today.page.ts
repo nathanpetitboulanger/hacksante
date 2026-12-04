@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { combineLatest, of, switchMap } from 'rxjs';
+import { combineLatest, filter, of, switchMap } from 'rxjs';
 import { ChildrenApi } from '../../core/api/children.api';
 import { BriefDto, DayDto, EpisodeDto } from '../../core/api/models';
 import { ClockService } from '../../core/clock.service';
@@ -70,12 +70,22 @@ export class TodayPage {
   protected readonly isTransport = computed(() => this.session.audience() === 'transport');
   private readonly reload = signal(0);
 
-  private readonly request = computed(() => ({ id: this.child()?.id ?? null, n: this.reload() }));
+  private readonly request = computed(() => ({
+    id: this.child()?.id ?? null,
+    n: this.reload(),
+    v: this.session.settingsVersion(),
+  }));
+  private shown: { id: string | null; n: number } | null = null;
   private readonly state = toSignal(
     toObservable(this.request).pipe(
-      switchMap(({ id }) =>
-        id ? combineLatest({ day: load(this.api.day(id)), brief: load(this.api.brief(id)) }) : of(INITIAL),
-      ),
+      switchMap(({ id, n }) => {
+        if (!id) return of(INITIAL);
+        // Only the vocabulary changed: keep the page on screen and swap in the new wording.
+        const soft = this.shown?.id === id && this.shown.n === n;
+        this.shown = { id, n };
+        const both = combineLatest({ day: load(this.api.day(id), soft ? 0 : 300), brief: load(this.api.brief(id), soft ? 0 : 300) });
+        return soft ? both.pipe(filter((s) => s.day.status === 'ready' && s.brief.status === 'ready')) : both;
+      }),
     ),
     { initialValue: INITIAL },
   );

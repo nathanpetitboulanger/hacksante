@@ -1,6 +1,8 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { skip } from 'rxjs';
 import { HeatmapCellDto, StrategyStatDto, TeamChildDto, TeamInsightsDto } from '../../core/api/models';
 import { TeamApi } from '../../core/api/team.api';
 import { ClockService } from '../../core/clock.service';
@@ -71,6 +73,15 @@ export class TeamPage {
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
     this.load();
+    // A saved vocabulary change: refetch the server-built wording, page kept on screen.
+    toObservable(this.session.settingsVersion)
+      .pipe(skip(1), takeUntilDestroyed())
+      .subscribe(() => this.refresh());
+  }
+
+  private refresh(): void {
+    if (this.state() !== 'ready') return this.load();
+    this.api.insights().subscribe({ next: (d) => this.data.set(d), error: () => undefined });
   }
 
   protected load(): void {

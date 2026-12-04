@@ -3,7 +3,6 @@ import { Observable, Subscription, catchError, forkJoin, map, of, switchMap, tim
 import { ChildrenApi } from '../../core/api/children.api';
 import { FeedbackApi } from '../../core/api/feedback.api';
 import { MemoryApi } from '../../core/api/memory.api';
-import { SettingsApi } from '../../core/api/settings.api';
 import {
   BriefDto,
   CalendarDto,
@@ -13,7 +12,6 @@ import {
   InsightsDto,
   MemoryKind,
   MemoryNoteDto,
-  TrainingLevel,
 } from '../../core/api/models';
 import { SessionStore } from '../../core/session.store';
 
@@ -33,17 +31,15 @@ interface Bundle {
 
 /**
  * Data of the Suivi page for the selected child (provided by FollowPage).
- * Loads everything at once so switching tabs is instant, refetches when the child or the
- * vocabulary level changes (server-built sentences and the expert `pro` fields follow the
- * persona's saved setting, so the level is synced to the server first). Old content stays
- * on screen while a refetch runs.
+ * Loads everything at once so switching tabs is instant, refetches when the child changes or
+ * a vocabulary change is saved (session.settingsVersion: server-built sentences and the expert
+ * `pro` fields follow the persona's saved level). Old content stays on screen while a refetch runs.
  */
 @Injectable()
 export class FollowStore {
   private readonly children = inject(ChildrenApi);
   private readonly memoryApi = inject(MemoryApi);
   private readonly feedbackApi = inject(FeedbackApi);
-  private readonly settingsApi = inject(SettingsApi);
   private readonly session = inject(SessionStore);
 
   readonly childId = computed(() => this.session.selectedChild()?.id ?? null);
@@ -69,24 +65,23 @@ export class FollowStore {
   /** Child first name, from the profile or the session summary. */
   readonly firstName = computed(() => this.profile()?.firstName ?? this.session.selectedChild()?.firstName ?? '');
 
-  private syncedLevel: TrainingLevel | null = null;
   private sub: Subscription | null = null;
   private loadedFor: string | null = null;
 
   constructor() {
     effect(() => {
       const id = this.childId();
-      const level = this.session.trainingLevel();
-      untracked(() => this.load(id, level));
+      this.session.settingsVersion();
+      untracked(() => this.load(id));
     });
     inject(DestroyRef).onDestroy(() => this.sub?.unsubscribe());
   }
 
   reload(): void {
-    this.load(this.childId(), this.session.trainingLevel(), true);
+    this.load(this.childId(), true);
   }
 
-  private load(id: string | null, level: TrainingLevel, force = false): void {
+  private load(id: string | null, force = false): void {
     this.sub?.unsubscribe();
     if (!id) {
       this._bundle.set(null);
@@ -102,9 +97,8 @@ export class FollowStore {
       this._state.set('loading');
     }
     const started = performance.now();
-    this.sub = this.syncLevel(level)
+    this.sub = this.fetch(id)
       .pipe(
-        switchMap(() => this.fetch(id)),
         switchMap((bundle) => {
           const wait = Math.max(0, MIN_SKELETON_MS - (performance.now() - started));
           return sameChild ? of(bundle) : timer(wait).pipe(map(() => bundle));
@@ -120,15 +114,6 @@ export class FollowStore {
         },
         error: () => this._state.set(this._bundle() ? 'ready' : 'error'),
       });
-  }
-
-  /** Makes the server's vocabulary level match the one on screen (idempotent PUT). */
-  private syncLevel(level: TrainingLevel): Observable<unknown> {
-    if (this.syncedLevel === level) return of(null);
-    return this.settingsApi.update(this.session.settings()).pipe(
-      map(() => (this.syncedLevel = level)),
-      catchError(() => of(null)),
-    );
   }
 
   private fetch(id: string): Observable<Bundle> {

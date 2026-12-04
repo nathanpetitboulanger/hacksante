@@ -3,10 +3,10 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRouteSnapshot, NavigationCancel, NavigationEnd, NavigationError, Router, RouterLink, RouterLinkActive, RouterOutlet, TitleStrategy } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { SettingsApi } from '../core/api/settings.api';
 import { clearReveal, prepareReveal, tokenSeconds } from '../core/motion';
 import { RelaisTitleStrategy } from '../core/title.strategy';
 import { SessionStore } from '../core/session.store';
+import { SettingsService } from '../core/settings.service';
 import { VocabService } from '../core/vocab.service';
 import { AvatarComponent } from '../ui/avatar.component';
 import { BannerComponent } from '../ui/banner.component';
@@ -54,7 +54,7 @@ export class AppShellComponent {
   protected readonly vocab = inject(VocabService);
   private readonly router = inject(Router);
   private readonly doc = inject(DOCUMENT);
-  private readonly settingsApi = inject(SettingsApi);
+  private readonly settings = inject(SettingsService);
   private readonly titles = inject(TitleStrategy) as RelaisTitleStrategy;
 
   protected readonly nav = NAV_ITEMS;
@@ -112,9 +112,8 @@ export class AppShellComponent {
   }
 
   protected toggleLevel(): void {
-    this.session.toggleTrainingLevel();
-    // Persist on the server; the UI already switched (labels re-resolve from /meta).
-    this.settingsApi.update(this.session.settings()).subscribe({ error: () => undefined });
+    // Labels switch at once; once saved, screens refetch their server-built wording.
+    this.settings.toggleTrainingLevel();
   }
 
   protected openSwitcher(): void {

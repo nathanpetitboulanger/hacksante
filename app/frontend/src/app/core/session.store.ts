@@ -30,8 +30,8 @@ interface PersistedSession {
  * Session state (signals + localStorage): persona, settings, children, selected child.
  * Also mirrors the display settings on the document:
  *   <html data-text="large" data-motion="reduced">, <body data-font="legible">.
- * Server sync of settings is the caller's job (SettingsApi.update), so this store stays
- * free of HTTP and can be read by the persona interceptor.
+ * Server sync of settings goes through SettingsService (core/settings.service.ts), so this
+ * store stays free of HTTP and can be read by the persona interceptor.
  */
 @Injectable({ providedIn: 'root' })
 export class SessionStore {
@@ -42,6 +42,7 @@ export class SessionStore {
   private readonly _children = signal<ChildSummaryDto[]>([]);
   private readonly _selectedChildId = signal<string | null>(null);
   private readonly _consentAnswered = signal(false);
+  private readonly _settingsVersion = signal(0);
 
   readonly persona = this._persona.asReadonly();
   readonly settings = this._settings.asReadonly();
@@ -49,6 +50,11 @@ export class SessionStore {
   readonly selectedChildId = this._selectedChildId.asReadonly();
   /** True once the persona answered the consent sheet ("Accepter" or "Tout refuser"). */
   readonly consentAnswered = this._consentAnswered.asReadonly();
+  /**
+   * Bumped each time a vocabulary change is saved on the server. Loaders that show
+   * server-built wording (brief, episodes, insights) read it so they refetch, without reload.
+   */
+  readonly settingsVersion = this._settingsVersion.asReadonly();
 
   readonly hasSession = computed(() => this._persona() !== null);
   readonly personaId = computed(() => this._persona()?.id ?? null);
@@ -97,7 +103,7 @@ export class SessionStore {
     if (this._children().some((c) => c.id === childId)) this._selectedChildId.set(childId);
   }
 
-  /** Local, optimistic update. Persist on the server with SettingsApi.update(store.settings()). */
+  /** Local, optimistic update. Use SettingsService to also save it on the server. */
   patchSettings(patch: Partial<SettingsDto>): void {
     this._settings.update((s) => ({ ...s, ...patch, consents: { ...s.consents, ...(patch.consents ?? {}) } }));
   }
@@ -106,8 +112,9 @@ export class SessionStore {
     this.patchSettings({ trainingLevel: level });
   }
 
-  toggleTrainingLevel(): void {
-    this.setTrainingLevel(this.isExpert() ? 'novice' : 'expert');
+  /** Called by SettingsService once the server builds its wording with the new level. */
+  markSettingsSaved(): void {
+    this._settingsVersion.update((v) => v + 1);
   }
 
   markConsentAnswered(): void {

@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { AuthApi } from '../../core/api/auth.api';
 import { ConsentsDto, PersonaDto, SessionDto } from '../../core/api/models';
-import { SettingsApi } from '../../core/api/settings.api';
+import { SettingsService } from '../../core/settings.service';
 import { withFixture } from '../../core/api/with-fixture';
 import { BRAND } from '../../core/brand';
 import { SessionStore } from '../../core/session.store';
@@ -242,7 +242,7 @@ const ROLE_ICON: Record<PersonaDto['audience'], string> = {
 })
 export class WelcomePage {
   private readonly auth = inject(AuthApi);
-  private readonly settingsApi = inject(SettingsApi);
+  private readonly settings = inject(SettingsService);
   private readonly session = inject(SessionStore);
   private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
@@ -332,7 +332,8 @@ export class WelcomePage {
     };
     this.session.start({ ...session, persona: tidy(session.persona), settings: { ...session.settings, consents } });
     this.session.markConsentAnswered();
-    this.settingsApi.update(this.session.settings()).subscribe({ error: () => undefined });
+    this.settings.resetServerLevel();
+    this.settings.saveNow();
     void this.router.navigateByUrl('/aujourdhui').then(() => this.reset());
   }
 
