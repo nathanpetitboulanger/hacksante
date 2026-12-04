@@ -348,6 +348,11 @@ h3,
 ::view-transition-new(relais-main) {
   animation: relais-rise-in var(--d-base) var(--e-standard) both;
 }
+/* view-transition-name makes <main> a stacking context: a ui-sheet opened by a page would
+   sit under the bottom bar / rail. Drop the name while a modal sheet is open. */
+body:has([role='dialog'][aria-modal='true']) #main {
+  view-transition-name: none !important;
+}
 
 /* Opening Ça monte: circular reveal from the centre button; the new page (already calm-dark)
    grows over the old one. The shell sets data-reveal and --reveal-x / --reveal-y (motion.ts). */
