@@ -219,6 +219,9 @@ export class ChatLauncherComponent {
     }
   });
   private poll: ReturnType<typeof setInterval> | null = null;
+  /** Speech id whose end opens the mic (help mode, hands-free). */
+  private pendingListen: string | null = null;
+  private pendingSeen = false;
 
   protected readonly open = signal(false);
   protected readonly turns = signal<Turn[]>([]);
@@ -268,6 +271,25 @@ export class ChatLauncherComponent {
       }
     });
     inject(DestroyRef).onDestroy(() => this.stopPoll());
+    // Help mode: when the reply being read aloud ends (or fails), listen for the answer.
+    effect(() => {
+      const speaking = this.speech.speakingId();
+      untracked(() => {
+        if (!this.pendingListen) return;
+        if (speaking === this.pendingListen) {
+          this.pendingSeen = true;
+          return;
+        }
+        if (speaking !== null && this.pendingSeen) {
+          this.pendingListen = null; // another sound (🔊 replay) took over: no auto-listen
+          return;
+        }
+        if (speaking === null && this.pendingSeen && this.open() && this.mode() === 'help' && !this.thinking()) {
+          this.pendingSeen = false;
+          void this.listen();
+        }
+      });
+    });
     // Keep the latest message in view.
     effect(() => {
       this.turns();
@@ -295,6 +317,12 @@ export class ChatLauncherComponent {
       this.voice.stop();
       return;
     }
+    await this.listen();
+  }
+
+  /** Listens for one sentence and sends it. Silence or refusal: nothing sent, the 🎤 button stays. */
+  private async listen(): Promise<void> {
+    this.pendingListen = null;
     this.speech.stop();
     const gen = this.generation;
     const heard = await this.voice.listenOnce();
@@ -344,7 +372,12 @@ export class ChatLauncherComponent {
   private addAssistant(text: string): void {
     const id = this.nextId++;
     this.turns.update((t) => [...t, { id, role: 'assistant', text }]);
-    if (this.mode() === 'help') this.speech.speak(text, 'chat-' + id);
+    if (this.mode() !== 'help') return;
+    // Hands-free: once the reply has been read aloud, the mic opens by itself.
+    this.pendingSeen = false;
+    if (this.voice.supported) this.pendingListen = 'chat-' + id;
+    if (this.speech.supported) this.speech.speak(text, 'chat-' + id);
+    else if (this.voice.supported) void this.listen();
   }
 
   private stopPoll(): void {
@@ -392,6 +425,8 @@ export class ChatLauncherComponent {
 
   private reset(): void {
     this.generation++;
+    this.pendingListen = null;
+    this.pendingSeen = false;
     this.stopPoll();
     const help = this.help();
     if (help) this.helpApi.close(help.id).subscribe({ error: () => undefined });
