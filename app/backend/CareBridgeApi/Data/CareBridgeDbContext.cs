@@ -19,6 +19,28 @@ public class CareBridgeDbContext : DbContext
     public DbSet<ChildSupportInstruction> ChildSupportInstructions => Set<ChildSupportInstruction>();
     public DbSet<CurrentObservation> CurrentObservations => Set<CurrentObservation>();
 
+    // Excel tables (spec §5.3)
+    public DbSet<Unit> Units => Set<Unit>();
+    public DbSet<Place> Places => Set<Place>();
+    public DbSet<WeeklyRhythm> WeeklyRhythm => Set<WeeklyRhythm>();
+    public DbSet<StaffMember> StaffMembers => Set<StaffMember>();
+    public DbSet<CalendarDay> CalendarDays => Set<CalendarDay>();
+    public DbSet<CodeEntry> Codes => Set<CodeEntry>();
+    public DbSet<LifeEvent> LifeEvents => Set<LifeEvent>();
+
+    // App tables
+    public DbSet<Persona> Personas => Set<Persona>();
+    public DbSet<PersonaSettings> PersonaSettings => Set<PersonaSettings>();
+    public DbSet<CircleContact> CircleContacts => Set<CircleContact>();
+    public DbSet<EveningFeedback> EveningFeedbacks => Set<EveningFeedback>();
+    public DbSet<CrisisSession> CrisisSessions => Set<CrisisSession>();
+    public DbSet<Zone> Zones => Set<Zone>();
+    public DbSet<MemoryNote> MemoryNotes => Set<MemoryNote>();
+    public DbSet<ForumPost> ForumPosts => Set<ForumPost>();
+    public DbSet<ForumReply> ForumReplies => Set<ForumReply>();
+    public DbSet<ForumLike> ForumLikes => Set<ForumLike>();
+    public DbSet<AccessLogEntry> AccessLog => Set<AccessLogEntry>();
+
     protected override void OnModelCreating(ModelBuilder mb)
     {
         // ChildProfiles
@@ -184,6 +206,83 @@ public class CareBridgeDbContext : DbContext
               .HasForeignKey(o => o.ChildId)
               .OnDelete(DeleteBehavior.Cascade);
         });
+
+        // ---- Excel tables (SQLite: no decimal, no default SQL; DateOnly/TimeOnly stored as TEXT)
+        mb.Entity<ChildProfile>(e =>
+        {
+            e.HasIndex(p => p.UnitId);
+            e.HasIndex(p => p.ReferentId);
+        });
+        mb.Entity<Incident>(e =>
+        {
+            e.HasIndex(i => i.Source);
+            e.HasIndex(i => i.PlaceId);
+        });
+        mb.Entity<Unit>().ToTable("Units");
+        mb.Entity<Place>().ToTable("Places");
+        mb.Entity<WeeklyRhythm>(e =>
+        {
+            e.ToTable("WeeklyRhythm");
+            e.HasIndex(r => new { r.UnitId, r.Day, r.Slot });
+        });
+        mb.Entity<StaffMember>().ToTable("StaffMembers");
+        mb.Entity<CalendarDay>().ToTable("CalendarDays");
+        mb.Entity<CodeEntry>(e =>
+        {
+            e.ToTable("Codes");
+            e.HasIndex(c => c.Family);
+        });
+        mb.Entity<LifeEvent>(e =>
+        {
+            e.ToTable("LifeEvents");
+            e.HasIndex(ev => ev.ChildId);
+            e.HasIndex(ev => ev.Date);
+        });
+
+        // ---- App tables
+        mb.Entity<Persona>().ToTable("Personas");
+        mb.Entity<PersonaSettings>().ToTable("PersonaSettings");
+        mb.Entity<CircleContact>(e =>
+        {
+            e.ToTable("CircleContacts");
+            e.HasIndex(c => c.ChildId);
+        });
+        mb.Entity<EveningFeedback>(e =>
+        {
+            e.ToTable("EveningFeedbacks");
+            e.HasIndex(f => new { f.ChildId, f.Date });
+        });
+        mb.Entity<CrisisSession>(e =>
+        {
+            e.ToTable("CrisisSessions");
+            e.HasIndex(c => c.ChildId);
+        });
+        mb.Entity<Zone>(e =>
+        {
+            e.ToTable("Zones");
+            e.HasIndex(z => z.ChildId);
+        });
+        mb.Entity<MemoryNote>(e =>
+        {
+            e.ToTable("MemoryNotes");
+            e.HasIndex(m => m.ChildId);
+        });
+        mb.Entity<ForumPost>(e =>
+        {
+            e.ToTable("ForumPosts");
+            e.HasIndex(p => p.Topic);
+            e.HasMany(p => p.Replies)
+              .WithOne(r => r.Post)
+              .HasForeignKey(r => r.PostId)
+              .OnDelete(DeleteBehavior.Cascade);
+        });
+        mb.Entity<ForumReply>().ToTable("ForumReplies");
+        mb.Entity<ForumLike>(e =>
+        {
+            e.ToTable("ForumLikes");
+            e.HasIndex(l => new { l.PersonaId, l.PostId, l.ReplyId }).IsUnique();
+        });
+        mb.Entity<AccessLogEntry>().ToTable("AccessLog");
 
         base.OnModelCreating(mb);
     }
