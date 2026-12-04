@@ -868,6 +868,26 @@ public class ZoneCreateDto
     public double Lng { get; set; }
     public double RadiusM { get; set; } = 80;
     public string? Note { get; set; }
+    /// <summary>user (default) | auto (accepted from a ZoneProposalDto, spec §4.3)</summary>
+    public string? Source { get; set; }
+}
+
+/// <summary>
+/// "2 épisodes ici. En faire un lieu difficile ?" (spec §4.3, P1-3): located episodes cluster around a point no zone
+/// covers yet. GET /children/{id}/zones/proposal answers 204 when there is nothing to propose.
+/// </summary>
+public class ZoneProposalDto
+{
+    public double Lat { get; set; }
+    public double Lng { get; set; }
+    public double RadiusM { get; set; }
+    /// <summary>Located episodes (all sources) within ~150 m, the new one included.</summary>
+    public int Episodes { get; set; }
+    /// <summary>Suggested name, e.g. "Maison, le soir".</summary>
+    public string Label { get; set; } = string.Empty;
+    public string? Note { get; set; }
+    /// <summary>The most recent episode at that point (key for "Plus tard").</summary>
+    public int? EpisodeId { get; set; }
 }
 
 public class GeoPointDto

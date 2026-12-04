@@ -882,6 +882,22 @@ export interface ZoneCreateDto {
   /** Defaults to 80. */
   radiusM?: number;
   note?: string;
+  /** 'user' (default) or 'auto' when accepting a ZoneProposalDto. */
+  source?: 'user' | 'auto';
+}
+
+/** GET /children/{id}/zones/proposal (204 → null): « 2 épisodes ici. En faire un lieu difficile ? » (§4.3). */
+export interface ZoneProposalDto {
+  lat: number;
+  lng: number;
+  radiusM: number;
+  /** Located episodes within ~150 m, the new one included. */
+  episodes: number;
+  /** Suggested name, e.g. "Maison, le soir". */
+  label: string;
+  note?: string;
+  /** The most recent episode at that point (key for « Plus tard »). */
+  episodeId?: number;
 }
 
 export interface GeoPointDto {
