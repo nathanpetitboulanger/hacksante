@@ -215,6 +215,8 @@ public class Incident
     [StringLength(20)] public string Source { get; set; } = "EXCEL";
     /// <summary>Free place label for episodes outside the DITEP ("Maison", "Supermarché").</summary>
     [StringLength(100)] public string? PlaceLabel { get; set; }
+    /// <summary>First responder when not an Excel staff member (family episodes: "Nadia (sa maman)").</summary>
+    [StringLength(100)] public string? ResponderLabel { get; set; }
     public double? Lat { get; set; }
     public double? Lng { get; set; }
     public int? CrisisSessionId { get; set; }
