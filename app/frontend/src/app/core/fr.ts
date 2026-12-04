@@ -28,3 +28,21 @@ export const capitalize = (text: string): string => (text ? text[0].toUpperCase(
 /** French plural helper: plural(3, 'épisode') → "3 épisodes". */
 export const plural = (n: number, singular: string, pluralForm = `${singular}s`): string =>
   `${n}${NBSP}${n > 1 ? pluralForm : singular}`;
+
+/** True when a word starts with a vowel or a mute h (French elision: "d’Axel", "qu’Inès"). */
+export const startsWithVowel = (word: string): boolean => /^[aeiouyhâàäéèêëîïôöûüœ]/i.test(word.trim());
+
+/** "de" + name with elision: de('Axel') → "d’Axel", de('Marius') → "de Marius". */
+export const de = (word: string): string => (startsWithVowel(word) ? `d’${word.trim()}` : `de ${word.trim()}`);
+
+/** "que" + word with elision: que('il') → "qu’il". */
+export const que = (word: string): string => (startsWithVowel(word) ? `qu’${word.trim()}` : `que ${word.trim()}`);
+
+/** Lower-cases the first letter ("Dans la cour" → "dans la cour"). */
+export const lowerFirst = (text: string): string => (text ? text[0].toLowerCase() + text.slice(1) : text);
+
+/** Normalises API text for display: typographic apostrophes, narrow spaces before ? ! : ; and inside « ». */
+export const typo = (text: string | null | undefined): string =>
+  frPunct((text ?? '').replace(/'/g, '’'))
+    .replace(/« /g, `«${NNBSP}`)
+    .replace(/ »/g, `${NNBSP}»`);
