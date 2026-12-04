@@ -809,6 +809,8 @@ public class GeoMapDto
     public List<ZoneDto> Zones { get; set; } = new();
     public List<GeoPointDto> Points { get; set; } = new();
     public DitepMarkerDto Ditep { get; set; } = new();
+    /// <summary>The child's home (fictional position), when the generated geo data has one.</summary>
+    public HomeMarkerDto? Home { get; set; }
 }
 
 public class ZoneDto
@@ -846,6 +848,13 @@ public class GeoPointDto
     public string Tone { get; set; } = "watch";
     public string Label { get; set; } = string.Empty;
     public DateOnly Date { get; set; }
+}
+
+public class HomeMarkerDto
+{
+    public double Lat { get; set; }
+    public double Lng { get; set; }
+    public string Label { get; set; } = string.Empty;
 }
 
 public class DitepMarkerDto

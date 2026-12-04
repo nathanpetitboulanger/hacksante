@@ -826,6 +826,8 @@ export interface GeoMapDto {
   zones: ZoneDto[];
   points: GeoPointDto[];
   ditep: DitepMarkerDto;
+  /** The child's home (fictional position), when known. */
+  home?: HomeMarkerDto;
 }
 
 export type ZoneKind = 'calm' | 'stress';
@@ -861,6 +863,12 @@ export interface GeoPointDto {
   tone: Tone;
   label: string;
   date: IsoDate;
+}
+
+export interface HomeMarkerDto {
+  lat: number;
+  lng: number;
+  label: string;
 }
 
 export interface DitepMarkerDto {

@@ -82,6 +82,9 @@ public class MapService : IMapService
     private sealed class GeoHome
     {
         public string? ChildId { get; set; }
+        public string Label { get; set; } = string.Empty;
+        public double Lat { get; set; }
+        public double Lng { get; set; }
     }
 
     private sealed class GeoPlace
@@ -289,6 +292,9 @@ public class MapService : IMapService
                 Label = ditep.Label,
                 Episodes = childRows.Count(r => r.PlaceId != null || r.Source == "EXCEL"),
             },
+            Home = geo.Home?.ChildId == childId
+                ? new HomeMarkerDto { Lat = geo.Home.Lat, Lng = geo.Home.Lng, Label = geo.Home.Label }
+                : null,
         };
     }
 
