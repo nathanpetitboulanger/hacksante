@@ -1,18 +1,37 @@
+# The image only needs app/backend and app/frontend (see Dockerfile).
+# Patterns without **/ match at the context root only.
+
+# Secrets and local config: never in the build context
+**/.env
+**/.env.*
+**/*.env
 .git
-.env
-*.env
 .claude
+.deploy-build
+
+# Inputs and audio (raw_sources is read-only material, never shipped)
 raw_sources
+**/*.m4a
+
+# Runtime data
 data
 app/backend/CareBridgeApi/data
+**/*.db
+**/*.db-shm
+**/*.db-wal
+
+# Host build outputs and dependencies (rebuilt inside the image)
 **/node_modules
 **/bin
 **/obj
 **/.angular
 **/.vs
 app/frontend/dist
-*.m4a
-**/*.m4a
-**/*.db
-**/*.db-shm
-**/*.db-wal
+
+# Not needed to build the image
+app/frontend/screenshots
+app/data-source
+docs
+deploy
+tools
+scripts
