@@ -89,20 +89,21 @@ prévenu et le rappelle. L’IA fait patienter et guide ; l’humain reste celui
 - Entité **`HelpRequest`** : `Id`, `ChildId`, `PersonaId` (qui demande), `Status` (`open` | `seen` | `closed`),
   `SeenByPersonaId?`, `CreatedAt`, `SeenAt?`, `ClosedAt?`. Aucune conversation stockée.
 - Entité **`PushSubscription`** : `Id`, `PersonaId`, `Endpoint` (unique), `P256dh`, `Auth`, `CreatedAt`.
-- **Destinataires** : les contacts du cercle de l’enfant qui ont un `PersonaId`, sauf le demandeur ; chacun reçoit un
-  push sur toutes ses souscriptions. Un envoi qui échoue (souscription expirée, 404/410) supprime la souscription,
+- **Destinataires** : toutes les personas qui **peuvent voir l’enfant** (`PersonaContext.ResolveChildIdsAsync`), sauf
+  le demandeur — « tous les proches qui utilisent l’app » (Gabriel) ; pour Axel : Nadia, Karim, Valérie. (Précisé au
+  plan : le cercle seul aurait exclu Karim.) Chacun reçoit un push sur toutes ses souscriptions. Un envoi qui échoue (souscription expirée, 404/410) supprime la souscription,
   sans faire échouer la demande. Les contacts sans persona (Mamie Jo, standard) ne sont pas prévenus par l’app.
 - **Numéro de rappel** : chaque persona a un numéro fictif (nouveau champ `Phone` sur `Persona`, seed :
   Karim `06 00 00 00 06` ; Nadia et Valérie reprennent leur numéro du cercle) pour que « Rappeler » marche toujours.
 - Routes (préfixe `/api`, persona via l’en-tête existant) :
   - `POST /children/{id}/help-requests` → crée, envoie les push, renvoie `{ id, status, notifiedCount, greeting }`.
   - `GET /push/public-key` → clé VAPID publique ; `POST /push/subscriptions` body `{ endpoint, keys: { p256dh, auth } }`
-    (persona courante) ; `DELETE /push/subscriptions` body `{ endpoint }`.
+    (persona courante) ; `POST /push/subscriptions/remove` body `{ endpoint }`.
   - `GET /help-requests/{id}` → statut (sondé toutes les 5 s par `/aide`).
   - `POST /help-requests/{id}/messages` body `{ messages: [{ role: 'user'|'assistant', text }] }` (historique
     complet envoyé par le client) → `{ reply, mode: 'ai'|'scripted' }`.
   - `POST /help-requests/{id}/seen` (accompagnateur) et `POST /help-requests/{id}/close` (demandeur).
-  - `GET /help-requests/incoming` → demandes `open`/`seen` des enfants dont la persona courante est dans le cercle,
+  - `GET /help-requests/incoming` → demandes `open`/`seen` des enfants que la persona courante peut voir,
     sauf les siennes, avec prénom, rôle et numéro du demandeur.
 - Assistant : service `HelpAssistant`, modèle local **`qwen2.5:3b`** via Ollama (Gabriel a écarté `gemma3:1b` après
   essai : ~8 s, réponses répétitives, conseil contraire au résumé ; `qwen2.5:3b` : ~2,4 s à chaud, court, en
