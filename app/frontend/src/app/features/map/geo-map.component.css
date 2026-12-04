@@ -1,0 +1,512 @@
+/* Global (ViewEncapsulation.None): every selector is scoped under .geo or a geo- class. */
+
+.geo .geo-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+@media (min-width: 1024px) {
+  .geo .geo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    align-items: start;
+    gap: var(--sp-8);
+  }
+}
+
+/* ------------------------------------------------------------ map frame */
+.geo .geo-frame {
+  position: relative;
+  height: min(58vh, 520px);
+  min-height: 340px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  box-shadow: var(--sh-2);
+  background: var(--c-surface-2);
+  isolation: isolate;
+}
+@media (min-width: 1024px) {
+  .geo .geo-frame {
+    height: 620px;
+  }
+}
+.geo .geo-map {
+  position: absolute;
+  inset: 0;
+}
+.geo .geo-frame.is-picking .maplibregl-canvas-container,
+.geo .geo-frame.is-picking .maplibregl-canvas {
+  cursor: crosshair;
+}
+.geo .geo-frame.is-picking {
+  box-shadow:
+    0 0 0 3px var(--c-primary-500),
+    var(--sh-2);
+}
+.geo .geo-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, var(--c-surface-2) 0%, var(--c-surface-2) 35%, var(--c-surface) 50%, var(--c-surface-2) 65%, var(--c-surface-2) 100%);
+  background-size: 200% 100%;
+  animation: relais-shimmer 1.2s linear infinite;
+}
+
+.geo .geo-top {
+  position: absolute;
+  top: var(--sp-3);
+  left: var(--sp-3);
+  right: 64px;
+  z-index: 3;
+  display: flex;
+  pointer-events: none;
+}
+.geo .geo-top > * {
+  pointer-events: auto;
+}
+.geo .geo-ditep-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0 var(--sp-3) 0 var(--sp-3);
+  border-radius: var(--r-full);
+  border: 1px solid var(--c-border);
+  background: color-mix(in oklab, var(--c-surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--c-primary-700);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  box-shadow: var(--sh-2);
+  transition: background-color var(--d-fast);
+}
+.geo .geo-ditep-chip:hover {
+  background: var(--c-primary-50);
+}
+.geo .geo-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--c-primary-700);
+  color: var(--c-on-primary);
+  font-weight: 700;
+  box-shadow: var(--sh-3);
+  animation: relais-rise-in var(--d-base) var(--e-standard) both;
+}
+
+.geo .geo-bottom {
+  position: absolute;
+  left: var(--sp-3);
+  right: var(--sp-3);
+  bottom: var(--sp-6);
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-2);
+  pointer-events: none;
+}
+.geo .geo-bottom > * {
+  pointer-events: auto;
+}
+.geo .geo-add button {
+  box-shadow: var(--sh-3);
+}
+.geo .geo-cancel button {
+  background: var(--c-surface);
+  box-shadow: var(--sh-2);
+}
+.geo .geo-notice {
+  position: absolute;
+  left: var(--sp-3);
+  bottom: 4px;
+  z-index: 2;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--c-ink-2);
+  background: color-mix(in oklab, var(--c-surface) 80%, transparent);
+  padding: 0 6px;
+  border-radius: var(--r-sm);
+  pointer-events: none;
+}
+
+/* MapLibre controls in tokens */
+.geo .maplibregl-ctrl-group {
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-2);
+  overflow: hidden;
+}
+.geo .maplibregl-ctrl-group button {
+  width: 40px;
+  height: 40px;
+}
+.geo .maplibregl-ctrl-attrib {
+  font-size: 0.6875rem;
+}
+
+/* ------------------------------------------------------------ markers */
+.geo-zone-marker {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.geo-zone-dot {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-full);
+  background: var(--c-zone-calm);
+  color: var(--c-on-solid);
+  border: 2.5px solid var(--c-surface);
+  box-shadow: var(--sh-2);
+  transition: transform var(--d-base) var(--e-spring);
+}
+.geo-zone-marker[data-kind='stress'] .geo-zone-dot {
+  background: var(--c-zone-stress);
+}
+.geo-zone-label {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 2px 10px;
+  border-radius: var(--r-full);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: 700;
+  box-shadow: var(--sh-1);
+}
+.geo-zone-marker:hover .geo-zone-dot,
+.geo-zone-marker.is-focused .geo-zone-dot {
+  transform: scale(1.15);
+}
+.geo-zone-marker.is-focused .geo-zone-label {
+  background: var(--c-ink);
+  color: var(--c-surface);
+}
+.geo-zone-marker:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 3px;
+  border-radius: var(--r-full);
+}
+.geo-zone-marker.is-new .geo-zone-dot {
+  animation: geo-pop var(--d-hero) var(--e-spring) both;
+}
+.geo-zone-marker.is-new .geo-zone-label {
+  animation: relais-fade-in var(--d-slow) var(--e-standard) 200ms both;
+}
+@keyframes geo-pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.geo-home-marker {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  pointer-events: none;
+}
+.geo-home-dot {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  background: var(--c-primary-700);
+  color: var(--c-on-primary);
+  border: 2.5px solid var(--c-surface);
+  box-shadow: var(--sh-2);
+}
+.geo-home-label {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 8px;
+  border-radius: var(--r-full);
+  background: var(--c-primary-700);
+  color: var(--c-on-primary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.geo-ditep-marker {
+  position: relative;
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.geo-ditep-dot {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-primary-700);
+  border: 2px solid var(--c-primary-700);
+  box-shadow: var(--sh-2);
+}
+.geo-ditep-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: var(--r-full);
+  background: var(--c-tension);
+  color: var(--c-on-solid);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 24px;
+  text-align: center;
+  box-shadow: var(--sh-1);
+}
+
+.geo-draft-marker {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-full);
+  background: var(--c-zone-calm);
+  border: 3px solid var(--c-surface);
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--c-zone-calm) 30%, transparent), var(--sh-2);
+  animation: geo-pop var(--d-slow) var(--e-spring) both;
+}
+.geo-draft-marker[data-kind='stress'] {
+  background: var(--c-zone-stress);
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--c-zone-stress) 30%, transparent), var(--sh-2);
+}
+
+/* ------------------------------------------------------------ fallback */
+.geo .geo-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 300px;
+  padding: var(--sp-8) var(--sp-6);
+  text-align: center;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-border);
+  background-color: var(--c-surface-2);
+  background-image:
+    radial-gradient(70% 60% at 30% 30%, var(--c-primary-50) 0%, transparent 70%),
+    radial-gradient(50% 40% at 80% 80%, var(--c-calm-soft) 0%, transparent 70%),
+    radial-gradient(circle at 1px 1px, var(--c-border) 1px, transparent 1.5px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    14px 14px;
+}
+.geo .geo-fallback-icon {
+  display: inline-flex;
+  width: 64px;
+  height: 64px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-full);
+  background: var(--c-surface);
+  color: var(--c-primary-700);
+  box-shadow: var(--sh-1);
+  margin-bottom: var(--sp-2);
+}
+@media (min-width: 1024px) {
+  .geo .geo-fallback {
+    min-height: 620px;
+  }
+}
+
+/* ------------------------------------------------------------ list */
+.geo .geo-kind-dot {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-full);
+  background: var(--c-zone-calm);
+  color: var(--c-on-solid);
+}
+.geo .geo-kind-dot[data-kind='stress'] {
+  background: var(--c-zone-stress);
+}
+.geo .geo-kind-dot.is-lg {
+  width: 44px;
+  height: 44px;
+}
+.geo-kind-dot {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-full);
+  background: var(--c-zone-calm);
+  color: var(--c-on-solid);
+}
+.geo-kind-dot[data-kind='stress'] {
+  background: var(--c-zone-stress);
+}
+
+.geo .geo-zone-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding-right: var(--sp-1);
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-border);
+  border-left: 4px solid var(--c-zone-calm);
+  background: var(--c-surface);
+  box-shadow: var(--sh-1);
+  transition:
+    box-shadow var(--d-base),
+    border-color var(--d-base),
+    transform var(--d-base) var(--e-standard);
+  animation: relais-rise-in var(--d-base) var(--e-standard) both;
+}
+.geo .geo-zone-item[data-kind='stress'] {
+  border-left-color: var(--c-zone-stress);
+}
+.geo .geo-zone-item.is-focused {
+  box-shadow: var(--sh-2);
+  border-color: var(--c-primary-500);
+  border-left-color: var(--c-zone-calm);
+}
+.geo .geo-zone-item.is-focused[data-kind='stress'] {
+  border-left-color: var(--c-zone-stress);
+}
+.geo .geo-zone-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--touch);
+  padding: var(--sp-3) var(--sp-2) var(--sp-3) var(--sp-4);
+  border: 0;
+  background: none;
+  text-align: left;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.geo .geo-zone-main:disabled {
+  cursor: default;
+}
+.geo .geo-point-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--r-full);
+  background: var(--c-calm);
+  box-shadow:
+    0 0 0 2px var(--c-surface),
+    10px 0 0 0 var(--c-tension),
+    10px 0 0 2px var(--c-surface);
+  margin-right: 10px;
+}
+
+/* ------------------------------------------------------------ add sheet */
+.geo-kind {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  min-height: 132px;
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  border: 2px solid var(--c-border);
+  background: var(--c-surface);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--d-fast),
+    background-color var(--d-fast),
+    box-shadow var(--d-fast);
+}
+.geo-kind[aria-checked='true'] {
+  border-color: var(--c-zone-calm);
+  background: var(--c-calm-soft);
+  box-shadow: var(--sh-1);
+}
+.geo-kind[data-kind='stress'][aria-checked='true'] {
+  border-color: var(--c-zone-stress);
+  background: var(--c-danger-soft);
+}
+.geo-kind-check {
+  position: absolute;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-full);
+  background: var(--c-ink);
+  color: var(--c-surface);
+  animation: geo-pop var(--d-fast) var(--e-spring) both;
+}
+.geo-input {
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font: inherit;
+  font-size: var(--fs-body);
+  resize: vertical;
+}
+.geo-input::placeholder {
+  color: var(--c-ink-3);
+}
+.geo-input:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 1px;
+  border-color: var(--c-primary-500);
+}
+.geo-input[aria-invalid='true'] {
+  border-color: var(--c-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .geo-zone-marker.is-new .geo-zone-dot,
+  .geo-draft-marker,
+  .geo-kind-check {
+    animation: none;
+  }
+}

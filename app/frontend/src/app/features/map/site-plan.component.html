@@ -1,0 +1,148 @@
+<div class="site-grid">
+  <!-- Time controls + the sentence to conclude -->
+  <div class="side flex flex-col gap-4">
+    <section class="controls rounded-lg border border-border bg-surface p-4 shadow-1" [attr.aria-label]="copy.sliderLabel">
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          class="play press inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-700 text-on-primary shadow-2 hover:bg-primary-900"
+          [class.is-playing]="playing()"
+          [attr.aria-label]="playing() ? copy.pause : copy.play"
+          [attr.aria-pressed]="playing()"
+          (click)="togglePlay()"
+        >
+          <ui-icon [name]="playing() ? 'pause' : 'play'" [size]="26" [stroke]="2" />
+        </button>
+        <div class="min-w-0 flex-1">
+          <p class="now-title text-body-lg font-extrabold leading-tight text-ink">{{ current().title }}</p>
+          <p class="t-num text-caption text-ink-2">{{ current().hint }}</p>
+        </div>
+        <button
+          type="button"
+          class="all-day press inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-3 text-caption font-bold transition-colors duration-fast"
+          [class]="slot() === null ? 'border-primary-700 bg-primary-50 text-primary-700' : 'border-border bg-surface text-ink-2 hover:bg-surface-2'"
+          [attr.aria-pressed]="slot() === null"
+          (click)="showAllDay()"
+        >
+          <ui-icon name="sun-moon" [size]="18" />
+          <span>{{ copy.allDay }}</span>
+        </button>
+      </div>
+
+      <div class="slider mt-4" [class.is-all]="slot() === null" [style.--fill]="slot() === null ? '0%' : ((slotIndex() - 1) / 8) * 100 + '%'">
+        <input
+          type="range"
+          min="1"
+          max="9"
+          step="1"
+          [value]="slotIndex() || 1"
+          [attr.aria-label]="copy.sliderLabel"
+          [attr.aria-valuetext]="sliderText()"
+          (input)="onSlider($any($event.target).value)"
+        />
+        <div class="ticks" aria-hidden="true">
+          @for (t of ticks(); track t.id; let i = $index) {
+            <span class="tick" [style.left]="t.pos" [class.is-on]="slotIndex() === i + 1">
+              <ui-icon [name]="t.icon" [size]="16" />
+            </span>
+          }
+        </div>
+      </div>
+
+      <p class="caption mt-4 flex items-start gap-2 rounded-md bg-surface-2 px-3 py-2.5 text-body font-semibold text-ink" aria-live="polite">
+        <ui-icon name="sparkles" [size]="20" class="mt-0.5 text-primary-700" />
+        <span>{{ caption() }}</span>
+      </p>
+    </section>
+
+    @if (isDesktop()) {
+      <section class="panel rounded-lg border border-border bg-surface p-5 shadow-1" aria-live="polite">
+        @if (selected(); as p) {
+          <div class="panel-in" [attr.data-key]="p.id">
+            <app-room-detail [place]="p" [childName]="childName()" [showTitle]="true" />
+          </div>
+        } @else {
+          <div class="flex items-start gap-3">
+            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700">
+              <ui-icon name="map-pinned" [size]="24" />
+            </span>
+            <div>
+              <p class="text-body-lg font-bold text-ink">{{ copy.pickRoomTitle }}</p>
+              <p class="text-body text-ink-2">{{ copy.pickRoomText }}</p>
+            </div>
+          </div>
+        }
+      </section>
+    }
+  </div>
+
+  <!-- The plan -->
+  <div class="plan-col">
+    <div class="plan" role="group" [attr.aria-label]="copy.planLabel(childName())">
+      <svg class="ground" viewBox="0 0 360 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="site-plan-dots" width="10" height="10" patternUnits="userSpaceOnUse">
+            <circle cx="1.5" cy="1.5" r="0.9" class="dot" />
+          </pattern>
+        </defs>
+        <rect x="3" y="3" width="354" height="514" rx="24" class="site" />
+        <rect x="3" y="3" width="354" height="514" rx="24" fill="url(#site-plan-dots)" />
+      </svg>
+
+      @for (r of rooms(); track r.place.id) {
+        <button
+          type="button"
+          class="room"
+          [attr.data-level]="r.level"
+          [attr.data-shape]="r.shape"
+          [class.outdoor]="r.outdoor"
+          [class.selected]="selectedId() === r.place.id"
+          [style]="r.style"
+          [style.--heat]="r.heat"
+          [attr.aria-label]="r.aria"
+          [attr.aria-haspopup]="isDesktop() ? null : 'dialog'"
+          [attr.aria-pressed]="isDesktop() ? selectedId() === r.place.id : null"
+          (click)="openRoom(r.place.id)"
+        >
+          <span class="room-heat" aria-hidden="true"></span>
+          <span class="room-body" aria-hidden="true">
+            <ui-icon class="room-icon" [name]="r.place.icon ?? 'map-pin'" [size]="18" />
+            <span class="room-label">{{ r.label }}</span>
+          </span>
+          @if (r.count > 0) {
+            @for (c of [r.count]; track c) {
+              <span class="room-count t-num" aria-hidden="true">
+                <ui-icon [name]="levelIcon[r.level]" [size]="13" [stroke]="2.25" />{{ c }}
+              </span>
+            }
+          }
+        </button>
+      }
+    </div>
+
+    <!-- Legend in words (colour is never the only signal) -->
+    <div class="legend mt-4 flex flex-wrap items-center gap-x-4 gap-y-2" role="list" [attr.aria-label]="copy.legendTitle">
+      @for (l of legendLevels; track l) {
+        <span class="flex items-center gap-2 text-caption font-semibold text-ink-2" role="listitem">
+          <span class="swatch inline-flex h-6 w-6 items-center justify-center rounded-sm" [attr.data-level]="l">
+            <ui-icon [name]="levelIcon[l]" [size]="14" [stroke]="2.25" />
+          </span>
+          {{ copy.legend[l] }}
+        </span>
+      }
+      <span class="flex items-center gap-2 text-caption font-semibold text-ink-2" role="listitem">
+        <span class="swatch swatch-outdoor inline-block h-6 w-6 rounded-sm"></span>
+        {{ copy.outdoorHint }}
+      </span>
+    </div>
+    <p class="mt-2 text-caption text-ink-3">{{ copy.siteSourceNote }}</p>
+  </div>
+</div>
+
+@if (!isDesktop()) {
+  <ui-sheet [open]="sheetOpen()" (openChange)="sheetOpen.set($event)" [title]="selected()?.label ?? null" (closed)="onSheetClosed()">
+    @if (selected(); as p) {
+      <app-room-detail [place]="p" [childName]="childName()" />
+    }
+  </ui-sheet>
+}
