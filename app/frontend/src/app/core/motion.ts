@@ -124,4 +124,48 @@ export function springUp(el: Element, distance = 24): Stoppable {
   return { stop: () => c.stop() };
 }
 
+/**
+ * Circular reveal for the next page change (opening Ça monte from the centre button, SPEC §7.5).
+ * Call it in the click handler, before navigating: the router's View Transition then grows the
+ * new page (already in calm-dark) in a circle from `origin`. The CSS lives in base.css
+ * (`html[data-reveal]`). No-op with reduced motion (the transition is skipped).
+ */
+export function prepareReveal(origin: Element | { x: number; y: number }): void {
+  if (typeof document === 'undefined' || prefersReducedMotion()) return;
+  if (!('startViewTransition' in document)) return;
+  let x: number;
+  let y: number;
+  if (origin instanceof Element) {
+    const r = origin.getBoundingClientRect();
+    x = r.left + r.width / 2;
+    y = r.top + r.height / 2;
+  } else {
+    ({ x, y } = origin);
+  }
+  const html = document.documentElement;
+  html.style.setProperty('--reveal-x', `${Math.round(x)}px`);
+  html.style.setProperty('--reveal-y', `${Math.round(y)}px`);
+  html.setAttribute('data-reveal', 'true');
+  clearTimeout(revealTimer);
+  // Lazy routes can take a moment: keep the flag long enough, then clean up.
+  revealTimer = setTimeout(() => html.removeAttribute('data-reveal'), tokenSeconds('d-hero') * 1000 + 1200);
+}
+let revealTimer: ReturnType<typeof setTimeout> | undefined;
+
+/** Clears a pending reveal (e.g. the navigation was cancelled). */
+export function clearReveal(): void {
+  clearTimeout(revealTimer);
+  if (typeof document !== 'undefined') document.documentElement.removeAttribute('data-reveal');
+}
+
+/** Short vibration when supported and motion is allowed (crisis detection). */
+export function vibrate(pattern: number | number[] = 120): void {
+  if (prefersReducedMotion()) return;
+  try {
+    navigator.vibrate?.(pattern);
+  } catch {
+    /* not supported */
+  }
+}
+
 export { animate, stagger };

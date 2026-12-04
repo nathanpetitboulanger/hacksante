@@ -7,14 +7,14 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'md' | 'lg';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-primary-700 text-on-primary shadow-1 hover:bg-primary-900 hover:shadow-2',
+  primary: 'bg-primary-700 text-on-primary shadow-1 hover:bg-primary-hover hover:shadow-2',
   secondary: 'bg-surface text-primary-700 border border-border shadow-1 hover:bg-surface-2',
   ghost: 'bg-transparent text-primary-700 hover:bg-surface-2',
   danger: 'bg-danger text-on-solid shadow-1 hover:bg-danger-ink',
 };
 const SIZES: Record<ButtonSize, string> = {
   md: 'min-h-touch px-5 text-body gap-2',
-  lg: 'min-h-touch-lg px-6 text-body-lg gap-3',
+  lg: 'min-h-touch-lg px-5 text-body-lg gap-2.5',
 };
 
 /**
@@ -24,6 +24,10 @@ const SIZES: Record<ButtonSize, string> = {
  */
 @Component({
   selector: 'ui-button',
+  styles: `
+    .is-loading { cursor: progress; }
+    .is-loading:active { transform: none; }
+  `,
   standalone: true,
   imports: [IconComponent, RouterLink, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -48,8 +52,11 @@ const SIZES: Record<ButtonSize, string> = {
       <button
         [type]="type()"
         [class]="classes()"
-        [disabled]="disabled() || loading()"
+        [disabled]="disabled()"
+        [attr.aria-disabled]="loading() || null"
         [attr.aria-busy]="loading() || null"
+        [class.is-loading]="loading()"
+        (click)="guard($event)"
         [attr.aria-label]="ariaLabel()"
       >
         <ng-container [ngTemplateOutlet]="content" />
@@ -70,6 +77,14 @@ export class ButtonComponent {
   /** Router link: renders an <a> instead of a <button>. */
   readonly link = input<string | unknown[] | null>(null);
   readonly ariaLabel = input<string | null>(null);
+
+  /** While loading, swallow clicks (mouse or keyboard) so (click) on <ui-button> does not fire. */
+  protected guard(event: Event): void {
+    if (this.loading()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }
 
   protected readonly iconSize = computed(() => (this.size() === 'lg' ? 28 : 20));
   protected readonly classes = computed(

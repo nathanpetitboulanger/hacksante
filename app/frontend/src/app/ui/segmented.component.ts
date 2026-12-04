@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, input, model, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, input, model, viewChildren } from '@angular/core';
 import { IconComponent } from './icon.component';
 
 export interface SegmentOption<T extends string = string> {
@@ -21,18 +21,27 @@ export interface SegmentOption<T extends string = string> {
     <div
       role="radiogroup"
       [attr.aria-label]="label()"
-      class="flex w-full gap-1 rounded-full bg-surface-2 p-1"
+      class="relative flex w-full rounded-full bg-surface-2 p-1"
       (keydown)="onKey($event)"
     >
+      <!-- Sliding thumb under the selected option (springs to its place). -->
+      @if (index() >= 0) {
+        <span
+          class="thumb pointer-events-none absolute bottom-1 left-1 top-1 rounded-full bg-surface shadow-1"
+          [style.width]="'calc((100% - 8px) / ' + options().length + ')'"
+          [style.transform]="'translateX(' + index() * 100 + '%)'"
+          aria-hidden="true"
+        ></span>
+      }
       @for (o of options(); track o.value; let i = $index) {
         <button
           #opt
           type="button"
           role="radio"
           [attr.aria-checked]="o.value === value()"
-          [tabindex]="o.value === value() ? 0 : -1"
-          class="press flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full px-3 text-body font-semibold transition-[background-color,color,box-shadow] duration-base ease-standard"
-          [class]="o.value === value() ? 'bg-surface text-primary-700 shadow-1' : 'text-ink-2 hover:text-ink'"
+          [tabindex]="i === focusIndex() ? 0 : -1"
+          class="press relative flex min-h-[44px] min-w-0 flex-1 basis-0 items-center justify-center gap-2 rounded-full px-3 text-body font-semibold transition-colors duration-base ease-standard"
+          [class]="o.value === value() ? 'text-primary-700' : 'text-ink-2 hover:text-ink'"
           (click)="value.set(o.value)"
         >
           @if (o.icon) {
@@ -43,12 +52,20 @@ export interface SegmentOption<T extends string = string> {
       }
     </div>
   `,
+  styles: `
+    .thumb { transition: transform var(--d-slow) var(--e-spring); }
+    :host-context([data-theme='calm-dark']) .thumb { background: var(--c-surface); box-shadow: 0 0 0 1px var(--c-border); }
+  `,
 })
 export class SegmentedComponent {
   readonly options = input.required<SegmentOption[]>();
   readonly value = model<string>('');
   /** Accessible name of the group. */
   readonly label = input.required<string>();
+
+  protected readonly index = computed(() => this.options().findIndex((o) => o.value === this.value()));
+  /** The option reachable with Tab: the selected one, else the first (never all -1). */
+  protected readonly focusIndex = computed(() => Math.max(0, this.index()));
 
   private readonly buttons = viewChildren<ElementRef<HTMLButtonElement>>('opt');
 
