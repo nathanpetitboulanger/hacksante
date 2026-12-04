@@ -97,7 +97,7 @@ public sealed class EpisodeMapper
     public ResponderDto? ResponderOf(Incident i)
     {
         if (!string.IsNullOrEmpty(i.ResponderId) && _f.Staff.TryGetValue(i.ResponderId!, out var s))
-            return new ResponderDto { FirstName = s.FirstName, RoleLabel = _vocab.Role(s.Role), KnowsChild = i.ResponderKnowsChild ?? false };
+            return new ResponderDto { FirstName = s.FirstName, RoleLabel = _vocab.Role(s.Role, s.Gender), KnowsChild = i.ResponderKnowsChild ?? false };
 
         if (!string.IsNullOrWhiteSpace(i.ResponderLabel))
         {

@@ -321,6 +321,33 @@ public sealed class Vocab
     /// <summary>Staff role label (ES → "Éducateur·rice spécialisé·e" / "Éducateur·rice").</summary>
     public string Role(string? role) => Label(role, "ROLE");
 
+    /// <summary>
+    /// A staff member's role in the gender of the Excel <c>equipe.genre</c> (F | M): « Éducatrice spécialisée »
+    /// for Valérie rather than « Éducateur·rice spécialisé·e ». Unknown gender or role: the inclusive label.
+    /// </summary>
+    public string Role(string? role, string? gender)
+    {
+        if (role is null || !GenderedRoles.TryGetValue(role, out var forms)) return Role(role);
+        var g = gender?.Trim().ToUpperInvariant();
+        if (g == "F") return IsExpert ? forms.LabelF : forms.SimpleF;
+        if (g == "M") return IsExpert ? forms.LabelM : forms.SimpleM;
+        return Role(role);
+    }
+
+    /// <summary>Explicit masculine / feminine wording of the vocab ROLE family (expert label, then novice).</summary>
+    private static readonly Dictionary<string, (string LabelF, string LabelM, string SimpleF, string SimpleM)> GenderedRoles =
+        new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["ES"] = ("Éducatrice spécialisée", "Éducateur spécialisé", "Éducatrice", "Éducateur"),
+            ["ME"] = ("Monitrice-éducatrice", "Moniteur-éducateur", "Éducatrice", "Éducateur"),
+            ["AES"] = ("Accompagnante éducative et sociale", "Accompagnant éducatif et social", "Accompagnante", "Accompagnant"),
+            ["ENS"] = ("Enseignante spécialisée", "Enseignant spécialisé", "Enseignante", "Enseignant"),
+            ["VEILLEUR"] = ("Veilleuse de nuit", "Veilleur de nuit", "Veilleuse de nuit", "Veilleur de nuit"),
+            ["CHEF_SERVICE"] = ("Cheffe de service", "Chef de service", "Responsable", "Responsable"),
+            ["PSY"] = ("Psychologue", "Psychologue", "Psychologue", "Psychologue"),
+            ["INF"] = ("Infirmière", "Infirmier", "Infirmière", "Infirmier"),
+        };
+
     public void Invalidate()
     {
         _catalog.Invalidate();

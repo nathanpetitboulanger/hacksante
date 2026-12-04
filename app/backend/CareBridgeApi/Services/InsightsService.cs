@@ -118,7 +118,7 @@ public class InsightsService : IInsightsService
             Referent = f.Referent is null ? null : new ReferentDto
             {
                 FirstName = f.Referent.FirstName,
-                RoleLabel = _vocab.IsExpert ? _vocab.Role(f.Referent.Role) : Fr.UpperFirst(f.ReferentRoleLabel()),
+                RoleLabel = _vocab.IsExpert ? ReferentExpertRole(f.Referent) : Fr.UpperFirst(f.ReferentRoleLabel()),
             },
             KnownTriggers = f.FileTriggers.Select(x => f.GCode(_vocab, x, "DECLENCHEUR")).ToList(),
             KnownSigns = f.FileSigns.Select(x => f.GCode(_vocab, x, "SIGNE_PRECURSEUR")).ToList(),
@@ -180,6 +180,18 @@ public class InsightsService : IInsightsService
             .OrderByDescending(g => g.Count()).ThenByDescending(g => g.Max(e => e.IncidentDate))
             .Select(g => g.Key)
             .ToList();
+
+    /// <summary>
+    /// Pro wording of the referent: the persona's own label when the referent is the caller (Valérie reads
+    /// « Éducatrice spécialisée, référente »), else the Excel role in the staff member's gender (equipe.genre).
+    /// </summary>
+    private string ReferentExpertRole(StaffMember referent)
+    {
+        var me = _persona.Persona;
+        if (me is not null && !string.IsNullOrEmpty(me.StaffId) && me.StaffId == referent.StaffId && !string.IsNullOrWhiteSpace(me.RoleLabel))
+            return me.RoleLabel;
+        return _vocab.Role(referent.Role, referent.Gender);
+    }
 
     private bool IsStale(DateOnly? d, int months) => d is DateOnly v && v.AddMonths(months) < _clock.Today;
 
