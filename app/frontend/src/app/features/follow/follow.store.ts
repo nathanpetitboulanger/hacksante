@@ -1,0 +1,198 @@
+import { DestroyRef, Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Observable, Subscription, catchError, forkJoin, map, of, switchMap, timer } from 'rxjs';
+import { ChildrenApi } from '../../core/api/children.api';
+import { FeedbackApi } from '../../core/api/feedback.api';
+import { MemoryApi } from '../../core/api/memory.api';
+import { SettingsApi } from '../../core/api/settings.api';
+import {
+  BriefDto,
+  CalendarDto,
+  ChildProfileDto,
+  EpisodeDto,
+  FeedbackDto,
+  InsightsDto,
+  MemoryKind,
+  MemoryNoteDto,
+  TrainingLevel,
+} from '../../core/api/models';
+import { SessionStore } from '../../core/session.store';
+
+/** Minimum skeleton time, so loading never flickers (SPEC §7.6). */
+const MIN_SKELETON_MS = 300;
+
+export type LoadState = 'loading' | 'ready' | 'error';
+
+interface Bundle {
+  profile: ChildProfileDto;
+  brief: BriefDto | null;
+  insights: InsightsDto | null;
+  episodes: EpisodeDto[];
+  memory: MemoryNoteDto[];
+  feedbacks: FeedbackDto[];
+}
+
+/**
+ * Data of the Suivi page for the selected child (provided by FollowPage).
+ * Loads everything at once so switching tabs is instant, refetches when the child or the
+ * vocabulary level changes (server-built sentences and the expert `pro` fields follow the
+ * persona's saved setting, so the level is synced to the server first). Old content stays
+ * on screen while a refetch runs.
+ */
+@Injectable()
+export class FollowStore {
+  private readonly children = inject(ChildrenApi);
+  private readonly memoryApi = inject(MemoryApi);
+  private readonly feedbackApi = inject(FeedbackApi);
+  private readonly settingsApi = inject(SettingsApi);
+  private readonly session = inject(SessionStore);
+
+  readonly childId = computed(() => this.session.selectedChild()?.id ?? null);
+  readonly audience = this.session.audience;
+  readonly isTransport = computed(() => this.audience() === 'transport');
+  readonly isReferent = computed(() => this.audience() === 'referent');
+
+  private readonly _state = signal<LoadState>('loading');
+  private readonly _bundle = signal<Bundle | null>(null);
+  private readonly _calendars = signal<Record<string, CalendarDto>>({});
+  private readonly _calendarLoading = signal<string | null>(null);
+
+  readonly state = this._state.asReadonly();
+  readonly profile = computed(() => this._bundle()?.profile ?? null);
+  readonly brief = computed(() => this._bundle()?.brief ?? null);
+  readonly insights = computed(() => this._bundle()?.insights ?? null);
+  readonly episodes = computed(() => this._bundle()?.episodes ?? []);
+  readonly memory = computed(() => this._bundle()?.memory ?? []);
+  readonly feedbacks = computed(() => this._bundle()?.feedbacks ?? []);
+  readonly calendars = this._calendars.asReadonly();
+  readonly calendarLoading = this._calendarLoading.asReadonly();
+
+  /** Child first name, from the profile or the session summary. */
+  readonly firstName = computed(() => this.profile()?.firstName ?? this.session.selectedChild()?.firstName ?? '');
+
+  private syncedLevel: TrainingLevel | null = null;
+  private sub: Subscription | null = null;
+  private loadedFor: string | null = null;
+
+  constructor() {
+    effect(() => {
+      const id = this.childId();
+      const level = this.session.trainingLevel();
+      untracked(() => this.load(id, level));
+    });
+    inject(DestroyRef).onDestroy(() => this.sub?.unsubscribe());
+  }
+
+  reload(): void {
+    this.load(this.childId(), this.session.trainingLevel(), true);
+  }
+
+  private load(id: string | null, level: TrainingLevel, force = false): void {
+    this.sub?.unsubscribe();
+    if (!id) {
+      this._bundle.set(null);
+      this._state.set('ready');
+      return;
+    }
+    const sameChild = this.loadedFor === id && this._bundle() !== null;
+    if (!sameChild || force) {
+      if (!sameChild) {
+        this._bundle.set(null);
+        this._calendars.set({});
+      }
+      this._state.set('loading');
+    }
+    const started = performance.now();
+    this.sub = this.syncLevel(level)
+      .pipe(
+        switchMap(() => this.fetch(id)),
+        switchMap((bundle) => {
+          const wait = Math.max(0, MIN_SKELETON_MS - (performance.now() - started));
+          return sameChild ? of(bundle) : timer(wait).pipe(map(() => bundle));
+        }),
+      )
+      .subscribe({
+        next: (bundle) => {
+          this.loadedFor = id;
+          this._bundle.set(bundle);
+          this._state.set('ready');
+          // Calendars carry server-built labels too: drop them so the open month refetches.
+          if (sameChild) this._calendars.set({});
+        },
+        error: () => this._state.set(this._bundle() ? 'ready' : 'error'),
+      });
+  }
+
+  /** Makes the server's vocabulary level match the one on screen (idempotent PUT). */
+  private syncLevel(level: TrainingLevel): Observable<unknown> {
+    if (this.syncedLevel === level) return of(null);
+    return this.settingsApi.update(this.session.settings()).pipe(
+      map(() => (this.syncedLevel = level)),
+      catchError(() => of(null)),
+    );
+  }
+
+  private fetch(id: string): Observable<Bundle> {
+    const soft = <T>(call: Observable<T>, fallback: T): Observable<T> => call.pipe(catchError(() => of(fallback)));
+    return forkJoin({
+      profile: this.children.profile(id),
+      brief: soft<BriefDto | null>(this.children.brief(id), null),
+      insights: soft<InsightsDto | null>(this.children.insights(id), null),
+      episodes: soft(this.children.episodes(id), [] as EpisodeDto[]),
+      memory: soft(this.memoryApi.list(id), [] as MemoryNoteDto[]),
+      feedbacks: this.isReferent() || this.audience() === 'parent' ? soft(this.feedbackApi.list(id, 14), [] as FeedbackDto[]) : of([]),
+    });
+  }
+
+  // ------------------------------------------------------------- calendar
+
+  loadCalendar(month: string): void {
+    const id = this.childId();
+    if (!id || this._calendars()[month] || this._calendarLoading() === month) return;
+    this._calendarLoading.set(month);
+    this.children.calendar(id, month).subscribe({
+      next: (cal) => {
+        this._calendars.update((all) => ({ ...all, [month]: cal }));
+        this._calendarLoading.set(null);
+      },
+      error: () => this._calendarLoading.set(null),
+    });
+  }
+
+  // ------------------------------------------------------------- memory
+
+  addNote(text: string, kind?: MemoryKind, pinned = false): Observable<MemoryNoteDto> {
+    const id = this.childId()!;
+    return this.memoryApi.add(id, { text, kind, pinned }).pipe(
+      map((note) => {
+        this.patchMemory((list) => [note, ...list]);
+        return note;
+      }),
+    );
+  }
+
+  togglePin(note: MemoryNoteDto): void {
+    const id = this.childId();
+    if (!id) return;
+    const pinned = !note.pinned;
+    this.patchMemory((list) => list.map((n) => (n.id === note.id ? { ...n, pinned } : n)));
+    this.memoryApi.update(id, note.id, { pinned }).subscribe({
+      error: () => this.patchMemory((list) => list.map((n) => (n.id === note.id ? { ...n, pinned: note.pinned } : n))),
+    });
+  }
+
+  removeNote(note: MemoryNoteDto): Observable<void> {
+    const id = this.childId()!;
+    const before = this.memory();
+    this.patchMemory((list) => list.filter((n) => n.id !== note.id));
+    return this.memoryApi.remove(id, note.id).pipe(
+      catchError((e) => {
+        this.patchMemory(() => before);
+        throw e;
+      }),
+    );
+  }
+
+  private patchMemory(fn: (list: MemoryNoteDto[]) => MemoryNoteDto[]): void {
+    this._bundle.update((b) => (b ? { ...b, memory: fn(b.memory) } : b));
+  }
+}
