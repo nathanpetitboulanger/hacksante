@@ -21,4 +21,13 @@ public class ChatController : RelaisControllerBase
                 detail: HelpMessagesRequest.InvalidDetail);
         return Ok(await _assistant.ReplyAsync(id, turns, ct));
     }
+
+    /// <summary>À l’ouverture du panneau: prépare le modèle en arrière-plan (202, n’attend pas).</summary>
+    [HttpPost("children/{id}/chat/prime")]
+    public async Task<IActionResult> Prime(string id, CancellationToken ct)
+    {
+        if (ForbidChild(id) is { } denied) return denied;
+        await _assistant.PrimeAsync(id, ct);
+        return Accepted();
+    }
 }

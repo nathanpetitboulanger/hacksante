@@ -9,6 +9,8 @@ namespace CareBridgeApi.Services;
 public interface IChatAssistant
 {
     Task<AssistantReplyDto> ReplyAsync(string childId, IReadOnlyList<ChatTurn> turns, CancellationToken ct);
+    /// <summary>Prépare le modèle à ce prompt (arrière-plan): le premier message n’attend pas ~20 s.</summary>
+    Task PrimeAsync(string childId, CancellationToken ct);
 }
 
 public class ChatAssistant : IChatAssistant
@@ -28,20 +30,32 @@ public class ChatAssistant : IChatAssistant
         _chat = chat;
     }
 
+    public async Task PrimeAsync(string childId, CancellationToken ct)
+    {
+        var (brief, firstName) = await LoadAsync(childId, ct);
+        _chat.Prime(SystemPrompt(brief, firstName));
+    }
+
     public async Task<AssistantReplyDto> ReplyAsync(string childId, IReadOnlyList<ChatTurn> turns, CancellationToken ct)
     {
-        var brief = await _brief.GetBriefAsync(childId, ct);
-        var firstName = await _db.ChildProfiles.AsNoTracking()
-            .Where(c => c.ChildId == childId).Select(c => c.FirstName).FirstOrDefaultAsync(ct);
+        var (brief, firstName) = await LoadAsync(childId, ct);
         var avoid = brief?.Items.FirstOrDefault(i => i.Key == "avoid")?.Text;
 
         return await _chat.RunAsync(new GuardedChatRequest(
-            SystemPrompt(brief, string.IsNullOrWhiteSpace(firstName) ? "l’enfant" : firstName),
+            SystemPrompt(brief, firstName),
             turns,
             HelpGuards.ActiveAvoidStems(avoid),
             DangerText,
             () => UnavailableText,
             MaxSentences: 4), ct);
+    }
+
+    private async Task<(BriefDto? Brief, string FirstName)> LoadAsync(string childId, CancellationToken ct)
+    {
+        var brief = await _brief.GetBriefAsync(childId, ct);
+        var firstName = await _db.ChildProfiles.AsNoTracking()
+            .Where(c => c.ChildId == childId).Select(c => c.FirstName).FirstOrDefaultAsync(ct);
+        return (brief, string.IsNullOrWhiteSpace(firstName) ? "l’enfant" : firstName);
     }
 
     internal static string SystemPrompt(BriefDto? brief, string firstName)

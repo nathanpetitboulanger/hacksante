@@ -104,4 +104,25 @@ public class ChatAssistantTests : IClassFixture<HelpFactory>
 
         Assert.Equal(HttpStatusCode.BadRequest, response.Status);
     }
+
+    [Fact]
+    public async Task Prime_warms_model_with_chat_prompt()
+    {
+        var response = await _nadia.PostApiAsync("/children/J067/chat/prime");
+
+        Assert.Equal(HttpStatusCode.Accepted, response.Status);
+        for (var i = 0; i < 50 && !_factory.Chat.Asked.Any(a => a.System.Contains("Les onglets de l’app")); i++) await Task.Delay(20);
+        Assert.Contains(_factory.Chat.Asked, a => a.System.Contains("Les onglets de l’app"));
+    }
+
+    [Fact]
+    public async Task Prime_forbidden_child_403()
+    {
+        async Task<HashSet<string>> Ids(HttpClient c) =>
+            (await c.GetApiAsync("/children")).EnsureOk().J.Items().Select(x => x.Str("childId") ?? x.Str("id")!).ToHashSet();
+        var karimIds = await Ids(_karim);
+        var hidden = (await Ids(_valerie)).First(c => !karimIds.Contains(c));
+
+        Assert.Equal(HttpStatusCode.Forbidden, (await _karim.PostApiAsync($"/children/{hidden}/chat/prime")).Status);
+    }
 }
