@@ -3,7 +3,7 @@
 **Verdict:** every P0 and the P1 / P2 polish are in. Final regression on a clean production container
 (`relais-web:final-qa`, fresh `data/`): smoke **45/45**, backend tests **65/65**, §9 demo walk **29/29** at 390 px,
 1440 px and 390 px with reduced motion, steps 1–6 inside the phone frame at 1440 px: **0 console errors, 0 HTTP ≥ 400**.
-**Not deployed** (see the end). **Feature freeze 13:00 Paris: after that, bug fixes only.**
+**Live at https://relais.nathan-petitboulanger.fr** (commit `167c255`, deployed 2026-12-04 ~09:50; see the end). **Feature freeze 13:00 Paris: after that, bug fixes only.**
 
 ## Run it
 
@@ -72,9 +72,9 @@ monte, Plan B, Après, Veille · F6 Suivi (Résumé, Histoire, Rythme, Mémoire,
 Entraide · I1 · P1-1 demo reset · P1-2 · P1-3 generic guidance (« Un enfant que je ne connais pas ») and automatic
 difficult-place proposal · P1-4 « Retours de la maison », « À relire » queue, Consignes editor · P1-5 65 xUnit tests ·
 P2-1 `/equipe` · P2-2 « Partager le résumé » · P2-3 PWA, read-aloud, phone frame · driver minimisation everywhere.
-**Not done:** I2 deploy; P2-3 LLM rewrite of the brief.
+I2 deploy (live, see Deployment). **Not done:** P2-3 LLM rewrite of the brief.
 
-Definition of done (§11): all **done** except deploy. Lighthouse accessibility **100** on 16 screens, axe-core **0**
+Definition of done (§11): all **done**, deploy included. Lighthouse accessibility **100** on 16 screens, axe-core **0**
 violations on 18 screens, targets ≥ 48 px (≥ 64 px crisis controls; exceptions ≥ 24 px with labels: day-ribbon bars,
 heatmap cells, month-calendar days, site-plan hall strip). No hex outside `tokens.css`, no CDN, no English, no emoji,
 « Données fictives » on every screen (the mock call shows « Simulation · aucun appel réel »). No `DateTime.Now` in
@@ -140,5 +140,17 @@ maison » while his counts are DITEP-only; it now says where the counted tries h
 
 ## Deployment
 
-**Not deployed.** Procedure, prerequisites and rollback: `docs/deploy.md` (same image / port / volume contract as the
-live mockup; the old image is kept as `relais-web:previous`). Keep `./serve.sh --docker` running locally as backup.
+**Live: https://relais.nathan-petitboulanger.fr** — commit `167c255` (`feat/final-app`), image `relais-web:latest`
+(`38e9f5a62391`), deployed 2026-12-04 ~09:50 Paris with `./deploy.sh` (procedure: `docs/deploy.md`). VPS health ok
+(78 children, 421 incidents, 36 forum posts, demo clock 30 juin 2026 18 h 30). Checks on the public URL:
+`scripts/smoke.sh --read-only` **43/43**; headless Chromium at 390 and 1440: welcome + Nadia → Aujourd’hui render
+(« Bonsoir Nadia. », the 12 h 13 card), **0 console errors, 0 HTTP ≥ 400**.
+
+- **Rollback to the mockup:** `ssh <VPS> 'cd /root/code/relais && docker tag relais-web:mockup relais-web:latest && APP_PORT=8090 docker compose -p relais up -d'`.
+  Note: `relais-web:previous` now points to the **same** new image (two deploys of 167c255 ran back to back), so use
+  `relais-web:mockup`, not `previous`, to get the mockup back.
+- **Reset the demo data before the pitch:** Réglages → « Réinitialiser la démo » (or
+  `curl -X POST -H 'X-Persona: valerie' https://relais.nathan-petitboulanger.fr/api/demo/reset`). Never run the full
+  smoke (without `--read-only`) against production.
+- **Redeploy:** once after the 13:00 freeze from the board's « READY FOR REDEPLOY <commit> » line (done by the dispatcher).
+- Backup: `./serve.sh --docker` locally (http://localhost:8090).
