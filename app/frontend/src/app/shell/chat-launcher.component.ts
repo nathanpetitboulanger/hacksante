@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   computed,
   effect,
@@ -18,6 +19,9 @@ import { ChatApi, ChatMessageDto } from '../core/api/chat.api';
 import { SessionStore } from '../core/session.store';
 import { SpeechService } from '../core/speech.service';
 import { VoiceInputService } from '../core/voice-input.service';
+import { AssistantPanelService } from '../core/assistant-panel.service';
+import { HelpApi, HelpRequestCreatedDto } from '../core/api/help.api';
+import { EmergencyButtonsComponent, telHref } from '../features/rising/call-sheet.component';
 import { IconButtonComponent } from '../ui/icon-button.component';
 import { IconComponent } from '../ui/icon.component';
 import { SheetComponent } from '../ui/sheet.component';
@@ -43,7 +47,7 @@ const MAX_LENGTH = 1000;
 @Component({
   selector: 'app-chat-launcher',
   standalone: true,
-  imports: [IconButtonComponent, IconComponent, SheetComponent],
+  imports: [EmergencyButtonsComponent, IconButtonComponent, IconComponent, SheetComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (visible() && floating()) {
@@ -60,12 +64,17 @@ const MAX_LENGTH = 1000;
       </button>
     }
 
-    <ui-sheet [open]="open()" (openChange)="setOpen($event)" [title]="copy.title">
+    <ui-sheet [open]="open()" (openChange)="setOpen($event)" [title]="mode() === 'help' ? copy.helpTitle : copy.title">
       <div class="flex flex-col gap-3">
-        <p class="text-caption font-semibold text-ink-2">{{ copy.label }}</p>
+        @if (mode() === 'help') {
+          <p class="flex items-center gap-2 rounded-md bg-surface-2 px-3 py-2 text-body font-semibold text-ink" role="status">
+            <ui-icon [name]="helpStatus() === 'seen' ? 'circle-check' : 'bell'" [size]="20" />{{ helpStatusText() }}
+          </p>
+        }
+        <p class="text-caption font-semibold text-ink-2">{{ mode() === 'help' ? copy.helpLabel : copy.label }}</p>
 
         <div #log class="flex max-h-[45vh] min-h-[6rem] flex-col gap-2 overflow-y-auto" aria-live="polite">
-          @if (turns().length === 0) {
+          @if (turns().length === 0 && mode() === 'chat') {
             <p class="text-body text-ink-2">{{ copy.intro(childName()) }}</p>
           }
           @for (t of turns(); track t.id) {
@@ -100,6 +109,19 @@ const MAX_LENGTH = 1000;
           <p class="text-caption font-semibold text-danger-ink" role="alert">{{ e }}</p>
         }
 
+        @if (mode() === 'help' && voice.supported) {
+          <button
+            type="button"
+            class="press inline-flex min-h-touch-lg items-center justify-center gap-3 rounded-full bg-primary-700 px-6 text-body-lg font-bold text-on-primary shadow-1 disabled:opacity-60"
+            [disabled]="thinking() || helpStatus() === 'starting'"
+            [attr.aria-pressed]="voice.listening()"
+            (click)="toggleVoice()"
+          >
+            <ui-icon [name]="voice.listening() ? 'square' : 'mic'" [size]="26" />
+            {{ voice.listening() ? copy.listening : copy.speakBig }}
+          </button>
+        }
+
         <form class="flex items-center gap-2" (submit)="$event.preventDefault(); send()">
           <input
             #field
@@ -130,6 +152,21 @@ const MAX_LENGTH = 1000;
             (click)="send()"
           />
         </form>
+
+        @if (mode() === 'help') {
+          @if (help()?.directCallPhone; as phone) {
+            <a
+              [href]="tel(phone)"
+              class="press inline-flex min-h-touch items-center justify-center gap-2 rounded-full border border-border bg-surface px-4 text-body font-bold text-ink hover:bg-surface-2"
+            >
+              <ui-icon name="phone" [size]="20" />{{ copy.callNow }}
+            </a>
+          }
+          <app-emergency-buttons />
+          <button type="button" class="press min-h-touch text-body font-semibold text-ink-2 underline" (click)="setOpen(false)">
+            {{ copy.finish }}
+          </button>
+        }
       </div>
     </ui-sheet>
   `,
@@ -161,6 +198,27 @@ export class ChatLauncherComponent {
   private readonly session = inject(SessionStore);
   private readonly api = inject(ChatApi);
   private readonly router = inject(Router);
+  private readonly helpApi = inject(HelpApi);
+  private readonly panel = inject(AssistantPanelService);
+  protected readonly tel = telHref;
+
+  /** chat: free questions (💬). help: « Je veux de l’aide » — request sent, every reply spoken aloud. */
+  protected readonly mode = signal<'chat' | 'help'>('chat');
+  protected readonly help = signal<HelpRequestCreatedDto | null>(null);
+  protected readonly helpStatus = signal<'starting' | 'open' | 'seen' | 'offline'>('starting');
+  protected readonly helpStatusText = computed(() => {
+    switch (this.helpStatus()) {
+      case 'starting':
+        return this.copy.helpStarting;
+      case 'seen':
+        return this.copy.helpSeen;
+      case 'offline':
+        return this.copy.helpOffline;
+      default:
+        return (this.help()?.notifiedCount ?? 0) > 0 ? this.copy.helpNotified : this.copy.helpNobody;
+    }
+  });
+  private poll: ReturnType<typeof setInterval> | null = null;
 
   protected readonly open = signal(false);
   protected readonly turns = signal<Turn[]>([]);
@@ -168,6 +226,7 @@ export class ChatLauncherComponent {
   protected readonly error = signal<string | null>(null);
   protected readonly draft = signal('');
   private readonly log = viewChild<ElementRef<HTMLElement>>('log');
+  private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
 
   private readonly url = toSignal(
     this.router.events.pipe(
@@ -199,6 +258,16 @@ export class ChatLauncherComponent {
     effect(() => {
       if (!this.visible()) untracked(() => this.setOpen(false));
     });
+    // « Je veux de l’aide » on any screen opens this panel in help mode.
+    let lastHelp = untracked(() => this.panel.helpRequests());
+    effect(() => {
+      const n = this.panel.helpRequests();
+      if (n !== lastHelp) {
+        lastHelp = n;
+        untracked(() => this.startHelp());
+      }
+    });
+    inject(DestroyRef).onDestroy(() => this.stopPoll());
     // Keep the latest message in view.
     effect(() => {
       this.turns();
@@ -217,7 +286,7 @@ export class ChatLauncherComponent {
     this.open.set(value);
     const childId = this.session.selectedChildId();
     // Best effort: a failed warm-up only means a slower first reply.
-    if (value && childId) this.api.prime(childId).subscribe({ error: () => undefined });
+    if (value && childId && this.mode() === 'chat') this.api.prime(childId).subscribe({ error: () => undefined });
     if (!value) this.reset();
   }
 
@@ -234,6 +303,55 @@ export class ChatLauncherComponent {
     this.send();
   }
 
+  /** Sends the help request (notifies the accompagnateurs) and lets the assistant speak first. */
+  private startHelp(): void {
+    const childId = this.session.selectedChildId();
+    if (!childId) return;
+    this.open.set(false);
+    this.reset();
+    this.mode.set('help');
+    this.helpStatus.set('starting');
+    this.open.set(true);
+    const gen = this.generation;
+    this.helpApi.create(childId).subscribe({
+      next: (created) => {
+        if (gen !== this.generation) {
+          this.helpApi.close(created.id).subscribe({ error: () => undefined });
+          return;
+        }
+        this.help.set(created);
+        this.helpStatus.set(created.status === 'seen' ? 'seen' : 'open');
+        this.addAssistant(created.greeting);
+        this.poll = setInterval(() => this.refreshStatus(created.id, gen), 5000);
+      },
+      error: () => {
+        if (gen !== this.generation) return;
+        this.helpStatus.set('offline');
+      },
+    });
+  }
+
+  private refreshStatus(id: number, gen: number): void {
+    this.helpApi.get(id).subscribe({
+      next: (r) => {
+        if (gen === this.generation && r.status === 'seen') this.helpStatus.set('seen');
+      },
+      error: () => undefined,
+    });
+  }
+
+  /** Adds an assistant bubble; in help mode it is also read aloud. */
+  private addAssistant(text: string): void {
+    const id = this.nextId++;
+    this.turns.update((t) => [...t, { id, role: 'assistant', text }]);
+    if (this.mode() === 'help') this.speech.speak(text, 'chat-' + id);
+  }
+
+  private stopPoll(): void {
+    if (this.poll) clearInterval(this.poll);
+    this.poll = null;
+  }
+
   protected send(): void {
     const text = this.draft().trim();
     const childId = this.session.selectedChildId();
@@ -241,6 +359,9 @@ export class ChatLauncherComponent {
 
     this.error.set(null);
     this.draft.set('');
+    // The [value] binding may not see a change (draft '' → '' within one tick): clear the element too.
+    const el = this.field()?.nativeElement;
+    if (el) el.value = '';
     this.turns.update((t) => [...t, { id: this.nextId++, role: 'user', text }]);
     const messages: ChatMessageDto[] = this.turns()
       .slice(-MAX_TURNS)
@@ -248,11 +369,18 @@ export class ChatLauncherComponent {
     // The server wants the conversation to start anywhere but end with the adult.
     this.thinking.set(true);
     const gen = this.generation;
-    this.api.chat(childId, messages).subscribe({
+    const helpId = this.mode() === 'help' ? this.help()?.id : undefined;
+    if (this.mode() === 'help' && helpId === undefined) {
+      this.thinking.set(false);
+      this.error.set(this.copy.failed);
+      return;
+    }
+    const call = helpId !== undefined ? this.helpApi.messages(helpId, messages) : this.api.chat(childId, messages);
+    call.subscribe({
       next: (r) => {
         if (gen !== this.generation) return;
         this.thinking.set(false);
-        this.turns.update((t) => [...t, { id: this.nextId++, role: 'assistant', text: r.reply }]);
+        this.addAssistant(r.reply);
       },
       error: (e: unknown) => {
         if (gen !== this.generation) return;
@@ -264,6 +392,11 @@ export class ChatLauncherComponent {
 
   private reset(): void {
     this.generation++;
+    this.stopPoll();
+    const help = this.help();
+    if (help) this.helpApi.close(help.id).subscribe({ error: () => undefined });
+    this.help.set(null);
+    this.mode.set('chat');
     this.voice.stop();
     if (this.speech.speakingId()?.startsWith('chat-')) this.speech.stop();
     this.turns.set([]);

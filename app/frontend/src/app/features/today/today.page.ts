@@ -15,7 +15,7 @@ import { EvidenceComponent } from '../../ui/evidence.component';
 import { IconComponent } from '../../ui/icon.component';
 import { PillComponent } from '../../ui/pill.component';
 import { SkeletonComponent } from '../../ui/skeleton.component';
-import { CallSheetComponent, DEFAULT_EMERGENCY, telHref } from '../rising/call-sheet.component';
+import { AssistantPanelService } from '../../core/assistant-panel.service';
 import { BriefCardComponent } from './brief-card.component';
 import { DayCardComponent } from './day-card.component';
 import { ShareSheetComponent } from './share-sheet.component';
@@ -40,7 +40,6 @@ const INITIAL: TodayState = { day: LOADING, brief: LOADING };
     RouterLink,
     BriefCardComponent,
     ButtonComponent,
-    CallSheetComponent,
     CardComponent,
     DayCardComponent,
     EvidenceComponent,
@@ -78,10 +77,8 @@ export class TodayPage {
   protected readonly isTransport = computed(() => this.session.audience() === 'transport');
   private readonly reload = signal(0);
   protected readonly shareOpen = signal(false);
-  /** Phone-only « Je veux de l’aide »: direct call to the first contact; the sheet is the fallback when there is none. */
-  protected readonly callOpen = signal(false);
-  protected readonly emergency = DEFAULT_EMERGENCY;
-  protected readonly tel = telHref;
+  /** Phone-only « Je veux de l’aide »: opens the shell assistant in help mode. */
+  protected readonly assistant = inject(AssistantPanelService);
 
   private readonly request = computed(() => ({
     id: this.child()?.id ?? null,
@@ -106,9 +103,6 @@ export class TodayPage {
   protected readonly briefState = computed(() => this.state().brief);
   protected readonly day = computed(() => dataOf(this.dayState()));
   protected readonly brief = computed(() => dataOf(this.briefState()));
-  protected readonly callContacts = computed(() => this.brief()?.whoToCall ?? []);
-  protected readonly helpContact = computed(() => this.callContacts()[0] ?? null);
-  protected readonly briefLoading = computed(() => this.briefState().status === 'loading');
 
   // ------------------------------------------------------------------ hero
 

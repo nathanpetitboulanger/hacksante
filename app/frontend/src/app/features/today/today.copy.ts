@@ -77,8 +77,8 @@ export const TODAY_COPY = {
 
   // « Je veux de l’aide » (phone only): calls the first contact of « Qui appeler » directly
   helpCta: 'Je veux de l’aide',
-  helpCall: 'Appeler un accompagnateur',
-  helpAria: 'Je veux de l’aide : appeler un accompagnateur',
+  helpCall: 'Un assistant vous répond tout de suite',
+  helpAria: 'Je veux de l’aide : un assistant vous répond et prévient un accompagnateur',
 
   // Partager le résumé (P2-2): a short, minimised summary for a summer or stand-in caregiver
   shareCta: 'Partager le résumé',
