@@ -74,7 +74,7 @@ check "brief item 3: 5 fois sur 5, 3 sur 3" "$tmp/brief.json" \
 check "brief item 4: avoid" "$tmp/brief.json" \
   'j["items"][3]["text"] == "Ne l’obligez pas à s’isoler. Ne le reprenez pas devant les autres."'
 check "brief item 5: June and today 12 h 13" "$tmp/brief.json" \
-  'j["items"][4]["text"].startswith("7 épisodes en juin, surtout à midi dans la cour.") and "12 h 13, apaisé en 3 minutes" in j["items"][4]["text"]'
+  'j["items"][4]["text"].startswith("7 épisodes au DITEP en juin, surtout à midi dans la cour.") and "12 h 13, apaisé en 3 minutes" in j["items"][4]["text"]'
 check "brief: inTheirWords, vigilance, sayThis, whoToCall" "$tmp/brief.json" \
   'j.get("inTheirWords") == "« Je le connais pas, lui. »" and j.get("vigilance") and j.get("sayThis") == "Regarde Axel : d’abord ça, et après ça." and len(j["whoToCall"]) >= 2'
 

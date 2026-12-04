@@ -257,7 +257,8 @@ public class BriefService : IBriefService
     private BriefItemDto NowItem(ChildFacts f, List<Incident> past)
     {
         var today = _clock.Today;
-        var ditep = past.Where(e => e.Source != "FAMILLE").ToList();
+        // At the DITEP only: the journal, plus app episodes noted in one of its places (never home ones).
+        var ditep = past.Where(e => e.Source == "EXCEL" || (e.Source != "FAMILLE" && ChildFacts.AtDitep(e))).ToList();
 
         // Window: the current month when it is well under way, else the last 30 days.
         DateOnly from;
@@ -285,7 +286,7 @@ public class BriefService : IBriefService
         var previous = ditep.Count(e => ChildFacts.DateOf(e) >= prevFrom && ChildFacts.DateOf(e) <= prevTo);
 
         var parts = new List<string>();
-        if (window.Count == 0) parts.Add($"Aucun épisode {windowLabel}.");
+        if (window.Count == 0) parts.Add($"Aucun épisode au DITEP {windowLabel}.");
         else
         {
             var slot = window.GroupBy(ChildFacts.SlotOf)
@@ -295,7 +296,7 @@ public class BriefService : IBriefService
                 .OrderByDescending(g => g.Count()).ThenByDescending(g => ditep.Count(e => e.PlaceId == g.Key)).ThenBy(g => g.Key)
                 .Select(g => g.Key).FirstOrDefault();
             var placePhrase = place is null ? "" : " " + Fr.LowerFirst(_vocab.Find(place, "LIEU")?.Simple ?? place);
-            parts.Add($"{Fr.Plural(window.Count, "épisode")} {windowLabel}, surtout {Fr.SlotWhen(slot)}{placePhrase}.");
+            parts.Add($"{Fr.Plural(window.Count, "épisode")} au DITEP {windowLabel}, surtout {Fr.SlotWhen(slot)}{placePhrase}.");
         }
 
         var todays = past.Where(e => ChildFacts.DateOf(e) == today).OrderBy(e => e.IncidentDate).ToList();
