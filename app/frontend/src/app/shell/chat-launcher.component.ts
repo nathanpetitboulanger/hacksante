@@ -67,9 +67,18 @@ const MAX_LENGTH = 1000;
     <ui-sheet [open]="open()" (openChange)="setOpen($event)" [title]="mode() === 'help' ? copy.helpTitle : copy.title">
       <div class="flex flex-col gap-3">
         @if (mode() === 'help') {
-          <p class="flex items-center gap-2 rounded-md bg-surface-2 px-3 py-2 text-body font-semibold text-ink" role="status">
-            <ui-icon [name]="helpStatus() === 'seen' ? 'circle-check' : 'bell'" [size]="20" />{{ helpStatusText() }}
-          </p>
+          <div class="flex flex-col gap-2">
+            <p class="flex items-center gap-2 rounded-md bg-surface-2 px-3 py-2 text-body font-semibold text-ink" role="status">
+              <ui-icon [name]="helpStatus() === 'seen' ? 'circle-check' : 'bell'" [size]="20" />{{ helpStatusText() }}
+            </p>
+            <button
+              type="button"
+              class="press inline-flex min-h-touch items-center justify-center gap-2 rounded-full bg-danger-ink px-4 text-body font-bold text-on-solid shadow-1"
+              (click)="setOpen(false)"
+            >
+              <ui-icon name="phone-off" [size]="20" />{{ copy.endCall }}
+            </button>
+          </div>
         }
         <p class="text-caption font-semibold text-ink-2">{{ mode() === 'help' ? copy.helpLabel : copy.label }}</p>
 
@@ -109,17 +118,18 @@ const MAX_LENGTH = 1000;
           <p class="text-caption font-semibold text-danger-ink" role="alert">{{ e }}</p>
         }
 
-        @if (mode() === 'help' && voice.supported) {
-          <button
-            type="button"
-            class="press inline-flex min-h-touch-lg items-center justify-center gap-3 rounded-full bg-primary-700 px-6 text-body-lg font-bold text-on-primary shadow-1 disabled:opacity-60"
-            [disabled]="thinking() || helpStatus() === 'starting'"
-            [attr.aria-pressed]="voice.listening()"
-            (click)="toggleVoice()"
-          >
-            <ui-icon [name]="voice.listening() ? 'square' : 'mic'" [size]="26" />
-            {{ voice.listening() ? copy.listening : copy.speakBig }}
-          </button>
+        @if (mode() === 'help') {
+          <p class="flex items-center justify-center gap-2 text-body font-semibold text-ink-2" aria-live="polite">
+            @if (micBlocked()) {
+              <ui-icon name="mic" [size]="20" />{{ copy.micBlocked }}
+            } @else if (thinking()) {
+              <ui-icon name="loader-circle" [size]="20" class="animate-spin" />{{ copy.thinking }}
+            } @else if (speech.speakingId()) {
+              <ui-icon name="volume-2" [size]="20" />{{ copy.assistantSpeaking }}
+            } @else if (voice.listening()) {
+              <span class="relative inline-flex h-3 w-3"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-500 opacity-75"></span><span class="relative inline-flex h-3 w-3 rounded-full bg-primary-700"></span></span>{{ copy.listening }}
+            }
+          </p>
         }
 
         <form class="flex items-center gap-2" (submit)="$event.preventDefault(); send()">
@@ -135,7 +145,7 @@ const MAX_LENGTH = 1000;
             autocomplete="off"
             enterkeyhint="send"
           />
-          @if (voice.supported) {
+          @if (voice.supported && mode() === 'chat') {
             <ui-icon-button
               [icon]="voice.listening() ? 'square' : 'mic'"
               [label]="voice.listening() ? copy.stopListening : copy.speak"
@@ -163,9 +173,6 @@ const MAX_LENGTH = 1000;
             </a>
           }
           <app-emergency-buttons />
-          <button type="button" class="press min-h-touch text-body font-semibold text-ink-2 underline" (click)="setOpen(false)">
-            {{ copy.finish }}
-          </button>
         }
       </div>
     </ui-sheet>
@@ -222,6 +229,8 @@ export class ChatLauncherComponent {
   /** Speech id whose end opens the mic (help mode, hands-free). */
   private pendingListen: string | null = null;
   private pendingSeen = false;
+  private quickFails = 0;
+  protected readonly micBlocked = signal(false);
 
   protected readonly open = signal(false);
   protected readonly turns = signal<Turn[]>([]);
@@ -325,10 +334,24 @@ export class ChatLauncherComponent {
     this.pendingListen = null;
     this.speech.stop();
     const gen = this.generation;
+    const started = Date.now();
     const heard = await this.voice.listenOnce();
-    if (!heard || gen !== this.generation) return;
-    this.draft.set(heard.slice(0, MAX_LENGTH));
-    this.send();
+    if (gen !== this.generation) return;
+    if (heard) {
+      this.quickFails = 0;
+      this.draft.set(heard.slice(0, MAX_LENGTH));
+      this.send();
+      return;
+    }
+    // Help mode is a call: silence just means listen again. A mic that fails at once (refused,
+    // unavailable) would loop: after 3 instant failures, stop and offer typing.
+    if (this.mode() !== 'help' || !this.open() || this.thinking() || this.speech.speakingId()) return;
+    this.quickFails = Date.now() - started < 1500 ? this.quickFails + 1 : 0;
+    if (this.quickFails >= 3) {
+      this.micBlocked.set(true);
+      return;
+    }
+    void this.listen();
   }
 
   /** Sends the help request (notifies the accompagnateurs) and lets the assistant speak first. */
@@ -419,6 +442,7 @@ export class ChatLauncherComponent {
         if (gen !== this.generation) return;
         this.thinking.set(false);
         this.error.set(e instanceof HttpErrorResponse && e.status === 400 ? this.copy.tooLong : this.copy.failed);
+        if (this.mode() === 'help' && this.voice.supported && !this.micBlocked()) void this.listen();
       },
     });
   }
@@ -427,6 +451,8 @@ export class ChatLauncherComponent {
     this.generation++;
     this.pendingListen = null;
     this.pendingSeen = false;
+    this.quickFails = 0;
+    this.micBlocked.set(false);
     this.stopPoll();
     const help = this.help();
     if (help) this.helpApi.close(help.id).subscribe({ error: () => undefined });

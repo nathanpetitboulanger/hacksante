@@ -22,8 +22,9 @@ export const CHAT_COPY = {
   helpNobody: 'Aucun accompagnateur n’a pu être prévenu : appelez un numéro ci-dessous',
   helpSeen: 'Un accompagnateur a vu votre demande, il vous rappelle',
   helpOffline: 'L’assistant n’est pas joignable. Appelez un accompagnateur ou les urgences.',
-  speakBig: 'Parler',
   callNow: 'Appeler un accompagnateur maintenant',
-  finish: 'Terminer',
+  endCall: 'Stopper l’appel',
+  assistantSpeaking: 'L’assistant vous parle…',
+  micBlocked: 'Micro indisponible : écrivez votre message.',
   failed: 'L’assistant ne répond pas. Vérifiez la connexion et réessayez.',
 } as const;
