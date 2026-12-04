@@ -1,0 +1,206 @@
+<div class="content-wrap pb-6 pt-5 md:py-10">
+  <!-- Greeting -->
+  <header class="hero mb-4 md:mb-8">
+    <p class="t-eyebrow mb-1.5 first-letter:uppercase">{{ dateLabel() }}</p>
+    <h1 class="t-display">{{ greeting() }}</h1>
+    <p class="mt-1 text-body-lg text-ink-2">{{ lead() }}</p>
+  </header>
+
+  <div class="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-8">
+    <!-- Left column (mobile: the whole page, in order) -->
+    <div class="contents lg:flex lg:flex-col lg:gap-5">
+      <!-- Aujourd'hui au DITEP -->
+      <div class="order-1 lg:order-none">
+        @switch (dayState().status) {
+          @case ('loading') {
+            <div class="rounded-lg border border-border bg-surface p-5" aria-hidden="true">
+              <ui-skeleton variant="line" width="45%" />
+              <ui-skeleton class="mt-4" variant="line" [lines]="2" />
+              <ui-skeleton class="mt-4" variant="line" width="38%" />
+            </div>
+          }
+          @case ('ready') {
+            @if (ditepClosed(); as reason) {
+              <ui-card tone="accent" class="ep-card">
+                <p class="flex items-center gap-2 text-body-lg font-semibold">
+                  <ui-icon name="calendar-heart" [size]="22" />
+                  {{ copy.ditepClosed(reason) }}
+                </p>
+              </ui-card>
+            } @else if (ditepEpisodes().length) {
+              <section class="ep-card relative overflow-hidden rounded-lg border border-border bg-surface shadow-1" aria-labelledby="ditep-title">
+                <span class="absolute inset-y-0 left-0 w-1.5 bg-accent" aria-hidden="true"></span>
+                <div class="py-4 pl-6 pr-5">
+                  <h2 id="ditep-title" class="t-eyebrow mb-2 flex items-center gap-1.5">
+                    <ui-icon name="school" [size]="18" />
+                    {{ copy.ditepTitle }}
+                  </h2>
+                  <ul class="flex flex-col gap-4" role="list">
+                    @for (e of ditepEpisodes(); track e.id) {
+                      <li>
+                        <p class="t-h2 text-ink">{{ sentence(e).head }}</p>
+                        <p class="mt-0.5 text-body-lg text-ink-2">{{ sentence(e).sub }}</p>
+                        <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+                          <ui-pill [tone]="e.outcome.tone" [icon]="vocab.icon(e.outcome)" [label]="vocab.label(e.outcome) + ' · ' + clock.time(e.time)" />
+                          @if (isParent() && !e.familyInformed) {
+                            <span class="inline-flex items-center gap-1.5 text-caption font-semibold text-primary-700">
+                              <ui-icon name="message-circle-heart" [size]="18" />
+                              {{ copy.ditepInformed }}
+                            </span>
+                          }
+                        </div>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              </section>
+            } @else {
+              <ui-card class="ep-card">
+                <p class="flex items-center gap-2 text-body-lg font-semibold text-ink">
+                  <ui-icon name="leaf" [size]="22" class="text-calm-ink" />
+                  {{ copy.ditepQuiet(child()?.firstName ?? '') }}
+                </p>
+                <p class="mt-1 text-body text-ink-2">{{ copy.ditepQuietSub }}</p>
+              </ui-card>
+            }
+          }
+          @case ('error') {
+            <ui-card>
+              <p class="flex items-center gap-2 text-body text-ink-2">
+                <ui-icon name="wifi-off" [size]="20" />
+                {{ copy.loadError }}
+              </p>
+              <ui-button class="mt-3" variant="secondary" icon="refresh-cw" (click)="retry()">{{ copy.retry }}</ui-button>
+            </ui-card>
+          }
+        }
+      </div>
+
+      <!-- Sa journée -->
+      <div class="order-2 lg:order-none">
+        @if (day(); as d) {
+          <app-day-card [day]="d" [childName]="child()?.firstName ?? ''" [childSex]="child()?.sex" />
+        } @else if (dayState().status === 'loading') {
+          <div class="rounded-lg border border-border bg-surface p-5 md:p-6" aria-hidden="true">
+            <ui-skeleton variant="line" width="40%" />
+            <div class="mt-5 grid h-24 grid-cols-9 items-end gap-1">
+              @for (h of [34, 34, 62, 100, 62, 62, 62, 34, 34]; track $index) {
+                <ui-skeleton variant="block" [height]="h * 0.96 + 'px'" />
+              }
+            </div>
+            <ui-skeleton class="mt-4" variant="line" width="70%" />
+          </div>
+        }
+      </div>
+
+      <!-- Evening feedback (parents) -->
+      @if (isParent() && child() && day()) {
+        <div class="order-5 lg:order-none">
+          @if (feedbackDone()) {
+            <a
+              routerLink="/retour-du-soir"
+              class="press flex min-h-touch-lg items-center gap-4 rounded-lg border border-border bg-calm-soft px-5 py-4 text-calm-ink shadow-1"
+            >
+              <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface">
+                <ui-icon name="circle-check-big" [size]="26" />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-body-lg font-bold">{{ copy.eveningDone(persona()?.firstName ?? '') }}</span>
+                <span class="block text-body">{{ copy.eveningDoneSub }}</span>
+              </span>
+              <ui-icon name="chevron-right" [size]="22" />
+            </a>
+          } @else {
+            <a
+              routerLink="/retour-du-soir"
+              class="cta press relative flex min-h-touch-lg items-center gap-4 overflow-hidden rounded-lg bg-primary-700 px-5 py-5 text-on-primary shadow-2"
+            >
+              <span class="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-900">
+                <ui-icon name="moon-star" [size]="28" />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-body-lg font-bold leading-snug">{{ copy.eveningCta }}</span>
+                <span class="mt-0.5 flex items-center gap-1.5 text-body opacity-90"><ui-icon name="timer" [size]="16" />{{ copy.eveningCtaTime }}</span>
+              </span>
+              <ui-icon name="arrow-right" [size]="24" class="cta-arrow" />
+            </a>
+          }
+        </div>
+      }
+
+      <!-- Shortcuts -->
+      <nav class="order-6 grid grid-cols-2 gap-3 lg:order-none" [attr.aria-label]="copy.shortcutsTitle">
+        @for (s of copy.shortcuts; track s.link) {
+          <a
+            [routerLink]="s.link"
+            class="press flex min-h-touch-lg flex-col gap-2 rounded-lg border border-border bg-surface p-4 shadow-1 transition-shadow duration-base hover:shadow-2"
+          >
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary-50 text-primary-700">
+              <ui-icon [name]="s.icon" [size]="22" />
+            </span>
+            <span class="text-body-lg font-bold text-ink">{{ s.title }}</span>
+            <span class="text-caption text-ink-2">{{ s.text }}</span>
+          </a>
+        }
+      </nav>
+    </div>
+
+    <!-- Right column (≥ 1024 px): brief and tip -->
+    <div class="contents lg:flex lg:flex-col lg:gap-5">
+      <!-- Les 5 choses à savoir -->
+      <div class="order-3 lg:order-none">
+        @switch (briefState().status) {
+          @case ('ready') {
+            @if (brief(); as b) {
+              <app-brief-card [brief]="b" [childName]="child()?.firstName ?? ''" [transport]="isTransport()" />
+            }
+          }
+          @case ('loading') {
+            <div class="overflow-hidden rounded-lg border border-border bg-surface shadow-1" aria-hidden="true">
+              <div class="px-5 pb-4 pt-5">
+                <ui-skeleton variant="line" width="30%" />
+                <ui-skeleton class="mt-3" variant="line" width="85%" />
+              </div>
+              @for (i of [1, 2, 3, 4, 5]; track i) {
+                <div class="flex gap-3.5 border-t border-border px-5 py-4">
+                  <ui-skeleton variant="circle" width="40px" />
+                  <ui-skeleton class="flex-1" variant="line" [lines]="2" />
+                </div>
+              }
+            </div>
+          }
+          @case ('error') {
+            <ui-card>
+              <p class="flex items-center gap-2 text-body text-ink-2">
+                <ui-icon name="wifi-off" [size]="20" />
+                {{ copy.briefError }}
+              </p>
+              <ui-button class="mt-3" variant="secondary" icon="refresh-cw" (click)="retry()">{{ copy.retry }}</ui-button>
+            </ui-card>
+          }
+        }
+      </div>
+
+      <!-- Tip -->
+      <div class="order-4 lg:order-none">
+        @if (day()?.tip?.text) {
+          <ui-card tone="calm" padding="lg">
+            <h2 class="mb-2 flex items-center gap-2 text-body font-bold uppercase tracking-wide">
+              <ui-icon [name]="day()!.tip.icon" [size]="20" />
+              {{ copy.tipTitle }}
+            </h2>
+            <p class="text-body-lg font-semibold text-ink">{{ tipText() }}</p>
+            @if (tipLines().length) {
+              <ui-evidence class="mt-1" [lines]="tipLines()" />
+            }
+          </ui-card>
+        } @else if (dayState().status === 'loading') {
+          <div class="rounded-lg border border-border bg-surface p-5" aria-hidden="true">
+            <ui-skeleton variant="line" width="35%" />
+            <ui-skeleton class="mt-3" variant="line" [lines]="2" />
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

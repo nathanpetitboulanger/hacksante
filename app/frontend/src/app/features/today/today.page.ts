@@ -1,35 +1,127 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { combineLatest, of, switchMap } from 'rxjs';
+import { ChildrenApi } from '../../core/api/children.api';
+import { BriefDto, DayDto, EpisodeDto } from '../../core/api/models';
 import { ClockService } from '../../core/clock.service';
+import { MetaStore } from '../../core/meta.store';
+import { typo } from '../../core/fr';
 import { SessionStore } from '../../core/session.store';
-import { PagePlaceholderComponent } from '../../shell/page-placeholder.component';
+import { VocabService } from '../../core/vocab.service';
 import { ButtonComponent } from '../../ui/button.component';
+import { CardComponent } from '../../ui/card.component';
+import { EvidenceComponent } from '../../ui/evidence.component';
+import { IconComponent } from '../../ui/icon.component';
+import { PillComponent } from '../../ui/pill.component';
+import { SkeletonComponent } from '../../ui/skeleton.component';
+import { BriefCardComponent } from './brief-card.component';
+import { DayCardComponent } from './day-card.component';
 import { TODAY_COPY } from './today.copy';
+import { LOADING, Load, dataOf, episodeSentences, evidenceLines, load } from './today.data';
 
-/** T0 placeholder for /aujourdhui (greeting from the demo clock). F3 replaces it. */
+interface TodayState {
+  day: Load<DayDto>;
+  brief: Load<BriefDto>;
+}
+const INITIAL: TodayState = { day: LOADING, brief: LOADING };
+
+/**
+ * Aujourd'hui (SPEC §4.2, §4.5, §9 steps 2–4): greeting, "Aujourd'hui au DITEP", the day
+ * ribbon, "Les 5 choses à savoir", the tip, the evening feedback entry and shortcuts.
+ * Mobile: one column in that order. ≥ 1024 px: the brief and the tip move to a right column.
+ */
 @Component({
   selector: 'app-today-page',
   standalone: true,
-  imports: [PagePlaceholderComponent, ButtonComponent],
+  imports: [
+    RouterLink,
+    BriefCardComponent,
+    ButtonComponent,
+    CardComponent,
+    DayCardComponent,
+    EvidenceComponent,
+    IconComponent,
+    PillComponent,
+    SkeletonComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <app-page-placeholder [eyebrow]="dateLabel()" [title]="title()" [lead]="lead()" icon="sun" [note]="copy.note">
-      <div class="mb-6 flex flex-wrap gap-3">
-        <ui-button icon="moon" link="/retour-du-soir">{{ copy.eveningCta }}</ui-button>
-      </div>
-    </app-page-placeholder>
+  host: { class: 'block' },
+  templateUrl: './today.page.html',
+  styles: `
+    .hero { animation: relais-rise-in var(--d-base) var(--e-standard) both; }
+    .ep-card { animation: relais-rise-in var(--d-slow) var(--e-standard) 80ms both; }
+    .cta { background-image: radial-gradient(130% 140% at 100% 0%, color-mix(in srgb, var(--c-primary-500) 55%, transparent) 0%, transparent 60%); }
+    .cta:hover .cta-arrow { transform: translateX(3px); }
+    .cta-arrow { transition: transform var(--d-fast) var(--e-standard); }
   `,
 })
 export class TodayPage {
-  private readonly clock = inject(ClockService);
+  private readonly api = inject(ChildrenApi);
   private readonly session = inject(SessionStore);
+  private readonly meta = inject(MetaStore);
+  protected readonly clock = inject(ClockService);
+  protected readonly vocab = inject(VocabService);
   protected readonly copy = TODAY_COPY;
+
+  protected readonly child = this.session.selectedChild;
+  protected readonly persona = this.session.persona;
+  protected readonly isParent = computed(() => this.session.audience() === 'parent');
+  protected readonly isTransport = computed(() => this.session.audience() === 'transport');
+  private readonly reload = signal(0);
+
+  private readonly request = computed(() => ({ id: this.child()?.id ?? null, n: this.reload() }));
+  private readonly state = toSignal(
+    toObservable(this.request).pipe(
+      switchMap(({ id }) =>
+        id ? combineLatest({ day: load(this.api.day(id)), brief: load(this.api.brief(id)) }) : of(INITIAL),
+      ),
+    ),
+    { initialValue: INITIAL },
+  );
+  protected readonly dayState = computed(() => this.state().day);
+  protected readonly briefState = computed(() => this.state().brief);
+  protected readonly day = computed(() => dataOf(this.dayState()));
+  protected readonly brief = computed(() => dataOf(this.briefState()));
+
+  // ------------------------------------------------------------------ hero
 
   protected readonly dateLabel = computed(() => {
     const now = this.clock.now();
     return `${this.clock.dayLabel(this.clock.today())} · ${this.clock.time(`${now.getHours()}:${now.getMinutes()}`)}`;
   });
-  protected readonly title = computed(() =>
-    TODAY_COPY.greeting(this.clock.greeting(), this.session.persona()?.firstName ?? ''),
-  );
-  protected readonly lead = computed(() => TODAY_COPY.lead(this.session.selectedChild()?.firstName ?? 'l’enfant'));
+  protected readonly greeting = computed(() => TODAY_COPY.greeting(this.clock.greeting(), this.persona()?.firstName ?? ''));
+  protected readonly lead = computed(() => {
+    const c = this.child();
+    return c ? TODAY_COPY.lead(c.firstName) : TODAY_COPY.leadNoChild;
+  });
+
+  // ------------------------------------------------------- today's episodes
+
+  /** Today's episodes recorded by the DITEP (not the family's own notes). */
+  protected readonly ditepEpisodes = computed(() => {
+    const d = this.day();
+    if (!d) return [];
+    return d.slots.flatMap((s) => s.episodes).filter((e) => e.source !== 'FAMILLE');
+  });
+  protected readonly ditepClosed = computed(() => {
+    const c = this.day()?.calendar;
+    if (!c || c.status === 'OUVERT') return null;
+    return c.reason ?? (c.status === 'WEEKEND' ? 'c’est le week-end' : 'vacances');
+  });
+
+  protected sentence(e: EpisodeDto) {
+    const place = e.place ? (this.meta.place(e.place.code)?.simple ?? e.place.label) : null;
+    return episodeSentences(e, place, this.child()?.sex);
+  }
+
+  // ------------------------------------------------------------ feedback
+
+  protected readonly feedbackDone = computed(() => !!this.day()?.slots.some((s) => s.feedback));
+  protected readonly tipLines = computed(() => evidenceLines(typo(this.day()?.tip?.why)));
+  protected readonly tipText = computed(() => typo(this.day()?.tip?.text));
+
+  protected retry(): void {
+    this.reload.update((n) => n + 1);
+  }
 }
