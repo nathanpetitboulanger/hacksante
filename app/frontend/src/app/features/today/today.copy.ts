@@ -75,9 +75,13 @@ export const TODAY_COPY = {
     { link: '/carte', icon: 'map', title: 'Carte', text: 'Où et quand c’est plus difficile.' },
   ],
 
+  // « Je veux de l’aide » (phone only): calls the first contact of « Qui appeler » directly
+  helpCta: 'Je veux de l’aide',
+  helpCall: 'Appeler un accompagnateur',
+  helpAria: 'Je veux de l’aide : appeler un accompagnateur',
+
   // Partager le résumé (P2-2): a short, minimised summary for a summer or stand-in caregiver
   shareCta: 'Partager le résumé',
-  callSomeone: 'Appeler quelqu’un',
   shareCtaSub: (child: string) => `Pour la personne qui garde ${child} quelques jours`,
   shareTitle: 'Partager le résumé',
   shareLead: (child: string) =>

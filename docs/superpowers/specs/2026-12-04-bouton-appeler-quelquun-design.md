@@ -40,8 +40,8 @@ le déploiement est une décision de l'équipe.
 Retour de Gabriel : la feuille listait tout le cercle ; il veut **un seul bouton qui appelle directement**, avec
 deux versions selon qui utilise l’app (le parent appelle l’expert, les professionnels appellent la personne de contact).
 
-- **Libellé :** « Je veux de l’aide » (demandé). Sous-ligne « Appeler <prénom> » (choix du builder : savoir qui va
-  décrocher ; à retirer si non voulu).
+- **Libellé :** « Je veux de l’aide » (demandé). Sous-ligne « Appeler un accompagnateur » : on ne dit pas qui est
+  appelé (demandé par Gabriel), ni à l’écran ni dans le libellé lecteur d’écran.
 - **Qui :** `brief.whoToCall[0]`, déjà ordonné par le backend et déjà affiché dans la carte « Qui appeler » :
   Nadia → Valérie (référente), Karim → Nadia, Valérie → Nadia.
 - **Action :** lien `tel:` direct (le téléphone ouvre le composeur avec le numéro), plus de feuille dans le cas normal.

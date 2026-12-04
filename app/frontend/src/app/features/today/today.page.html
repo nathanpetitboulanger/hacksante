@@ -6,9 +6,25 @@
     <p class="mt-1 text-body-lg text-ink-2">{{ lead() }}</p>
   </header>
 
-  <!-- Phone only: call someone straight from the home screen -->
+  <!-- Phone only: « Je veux de l’aide » calls the first « Qui appeler » contact directly -->
   <div class="mb-5 flex justify-center md:hidden">
-    <ui-button size="lg" icon="phone" (click)="callOpen.set(true)">{{ copy.callSomeone }}</ui-button>
+    @if (helpContact(); as c) {
+      <a
+        [href]="tel(c.phone)"
+        [attr.aria-label]="copy.helpAria"
+        class="press inline-flex min-h-touch-lg items-center justify-center gap-3 rounded-full bg-primary-700 px-6 py-2.5 text-on-primary shadow-1 transition-[background-color,box-shadow] duration-fast ease-standard hover:bg-primary-hover hover:shadow-2"
+      >
+        <ui-icon name="phone" [size]="28" />
+        <span class="flex flex-col text-left leading-tight">
+          <span class="text-body-lg font-bold">{{ copy.helpCta }}</span>
+          <span class="text-caption font-semibold opacity-90">{{ copy.helpCall }}</span>
+        </span>
+      </a>
+    } @else if (briefLoading()) {
+      <ui-button size="lg" icon="phone" [disabled]="true">{{ copy.helpCta }}</ui-button>
+    } @else {
+      <ui-button size="lg" icon="phone" (click)="callOpen.set(true)">{{ copy.helpCta }}</ui-button>
+    }
   </div>
 
   <div class="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-8">
