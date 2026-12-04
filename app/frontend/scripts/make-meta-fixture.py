@@ -2,14 +2,18 @@
 workbook + docs/data/vocab-fr.json, so the shell works without a backend.
 
 Usage (from app/frontend, run with -I):
-  python3 -I scripts/make-meta-fixture.py <workbook.xlsx> ../../docs/data/vocab-fr.json src/app/core/api/meta.fixture.ts
+  python3 -I scripts/make-meta-fixture.py <workbook.xlsx> ../../docs/data/vocab-fr.json src/app/core/api/meta.fixture.ts \
+      ../backend/CareBridgeApi/Seed/excel/lisezmoi.json ../backend/CareBridgeApi/Seed/generated/site-plan.json
+
+Mirrors MetaController (GET /api/meta): same fields, vocab-only families TYPE_EVENEMENT and ROLE,
+aboutData from the LISEZMOI sheet, place `outdoor` from the site plan.
 """
 import json
 import sys
 
 import openpyxl
 
-xlsx, vocab_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
+xlsx, vocab_path, out, lisezmoi_path, site_plan_path = sys.argv[1:6]
 wb = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)
 vocab = json.load(open(vocab_path, encoding="utf-8"))
 
@@ -33,12 +37,27 @@ for r in rows("codes"):
         "family": fam,
         "label": r["libelle"],
         "simple": v.get("simple") or r["libelle"],
-        "icon": v.get("icon") or "circle-help",
     }
-    for k in ("tone", "action", "say", "polarity"):
+    for k in ("icon", "tone", "action", "say", "polarity", "short", "tags", "topic"):
         if v.get(k):
             entry[k] = v[k]
+    if v.get("planB"):
+        entry["planB"] = True
     codes.setdefault(fam, []).append(entry)
+
+# Vocab-only families (labels for life events and staff roles), as MetaController serves them.
+for fam in ("ROLE", "TYPE_EVENEMENT"):
+    entries = []
+    for code in sorted(vocab[fam]):
+        v = vocab[fam][code]
+        entry = {"code": code, "family": fam, "label": v.get("label") or v["simple"], "simple": v["simple"]}
+        for k in ("icon", "tone"):
+            if v.get(k):
+                entry[k] = v[k]
+        entries.append(entry)
+    codes[fam] = entries
+for fam in codes:
+    codes[fam].sort(key=lambda e: e["code"])
 
 # Slots: Excel label and hours from rythme_hebdomadaire (first occurrence), simple label from vocab.
 slots = {}
@@ -57,6 +76,10 @@ for r in rows("rythme_hebdomadaire"):
     }
 slot_list = [slots[k] for k in sorted(slots)]
 
+plan = json.load(open(site_plan_path, encoding="utf-8"))
+plan_places = plan.get("places", plan) if isinstance(plan, dict) else plan
+outdoor = {p["id"] for p in plan_places if p.get("kind") == "outdoor"}
+
 places = [
     {
         "id": r["lieu_id"],
@@ -65,6 +88,7 @@ places = [
         "icon": vocab["LIEU"][r["lieu_id"]]["icon"],
         "spaceType": r["type_espace"],
         "characteristics": r["caracteristiques"],
+        "outdoor": r["lieu_id"] in outdoor,
     }
     for r in rows("lieux")
 ]
@@ -76,9 +100,6 @@ units = [
         "type": r["type"],
         "ageMin": int(str(r["age_min"])),
         "ageMax": int(str(r["age_max"])),
-        "capacity": int(str(r["capacite"])),
-        "rhythm": r["rythme"],
-        "particularities": r["particularites"],
     }
     for r in rows("unites")
 ]
@@ -87,12 +108,13 @@ meta = {
     "brand": "Relais",
     "demoNow": "2026-06-30T18:30:00",
     "today": "2026-06-30",
-    "dataNotice": "Données fictives — DITEP « Les Crêtes »",
+    "dataNotice": "Données fictives — DITEP «\u00a0Les Crêtes\u00a0»",
     "slots": slot_list,
     "places": places,
     "units": units,
     "codes": codes,
     "forumTopics": vocab["FORUM_TOPICS"],
+    "aboutData": [l for l in json.load(open(lisezmoi_path, encoding="utf-8")) if isinstance(l, str) and l.strip()],
 }
 
 with open(out, "w", encoding="utf-8") as f:

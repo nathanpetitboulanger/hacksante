@@ -6,7 +6,7 @@ export const META_FIXTURE: MetaDto = {
   "brand": "Relais",
   "demoNow": "2026-06-30T18:30:00",
   "today": "2026-06-30",
-  "dataNotice": "Données fictives — DITEP « Les Crêtes »",
+  "dataNotice": "Données fictives — DITEP « Les Crêtes »",
   "slots": [
     {
       "id": "S1",
@@ -88,7 +88,8 @@ export const META_FIXTURE: MetaDto = {
       "simple": "En classe",
       "icon": "graduation-cap",
       "spaceType": "COLLECTIF",
-      "characteristics": "Calme relatif, adultes présents en permanence"
+      "characteristics": "Calme relatif, adultes présents en permanence",
+      "outdoor": false
     },
     {
       "id": "L02",
@@ -96,7 +97,8 @@ export const META_FIXTURE: MetaDto = {
       "simple": "À l'atelier",
       "icon": "hammer",
       "spaceType": "COLLECTIF",
-      "characteristics": "Outils et matériel, encadrement rapproché"
+      "characteristics": "Outils et matériel, encadrement rapproché",
+      "outdoor": false
     },
     {
       "id": "L03",
@@ -104,7 +106,8 @@ export const META_FIXTURE: MetaDto = {
       "simple": "Au gymnase",
       "icon": "dumbbell",
       "spaceType": "COLLECTIF",
-      "characteristics": "Espace ouvert, bruit, rivalités entre pairs"
+      "characteristics": "Espace ouvert, bruit, rivalités entre pairs",
+      "outdoor": false
     },
     {
       "id": "L04",
@@ -112,7 +115,8 @@ export const META_FIXTURE: MetaDto = {
       "simple": "Dans la cour",
       "icon": "trees",
       "spaceType": "COLLECTIF",
-      "characteristics": "Surveillance partielle, zones peu visibles"
+      "characteristics": "Surveillance partielle, zones peu visibles",
+      "outdoor": true
     },
     {
       "id": "L05",
@@ -120,7 +124,8 @@ export const META_FIXTURE: MetaDto = {
       "simple": "À la cantine",
       "icon": "utensils",
       "spaceType": "COLLECTIF",
-      "characteristics": "Fort niveau sonore, promiscuité, file d'attente"
+      "characteristics": "Fort niveau sonore, promiscuité, file d'attente",
+      "outdoor": false
     },
     {
       "id": "L06",
@@ -128,7 +133,8 @@ export const META_FIXTURE: MetaDto = {
       "simple": "Dans le hall et les couloirs",
       "icon": "door-open",
       "spaceType": "TRANSIT",
-      "characteristics": "Zone de transition, croisements de groupes"
+      "characteristics": "Zone de transition, croisements de groupes",
+      "outdoor": false
     },
     {
       "id": "L07",
@@ -136,7 +142,8 @@ export const META_FIXTURE: MetaDto = {
       "simple": "Salle de vie de l'internat",
       "icon": "sofa",
       "spaceType": "COLLECTIF",
-      "characteristics": "Soirée, tensions de fin de journée"
+      "characteristics": "Soirée, tensions de fin de journée",
+      "outdoor": false
     },
     {
       "id": "L08",
@@ -144,7 +151,8 @@ export const META_FIXTURE: MetaDto = {
       "simple": "Dans sa chambre",
       "icon": "bed",
       "spaceType": "INDIVIDUEL",
-      "characteristics": "Espace intime, adulte souvent seul"
+      "characteristics": "Espace intime, adulte souvent seul",
+      "outdoor": false
     },
     {
       "id": "L09",
@@ -152,7 +160,8 @@ export const META_FIXTURE: MetaDto = {
       "simple": "Couloir de l'internat",
       "icon": "milestone",
       "spaceType": "TRANSIT",
-      "characteristics": "Peu de visibilité, passage de nuit"
+      "characteristics": "Peu de visibilité, passage de nuit",
+      "outdoor": false
     },
     {
       "id": "L10",
@@ -160,7 +169,8 @@ export const META_FIXTURE: MetaDto = {
       "simple": "Dans le taxi ou le minibus",
       "icon": "bus",
       "spaceType": "TRANSIT",
-      "characteristics": "Trajets de 20 à 70 min, un seul adulte ou chauffeur"
+      "characteristics": "Trajets de 20 à 70 min, un seul adulte ou chauffeur",
+      "outdoor": true
     },
     {
       "id": "L11",
@@ -168,7 +178,8 @@ export const META_FIXTURE: MetaDto = {
       "simple": "Salle d'apaisement",
       "icon": "leaf",
       "spaceType": "INDIVIDUEL",
-      "characteristics": "Espace de retrait porte ouverte, non punitif"
+      "characteristics": "Espace de retrait porte ouverte, non punitif",
+      "outdoor": false
     },
     {
       "id": "L12",
@@ -176,7 +187,8 @@ export const META_FIXTURE: MetaDto = {
       "simple": "Bureau / infirmerie",
       "icon": "stethoscope",
       "spaceType": "INDIVIDUEL",
-      "characteristics": "Entretiens, soins"
+      "characteristics": "Entretiens, soins",
+      "outdoor": false
     },
     {
       "id": "L13",
@@ -184,7 +196,8 @@ export const META_FIXTURE: MetaDto = {
       "simple": "En sortie",
       "icon": "map-pin",
       "spaceType": "EXTERIEUR",
-      "characteristics": "Activité hors établissement"
+      "characteristics": "Activité hors établissement",
+      "outdoor": true
     }
   ],
   "units": [
@@ -193,200 +206,206 @@ export const META_FIXTURE: MetaDto = {
       "name": "Les Isards",
       "type": "ACCUEIL_DE_NUIT_SEQUENCE",
       "ageMin": 6,
-      "ageMax": 10,
-      "capacity": 12,
-      "rhythm": "Accueil de nuit séquencé selon les besoins (nuits du lundi au jeudi, de 1 à 4 par semaine) ; jour du lundi au vendredi",
-      "particularities": "Petits ; rituels de coucher très encadrés"
+      "ageMax": 10
     },
     {
       "id": "INT-2",
       "name": "Les Gentianes",
       "type": "ACCUEIL_DE_NUIT_SEQUENCE",
       "ageMin": 11,
-      "ageMax": 14,
-      "capacity": 18,
-      "rhythm": "Accueil de nuit séquencé selon les besoins (nuits du lundi au jeudi, de 1 à 4 par semaine) ; jour du lundi au vendredi",
-      "particularities": "Préadolescents ; unité la plus nombreuse"
+      "ageMax": 14
     },
     {
       "id": "INT-3",
       "name": "Les Bruyères",
       "type": "ACCUEIL_DE_NUIT_SEQUENCE",
       "ageMin": 15,
-      "ageMax": 18,
-      "capacity": 17,
-      "rhythm": "Accueil de nuit séquencé selon les besoins (nuits du lundi au jeudi, de 1 à 4 par semaine) ; jour du lundi au vendredi",
-      "particularities": "Adolescents ; préparation à l'orientation et aux stages"
+      "ageMax": 18
     },
     {
       "id": "JOUR-1",
       "name": "Les Sources",
       "type": "ACCUEIL_DE_JOUR",
       "ageMin": 6,
-      "ageMax": 11,
-      "capacity": 14,
-      "rhythm": "Lundi-vendredi 8h45 - 16h45 (mercredi matin)",
-      "particularities": "Accueil de jour primaire ; accueille aussi des jeunes en ambulatoire et en prestation en milieu ordinaire (PMO) ; transports par taxi collectif"
+      "ageMax": 11
     },
     {
       "id": "JOUR-2",
       "name": "Les Cimes",
       "type": "ACCUEIL_DE_JOUR",
       "ageMin": 12,
-      "ageMax": 18,
-      "capacity": 17,
-      "rhythm": "Lundi-vendredi 8h45 - 16h45 (mercredi matin)",
-      "particularities": "Accueil de jour collège / pré-professionnel ; accueille aussi des jeunes en ambulatoire et en PMO"
+      "ageMax": 18
     }
   ],
   "codes": {
     "DECLENCHEUR": [
       {
-        "code": "DEC_FRUSTRATION_SCOLAIRE",
+        "code": "DEC_ANNIVERSAIRE_EVENEMENT",
         "family": "DECLENCHEUR",
-        "label": "Échec ou difficulté scolaire vécus devant les pairs",
-        "simple": "Un exercice raté devant les autres",
-        "icon": "book-x"
-      },
-      {
-        "code": "DEC_CONSIGNE_CONTRAINTE",
-        "family": "DECLENCHEUR",
-        "label": "Consigne perçue comme une contrainte (ranger, arrêter une activité)",
-        "simple": "Une consigne vécue comme une contrainte (ranger, arrêter)",
-        "icon": "list-x"
-      },
-      {
-        "code": "DEC_MOQUERIE_PAIRS",
-        "family": "DECLENCHEUR",
-        "label": "Moquerie ou remarque d'un pair",
-        "simple": "Une moquerie d'un autre enfant",
-        "icon": "message-circle-warning"
-      },
-      {
-        "code": "DEC_TRANSITION",
-        "family": "DECLENCHEUR",
-        "label": "Changement d'activité ou de lieu (transition)",
-        "simple": "Un changement d'activité ou de lieu",
-        "icon": "arrow-right-left"
-      },
-      {
-        "code": "DEC_CHANGEMENT_PLANNING",
-        "family": "DECLENCHEUR",
-        "label": "Changement de planning non anticipé",
-        "simple": "Un changement de programme imprévu",
-        "icon": "calendar-x"
-      },
-      {
-        "code": "DEC_SEPARATION_FAMILLE",
-        "family": "DECLENCHEUR",
-        "label": "Séparation familiale (fin de visite, visite annulée)",
-        "simple": "Une séparation avec la famille (fin ou annulation de visite)",
-        "icon": "heart-crack"
-      },
-      {
-        "code": "DEC_RETOUR_WE",
-        "family": "DECLENCHEUR",
-        "label": "Retour de week-end ou de vacances",
-        "simple": "Le retour de week-end ou de vacances",
-        "icon": "backpack"
-      },
-      {
-        "code": "DEC_CHANGEMENT_REFERENT",
-        "family": "DECLENCHEUR",
-        "label": "Absence ou changement de l'adulte référent",
-        "simple": "L'adulte habituel est absent ou remplacé",
-        "icon": "user-x"
-      },
-      {
-        "code": "DEC_CONTACT_PHYSIQUE",
-        "family": "DECLENCHEUR",
-        "label": "Contact physique inattendu d'un adulte ou d'un pair",
-        "simple": "Un contact physique inattendu",
-        "icon": "hand"
-      },
-      {
-        "code": "DEC_VOIX_FORTE_ADULTE",
-        "family": "DECLENCHEUR",
-        "label": "Adulte qui hausse le ton",
-        "simple": "Un adulte qui hausse le ton",
-        "icon": "megaphone"
-      },
-      {
-        "code": "DEC_SENTIMENT_INJUSTICE",
-        "family": "DECLENCHEUR",
-        "label": "Sentiment d'injustice ou de traitement inégal",
-        "simple": "Un sentiment d'injustice",
-        "icon": "scale"
-      },
-      {
-        "code": "DEC_SANCTION_PERCUE_INJUSTE",
-        "family": "DECLENCHEUR",
-        "label": "Sanction perçue comme disproportionnée",
-        "simple": "Une sanction vécue comme trop dure",
-        "icon": "gavel"
-      },
-      {
-        "code": "DEC_NOUVELLES_DEFAVORABLES",
-        "family": "DECLENCHEUR",
-        "label": "Annonce défavorable (décision judiciaire, orientation, refus)",
-        "simple": "Une mauvaise nouvelle (décision, refus)",
-        "icon": "mail-warning"
-      },
-      {
-        "code": "DEC_BRUIT_SENSORIEL",
-        "family": "DECLENCHEUR",
-        "label": "Surcharge sensorielle (bruit, foule, lumière)",
-        "simple": "Trop de bruit, de monde ou de lumière",
-        "icon": "volume-2"
-      },
-      {
-        "code": "DEC_SOIR_COUCHER",
-        "family": "DECLENCHEUR",
-        "label": "Moment du coucher, angoisse du soir",
-        "simple": "Le moment du coucher",
-        "icon": "moon"
-      },
-      {
-        "code": "DEC_CONFLIT_PAIR",
-        "family": "DECLENCHEUR",
-        "label": "Conflit avec un autre jeune",
-        "simple": "Une dispute avec un autre enfant",
-        "icon": "swords"
-      },
-      {
-        "code": "DEC_REFUS_DEMANDE",
-        "family": "DECLENCHEUR",
-        "label": "Refus d'une demande par un adulte",
-        "simple": "Un « non » d'un adulte",
-        "icon": "ban"
+        "label": "Date anniversaire d'un événement douloureux (non repérée par l'équipe)",
+        "simple": "Une date qui rappelle un moment douloureux",
+        "icon": "calendar-heart",
+        "topic": "famille"
       },
       {
         "code": "DEC_ATTENTE",
         "family": "DECLENCHEUR",
         "label": "Attente prolongée",
         "simple": "Une attente trop longue",
-        "icon": "hourglass"
+        "icon": "hourglass",
+        "topic": "changements"
       },
       {
-        "code": "DEC_PRIVATION_OBJET",
+        "code": "DEC_BRUIT_SENSORIEL",
         "family": "DECLENCHEUR",
-        "label": "Retrait d'un objet (téléphone, console)",
-        "simple": "On lui retire un objet (téléphone, console)",
-        "icon": "smartphone"
+        "label": "Surcharge sensorielle (bruit, foule, lumière)",
+        "simple": "Trop de bruit, de monde ou de lumière",
+        "icon": "volume-2",
+        "topic": "sensoriel"
       },
       {
-        "code": "DEC_ANNIVERSAIRE_EVENEMENT",
+        "code": "DEC_CHANGEMENT_PLANNING",
         "family": "DECLENCHEUR",
-        "label": "Date anniversaire d'un événement douloureux (non repérée par l'équipe)",
-        "simple": "Une date qui rappelle un moment douloureux",
-        "icon": "calendar-heart"
+        "label": "Changement de planning non anticipé",
+        "simple": "Un changement de programme imprévu",
+        "icon": "calendar-x",
+        "topic": "changements"
+      },
+      {
+        "code": "DEC_CHANGEMENT_REFERENT",
+        "family": "DECLENCHEUR",
+        "label": "Absence ou changement de l'adulte référent",
+        "simple": "L'adulte habituel est absent ou remplacé",
+        "icon": "user-x",
+        "topic": "changements"
+      },
+      {
+        "code": "DEC_CONFLIT_PAIR",
+        "family": "DECLENCHEUR",
+        "label": "Conflit avec un autre jeune",
+        "simple": "Une dispute avec un autre enfant",
+        "icon": "swords",
+        "topic": "entre-enfants"
+      },
+      {
+        "code": "DEC_CONSIGNE_CONTRAINTE",
+        "family": "DECLENCHEUR",
+        "label": "Consigne perçue comme une contrainte (ranger, arrêter une activité)",
+        "simple": "Une consigne vécue comme une contrainte (ranger, arrêter)",
+        "icon": "list-x",
+        "topic": "refus"
+      },
+      {
+        "code": "DEC_CONTACT_PHYSIQUE",
+        "family": "DECLENCHEUR",
+        "label": "Contact physique inattendu d'un adulte ou d'un pair",
+        "simple": "Un contact physique inattendu",
+        "icon": "hand",
+        "topic": "sensoriel"
       },
       {
         "code": "DEC_CONTAGION_GROUPE",
         "family": "DECLENCHEUR",
         "label": "Effet de groupe après l'incident d'un pair",
         "simple": "L'agitation d'un autre enfant qui se propage",
-        "icon": "waves"
+        "icon": "waves",
+        "topic": "entre-enfants"
+      },
+      {
+        "code": "DEC_FRUSTRATION_SCOLAIRE",
+        "family": "DECLENCHEUR",
+        "label": "Échec ou difficulté scolaire vécus devant les pairs",
+        "simple": "Un exercice raté devant les autres",
+        "icon": "book-x",
+        "topic": "ecole"
+      },
+      {
+        "code": "DEC_MOQUERIE_PAIRS",
+        "family": "DECLENCHEUR",
+        "label": "Moquerie ou remarque d'un pair",
+        "simple": "Une moquerie d'un autre enfant",
+        "icon": "message-circle-warning",
+        "topic": "entre-enfants"
+      },
+      {
+        "code": "DEC_NOUVELLES_DEFAVORABLES",
+        "family": "DECLENCHEUR",
+        "label": "Annonce défavorable (décision judiciaire, orientation, refus)",
+        "simple": "Une mauvaise nouvelle (décision, refus)",
+        "icon": "mail-warning",
+        "topic": "famille"
+      },
+      {
+        "code": "DEC_PRIVATION_OBJET",
+        "family": "DECLENCHEUR",
+        "label": "Retrait d'un objet (téléphone, console)",
+        "simple": "On lui retire un objet (téléphone, console)",
+        "icon": "smartphone",
+        "topic": "refus"
+      },
+      {
+        "code": "DEC_REFUS_DEMANDE",
+        "family": "DECLENCHEUR",
+        "label": "Refus d'une demande par un adulte",
+        "simple": "Un « non » d'un adulte",
+        "icon": "ban",
+        "topic": "refus"
+      },
+      {
+        "code": "DEC_RETOUR_WE",
+        "family": "DECLENCHEUR",
+        "label": "Retour de week-end ou de vacances",
+        "simple": "Le retour de week-end ou de vacances",
+        "icon": "backpack",
+        "topic": "famille"
+      },
+      {
+        "code": "DEC_SANCTION_PERCUE_INJUSTE",
+        "family": "DECLENCHEUR",
+        "label": "Sanction perçue comme disproportionnée",
+        "simple": "Une sanction vécue comme trop dure",
+        "icon": "gavel",
+        "topic": "refus"
+      },
+      {
+        "code": "DEC_SENTIMENT_INJUSTICE",
+        "family": "DECLENCHEUR",
+        "label": "Sentiment d'injustice ou de traitement inégal",
+        "simple": "Un sentiment d'injustice",
+        "icon": "scale",
+        "topic": "refus"
+      },
+      {
+        "code": "DEC_SEPARATION_FAMILLE",
+        "family": "DECLENCHEUR",
+        "label": "Séparation familiale (fin de visite, visite annulée)",
+        "simple": "Une séparation avec la famille (fin ou annulation de visite)",
+        "icon": "heart-crack",
+        "topic": "famille"
+      },
+      {
+        "code": "DEC_SOIR_COUCHER",
+        "family": "DECLENCHEUR",
+        "label": "Moment du coucher, angoisse du soir",
+        "simple": "Le moment du coucher",
+        "icon": "moon",
+        "topic": "soir"
+      },
+      {
+        "code": "DEC_TRANSITION",
+        "family": "DECLENCHEUR",
+        "label": "Changement d'activité ou de lieu (transition)",
+        "simple": "Un changement d'activité ou de lieu",
+        "icon": "arrow-right-left",
+        "topic": "changements"
+      },
+      {
+        "code": "DEC_VOIX_FORTE_ADULTE",
+        "family": "DECLENCHEUR",
+        "label": "Adulte qui hausse le ton",
+        "simple": "Un adulte qui hausse le ton",
+        "icon": "megaphone",
+        "topic": "sensoriel"
       },
       {
         "code": "NON_IDENTIFIE",
@@ -402,163 +421,143 @@ export const META_FIXTURE: MetaDto = {
         "family": "SIGNE_PRECURSEUR",
         "label": "agitation motrice croissante",
         "simple": "Il bouge de plus en plus",
-        "icon": "activity"
-      },
-      {
-        "code": "PRE_VOIX_MONTE",
-        "family": "SIGNE_PRECURSEUR",
-        "label": "voix qui monte",
-        "simple": "Sa voix monte",
-        "icon": "volume-2"
-      },
-      {
-        "code": "PRE_PROVOCATION_VERBALE",
-        "family": "SIGNE_PRECURSEUR",
-        "label": "provocations verbales",
-        "simple": "Il provoque avec des mots",
-        "icon": "message-square-warning"
-      },
-      {
-        "code": "PRE_MUTISME_REPLI",
-        "family": "SIGNE_PRECURSEUR",
-        "label": "mutisme et repli",
-        "simple": "Il se tait et se referme",
-        "icon": "volume-x"
-      },
-      {
-        "code": "PRE_REGARD_FIXE",
-        "family": "SIGNE_PRECURSEUR",
-        "label": "regard fixe, mâchoires serrées",
-        "simple": "Regard fixe, mâchoires serrées",
-        "icon": "eye"
-      },
-      {
-        "code": "PRE_QUITTE_PLACE",
-        "family": "SIGNE_PRECURSEUR",
-        "label": "se lève et quitte sa place",
-        "simple": "Il se lève et quitte sa place",
-        "icon": "door-open"
-      },
-      {
-        "code": "PRE_HYPERVIGILANCE",
-        "family": "SIGNE_PRECURSEUR",
-        "label": "hypervigilance (surveille les adultes et la porte)",
-        "simple": "Il surveille les adultes et la porte",
-        "icon": "scan-eye"
-      },
-      {
-        "code": "PRE_RIRE_NERVEUX",
-        "family": "SIGNE_PRECURSEUR",
-        "label": "rire nerveux inadapté",
-        "simple": "Un rire nerveux, pas à sa place",
-        "icon": "laugh"
-      },
-      {
-        "code": "PRE_PLEURS",
-        "family": "SIGNE_PRECURSEUR",
-        "label": "pleurs ou yeux qui s'embuent",
-        "simple": "Ses yeux se mouillent, il pleure",
-        "icon": "droplet"
-      },
-      {
-        "code": "PRE_STEREOTYPIES_ACCRUES",
-        "family": "SIGNE_PRECURSEUR",
-        "label": "stéréotypies qui s'intensifient",
-        "simple": "Ses gestes répétés s'accélèrent",
-        "icon": "repeat"
-      },
-      {
-        "code": "PRE_MAINS_OREILLES",
-        "family": "SIGNE_PRECURSEUR",
-        "label": "mains sur les oreilles",
-        "simple": "Il met les mains sur ses oreilles",
-        "icon": "ear-off"
-      },
-      {
-        "code": "PRE_PROPOS_DEVALORISANTS",
-        "family": "SIGNE_PRECURSEUR",
-        "label": "propos dévalorisants sur soi",
-        "simple": "Il dit du mal de lui-même",
-        "icon": "thumbs-down"
-      },
-      {
-        "code": "PRE_REFUS_ALIMENTAIRE",
-        "family": "SIGNE_PRECURSEUR",
-        "label": "refus de manger",
-        "simple": "Il refuse de manger",
-        "icon": "utensils-crossed"
+        "icon": "activity",
+        "short": "S'agite"
       },
       {
         "code": "PRE_ENTREE_EN_DEFI",
         "family": "SIGNE_PRECURSEUR",
         "label": "entrée en défi (« c'est pas juste », ironie)",
         "simple": "Il entre en défi (« c'est pas juste »)",
-        "icon": "shield-alert"
+        "icon": "shield-alert",
+        "short": "Défi"
+      },
+      {
+        "code": "PRE_HYPERVIGILANCE",
+        "family": "SIGNE_PRECURSEUR",
+        "label": "hypervigilance (surveille les adultes et la porte)",
+        "simple": "Il surveille les adultes et la porte",
+        "icon": "scan-eye",
+        "short": "Sur ses gardes"
       },
       {
         "code": "PRE_ISOLEMENT",
         "family": "SIGNE_PRECURSEUR",
         "label": "s'isole du groupe",
         "simple": "Il s'isole du groupe",
-        "icon": "user-minus"
+        "icon": "user-minus",
+        "short": "S'isole"
       },
       {
         "code": "PRE_LANCE_OBJET_PETIT",
         "family": "SIGNE_PRECURSEUR",
         "label": "lance ou frappe de petits objets",
         "simple": "Il lance ou tape de petits objets",
-        "icon": "dice-3"
+        "icon": "dice-3",
+        "short": "Lance des objets"
+      },
+      {
+        "code": "PRE_MAINS_OREILLES",
+        "family": "SIGNE_PRECURSEUR",
+        "label": "mains sur les oreilles",
+        "simple": "Il met les mains sur ses oreilles",
+        "icon": "ear-off",
+        "short": "Mains sur les oreilles"
+      },
+      {
+        "code": "PRE_MUTISME_REPLI",
+        "family": "SIGNE_PRECURSEUR",
+        "label": "mutisme et repli",
+        "simple": "Il se tait et se referme",
+        "icon": "volume-x",
+        "short": "Se tait"
+      },
+      {
+        "code": "PRE_PLEURS",
+        "family": "SIGNE_PRECURSEUR",
+        "label": "pleurs ou yeux qui s'embuent",
+        "simple": "Ses yeux se mouillent, il pleure",
+        "icon": "droplet",
+        "short": "Pleure"
+      },
+      {
+        "code": "PRE_PROPOS_DEVALORISANTS",
+        "family": "SIGNE_PRECURSEUR",
+        "label": "propos dévalorisants sur soi",
+        "simple": "Il dit du mal de lui-même",
+        "icon": "thumbs-down",
+        "short": "Se dévalorise"
+      },
+      {
+        "code": "PRE_PROVOCATION_VERBALE",
+        "family": "SIGNE_PRECURSEUR",
+        "label": "provocations verbales",
+        "simple": "Il provoque avec des mots",
+        "icon": "message-square-warning",
+        "short": "Provoque"
+      },
+      {
+        "code": "PRE_QUITTE_PLACE",
+        "family": "SIGNE_PRECURSEUR",
+        "label": "se lève et quitte sa place",
+        "simple": "Il se lève et quitte sa place",
+        "icon": "door-open",
+        "short": "Se lève"
+      },
+      {
+        "code": "PRE_REFUS_ALIMENTAIRE",
+        "family": "SIGNE_PRECURSEUR",
+        "label": "refus de manger",
+        "simple": "Il refuse de manger",
+        "icon": "utensils-crossed",
+        "short": "Ne mange pas"
+      },
+      {
+        "code": "PRE_REGARD_FIXE",
+        "family": "SIGNE_PRECURSEUR",
+        "label": "regard fixe, mâchoires serrées",
+        "simple": "Regard fixe, mâchoires serrées",
+        "icon": "eye",
+        "short": "Regard fixe"
+      },
+      {
+        "code": "PRE_RIRE_NERVEUX",
+        "family": "SIGNE_PRECURSEUR",
+        "label": "rire nerveux inadapté",
+        "simple": "Un rire nerveux, pas à sa place",
+        "icon": "laugh",
+        "short": "Rire nerveux"
+      },
+      {
+        "code": "PRE_STEREOTYPIES_ACCRUES",
+        "family": "SIGNE_PRECURSEUR",
+        "label": "stéréotypies qui s'intensifient",
+        "simple": "Ses gestes répétés s'accélèrent",
+        "icon": "repeat",
+        "short": "Gestes répétés"
+      },
+      {
+        "code": "PRE_VOIX_MONTE",
+        "family": "SIGNE_PRECURSEUR",
+        "label": "voix qui monte",
+        "simple": "Sa voix monte",
+        "icon": "volume-2",
+        "short": "Voix qui monte"
       }
     ],
     "DESESCALADE": [
       {
-        "code": "STR_PRESENCE_CALME",
+        "code": "STR_ACTIVITE_DERIVATIVE",
         "family": "DESESCALADE",
-        "label": "présence calme à proximité, sans sollicitation verbale",
-        "simple": "Rester près de lui, calme, sans parler",
-        "icon": "user-round-check",
-        "action": "Restez près de lui. Calme. Sans parler.",
-        "polarity": "do"
-      },
-      {
-        "code": "STR_REDUCTION_STIMULI",
-        "family": "DESESCALADE",
-        "label": "réduction des stimulations (sortie du groupe, lumière, bruit)",
-        "simple": "Réduire le bruit et la lumière",
-        "icon": "volume-1",
-        "action": "Baissez le bruit et la lumière. Éloignez-vous du groupe.",
-        "say": "On va dans un endroit plus tranquille.",
-        "polarity": "do"
-      },
-      {
-        "code": "STR_CHOIX_LIMITE",
-        "family": "DESESCALADE",
-        "label": "choix limité entre deux options",
-        "simple": "Proposer un choix entre deux options",
-        "icon": "split",
-        "action": "Proposez un choix simple entre deux options.",
-        "say": "{prenom}, tu préfères ici ou dehors ?",
-        "polarity": "do"
-      },
-      {
-        "code": "STR_PAUSE_ACCOMPAGNEE",
-        "family": "DESESCALADE",
-        "label": "pause accompagnée hors du groupe",
-        "simple": "Faire une pause avec lui, à l'écart",
-        "icon": "coffee",
-        "action": "Proposez une pause avec vous, à l'écart du groupe.",
-        "say": "Viens, on fait une pause tous les deux.",
-        "polarity": "do"
-      },
-      {
-        "code": "STR_ECOUTE_REFORMULATION",
-        "family": "DESESCALADE",
-        "label": "écoute et reformulation",
-        "simple": "L'écouter et redire ce qu'il ressent",
-        "icon": "ear",
-        "action": "Écoutez. Redites avec vos mots ce qu'il exprime.",
-        "say": "Si je comprends bien, tu es en colère parce que…",
-        "polarity": "do"
+        "label": "activité de décharge (marche, dessin, sport)",
+        "simple": "Proposer de se défouler (marcher, dessiner, sport)",
+        "icon": "footprints",
+        "action": "Proposez de marcher, dessiner ou bouger un moment.",
+        "say": "On va marcher un peu tous les deux ?",
+        "polarity": "do",
+        "tags": [
+          "movement"
+        ]
       },
       {
         "code": "STR_ANTICIPATION_VISUELLE",
@@ -568,46 +567,11 @@ export const META_FIXTURE: MetaDto = {
         "icon": "list-checks",
         "action": "Montrez la suite du programme, étape par étape.",
         "say": "Regarde {prenom} : d'abord ça, et après ça.",
-        "polarity": "do"
-      },
-      {
-        "code": "STR_HUMOUR",
-        "family": "DESESCALADE",
-        "label": "humour pour désamorcer",
-        "simple": "Détendre avec une touche d'humour",
-        "icon": "smile",
-        "action": "Détendez l'atmosphère avec un peu d'humour, jamais contre lui.",
-        "polarity": "do"
-      },
-      {
-        "code": "STR_DISTANCE_ESPACE",
-        "family": "DESESCALADE",
-        "label": "mise à distance et espace laissé",
-        "simple": "Prendre de la distance, lui laisser de l'espace",
-        "icon": "move-horizontal",
-        "action": "Reculez de deux pas. Laissez-lui de l'espace.",
-        "say": "Je reste là. Je te laisse de la place.",
-        "polarity": "do"
-      },
-      {
-        "code": "STR_NEGOCIATION",
-        "family": "DESESCALADE",
-        "label": "négociation d'un aménagement de la consigne",
-        "simple": "Aménager la consigne avec lui",
-        "icon": "handshake",
-        "action": "Adaptez la consigne : cherchez un arrangement avec lui.",
-        "say": "On fait la moitié maintenant, le reste après. D'accord ?",
-        "polarity": "do"
-      },
-      {
-        "code": "STR_RECONNAISSANCE_EMOTION",
-        "family": "DESESCALADE",
-        "label": "nomination de l'émotion et reconnaissance du vécu d'injustice",
-        "simple": "Nommer son émotion, reconnaître l'injustice ressentie",
-        "icon": "heart-handshake",
-        "action": "Nommez ce qu'il ressent. Reconnaissez que c'est dur.",
-        "say": "Tu trouves ça injuste. Je comprends que ça te mette en colère.",
-        "polarity": "do"
+        "polarity": "do",
+        "tags": [
+          "predictability",
+          "explain"
+        ]
       },
       {
         "code": "STR_CHANGEMENT_INTERLOCUTEUR",
@@ -617,35 +581,24 @@ export const META_FIXTURE: MetaDto = {
         "icon": "users-round",
         "action": "Passez le relais à un adulte qu'il connaît bien.",
         "say": "Je vais chercher {referent}. Je reviens tout de suite.",
-        "polarity": "do"
+        "polarity": "do",
+        "tags": [
+          "relay",
+          "presence"
+        ]
       },
       {
-        "code": "STR_ACTIVITE_DERIVATIVE",
+        "code": "STR_CHOIX_LIMITE",
         "family": "DESESCALADE",
-        "label": "activité de décharge (marche, dessin, sport)",
-        "simple": "Proposer de se défouler (marcher, dessiner, sport)",
-        "icon": "footprints",
-        "action": "Proposez de marcher, dessiner ou bouger un moment.",
-        "say": "On va marcher un peu tous les deux ?",
-        "polarity": "do"
-      },
-      {
-        "code": "STR_RAPPEL_REGLE_FERME",
-        "family": "DESESCALADE",
-        "label": "rappel ferme de la règle",
-        "simple": "Rappeler la règle fermement",
-        "icon": "ruler",
-        "action": "Évitez de rappeler la règle d'un ton ferme maintenant.",
-        "polarity": "avoid"
-      },
-      {
-        "code": "STR_MENACE_SANCTION",
-        "family": "DESESCALADE",
-        "label": "évocation d'une sanction",
-        "simple": "Menacer d'une punition",
-        "icon": "triangle-alert",
-        "action": "Ne parlez pas de punition maintenant.",
-        "polarity": "avoid"
+        "label": "choix limité entre deux options",
+        "simple": "Proposer un choix entre deux options",
+        "icon": "split",
+        "action": "Proposez un choix simple entre deux options.",
+        "say": "{prenom}, tu préfères ici ou dehors ?",
+        "polarity": "do",
+        "tags": [
+          "choice"
+        ]
       },
       {
         "code": "STR_CONFRONTATION_PUBLIQUE",
@@ -654,16 +607,51 @@ export const META_FIXTURE: MetaDto = {
         "simple": "Le reprendre devant les autres",
         "icon": "users",
         "action": "Ne le reprenez pas devant les autres.",
-        "polarity": "avoid"
+        "polarity": "avoid",
+        "tags": [
+          "confrontation",
+          "crowding"
+        ]
       },
       {
-        "code": "STR_TOUCHER",
+        "code": "STR_DISTANCE_ESPACE",
         "family": "DESESCALADE",
-        "label": "tentative de contact physique pour calmer",
-        "simple": "Le toucher pour le calmer",
-        "icon": "hand",
-        "action": "Ne le touchez pas pour le calmer.",
-        "polarity": "avoid"
+        "label": "mise à distance et espace laissé",
+        "simple": "Prendre de la distance, lui laisser de l'espace",
+        "icon": "move-horizontal",
+        "action": "Reculez de deux pas. Laissez-lui de l'espace.",
+        "say": "Je reste là. Je te laisse de la place.",
+        "polarity": "do",
+        "tags": [
+          "distance",
+          "space"
+        ]
+      },
+      {
+        "code": "STR_ECOUTE_REFORMULATION",
+        "family": "DESESCALADE",
+        "label": "écoute et reformulation",
+        "simple": "L'écouter et redire ce qu'il ressent",
+        "icon": "ear",
+        "action": "Écoutez. Redites avec vos mots ce qu'il exprime.",
+        "say": "Si je comprends bien, tu es en colère parce que…",
+        "polarity": "do",
+        "tags": [
+          "validation",
+          "voice"
+        ]
+      },
+      {
+        "code": "STR_HUMOUR",
+        "family": "DESESCALADE",
+        "label": "humour pour désamorcer",
+        "simple": "Détendre avec une touche d'humour",
+        "icon": "smile",
+        "action": "Détendez l'atmosphère avec un peu d'humour, jamais contre lui.",
+        "polarity": "do",
+        "tags": [
+          "humour"
+        ]
       },
       {
         "code": "STR_ISOLEMENT_FORCE",
@@ -672,32 +660,132 @@ export const META_FIXTURE: MetaDto = {
         "simple": "L'obliger à s'isoler tout de suite",
         "icon": "door-closed",
         "action": "Ne l'obligez pas à s'isoler.",
-        "polarity": "avoid"
+        "polarity": "avoid",
+        "tags": [
+          "confrontation"
+        ]
+      },
+      {
+        "code": "STR_MENACE_SANCTION",
+        "family": "DESESCALADE",
+        "label": "évocation d'une sanction",
+        "simple": "Menacer d'une punition",
+        "icon": "triangle-alert",
+        "action": "Ne parlez pas de punition maintenant.",
+        "polarity": "avoid",
+        "tags": [
+          "confrontation"
+        ]
+      },
+      {
+        "code": "STR_NEGOCIATION",
+        "family": "DESESCALADE",
+        "label": "négociation d'un aménagement de la consigne",
+        "simple": "Aménager la consigne avec lui",
+        "icon": "handshake",
+        "action": "Adaptez la consigne : cherchez un arrangement avec lui.",
+        "say": "On fait la moitié maintenant, le reste après. D'accord ?",
+        "polarity": "do",
+        "tags": [
+          "choice",
+          "explain"
+        ]
+      },
+      {
+        "code": "STR_PAUSE_ACCOMPAGNEE",
+        "family": "DESESCALADE",
+        "label": "pause accompagnée hors du groupe",
+        "simple": "Faire une pause avec lui, à l'écart",
+        "icon": "coffee",
+        "action": "Proposez une pause avec vous, à l'écart du groupe.",
+        "say": "Viens, on fait une pause tous les deux.",
+        "polarity": "do",
+        "tags": [
+          "space",
+          "presence"
+        ]
+      },
+      {
+        "code": "STR_PRESENCE_CALME",
+        "family": "DESESCALADE",
+        "label": "présence calme à proximité, sans sollicitation verbale",
+        "simple": "Rester près de lui, calme, sans parler",
+        "icon": "user-round-check",
+        "action": "Restez près de lui. Calme. Sans parler.",
+        "polarity": "do",
+        "tags": [
+          "presence",
+          "low_demand"
+        ]
+      },
+      {
+        "code": "STR_RAPPEL_REGLE_FERME",
+        "family": "DESESCALADE",
+        "label": "rappel ferme de la règle",
+        "simple": "Rappeler la règle fermement",
+        "icon": "ruler",
+        "action": "Évitez de rappeler la règle d'un ton ferme maintenant.",
+        "polarity": "avoid",
+        "tags": [
+          "confrontation"
+        ]
+      },
+      {
+        "code": "STR_RECONNAISSANCE_EMOTION",
+        "family": "DESESCALADE",
+        "label": "nomination de l'émotion et reconnaissance du vécu d'injustice",
+        "simple": "Nommer son émotion, reconnaître l'injustice ressentie",
+        "icon": "heart-handshake",
+        "action": "Nommez ce qu'il ressent. Reconnaissez que c'est dur.",
+        "say": "Tu trouves ça injuste. Je comprends que ça te mette en colère.",
+        "polarity": "do",
+        "tags": [
+          "validation"
+        ]
+      },
+      {
+        "code": "STR_REDUCTION_STIMULI",
+        "family": "DESESCALADE",
+        "label": "réduction des stimulations (sortie du groupe, lumière, bruit)",
+        "simple": "Réduire le bruit et la lumière",
+        "icon": "volume-1",
+        "action": "Baissez le bruit et la lumière. Éloignez-vous du groupe.",
+        "say": "On va dans un endroit plus tranquille.",
+        "polarity": "do",
+        "tags": [
+          "sensory",
+          "space"
+        ]
+      },
+      {
+        "code": "STR_TOUCHER",
+        "family": "DESESCALADE",
+        "label": "tentative de contact physique pour calmer",
+        "simple": "Le toucher pour le calmer",
+        "icon": "hand",
+        "action": "Ne le touchez pas pour le calmer.",
+        "polarity": "avoid",
+        "tags": [
+          "touch"
+        ]
       }
     ],
     "CONTENANCE": [
-      {
-        "code": "CON_PAROLE_APAISANTE",
-        "family": "CONTENANCE",
-        "label": "parole apaisante, ton bas",
-        "simple": "Parler doucement, d'une voix basse",
-        "icon": "message-circle-heart",
-        "action": "Parlez peu. Voix basse et lente."
-      },
-      {
-        "code": "CON_RETRAIT_SALLE_APAISEMENT",
-        "family": "CONTENANCE",
-        "label": "retrait accompagné en salle d'apaisement (porte ouverte)",
-        "simple": "L'accompagner dans un endroit calme, porte ouverte",
-        "icon": "door-open",
-        "action": "Accompagnez-le dans un endroit calme. Porte ouverte."
-      },
       {
         "code": "CON_ACCOMPAGNEMENT_PHYSIQUE_GUIDAGE",
         "family": "CONTENANCE",
         "label": "guidage physique léger",
         "simple": "Le guider doucement",
         "icon": "navigation"
+      },
+      {
+        "code": "CON_APPEL_RENFORT",
+        "family": "CONTENANCE",
+        "label": "appel à un renfort (chef de service / collègue)",
+        "simple": "Appeler quelqu'un en renfort",
+        "icon": "phone-call",
+        "action": "Appelez de l'aide. Vous n'êtes pas seul·e.",
+        "planB": true
       },
       {
         "code": "CON_CONTENANCE_PHYSIQUE_BREF",
@@ -712,23 +800,8 @@ export const META_FIXTURE: MetaDto = {
         "label": "évacuation du groupe pour protéger les pairs",
         "simple": "Éloigner les autres enfants",
         "icon": "users-round",
-        "action": "Éloignez calmement les autres enfants."
-      },
-      {
-        "code": "CON_APPEL_RENFORT",
-        "family": "CONTENANCE",
-        "label": "appel à un renfort (chef de service / collègue)",
-        "simple": "Appeler quelqu'un en renfort",
-        "icon": "phone-call",
-        "action": "Appelez de l'aide. Vous n'êtes pas seul·e."
-      },
-      {
-        "code": "CON_PRESENCE_CONTINUE",
-        "family": "CONTENANCE",
-        "label": "présence rapprochée maintenue après la crise",
-        "simple": "Rester près de lui après la crise",
-        "icon": "user-round-check",
-        "action": "Après, restez près de lui. Sans faire la morale."
+        "action": "Éloignez calmement les autres enfants.",
+        "planB": true
       },
       {
         "code": "CON_INFIRMERIE_SOINS",
@@ -736,7 +809,8 @@ export const META_FIXTURE: MetaDto = {
         "label": "passage à l'infirmerie",
         "simple": "Soigner si besoin",
         "icon": "bandage",
-        "action": "Vérifiez s'il est blessé. Soignez si besoin."
+        "action": "Vérifiez s'il est blessé. Soignez si besoin.",
+        "planB": true
       },
       {
         "code": "CON_MEDICAMENT_SI_BESOIN",
@@ -744,64 +818,44 @@ export const META_FIXTURE: MetaDto = {
         "label": "prise de la réserve prescrite (selon protocole médical)",
         "simple": "Traitement prescrit « si besoin » (selon protocole médical)",
         "icon": "pill"
+      },
+      {
+        "code": "CON_PAROLE_APAISANTE",
+        "family": "CONTENANCE",
+        "label": "parole apaisante, ton bas",
+        "simple": "Parler doucement, d'une voix basse",
+        "icon": "message-circle-heart",
+        "action": "Parlez peu. Voix basse et lente.",
+        "planB": true
+      },
+      {
+        "code": "CON_PRESENCE_CONTINUE",
+        "family": "CONTENANCE",
+        "label": "présence rapprochée maintenue après la crise",
+        "simple": "Rester près de lui après la crise",
+        "icon": "user-round-check",
+        "action": "Après, restez près de lui. Sans faire la morale.",
+        "planB": true
+      },
+      {
+        "code": "CON_RETRAIT_SALLE_APAISEMENT",
+        "family": "CONTENANCE",
+        "label": "retrait accompagné en salle d'apaisement (porte ouverte)",
+        "simple": "L'accompagner dans un endroit calme, porte ouverte",
+        "icon": "door-open",
+        "action": "Accompagnez-le dans un endroit calme. Porte ouverte.",
+        "planB": true
       }
     ],
     "TYPE_VIOLENCE": [
-      {
-        "code": "VIO_VERBALE",
-        "family": "TYPE_VIOLENCE",
-        "label": "Insultes ou menaces verbales",
-        "simple": "Insultes ou menaces",
-        "icon": "message-square-warning",
-        "tone": "tension"
-      },
-      {
-        "code": "VIO_OBJET",
-        "family": "TYPE_VIOLENCE",
-        "label": "Dégradation ou projection d'objets",
-        "simple": "Objets lancés ou cassés",
-        "icon": "package-x",
-        "tone": "tension"
-      },
-      {
-        "code": "VIO_PAIR",
-        "family": "TYPE_VIOLENCE",
-        "label": "Violence physique contre un pair",
-        "simple": "Coups sur un autre enfant",
-        "icon": "users",
-        "tone": "danger"
-      },
-      {
-        "code": "VIO_ADULTE",
-        "family": "TYPE_VIOLENCE",
-        "label": "Violence physique contre un adulte",
-        "simple": "Coups sur un adulte",
-        "icon": "user",
-        "tone": "danger"
-      },
-      {
-        "code": "VIO_SOI",
-        "family": "TYPE_VIOLENCE",
-        "label": "Violence contre soi (auto-agression, idées de mort verbalisées)",
-        "simple": "Se fait du mal ou en parle",
-        "icon": "heart-pulse",
-        "tone": "danger"
-      },
-      {
-        "code": "VIO_SYMBOLIQUE",
-        "family": "TYPE_VIOLENCE",
-        "label": "Violence symbolique / opposition à l'institution (défi, refus ritualisé, dégradation symbolique)",
-        "simple": "Opposition, défi, refus",
-        "icon": "shield-alert",
-        "tone": "watch"
-      },
       {
         "code": "CRISE_SENSORIELLE",
         "family": "TYPE_VIOLENCE",
         "label": "Crise de surcharge sensorielle",
         "simple": "Trop-plein de bruit ou de sensations",
         "icon": "audio-waveform",
-        "tone": "tension"
+        "tone": "tension",
+        "short": "Trop-plein"
       },
       {
         "code": "FUGUE",
@@ -809,18 +863,65 @@ export const META_FIXTURE: MetaDto = {
         "label": "Fugue ou sortie non autorisée",
         "simple": "Part sans prévenir",
         "icon": "log-out",
-        "tone": "danger"
+        "tone": "danger",
+        "short": "Fugue"
+      },
+      {
+        "code": "VIO_ADULTE",
+        "family": "TYPE_VIOLENCE",
+        "label": "Violence physique contre un adulte",
+        "simple": "Coups sur un adulte",
+        "icon": "user",
+        "tone": "danger",
+        "short": "Adulte"
+      },
+      {
+        "code": "VIO_OBJET",
+        "family": "TYPE_VIOLENCE",
+        "label": "Dégradation ou projection d'objets",
+        "simple": "Objets lancés ou cassés",
+        "icon": "package-x",
+        "tone": "tension",
+        "short": "Objets"
+      },
+      {
+        "code": "VIO_PAIR",
+        "family": "TYPE_VIOLENCE",
+        "label": "Violence physique contre un pair",
+        "simple": "Coups sur un autre enfant",
+        "icon": "users",
+        "tone": "danger",
+        "short": "Autre enfant"
+      },
+      {
+        "code": "VIO_SOI",
+        "family": "TYPE_VIOLENCE",
+        "label": "Violence contre soi (auto-agression, idées de mort verbalisées)",
+        "simple": "Se fait du mal ou en parle",
+        "icon": "heart-pulse",
+        "tone": "danger",
+        "short": "Lui-même"
+      },
+      {
+        "code": "VIO_SYMBOLIQUE",
+        "family": "TYPE_VIOLENCE",
+        "label": "Violence symbolique / opposition à l'institution (défi, refus ritualisé, dégradation symbolique)",
+        "simple": "Opposition, défi, refus",
+        "icon": "shield-alert",
+        "tone": "watch",
+        "short": "Opposition"
+      },
+      {
+        "code": "VIO_VERBALE",
+        "family": "TYPE_VIOLENCE",
+        "label": "Insultes ou menaces verbales",
+        "simple": "Insultes ou menaces",
+        "icon": "message-square-warning",
+        "tone": "tension",
+        "short": "Mots"
       }
     ],
     "EVOLUTION": [
-      {
-        "code": "DESESCALADE_REUSSIE",
-        "family": "EVOLUTION",
-        "label": "La désescalade a évité le passage à l'acte",
-        "simple": "Apaisé avant la crise",
-        "icon": "check-circle-2",
-        "tone": "calm"
-      },
       {
         "code": "CRISE_SANS_ATTEINTE",
         "family": "EVOLUTION",
@@ -828,6 +929,14 @@ export const META_FIXTURE: MetaDto = {
         "simple": "Crise, sans blessure ni casse",
         "icon": "cloud-lightning",
         "tone": "tension"
+      },
+      {
+        "code": "DESESCALADE_REUSSIE",
+        "family": "EVOLUTION",
+        "label": "La désescalade a évité le passage à l'acte",
+        "simple": "Apaisé avant la crise",
+        "icon": "check-circle-2",
+        "tone": "calm"
       },
       {
         "code": "PASSAGE_A_LACTE",
@@ -844,7 +953,6 @@ export const META_FIXTURE: MetaDto = {
         "family": "GRAVITE",
         "label": "Aucune conséquence",
         "simple": "Sans conséquence",
-        "icon": "circle-help",
         "tone": "calm"
       },
       {
@@ -852,7 +960,6 @@ export const META_FIXTURE: MetaDto = {
         "family": "GRAVITE",
         "label": "Dégâts matériels ou fugue brève, sans soin",
         "simple": "Un peu de casse, sans soin",
-        "icon": "circle-help",
         "tone": "watch"
       },
       {
@@ -860,7 +967,6 @@ export const META_FIXTURE: MetaDto = {
         "family": "GRAVITE",
         "label": "Blessure légère avec soins infirmiers",
         "simple": "Blessure légère soignée",
-        "icon": "circle-help",
         "tone": "tension"
       },
       {
@@ -868,7 +974,6 @@ export const META_FIXTURE: MetaDto = {
         "family": "GRAVITE",
         "label": "Événement très critique : secours médicaux, urgences ou forces de l'ordre",
         "simple": "Très grave : secours appelés",
-        "icon": "circle-help",
         "tone": "danger"
       }
     ],
@@ -877,22 +982,19 @@ export const META_FIXTURE: MetaDto = {
         "code": "AUCUNE",
         "family": "INTERVENTION_EXTERIEURE",
         "label": "Aucune intervention extérieure",
-        "simple": "Aucun secours extérieur",
-        "icon": "circle-help"
+        "simple": "Aucun secours extérieur"
       },
       {
         "code": "FORCES_DE_L_ORDRE",
         "family": "INTERVENTION_EXTERIEURE",
         "label": "Police ou gendarmerie intervenue",
-        "simple": "Police ou gendarmerie",
-        "icon": "circle-help"
+        "simple": "Police ou gendarmerie"
       },
       {
         "code": "SECOURS_MEDICAUX",
         "family": "INTERVENTION_EXTERIEURE",
         "label": "SAMU, pompiers ou transfert aux urgences",
-        "simple": "SAMU, pompiers ou urgences",
-        "icon": "circle-help"
+        "simple": "SAMU, pompiers ou urgences"
       }
     ],
     "DECISION_CADRE": [
@@ -900,43 +1002,233 @@ export const META_FIXTURE: MetaDto = {
         "code": "AUCUNE_SUITE_PARTICULIERE",
         "family": "DECISION_CADRE",
         "label": "Pas de suite particulière décidée",
-        "simple": "Pas de suite particulière",
-        "icon": "circle-help"
-      },
-      {
-        "code": "REPRISE_EN_REUNION_CLINIQUE",
-        "family": "DECISION_CADRE",
-        "label": "Situation à reprendre en réunion clinique",
-        "simple": "On en reparle en réunion d'équipe",
-        "icon": "circle-help"
-      },
-      {
-        "code": "REVISION_PLAN_DE_CRISE",
-        "family": "DECISION_CADRE",
-        "label": "Révision du plan de crise du jeune",
-        "simple": "On met à jour son plan de crise",
-        "icon": "circle-help"
+        "simple": "Pas de suite particulière"
       },
       {
         "code": "ENTRETIEN_FAMILLE",
         "family": "DECISION_CADRE",
         "label": "Entretien avec la famille",
-        "simple": "Un échange avec la famille est prévu",
-        "icon": "circle-help"
-      },
-      {
-        "code": "SAISINE_PSY_PEDOPSY",
-        "family": "DECISION_CADRE",
-        "label": "Saisine du psychologue ou du pédopsychiatre",
-        "simple": "Le ou la psychologue est sollicité·e",
-        "icon": "circle-help"
+        "simple": "Un échange avec la famille est prévu"
       },
       {
         "code": "RENFORT_EQUIPE_TEMPORAIRE",
         "family": "DECISION_CADRE",
         "label": "Renfort temporaire de l'équipe",
-        "simple": "Un adulte en renfort quelque temps",
-        "icon": "circle-help"
+        "simple": "Un adulte en renfort quelque temps"
+      },
+      {
+        "code": "REPRISE_EN_REUNION_CLINIQUE",
+        "family": "DECISION_CADRE",
+        "label": "Situation à reprendre en réunion clinique",
+        "simple": "On en reparle en réunion d'équipe"
+      },
+      {
+        "code": "REVISION_PLAN_DE_CRISE",
+        "family": "DECISION_CADRE",
+        "label": "Révision du plan de crise du jeune",
+        "simple": "On met à jour son plan de crise"
+      },
+      {
+        "code": "SAISINE_PSY_PEDOPSY",
+        "family": "DECISION_CADRE",
+        "label": "Saisine du psychologue ou du pédopsychiatre",
+        "simple": "Le ou la psychologue est sollicité·e"
+      }
+    ],
+    "ROLE": [
+      {
+        "code": "AES",
+        "family": "ROLE",
+        "label": "Accompagnant·e éducatif·ve et social·e",
+        "simple": "Accompagnant·e"
+      },
+      {
+        "code": "CHEF_SERVICE",
+        "family": "ROLE",
+        "label": "Chef·fe de service",
+        "simple": "Responsable"
+      },
+      {
+        "code": "ENS",
+        "family": "ROLE",
+        "label": "Enseignant·e spécialisé·e",
+        "simple": "Enseignant·e"
+      },
+      {
+        "code": "ES",
+        "family": "ROLE",
+        "label": "Éducateur·rice spécialisé·e",
+        "simple": "Éducateur·rice"
+      },
+      {
+        "code": "INF",
+        "family": "ROLE",
+        "label": "Infirmier·ère",
+        "simple": "Infirmier·ère"
+      },
+      {
+        "code": "ME",
+        "family": "ROLE",
+        "label": "Moniteur·rice-éducateur·rice",
+        "simple": "Éducateur·rice"
+      },
+      {
+        "code": "PSY",
+        "family": "ROLE",
+        "label": "Psychologue",
+        "simple": "Psychologue"
+      },
+      {
+        "code": "VEILLEUR",
+        "family": "ROLE",
+        "label": "Veilleur·se de nuit",
+        "simple": "Veilleur·se de nuit"
+      }
+    ],
+    "TYPE_EVENEMENT": [
+      {
+        "code": "ABSENCES_EQUIPE",
+        "family": "TYPE_EVENEMENT",
+        "label": "Plusieurs adultes absents",
+        "simple": "Plusieurs adultes absents",
+        "icon": "users",
+        "tone": "tension"
+      },
+      {
+        "code": "ABSENCE_REFERENT_EDUCATIF",
+        "family": "TYPE_EVENEMENT",
+        "label": "Son adulte référent est absent",
+        "simple": "Son adulte référent est absent",
+        "icon": "user-x",
+        "tone": "tension"
+      },
+      {
+        "code": "ANNONCE_CHANGEMENT_LIEU_VIE",
+        "family": "TYPE_EVENEMENT",
+        "label": "Changement de lieu de vie annoncé",
+        "simple": "Changement de lieu de vie annoncé",
+        "icon": "home",
+        "tone": "tension"
+      },
+      {
+        "code": "ANNONCE_ORIENTATION",
+        "family": "TYPE_EVENEMENT",
+        "label": "Annonce d'orientation",
+        "simple": "Annonce d'orientation",
+        "icon": "signpost",
+        "tone": "watch"
+      },
+      {
+        "code": "ARRIVEE_NOUVEAU_JEUNE",
+        "family": "TYPE_EVENEMENT",
+        "label": "Un nouvel enfant dans le groupe",
+        "simple": "Un nouvel enfant dans le groupe",
+        "icon": "user-plus",
+        "tone": "watch"
+      },
+      {
+        "code": "AUDIENCE_JUGE_ENFANTS",
+        "family": "TYPE_EVENEMENT",
+        "label": "Audience chez le juge",
+        "simple": "Audience chez le juge",
+        "icon": "gavel",
+        "tone": "tension"
+      },
+      {
+        "code": "CHANGEMENT_REFERENT_ASE",
+        "family": "TYPE_EVENEMENT",
+        "label": "Nouveau référent ASE",
+        "simple": "Nouveau référent ASE",
+        "icon": "user-cog",
+        "tone": "watch"
+      },
+      {
+        "code": "CHANGEMENT_TRAITEMENT",
+        "family": "TYPE_EVENEMENT",
+        "label": "Point sur le traitement",
+        "simple": "Point sur le traitement",
+        "icon": "pill",
+        "tone": "watch"
+      },
+      {
+        "code": "CONFLIT_ENTRE_PAIRS_DOCUMENTE",
+        "family": "TYPE_EVENEMENT",
+        "label": "Dispute avec un autre enfant",
+        "simple": "Dispute avec un autre enfant",
+        "icon": "swords",
+        "tone": "watch"
+      },
+      {
+        "code": "DEPART_JEUNE",
+        "family": "TYPE_EVENEMENT",
+        "label": "Un enfant quitte le groupe",
+        "simple": "Un enfant quitte le groupe",
+        "icon": "user-minus",
+        "tone": "watch"
+      },
+      {
+        "code": "FETE_FIN_DANNEE",
+        "family": "TYPE_EVENEMENT",
+        "label": "Fête de fin d'année",
+        "simple": "Fête de fin d'année",
+        "icon": "party-popper",
+        "tone": "watch"
+      },
+      {
+        "code": "RENTREE",
+        "family": "TYPE_EVENEMENT",
+        "label": "Rentrée",
+        "simple": "Rentrée",
+        "icon": "school",
+        "tone": "watch"
+      },
+      {
+        "code": "REPRISE_APRES_VACANCES",
+        "family": "TYPE_EVENEMENT",
+        "label": "Reprise après les vacances",
+        "simple": "Reprise après les vacances",
+        "icon": "backpack",
+        "tone": "watch"
+      },
+      {
+        "code": "SORTIE_COLLECTIVE",
+        "family": "TYPE_EVENEMENT",
+        "label": "Sortie de groupe",
+        "simple": "Sortie de groupe",
+        "icon": "map-pin",
+        "tone": "neutral"
+      },
+      {
+        "code": "SYNTHESE_PROJET_PERSONNALISE",
+        "family": "TYPE_EVENEMENT",
+        "label": "Réunion sur son projet",
+        "simple": "Réunion sur son projet",
+        "icon": "clipboard-list",
+        "tone": "neutral"
+      },
+      {
+        "code": "TRAVAUX_BRUIT",
+        "family": "TYPE_EVENEMENT",
+        "label": "Travaux bruyants",
+        "simple": "Travaux bruyants",
+        "icon": "construction",
+        "tone": "watch"
+      },
+      {
+        "code": "VISITE_PARENTALE_ANNULEE",
+        "family": "TYPE_EVENEMENT",
+        "label": "Visite annulée",
+        "simple": "Visite annulée",
+        "icon": "calendar-x",
+        "tone": "tension"
+      },
+      {
+        "code": "VISITE_PARENTALE_DIFFICILE",
+        "family": "TYPE_EVENEMENT",
+        "label": "Visite difficile",
+        "simple": "Visite difficile",
+        "icon": "heart-crack",
+        "tone": "tension"
       }
     ]
   },
@@ -981,5 +1273,23 @@ export const META_FIXTURE: MetaDto = {
       "label": "Prendre soin de soi",
       "icon": "heart-handshake"
     }
+  ],
+  "aboutData": [
+    "Ditep fictif « Les Crêtes » — jeu de données du Défi 2 (prévenir la violence et les interactions à risque)",
+    "Toutes les données sont SYNTHÉTIQUES : aucune personne, aucun dossier ni aucun incident réels. Les prénoms sont fictifs et choisis au hasard.",
+    "Les ordres de grandeur de l'établissement s'inspirent de données publiques d'un Ditep de Haute-Garonne (6-18 ans, 47 places d'accueil de nuit séquencé, 31 places d'accueil de jour).",
+    "Modalités d'accueil : accueil de nuit selon les besoins de façon séquencée, accueil de jour, ambulatoire, prestation en milieu ordinaire (PMO). Réunion clinique d'équipe chaque jeudi.",
+    "CONTENU",
+    "jeunes : 78 dossiers de jeunes (accueil de jour et internat), avec dossier partiel et parfois erroné, comme dans la réalité",
+    "incidents : journal de ~420 incidents sur l'année scolaire fictive 2025-2026, avec champs structurés et récit libre",
+    "evenements : événements de vie et d'établissement (visites annulées, audiences, absences d'équipe...) à croiser avec les incidents",
+    "unites, lieux, rythme_hebdomadaire, equipe, calendrier : contexte de l'établissement (le « terrain »)",
+    "codes : tous les codes utilisés ; dictionnaire : description de chaque champ",
+    "POINTS D'ATTENTION POUR LES ÉQUIPES",
+    "Les dossiers sont incomplets : les déclencheurs, signes et stratégies « connus » ne sont qu'une partie de la réalité, avec quelques erreurs.",
+    "Certaines saisies d'incidents sont partielles ; des valeurs manquent volontairement.",
+    "Aucune donnée n'indique la « bonne réponse » : les hypothèses sont à construire à partir des données et des récits.",
+    "La contenance physique brève reste un dernier recours, exceptionnel et tracé ; le jeu de données ne décrit aucune technique.",
+    "Fichiers CSV : séparateur point-virgule, encodage UTF-8. Dates au format AAAA-MM-JJ."
   ]
 };
