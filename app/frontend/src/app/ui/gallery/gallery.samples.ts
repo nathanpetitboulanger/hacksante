@@ -102,6 +102,6 @@ export const SAMPLE_EMPTIES = [
   { icon: 'calendar-days', title: 'Pas encore assez de recul pour voir un rythme.', text: 'Les retours du soir aideront.', action: null },
   { icon: 'map-pinned', title: 'Ajoutez un lieu qui apaise ou un lieu difficile.', text: 'La carte se souviendra.', action: 'Ajouter un lieu' },
   { icon: 'brain', title: 'Relais n’a encore rien retenu.', text: 'Ajoutez ce qu’il faut savoir sur Axel.', action: 'Ajouter' },
-  { icon: 'messages-square', title: 'Aucun échange sur ce sujet.', text: 'Posez la question, quelqu’un a sûrement vécu la même chose.', action: 'Poser une question' },
+  { icon: 'message-circle', title: 'Aucun échange sur ce sujet.', text: 'Posez la question, quelqu’un a sûrement vécu la même chose.', action: 'Poser une question' },
   { icon: 'circle-check', title: 'C’est noté pour aujourd’hui.', text: 'Merci, Nadia.', action: null },
 ];
