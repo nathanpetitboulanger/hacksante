@@ -4,7 +4,7 @@ import { SessionStore } from '../../core/session.store';
 import { ButtonComponent } from '../../ui/button.component';
 import { EmptyComponent } from '../../ui/empty.component';
 import { SegmentedComponent } from '../../ui/segmented.component';
-import { SkeletonComponent } from '../../ui/skeleton.component';
+import { FollowSkeletonComponent } from './follow-skeleton.component';
 import { FOLLOW_COPY, FollowTab } from './follow.copy';
 import { FollowStore } from './follow.store';
 import { FileTabComponent } from './tabs/file-tab.component';
@@ -25,7 +25,7 @@ import { SummaryTabComponent } from './tabs/summary-tab.component';
     ButtonComponent,
     EmptyComponent,
     SegmentedComponent,
-    SkeletonComponent,
+    FollowSkeletonComponent,
     SummaryTabComponent,
     HistoryTabComponent,
     RhythmTabComponent,
@@ -55,17 +55,9 @@ import { SummaryTabComponent } from './tabs/summary-tab.component';
 
         @switch (store.state()) {
           @case ('loading') {
-            <div class="grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" aria-busy="true">
+            <div aria-busy="true">
               <span class="sr-only" role="status">{{ copy.loading }}</span>
-              <div class="flex flex-col gap-5">
-                <ui-skeleton variant="block" height="196px" />
-                <ui-skeleton variant="block" height="168px" />
-                <ui-skeleton variant="block" height="320px" />
-              </div>
-              <div class="hidden flex-col gap-5 lg:flex">
-                <ui-skeleton variant="block" height="180px" />
-                <ui-skeleton variant="block" height="260px" />
-              </div>
+              <app-follow-skeleton [tab]="tab()" />
             </div>
           }
           @case ('error') {

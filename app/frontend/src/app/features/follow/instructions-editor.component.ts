@@ -90,24 +90,25 @@ interface FormState {
                           <ui-button variant="ghost" (click)="confirming.set(null)">{{ copy.confirmNo }}</ui-button>
                         </div>
                       } @else {
-                        <div class="flex items-start gap-2">
-                          <p class="min-w-0 flex-1 pt-1.5 text-body font-semibold text-ink">{{ i.instructionText }}</p>
-                          <div class="-mr-2 -mt-1 flex shrink-0">
+                        <!-- The instruction gets the full width; edit / delete sit with the details below (48 px targets). -->
+                        <p class="text-body font-semibold text-ink">{{ i.instructionText }}</p>
+                        <div class="mt-2 flex items-end gap-2">
+                          <p class="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1.5 pb-1.5 text-caption text-ink-2">
+                            @if (i.priority !== 'Standard') {
+                              <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold" [class]="i.priority === 'Critical' ? 'bg-tension-soft text-tension-ink' : 'bg-watch-soft text-watch-ink'">
+                                <ui-icon [name]="i.priority === 'Critical' ? 'triangle-alert' : 'star'" [size]="14" />{{ copy.priorities[i.priority] }}
+                              </span>
+                            }
+                            <span class="inline-flex items-center gap-1"><ui-icon name="file-text" [size]="14" />{{ i.source }}</span>
+                            @if (i.lastReviewedAt) {
+                              <span class="inline-flex items-center gap-1"><ui-icon name="calendar" [size]="14" />{{ copy.reviewed(date(i.lastReviewedAt), i.validatedBy) }}</span>
+                            }
+                          </p>
+                          <div class="-mb-1 -mr-2 flex shrink-0">
                             <ui-icon-button icon="square-pen" [label]="copy.edit(i.instructionText)" (click)="openEdit(i)" />
                             <ui-icon-button icon="trash-2" [label]="copy.remove(i.instructionText)" (click)="confirming.set(i.instructionId)" />
                           </div>
                         </div>
-                        <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-caption text-ink-2">
-                          @if (i.priority !== 'Standard') {
-                            <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold" [class]="i.priority === 'Critical' ? 'bg-tension-soft text-tension-ink' : 'bg-watch-soft text-watch-ink'">
-                              <ui-icon [name]="i.priority === 'Critical' ? 'triangle-alert' : 'star'" [size]="14" />{{ copy.priorities[i.priority] }}
-                            </span>
-                          }
-                          <span class="inline-flex items-center gap-1"><ui-icon name="file-text" [size]="14" />{{ i.source }}</span>
-                          @if (i.lastReviewedAt) {
-                            <span class="inline-flex items-center gap-1"><ui-icon name="calendar" [size]="14" />{{ copy.reviewed(date(i.lastReviewedAt), i.validatedBy) }}</span>
-                          }
-                        </p>
                       }
                     </li>
                   } @empty {
