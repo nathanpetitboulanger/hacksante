@@ -72,13 +72,13 @@
 
 @if (chrome()) {
   <header class="app-header sticky z-nav border-b border-border backdrop-blur-md">
-    <div class="content-wrap flex h-header items-center gap-2">
+    <div class="content-wrap flex h-header items-center gap-1 sm:gap-2">
       @if (immersive()) {
         <ui-icon-button icon="x" label="Fermer et revenir à Aujourd’hui" (click)="closeImmersive()" />
       }
       @if (child(); as c) {
         <ng-template #childId>
-          <ui-avatar [seed]="c.avatarSeed" [name]="c.firstName" [size]="40" [decorative]="true" />
+          <ui-avatar class="child-avatar" [seed]="c.avatarSeed" [name]="c.firstName" [size]="40" [decorative]="true" />
           <span class="min-w-0">
             <span class="block truncate text-body-lg font-extrabold leading-tight text-ink">{{ c.firstName }}</span>
             <span class="block truncate text-caption text-ink-2">{{ c.age }} ans · {{ c.unitName }}</span>
@@ -87,13 +87,13 @@
         @if (session.hasSeveralChildren()) {
           <button
             type="button"
-            class="press -ml-1 flex min-h-touch min-w-0 items-center gap-2.5 rounded-full py-1 pl-1 pr-3 text-left transition-colors duration-fast hover:bg-surface-2"
+            class="press -ml-1 flex min-h-touch min-w-0 items-center gap-1.5 rounded-full py-1 pl-1 pr-1 text-left sm:gap-2.5 sm:pr-3 transition-colors duration-fast hover:bg-surface-2"
             [attr.aria-label]="c.firstName + ', ' + c.age + ' ans. Changer d’enfant'"
             aria-haspopup="dialog"
             (click)="openSwitcher()"
           >
             <ng-container [ngTemplateOutlet]="childId" />
-            <ui-icon name="chevron-down" [size]="18" class="text-ink-2" />
+            <ui-icon name="chevron-down" [size]="16" class="shrink-0 text-ink-2" />
           </button>
         } @else {
           <div class="-ml-1 flex min-h-touch min-w-0 items-center gap-2.5 py-1 pl-1 pr-3">
@@ -118,7 +118,9 @@
       @if (isReferent() && !immersive()) {
         <ui-icon-button [icon]="teamNav.icon" [label]="teamNav.label" [link]="teamNav.path" class="lg:hidden" />
       }
-      <ui-icon-button icon="settings" label="Réglages" link="/reglages" class="lg:hidden" />
+      @if (!immersive()) {
+        <ui-icon-button icon="settings" label="Réglages" link="/reglages" class="lg:hidden" />
+      }
     </div>
   </header>
 }

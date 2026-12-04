@@ -133,3 +133,11 @@
     white-space: nowrap;
   }
 }
+
+/* Phones: a slightly smaller child avatar leaves the unit name room next to three buttons. */
+@media (max-width: 639px) {
+  .child-avatar {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
