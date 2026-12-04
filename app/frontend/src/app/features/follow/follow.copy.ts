@@ -40,14 +40,23 @@ export const FOLLOW_COPY = {
     fileUpdated: (date: string) => `Dossier mis à jour le ${date}`,
     fileStale: 'À relire avec l’équipe',
     kpiTitle: 'En chiffres simples',
-    kpiCalmed: (calmed: number, total: number) => `fois sur ${total}, ça s’est apaisé avant la crise.`,
-    kpiCalmedSr: (calmed: number, total: number) => `${calmed} fois sur ${total}, ça s’est apaisé avant la crise.`,
-    kpiMinutes: 'minutes',
-    kpiMinutesCalmed: 'Apaisé : en général',
-    kpiMinutesBrokeOut: (min: number) => `Quand ça éclate : ${min} minutes.`,
+    kpiDitep: 'Au DITEP',
+    kpiCalmedSuffix: (total: number) => ` fois sur ${total}`,
+    kpiCalmedLabel: 'ça s’est apaisé avant la crise.',
+    kpiCalmedLabelExpert: 'désescalade réussie avant le passage à l’acte.',
+    kpiMinutesLabel: 'pour s’apaiser, en général.',
+    kpiMinutesLabelExpert: 'durée médiane d’une désescalade réussie.',
+    kpiMinutesBrokeOut: (min: number) => `Quand ça éclate : ${min} minutes.`,
+    kpiMinutesBrokeOutExpert: (min: number) => `Passage à l’acte : ${min} min.`,
     kpiMinutesSentence: 'Agir tôt, c’est une crise plus courte.',
-    kpiFamily: (rate: string) => `La famille a été prévenue dans ${rate} des cas.`,
-    kpiSource: (total: number) => `D’après ${total} moments notés, au DITEP et à la maison.`,
+    kpiSource: (total: number) => `D’après les ${n(total, 'moment noté', 'moments notés')} par l’équipe du DITEP.`,
+    kpiNoDitep: 'Aucun moment difficile noté au DITEP pour l’instant.',
+    kpiOthersLabel: 'Ailleurs',
+    kpiHome: (total: number, calmed: number) =>
+      `À la maison : ${n(total, 'moment noté', 'moments notés')}, ${calmed === total ? (total > 1 ? 'tous apaisés' : 'apaisé') : `${calmed}${NBSP}apaisé${calmed > 1 ? 's' : ''}`}.`,
+    kpiApp: (total: number, calmed: number) =>
+      `Noté avec Relais : ${n(total, 'moment', 'moments')}${calmed ? `, ${calmed === total ? (total > 1 ? 'tous apaisés' : 'apaisé') : `${calmed}${NBSP}apaisé${calmed > 1 ? 's' : ''}`}` : ''}.`,
+    kpiAll: (total: number) => `En tout, ${n(total, 'moment', 'moments')} dans son histoire.`,
     inTheirWords: 'En ses mots',
     inTheirWordsLead: (child: string) => `Ce ${que(child)} a dit après des moments difficiles.`,
     forces: 'Ses forces',
@@ -210,6 +219,14 @@ export const FOLLOW_COPY = {
   rhythm: {
     emptyTitle: 'Pas encore assez de recul pour voir un rythme.',
     emptyText: 'Les retours du soir aideront.',
+    scope: (ditep: number, home: number, app: number) =>
+      `D’après ${n(ditep + home + app, 'moment', 'moments')} en tout : ${[
+        ditep ? `${ditep} au DITEP` : '',
+        home ? `${home} à la maison` : '',
+        app ? `${app} ${app > 1 ? 'notés' : 'noté'} avec Relais` : '',
+      ]
+        .filter(Boolean)
+        .join(', ')}.`,
     weekTitle: 'Sa semaine',
     weekLead: 'Chaque case : un jour et un moment de la journée.',
     weekTopSlot: (slot: string, slotCount: number) => `Le moment le plus sensible : ${slot}, ${n(slotCount, 'fois', 'fois')}.`,

@@ -8,9 +8,11 @@ import {
   CalendarDto,
   ChildProfileDto,
   EpisodeDraftDto,
+  EpisodeSource,
   EpisodeDto,
   FeedbackDto,
   InsightsDto,
+  InsightsKpisDto,
   MemoryKind,
   MemoryNoteDto,
   PendingEpisodeDto,
@@ -22,10 +24,19 @@ const MIN_SKELETON_MS = 300;
 
 export type LoadState = 'loading' | 'ready' | 'error';
 
+/** Headline figures come from the DITEP journal only; home and app episodes are separate lines. */
+export interface KpiScopes {
+  ditep: InsightsKpisDto | null;
+  home: InsightsKpisDto | null;
+  app: InsightsKpisDto | null;
+}
+
 interface Bundle {
   profile: ChildProfileDto;
   brief: BriefDto | null;
   insights: InsightsDto | null;
+  /** KPIs per scope: the DITEP journal (Excel), home (family), noted with Relais (app). */
+  scopes: KpiScopes;
   episodes: EpisodeDto[];
   memory: MemoryNoteDto[];
   feedbacks: FeedbackDto[];
@@ -60,6 +71,7 @@ export class FollowStore {
   readonly profile = computed(() => this._bundle()?.profile ?? null);
   readonly brief = computed(() => this._bundle()?.brief ?? null);
   readonly insights = computed(() => this._bundle()?.insights ?? null);
+  readonly scopes = computed<KpiScopes>(() => this._bundle()?.scopes ?? { ditep: null, home: null, app: null });
   readonly episodes = computed(() => this._bundle()?.episodes ?? []);
   readonly memory = computed(() => this._bundle()?.memory ?? []);
   readonly feedbacks = computed(() => this._bundle()?.feedbacks ?? []);
@@ -127,11 +139,23 @@ export class FollowStore {
       profile: this.children.profile(id),
       brief: soft<BriefDto | null>(this.children.brief(id), null),
       insights: soft<InsightsDto | null>(this.children.insights(id), null),
+      scopes: forkJoin({
+        ditep: this.kpis(id, 'EXCEL'),
+        home: this.kpis(id, 'FAMILLE'),
+        app: this.kpis(id, 'APP'),
+      }),
       episodes: soft(this.children.episodes(id), [] as EpisodeDto[]),
       memory: soft(this.memoryApi.list(id), [] as MemoryNoteDto[]),
       feedbacks: this.isReferent() || this.audience() === 'parent' ? soft(this.feedbackApi.list(id, 14), [] as FeedbackDto[]) : of([]),
       pending: this.isReferent() ? soft(this.children.pendingEpisodes(id), [] as PendingEpisodeDto[]) : of([] as PendingEpisodeDto[]),
     });
+  }
+
+  private kpis(id: string, source: EpisodeSource): Observable<InsightsKpisDto | null> {
+    return this.children.insights(id, source).pipe(
+      map((i) => i.kpis),
+      catchError(() => of(null)),
+    );
   }
 
   // ------------------------------------------------------------- calendar

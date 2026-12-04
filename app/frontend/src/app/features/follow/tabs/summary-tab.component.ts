@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ContactDto } from '../../../core/api/models';
 import { ClockService } from '../../../core/clock.service';
 import { quote } from '../../../core/fr';
@@ -20,7 +21,7 @@ import { PendingReviewComponent } from '../pending-review.component';
 @Component({
   selector: 'app-follow-summary-tab',
   standalone: true,
-  imports: [AvatarComponent, CardComponent, IconComponent, PillComponent, StatComponent, BriefCardComponent, HomeFeedbackComponent, PendingReviewComponent],
+  imports: [RouterLink, AvatarComponent, CardComponent, IconComponent, PillComponent, StatComponent, BriefCardComponent, HomeFeedbackComponent, PendingReviewComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -70,21 +71,52 @@ import { PendingReviewComponent } from '../pending-review.component';
             }
           </ui-card>
 
-          <!-- KPIs in plain words -->
+          <!-- KPIs in plain words: the DITEP journal first, home and app as plain separate lines -->
           @if (kpis(); as k) {
             <ui-card padding="lg" class="anim">
-              <h2 class="mb-4 text-h2">{{ copy.kpiTitle }}</h2>
-              <div class="grid gap-5 sm:grid-cols-2">
-                <ui-stat [value]="k.calmed" [suffix]="' fois sur ' + k.total" tone="calm" label="ça s’est apaisé avant la crise." />
-                @if (k.calmedMin !== null) {
-                  <ui-stat [value]="k.calmedMin" suffix=" min" prefix="" tone="neutral" [label]="minutesLabel()" />
+              <h2 class="mb-3 text-h2">{{ copy.kpiTitle }}</h2>
+              @if (k.ditep; as d) {
+                <div class="mb-3"><ui-pill tone="neutral" icon="school" size="sm" [label]="copy.kpiDitep" /></div>
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <ui-stat [value]="d.calmed" [suffix]="copy.kpiCalmedSuffix(d.total)" tone="calm" [label]="calmedLabel()" />
+                  @if (d.calmedMin !== null) {
+                    <ui-stat [value]="d.calmedMin" suffix=" min" tone="neutral" [label]="minutesLabel()" />
+                  }
+                </div>
+                @if (d.calmedMin !== null && d.brokeMin !== null) {
+                  <p class="mt-4 flex items-start gap-2 rounded-md bg-calm-soft px-4 py-3 text-body font-semibold text-calm-ink">
+                    <ui-icon name="sprout" [size]="20" class="mt-0.5" />
+                    <span>{{ copy.kpiMinutesSentence }}</span>
+                  </p>
                 }
-              </div>
-              <p class="mt-4 flex items-start gap-2 rounded-md bg-calm-soft px-4 py-3 text-body font-semibold text-calm-ink">
-                <ui-icon name="sprout" [size]="20" class="mt-0.5" />
-                <span>{{ copy.kpiMinutesSentence }}</span>
-              </p>
-              <p class="mt-3 text-caption text-ink-2">{{ copy.kpiSource(k.total) }}</p>
+                <p class="mt-3 text-caption text-ink-2">{{ copy.kpiSource(d.total) }}</p>
+              } @else {
+                <p class="text-body text-ink-2">{{ copy.kpiNoDitep }}</p>
+              }
+
+              @if (k.others.length) {
+                <div class="mt-5 border-t border-border pt-4">
+                  <h3 class="sr-only">{{ copy.kpiOthersLabel }}</h3>
+                  <ul class="flex flex-col gap-2.5" role="list">
+                    @for (o of k.others; track o.icon) {
+                      <li class="flex items-center gap-3">
+                        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full" [class]="o.chip">
+                          <ui-icon [name]="o.icon" [size]="18" />
+                        </span>
+                        <span class="min-w-0 text-body font-semibold text-ink">{{ o.text }}</span>
+                      </li>
+                    }
+                  </ul>
+                  <a
+                    routerLink="/suivi"
+                    [queryParams]="{ onglet: 'histoire' }"
+                    class="press mt-3 inline-flex min-h-touch items-center gap-1.5 rounded-md text-body font-semibold text-primary-700 hover:text-primary-900"
+                  >
+                    {{ copy.kpiAll(k.all) }}
+                    <ui-icon name="chevron-right" [size]="18" />
+                  </a>
+                </div>
+              }
             </ui-card>
           }
 
@@ -224,21 +256,40 @@ export class SummaryTabComponent {
     return rows;
   });
 
+  /**
+   * Headline = the DITEP journal (Excel) only, so the figures match the team's own journal
+   * (12 fois sur 22 for Axel). Home and Relais episodes are counted apart, never mixed in.
+   */
   protected readonly kpis = computed(() => {
-    const k = this.store.insights()?.kpis;
-    if (!k || k.episodes === 0) return null;
-    return {
-      calmed: k.calmedBefore,
-      total: k.episodes,
-      calmedMin: k.medianMinutesCalmed !== undefined ? Math.round(k.medianMinutesCalmed) : null,
-      brokeMin: k.medianMinutesBrokeOut !== undefined ? Math.round(k.medianMinutesBrokeOut) : null,
-    };
+    const { ditep, home, app } = this.store.scopes();
+    const minutes = (m: number | undefined) => (m !== undefined ? Math.round(m) : null);
+    const d =
+      ditep && ditep.episodes > 0
+        ? {
+            calmed: ditep.calmedBefore,
+            total: ditep.episodes,
+            calmedMin: minutes(ditep.medianMinutesCalmed),
+            brokeMin: minutes(ditep.medianMinutesBrokeOut),
+          }
+        : null;
+    const others: { icon: string; chip: string; text: string }[] = [];
+    if (home && home.episodes > 0)
+      others.push({ icon: 'house-heart', chip: 'bg-calm-soft text-calm-ink', text: this.copy.kpiHome(home.episodes, home.calmedBefore) });
+    if (app && app.episodes > 0)
+      others.push({ icon: 'sparkles', chip: 'bg-accent-soft text-accent-ink', text: this.copy.kpiApp(app.episodes, app.calmedBefore) });
+    const all = (ditep?.episodes ?? 0) + (home?.episodes ?? 0) + (app?.episodes ?? 0);
+    if (!d && !others.length) return null;
+    return { ditep: d, others, all };
   });
 
+  protected readonly calmedLabel = computed(() => (this.vocab.isExpert() ? this.copy.kpiCalmedLabelExpert : this.copy.kpiCalmedLabel));
+
   protected readonly minutesLabel = computed(() => {
-    const k = this.kpis();
-    const base = 'pour s’apaiser, en général.';
-    return k?.brokeMin != null ? `${base} ${this.copy.kpiMinutesBrokeOut(k.brokeMin)}` : base;
+    const broke = this.kpis()?.ditep?.brokeMin ?? null;
+    const expert = this.vocab.isExpert();
+    const base = expert ? this.copy.kpiMinutesLabelExpert : this.copy.kpiMinutesLabel;
+    if (broke === null) return base;
+    return `${base} ${expert ? this.copy.kpiMinutesBrokeOutExpert(broke) : this.copy.kpiMinutesBrokeOut(broke)}`;
   });
 
   protected readonly words = computed(() =>

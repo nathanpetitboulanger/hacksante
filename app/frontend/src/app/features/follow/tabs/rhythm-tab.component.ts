@@ -38,6 +38,13 @@ const NEW_TRIGGER_MIN = 3;
       </div>
     } @else {
       <div class="grid gap-5 lg:grid-cols-2 lg:gap-6">
+        <!-- scope: every chart below counts all the moments (DITEP, home, Relais) -->
+        @if (scopeLine(); as line) {
+          <p class="anim flex items-start gap-2 text-body text-ink-2 lg:col-span-2">
+            <ui-icon name="layers" [size]="20" class="mt-0.5 shrink-0 text-primary-700" />
+            <span>{{ line }}</span>
+          </p>
+        }
         <!-- week heatmap -->
         <ui-card padding="lg" class="anim lg:col-span-2">
           <div class="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
@@ -171,6 +178,14 @@ export class RhythmTabComponent {
   protected readonly enough = computed(() => (this.insights()?.kpis.episodes ?? 0) >= 3);
   protected readonly heatmap = computed(() => this.insights()?.heatmap ?? []);
   protected readonly brokeLegend = computed(() => (this.vocab.isExpert() ? this.copy.monthlyLegendBrokeExpert : this.copy.monthlyLegendBroke));
+
+  /** « D'après 27 moments en tout : 22 au DITEP, 5 à la maison. » Only when more than one place counts. */
+  protected readonly scopeLine = computed(() => {
+    const { ditep, home, app } = this.store.scopes();
+    const parts = [ditep?.episodes ?? 0, home?.episodes ?? 0, app?.episodes ?? 0];
+    if (parts.filter((n) => n > 0).length < 2) return '';
+    return this.copy.scope(parts[0], parts[1], parts[2]);
+  });
 
   // ------------------------------------------------------------ week
 
