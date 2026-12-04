@@ -21,9 +21,10 @@ const LEVEL_WORDS: Record<Level, string> = {
   imports: [IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'classes()' },
+  styles: `.pill-text { text-wrap: balance; }`,
   template: `
-    <ui-icon [name]="resolvedIcon()" [size]="16" [stroke]="2" />
-    <span>{{ label() ?? levelWord() }}<ng-content /></span>
+    <ui-icon class="shrink-0" [name]="resolvedIcon()" [size]="16" [stroke]="2" />
+    <span class="pill-text min-w-0">{{ label() ?? levelWord() }}<ng-content /></span>
   `,
 })
 export class PillComponent {
@@ -42,7 +43,10 @@ export class PillComponent {
   });
   protected readonly classes = computed(() =>
     [
-      'inline-flex items-center gap-1.5 rounded-full font-semibold whitespace-nowrap max-w-full',
+      'inline-flex items-center gap-1.5 rounded-full font-semibold max-w-full',
+      // Short status words stay on one line; long labels (expert wording, "… · 12 h 13")
+      // may wrap inside the pill instead of overflowing a narrow card.
+      (this.label()?.length ?? 0) > 24 ? 'whitespace-normal' : 'whitespace-nowrap',
       this.size() === 'sm' ? 'px-2.5 py-0.5 text-caption' : 'px-3 py-1 text-caption',
       this.solid() ? TONE_SOLID[this.resolvedTone()] : TONE_SOFT[this.resolvedTone()],
     ].join(' '),
