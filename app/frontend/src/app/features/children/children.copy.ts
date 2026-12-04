@@ -24,7 +24,7 @@ export const CHILDREN_COPY = {
   lastExpert: 'Dernier incident',
   noEpisode: 'Aucun moment difficile noté',
   episodes30d: (n: number, word: string, wordPlural: string) =>
-    n === 0 ? `Aucun ${word} en 30 jours` : n === 1 ? `1 ${word} en 30 jours` : `${n} ${wordPlural} en 30 jours`,
+    n === 0 ? `Aucun ${word} en 30 jours` : n === 1 ? `1 ${word} en 30 jours, en tout` : `${n} ${wordPlural} en 30 jours, en tout`,
   summaryTitle: 'Aujourd’hui',
   summary: {
     tension: (n: number) => (n === 1 ? '1 moment sensible' : `${n} moments sensibles`),

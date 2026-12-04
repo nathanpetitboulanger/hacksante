@@ -117,7 +117,7 @@ export const TEAM_COPY = {
     pro
       ? 'Les jeunes dont vous êtes référente, avec leur niveau du jour et ce que les incidents révèlent.'
       : 'Leur journée d’aujourd’hui, et ce que les épisodes ont appris qui n’est pas encore dans leur dossier.',
-  childEpisodes: (n: number, pro: boolean) => plural(n, pro ? 'incident' : 'épisode') + ' cette année',
+  childEpisodes: (n: number, pro: boolean) => plural(n, pro ? 'incident' : 'épisode') + ' cette année, en tout',
   childNew: (n: number) => (n === 1 ? '1 découverte' : `${n} découvertes`),
   childNewTag: 'Nouveau',
   childNothingNew: 'Rien de nouveau : son dossier est à jour.',
