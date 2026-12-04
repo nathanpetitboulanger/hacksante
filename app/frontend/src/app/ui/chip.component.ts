@@ -33,10 +33,12 @@ import { pop } from '../core/motion';
       } @else if (icon()) {
         <ui-icon [name]="icon()!" [size]="18" />
       }
-      <span class="min-w-0 text-left"><ng-content /></span>
+      <span class="chip-text min-w-0 text-left"><ng-content /></span>
     </button>
   `,
   styles: `
+    /* Excel labels are lower-case ("mutisme et repli"): a chip always starts with a capital. */
+    .chip-text::first-letter { text-transform: uppercase; }
     .check path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: chip-check var(--d-base) var(--e-standard) both; }
     @keyframes chip-check { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   `,

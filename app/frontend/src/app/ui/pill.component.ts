@@ -21,7 +21,7 @@ const LEVEL_WORDS: Record<Level, string> = {
   imports: [IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'classes()' },
-  styles: `.pill-text { text-wrap: balance; }`,
+  styles: `.pill-text { text-wrap: balance; } .pill-text::first-letter { text-transform: uppercase; }`,
   template: `
     <ui-icon class="shrink-0" [name]="resolvedIcon()" [size]="16" [stroke]="2" />
     <span class="pill-text min-w-0">{{ label() ?? levelWord() }}<ng-content /></span>

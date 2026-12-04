@@ -2,7 +2,7 @@ import { Injectable, computed, inject } from '@angular/core';
 import { Code, Level, Sex, SlotId, Tone } from './api/models';
 import { MetaStore } from './meta.store';
 import { SessionStore } from './session.store';
-import { NNBSP, percentFr } from './fr';
+import { NNBSP, capitalize, percentFr } from './fr';
 
 /** Words that change with the Formé·e / Non formé·e setting (SPEC §4.9, §7.7). */
 const TERMS = {
@@ -67,6 +67,11 @@ export class VocabService {
 
   readonly isExpert = this.session.isExpert;
   readonly levelName = computed(() => this.term('level'));
+
+  /** Label for chip / pill / tag text: same as `label()`, first letter capitalised (Excel labels are lower-case). */
+  chipLabel(code: string | Code | null | undefined): string {
+    return capitalize(this.label(code));
+  }
 
   /** Label of a code in the current vocabulary. Falls back to the DTO label, then to the code. */
   label(code: string | Code | null | undefined): string {

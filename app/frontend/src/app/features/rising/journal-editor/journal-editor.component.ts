@@ -71,7 +71,7 @@ const unique = (list: (string | undefined | null)[]): string[] => {
           } @else {
             <div class="flex flex-wrap gap-2">
               @if (draft().triggerCode; as t) {
-                <span data-chip class="tag"><ui-icon [name]="vocab.icon(t)" [size]="18" />{{ vocab.label(t) }}</span>
+                <span data-chip class="tag"><ui-icon [name]="vocab.icon(t)" [size]="18" />{{ vocab.chipLabel(t) }}</span>
               } @else {
                 <span data-chip class="tag tag-empty">{{ copy.unknown }}</span>
               }
@@ -146,7 +146,7 @@ const unique = (list: (string | undefined | null)[]): string[] => {
               }
             </div>
           } @else {
-            <span data-chip class="tag"><ui-icon [name]="outcomeIcon(draft().outcome)" [size]="18" />{{ vocab.label(draft().outcome) }}</span>
+            <span data-chip class="tag"><ui-icon [name]="outcomeIcon(draft().outcome)" [size]="18" />{{ vocab.chipLabel(draft().outcome) }}</span>
           }
         </dd>
       </div>
@@ -192,7 +192,7 @@ const unique = (list: (string | undefined | null)[]): string[] => {
     <ng-template #tags let-codes="codes" let-icon="icon">
       <div class="flex flex-wrap gap-2">
         @for (c of codes; track c) {
-          <span data-chip class="tag"><ui-icon [name]="icon ?? vocab.icon(c)" [size]="18" />{{ vocab.label(c) }}</span>
+          <span data-chip class="tag"><ui-icon [name]="icon ?? vocab.icon(c)" [size]="18" />{{ vocab.chipLabel(c) }}</span>
         } @empty {
           <span data-chip class="tag tag-empty">{{ copy.nothing }}</span>
         }
