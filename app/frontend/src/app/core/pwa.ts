@@ -48,6 +48,14 @@ export class PwaInstallService {
   /** Set once the app was installed during this visit. */
   readonly installed = installed.asReadonly();
 
+  constructor() {
+    // The module-level listeners run outside Angular's zone: these empty in-zone listeners make
+    // sure a prompt arriving while a page is open triggers change detection.
+    const tick = () => undefined;
+    window.addEventListener('beforeinstallprompt', tick);
+    window.addEventListener('appinstalled', tick);
+  }
+
   /** Shows the browser's install dialog. Resolves true when the user accepted. */
   async install(): Promise<boolean> {
     const event = deferredPrompt();
