@@ -13,7 +13,7 @@ export const WATCH_COPY = {
     { icon: 'shield-check', text: 'Relais n’appelle jamais les secours à votre place.' },
   ],
   activate: 'Activer la veille',
-  demoNote: 'Simulation pour la démonstration : aucun micro n’est utilisé, aucun son n’est enregistré.',
+  demoNote: 'Simulation pour la démonstration : aucun micro n’est utilisé, aucun son n’est enregistré.',
 
   // consent
   consentTitle: 'Vos données restent les vôtres',
@@ -23,7 +23,7 @@ export const WATCH_COPY = {
     { icon: 'users-round', text: 'Votre cercle est prévenu si ça monte.' },
     { icon: 'eye-off', text: 'Aucune écoute en dehors de la veille.' },
   ],
-  consentDemo: 'Démonstration : aucun micro n’est demandé, rien n’est enregistré.',
+  consentDemo: 'Démonstration : aucun micro n’est demandé, rien n’est enregistré.',
   accept: 'Accepter et activer',
   decline: 'Pas maintenant',
 
@@ -52,7 +52,7 @@ export const WATCH_COPY = {
 
   // severe
   severeTitle: 'Situation sérieuse détectée',
-  severeQuestion: 'La situation semble sérieuse. Voulez-vous appeler les secours ?',
+  severeQuestion: 'La situation semble sérieuse. Voulez-vous appeler les secours ?',
   severeNotified: (name: string) => `${name} est prévenue.`,
   severeStay: 'Je reste sur place',
   never: 'Relais n’appelle jamais les secours à votre place.',
@@ -62,7 +62,7 @@ export const WATCH_COPY = {
   calling: 'Appel en cours…',
   online: (t: string) => `En ligne · ${t}`,
   speaker: 'Haut-parleur',
-  speakerHint: 'Mettez le haut-parleur : une voix familière peut l’aider.',
+  speakerHint: 'Mettez le haut-parleur : une voix familière peut l’aider.',
   hangUp: 'Raccrocher',
 
   // analysing / review
@@ -73,14 +73,14 @@ export const WATCH_COPY = {
   heard: 'Ce qui a été entendu',
   adult: 'Vous',
   summary: 'En bref',
-  duration: (min: number) => `Durée : ${min} min`,
+  duration: (min: number) => `Durée : ${min} min`,
   journalTitle: 'Le journal, prérempli',
   journalLead: 'Vérifiez. Corrigez si besoin. Rien n’est enregistré sans vous.',
   save: 'Enregistrer dans le journal',
   correct: 'Corriger',
   doneCorrecting: 'Terminer la correction',
   saved: 'C’est noté. Merci, ça aidera la prochaine personne.',
-  saveError: 'L’enregistrement n’a pas marché. On réessaie ?',
+  saveError: 'L’enregistrement n’a pas marché. On réessaie ?',
 
   // saved
   savedTitle: 'C’est noté.',

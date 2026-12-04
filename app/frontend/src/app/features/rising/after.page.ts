@@ -5,7 +5,7 @@ import { catchError, forkJoin, of, switchMap } from 'rxjs';
 import { ChildrenApi } from '../../core/api/children.api';
 import { CrisisApi } from '../../core/api/crisis.api';
 import { ForumApi } from '../../core/api/forum.api';
-import { ChildProfileDto, ContactDto, EpisodeDraftDto, PostSummaryDto } from '../../core/api/models';
+import { ChildProfileDto, ContactDto, EpisodeDraftDto, InsightsDto, PostSummaryDto } from '../../core/api/models';
 import { SessionStore } from '../../core/session.store';
 import { ButtonComponent } from '../../ui/button.component';
 import { IconComponent } from '../../ui/icon.component';
@@ -50,7 +50,8 @@ const SELF_CARE_TOPIC = 'prendre-soin-de-soi';
             @if (ready()) {
               <app-journal-editor
                 [(draft)]="draft"
-                [editing]="true"
+                [editing]="correcting()"
+                [reveal]="hasTaps()"
                 [preferredTriggers]="preferredTriggers()"
                 [preferredSigns]="preferredSigns()"
                 [preferredStrategies]="preferredStrategies()"
@@ -70,10 +71,13 @@ const SELF_CARE_TOPIC = 'prendre-soin-de-soi';
             }
           </section>
 
-          <div class="sticky-actions mt-5 flex flex-col gap-3 sm:flex-row-reverse">
-            <ui-button size="lg" icon="notebook-pen" [block]="true" [loading]="saving()" (click)="save()">{{ copy.save }}</ui-button>
-            <ui-button size="lg" variant="ghost" [block]="true" (click)="step.set('care')">{{ copy.skip }}</ui-button>
+          <div class="mt-5 flex flex-col gap-3 sm:flex-row-reverse">
+            <ui-button class="sm:flex-[3]" size="lg" icon="notebook-pen" [block]="true" [loading]="saving()" (click)="save()">{{ copy.save }}</ui-button>
+            <ui-button class="sm:flex-[2]" size="lg" variant="secondary" [icon]="correcting() ? 'check' : 'square-pen'" [block]="true" (click)="correcting.set(!correcting())">
+              {{ correcting() ? copy.doneCorrecting : copy.correct }}
+            </ui-button>
           </div>
+          <ui-button class="mt-2" variant="ghost" [block]="true" (click)="step.set('care')">{{ copy.skip }}</ui-button>
         } @else {
           <p class="rounded-md bg-surface-2 px-4 py-3 text-body-lg text-ink">{{ copy.noChild }}</p>
           <ui-button class="mt-4" size="lg" [block]="true" (click)="step.set('care')">{{ copy.howAreYou }}</ui-button>
@@ -160,15 +164,28 @@ export class AfterPage {
 
   protected readonly draft = signal<EpisodeDraftDto>(this.initialDraft());
   private readonly profile = signal<ChildProfileDto | null>(null);
+  private readonly insights = signal<InsightsDto | null>(null);
   protected readonly ready = signal(false);
   protected readonly saving = signal(false);
+  /** Without taps there is nothing to read back: open the choices directly. */
+  protected readonly correcting = signal(!this.hasTaps());
   protected readonly mood = signal<number | null>(null);
   private readonly circle = signal<ContactDto[]>([]);
   protected readonly thread = signal<PostSummaryDto | null>(null);
 
-  protected readonly preferredTriggers = computed(() => this.profile()?.knownTriggers.map((c) => c.code) ?? []);
-  protected readonly preferredSigns = computed(() => this.profile()?.knownSigns.map((c) => c.code) ?? []);
-  protected readonly preferredStrategies = computed(() => this.profile()?.knownHelps.map((c) => c.code) ?? []);
+  /** What was observed for this child first (episodes), then what the file says. */
+  protected readonly preferredTriggers = computed(() => [
+    ...(this.insights()?.byTrigger.map((c) => c.code) ?? []),
+    ...(this.profile()?.knownTriggers.map((c) => c.code) ?? []),
+  ]);
+  protected readonly preferredSigns = computed(() => [
+    ...(this.insights()?.bySign.map((c) => c.code) ?? []),
+    ...(this.profile()?.knownSigns.map((c) => c.code) ?? []),
+  ]);
+  protected readonly preferredStrategies = computed(() => [
+    ...(this.insights()?.strategies.filter((s) => s.helped > 0).map((s) => s.code) ?? []),
+    ...(this.profile()?.knownHelps.map((c) => c.code) ?? []),
+  ]);
   /** "Appeler Valérie": the referent of the circle (not me), else the first contact. */
   protected readonly referent = computed<ContactDto | null>(() => {
     const me = this.session.persona()?.firstName;
@@ -180,12 +197,14 @@ export class AfterPage {
     const id = this.childId();
     forkJoin({
       profile: id ? this.childrenApi.profile(id).pipe(catchError(() => of(null))) : of(null),
+      insights: id ? this.childrenApi.insights(id).pipe(catchError(() => of(null))) : of(null),
       circle: id ? this.crisisApi.circle(id).pipe(catchError(() => of([] as ContactDto[]))) : of([] as ContactDto[]),
       posts: this.forumApi.posts({ topic: SELF_CARE_TOPIC, sort: 'top' }).pipe(catchError(() => of([] as PostSummaryDto[]))),
     })
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(({ profile, circle, posts }) => {
+      .subscribe(({ profile, insights, circle, posts }) => {
         this.profile.set(profile);
+        this.insights.set(insights);
         this.circle.set(circle);
         this.thread.set(posts[0] ?? null);
         this.ready.set(true);

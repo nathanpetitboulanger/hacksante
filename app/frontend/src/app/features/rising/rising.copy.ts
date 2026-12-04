@@ -6,9 +6,9 @@ export const RISING_COPY = {
   title: 'Ça monte',
   with: (child: string) => `Avec ${child}`,
   reassurance: 'Vous faites bien. Une chose à la fois.',
-  gaugeLabel: 'Où en est la tension ?',
+  gaugeLabel: 'Où en est la tension ?',
 
-  signsTitle: 'Que voyez-vous ?',
+  signsTitle: 'Que voyez-vous ?',
   signsHint: '(facultatif)',
   otherSign: 'Autre signe',
   fewerSigns: 'Moins de signes',
@@ -42,7 +42,7 @@ export const RISING_COPY = {
 
   unknownChild: 'Un enfant que je ne connais pas',
   unknownChildHint: 'Des conseils généraux, selon son âge.',
-  ageTitle: 'Quel âge a-t-il, à peu près ?',
+  ageTitle: 'Quel âge a-t-il, à peu près ?',
   ageLead: 'Relais propose ce qui marche le plus souvent à cet âge.',
   ageBands: [
     { id: '6-10', label: '6 à 10 ans' },
@@ -70,10 +70,10 @@ export const RISING_COPY = {
 } as const;
 
 export const CALL_COPY = {
-  title: 'Qui appeler ?',
+  title: 'Qui appeler ?',
   circle: 'Ses proches',
   emergency: 'Urgences',
-  emergencyLine: 'Urgences : 15 · 17 · 112',
+  emergencyLine: 'Urgences : 15 · 17 · 112',
   never: 'Relais n’appelle jamais les secours à votre place.',
   callAria: (name: string, phone: string) => `Appeler ${name}, ${phone}`,
   emergencyAria: (n: string, label: string) => `Appeler le ${n}, ${label}`,
@@ -83,7 +83,7 @@ export const CALL_COPY = {
 export const PLAN_B_COPY = {
   pageTitle: 'Plan B',
   eyebrow: 'Plan B',
-  title: 'Si ça éclate : la sécurité d’abord',
+  title: 'Si ça éclate : la sécurité d’abord',
   lead: 'Une étape après l’autre. Touchez une étape quand c’est fait.',
   stepsLabel: 'Les étapes, dans l’ordre',
   done: 'Fait',
@@ -98,17 +98,19 @@ export const PLAN_B_COPY = {
 export const AFTER_COPY = {
   pageTitle: 'Après',
   eyebrow: 'Après',
-  title: 'C’est passé. On note ce qui s’est passé ?',
+  title: 'C’est passé. On note ce qui s’est passé ?',
   lead: 'Relais a prérempli à partir de vos gestes. Corrigez si besoin.',
   noTaps: 'Choisissez ce qui correspond. Ça prend 30 secondes.',
   save: 'Enregistrer dans le journal',
   saving: 'Enregistrement…',
   skip: 'Plus tard',
+  correct: 'Corriger',
+  doneCorrecting: 'Terminer la correction',
   saved: 'C’est noté. Merci, ça aidera la prochaine personne.',
-  saveError: 'L’enregistrement n’a pas marché. On réessaie ?',
+  saveError: 'L’enregistrement n’a pas marché. On réessaie ?',
   noChild: 'Sans enfant choisi, rien n’est noté. Prenez soin de vous.',
 
-  howAreYou: 'Et vous, comment ça va ?',
+  howAreYou: 'Et vous, comment ça va ?',
   howAreYouHint: 'Juste pour vous. Rien n’est partagé.',
   moods: [
     { value: 1, label: 'Bien', icon: 'laugh' },
