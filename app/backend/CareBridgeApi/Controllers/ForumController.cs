@@ -28,15 +28,34 @@ public class ForumController : RelaisControllerBase
     }
 
     [HttpPost("posts")]
-    public async Task<ActionResult<PostDto>> Create([FromBody] PostCreateDto request, CancellationToken ct) =>
-        Ok(await _forum.CreatePostAsync(request, ct));
+    public async Task<ActionResult<PostDto>> Create([FromBody] PostCreateDto request, CancellationToken ct)
+    {
+        try
+        {
+            return Ok(await _forum.CreatePostAsync(request, ct));
+        }
+        catch (ForumValidationException e)
+        {
+            return Invalid(e.Message);
+        }
+    }
 
     [HttpPost("posts/{postId:int}/replies")]
     public async Task<ActionResult<ReplyDto>> Reply(int postId, [FromBody] ReplyCreateDto request, CancellationToken ct)
     {
-        var dto = await _forum.CreateReplyAsync(postId, request, ct);
-        return dto is null ? NotFoundProblem("Échange introuvable.") : Ok(dto);
+        try
+        {
+            var dto = await _forum.CreateReplyAsync(postId, request, ct);
+            return dto is null ? NotFoundProblem("Échange introuvable.") : Ok(dto);
+        }
+        catch (ForumValidationException e)
+        {
+            return Invalid(e.Message);
+        }
     }
+
+    private ObjectResult Invalid(string detail) =>
+        Problem(statusCode: StatusCodes.Status400BadRequest, title: "Message à revoir", detail: detail);
 
     /// <summary>Toggles the current persona's like.</summary>
     [HttpPost("posts/{postId:int}/like")]
