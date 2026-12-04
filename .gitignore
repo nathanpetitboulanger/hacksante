@@ -1,2 +1,14 @@
 .env
 *.env
+
+# build outputs, dependencies and local data
+bin/
+obj/
+node_modules/
+.angular/
+# runtime SQLite data (not docs/data/)
+/data/
+app/backend/CareBridgeApi/data/
+*.db
+*.db-shm
+*.db-wal
