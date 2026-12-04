@@ -3,6 +3,7 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { catchError, of, switchMap } from 'rxjs';
 import { GuidanceApi } from '../../core/api/guidance.api';
 import { AgeBand, GuidanceDto } from '../../core/api/models';
+import { capitalize } from '../../core/fr';
 import { SessionStore } from '../../core/session.store';
 import { VocabService } from '../../core/vocab.service';
 import { ButtonComponent } from '../../ui/button.component';
@@ -174,7 +175,7 @@ export class PlanBPage {
 
   /** "Vigilance : Axel s'est déjà…" → the sentence without its prefix (the label is bold). */
   protected noteText(note: string): string {
-    return note.replace(/^Vigilance\s*:\s*/i, '');
+    return capitalize(note.replace(/^Vigilance\s*:\s*/i, ''));
   }
 
   protected toggle(code: string): void {

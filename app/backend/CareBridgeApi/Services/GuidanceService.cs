@@ -488,7 +488,7 @@ public class GuidanceService : IGuidanceService
         var p = Pronouns.For(ctx.Sex);
         var last = DateOnly.FromDateTime(selfHarm[^1].Date);
         if (Expert)
-            return $"Vigilance auto-agressivité{FrenchText.Nbsp}: {selfHarm.Count} épisode{(selfHarm.Count > 1 ? "s" : "")} VIO_SOI " +
+            return $"Vigilance{FrenchText.Nbsp}: auto-agressivité, {selfHarm.Count} épisode{(selfHarm.Count > 1 ? "s" : "")} " +
                    $"(dernier le {FrenchText.Date(last)}). Présence continue, objets dangereux hors de portée, prévenir l’infirmerie et le cadre.";
         if (_persona.IsTransport)
             return $"Vigilance{FrenchText.Nbsp}: il peut arriver à {ctx.FirstName} de se faire du mal. " +
