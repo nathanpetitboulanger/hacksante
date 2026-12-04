@@ -84,9 +84,16 @@ defaults); `new Date()` only in `ClockService` and calendar-grid arithmetic.
 
 ## Known gaps and deviations from the spec
 
-- **Suivi KPIs count all 27 episodes** (22 Excel + 5 generated home episodes): 16 of 27 calmed before it broke
-  out (28 after the Veille save in the demo). The spec example says 12/22, which is the Excel-only figure
-  (`/insights?source=EXCEL`). If asked: « 22 épisodes au DITEP et 5 notés à la maison ».
+- **Suivi « En chiffres simples » shows the DITEP journal only** (`/insights?source=EXCEL`): « 12 fois sur 22,
+  ça s’est apaisé avant la crise », « 10 min pour s’apaiser, en général. Quand ça éclate : 36 minutes. » These are
+  **Axel's own medians** (9.5 → 10 and 36 min); the spec's « 9 / 35 » are the establishment-wide medians over 416
+  episodes (pitch numbers above, shown on `/equipe`). Home and app episodes are separate lines under it:
+  « À la maison : 5 moments notés, 4 apaisés. », and after the demo's Veille save « Noté avec Relais : 1 moment,
+  apaisé. » (the DITEP figures do not move), then « En tout, 27 (28) moments dans son histoire » → Histoire.
+  Scope wording elsewhere: Rythme opens with « D’après 27 moments en tout : 22 au DITEP, 5 à la maison. »;
+  brief item 5 says « 7 épisodes au DITEP en juin… » (home episodes, incl. a Veille save at home, are not counted
+  there; « Aujourd’hui : … » still mentions every moment of the day); `/equipe` child cards « 27 épisodes cette
+  année, en tout »; Enfants list « … en 30 jours, en tout ».
 - **« Pour vous » scoring**: the observed-trigger term is weighted by frequency (3 × count / max) instead of the
   spec's flat 3 for the top 3, so the adult's-absence post reliably ranks first for Axel.
 - **Karim**: the driver persona is generated; the Excel also has a young person named Karim (`J040`), unrelated.
