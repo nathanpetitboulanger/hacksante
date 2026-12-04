@@ -100,6 +100,7 @@ using (var scope = app.Services.CreateScope())
         db.Database.EnsureDeleted();
     }
     db.Database.EnsureCreated();
+    SchemaPatch.Apply(db);
     DbSeeder.SeedIfEmpty(db, logger);
     logger.LogInformation("Relais API ready: database {DataSource}, demo clock {Now:yyyy-MM-ddTHH:mm}",
         dataSource, scope.ServiceProvider.GetRequiredService<IClock>().Now);

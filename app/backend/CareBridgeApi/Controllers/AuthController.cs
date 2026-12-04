@@ -102,6 +102,7 @@ public class AuthController : RelaisControllerBase
         Audience = p.Audience,
         TrainingLevel = p.TrainingLevel,
         AvatarSeed = string.IsNullOrEmpty(p.AvatarSeed) ? p.PersonaId : p.AvatarSeed,
+        Phone = p.Phone,
         ChildCount = childCount,
     };
 

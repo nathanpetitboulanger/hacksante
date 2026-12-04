@@ -40,9 +40,13 @@ public class CareBridgeDbContext : DbContext
     public DbSet<ForumReply> ForumReplies => Set<ForumReply>();
     public DbSet<ForumLike> ForumLikes => Set<ForumLike>();
     public DbSet<AccessLogEntry> AccessLog => Set<AccessLogEntry>();
+    public DbSet<HelpRequest> HelpRequests => Set<HelpRequest>();
+    public DbSet<PushEndpoint> PushEndpoints => Set<PushEndpoint>();
 
     protected override void OnModelCreating(ModelBuilder mb)
     {
+        mb.Entity<PushEndpoint>().HasIndex(e => e.Endpoint).IsUnique();
+
         // ChildProfiles
         mb.Entity<ChildProfile>(e =>
         {

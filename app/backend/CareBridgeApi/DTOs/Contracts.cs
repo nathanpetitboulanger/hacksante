@@ -188,6 +188,7 @@ public class PersonaDto
     public string TrainingLevel { get; set; } = "novice";
     public string AvatarSeed { get; set; } = string.Empty;
     public int ChildCount { get; set; }
+    public string? Phone { get; set; }
 }
 
 public class DemoLoginRequest

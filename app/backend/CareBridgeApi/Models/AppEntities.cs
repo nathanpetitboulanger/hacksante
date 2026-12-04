@@ -23,6 +23,32 @@ public class Persona
     [StringLength(500)] public string? ChildIds { get; set; }
     [StringLength(20)] public string? DefaultChildId { get; set; }
     public int SortOrder { get; set; }
+    /// <summary>Fictional phone number (demo).</summary>
+    [StringLength(30)] public string? Phone { get; set; }
+}
+
+/// <summary>"Je veux de l'aide": a persona asks for help about a child; relatives see it and mark it seen/closed.</summary>
+public class HelpRequest
+{
+    [Key] public int Id { get; set; }
+    [StringLength(20)] public string ChildId { get; set; } = string.Empty;
+    [StringLength(40)] public string PersonaId { get; set; } = string.Empty;
+    [StringLength(10)] public string Status { get; set; } = "open";                  // open | seen | closed
+    [StringLength(40)] public string? SeenByPersonaId { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime? SeenAt { get; set; }
+    public DateTime? ClosedAt { get; set; }
+}
+
+/// <summary>Web Push subscription of a persona's device.</summary>
+public class PushEndpoint
+{
+    [Key] public int Id { get; set; }
+    [StringLength(40)] public string PersonaId { get; set; } = string.Empty;
+    [StringLength(600)] public string Endpoint { get; set; } = string.Empty;
+    [StringLength(200)] public string P256dh { get; set; } = string.Empty;
+    [StringLength(100)] public string Auth { get; set; } = string.Empty;
+    public DateTime CreatedAt { get; set; }
 }
 
 /// <summary>Per-persona settings (PUT /me/settings). One row per persona, created on first change.</summary>

@@ -86,6 +86,7 @@ public static class GeneratedSeeder
                 ChildIds = string.IsNullOrEmpty(childIds) ? null : childIds,
                 DefaultChildId = SeedJson.Str(p, "defaultChildId"),
                 SortOrder = order++,
+                Phone = SeedJson.Str(p, "phone"),
             });
 
             if (p.TryGetProperty("settings", out var s) && s.ValueKind == JsonValueKind.Object)

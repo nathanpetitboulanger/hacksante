@@ -29,6 +29,7 @@ public class DemoController : RelaisControllerBase
         _logger.LogWarning("Demo reset requested by {Persona}", Persona.PersonaId);
         await _db.Database.EnsureDeletedAsync(ct);
         await _db.Database.EnsureCreatedAsync(ct);
+        SchemaPatch.Apply(_db);
         DbSeeder.SeedIfEmpty(_db, _logger);
         _vocab.Invalidate();
         return Ok(await MetaController.BuildHealthAsync(_db, _clock, ct));

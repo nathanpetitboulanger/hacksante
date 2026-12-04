@@ -12,6 +12,7 @@
   "personas": [
     {
       "id": "nadia",
+      "phone": "06 00 00 00 05",
       "firstName": "Nadia",
       "roleLabel": "Maman d'Axel",
       "tagline": "Je veux comprendre ses journées et savoir quoi faire quand ça monte.",
@@ -33,6 +34,7 @@
     },
     {
       "id": "karim",
+      "phone": "06 00 00 00 06",
       "firstName": "Karim",
       "roleLabel": "Chauffeur du taxi collectif",
       "tagline": "Chaque matin, je conduis quatre enfants. L'essentiel me suffit.",
@@ -58,6 +60,7 @@
     },
     {
       "id": "valerie",
+      "phone": "06 00 00 00 01",
       "firstName": "Valérie",
       "roleLabel": "Éducatrice spécialisée, référente",
       "tagline": "Je suis référente de sept enfants. Je partage ce que je sais avec ceux qui prennent le relais.",
