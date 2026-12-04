@@ -8,6 +8,7 @@ import { SessionStore } from '../../core/session.store';
 import { VocabService } from '../../core/vocab.service';
 import { ButtonComponent } from '../../ui/button.component';
 import { IconComponent } from '../../ui/icon.component';
+import { ReadAloudComponent } from '../../ui/read-aloud.component';
 import { SkeletonComponent } from '../../ui/skeleton.component';
 import { DEFAULT_EMERGENCY, EmergencyButtonsComponent } from './call-sheet.component';
 import { RisingBarComponent } from './rising-bar.component';
@@ -24,7 +25,7 @@ const AGE_BANDS: AgeBand[] = ['6-10', '11-14', '15-18'];
 @Component({
   selector: 'app-plan-b-page',
   standalone: true,
-  imports: [ButtonComponent, IconComponent, SkeletonComponent, EmergencyButtonsComponent, RisingBarComponent],
+  imports: [ButtonComponent, IconComponent, ReadAloudComponent, SkeletonComponent, EmergencyButtonsComponent, RisingBarComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -36,6 +37,9 @@ const AGE_BANDS: AgeBand[] = ['6-10', '11-14', '15-18'];
         </p>
         <h1 class="t-display text-ink">{{ copy.title }}</h1>
         <p class="mt-2 text-body-lg text-ink-2">{{ copy.lead }}</p>
+        @if (spoken().length) {
+          <ui-read-aloud class="mt-3" [text]="spoken()" [what]="copy.listenWhat" />
+        }
       </header>
 
       <div class="col">
@@ -155,6 +159,13 @@ export class PlanBPage {
   protected readonly guidance = signal<GuidanceDto | null>(null);
   protected readonly done = signal<Set<string>>(new Set());
   protected readonly emergency = computed(() => this.guidance()?.emergency ?? DEFAULT_EMERGENCY);
+
+  /** « Écouter »: the title, then each step in order (« Étape 1 : … »). Empty while loading. */
+  protected readonly spoken = computed(() => {
+    const steps = this.guidance()?.planB ?? [];
+    if (!steps.length) return [];
+    return [this.copy.title, ...steps.map((s, i) => `${this.copy.listenStep(i + 1)} : ${s.action}`)];
+  });
 
   constructor() {
     // Refetch when the saved vocabulary changes too: the server words the steps for it.

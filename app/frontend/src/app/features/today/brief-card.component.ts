@@ -4,6 +4,7 @@ import { AiNoteComponent } from '../../ui/ai-note.component';
 import { EvidenceComponent } from '../../ui/evidence.component';
 import { IconComponent } from '../../ui/icon.component';
 import { PillComponent } from '../../ui/pill.component';
+import { ReadAloudComponent } from '../../ui/read-aloud.component';
 import { TONE_SOFT } from '../../ui/tone';
 import { TODAY_COPY } from './today.copy';
 import { evidenceLines } from './today.data';
@@ -17,7 +18,7 @@ import { typo } from '../../core/fr';
 @Component({
   selector: 'app-brief-card',
   standalone: true,
-  imports: [AiNoteComponent, EvidenceComponent, IconComponent, PillComponent],
+  imports: [AiNoteComponent, EvidenceComponent, IconComponent, PillComponent, ReadAloudComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -35,6 +36,7 @@ import { typo } from '../../core/fr';
         @if (transport()) {
           <p class="mt-1 text-body text-ink-2">{{ copy.briefTransportNote }}</p>
         }
+        <ui-read-aloud class="relative z-[2] mt-3" [text]="spoken()" [what]="copy.briefListenWhat" />
       </header>
 
       <ol class="relative flex flex-col" role="list">
@@ -144,6 +146,11 @@ export class BriefCardComponent {
   protected readonly items = computed(() =>
     this.brief().items.map((i) => ({ ...i, title: typo(i.title), text: typo(i.text), lines: evidenceLines(typo(i.evidence)) })),
   );
+  /** « Écouter »: the title, then the items in order (title, then sentence). */
+  protected readonly spoken = computed(() => [
+    TODAY_COPY.briefTitle(this.brief().items.length, this.childName()),
+    ...this.items().map((i) => `${i.title}. ${i.text}`),
+  ]);
   protected readonly extras = computed(() => {
     const b = this.brief();
     return { sayThis: typo(b.sayThis), inTheirWords: typo(b.inTheirWords), vigilance: typo(b.vigilance) };

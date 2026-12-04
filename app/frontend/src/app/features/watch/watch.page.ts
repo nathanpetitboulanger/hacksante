@@ -34,6 +34,7 @@ import { AvatarComponent } from '../../ui/avatar.component';
 import { ButtonComponent } from '../../ui/button.component';
 import { CountdownRingComponent } from '../../ui/countdown-ring.component';
 import { IconComponent } from '../../ui/icon.component';
+import { ReadAloudComponent } from '../../ui/read-aloud.component';
 import { SheetComponent } from '../../ui/sheet.component';
 import { SkeletonComponent } from '../../ui/skeleton.component';
 import { ToastService } from '../../ui/toast/toast.service';
@@ -69,6 +70,7 @@ const mmss = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padS
     ButtonComponent,
     CountdownRingComponent,
     IconComponent,
+    ReadAloudComponent,
     SheetComponent,
     SkeletonComponent,
     WaveformComponent,
@@ -159,6 +161,7 @@ const mmss = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padS
                   <h2 class="flex-1 text-body-lg font-extrabold text-ink">{{ copy.heard }}</h2>
                   <span class="t-num text-caption font-semibold text-ink-2">{{ copy.duration(minutes(a)) }}</span>
                 </div>
+                <ui-read-aloud class="mb-3" [text]="spokenTranscript(a)" [what]="copy.listenWhat" />
                 <ol #bubbles class="flex flex-col gap-2" role="list">
                   @for (l of a.transcript; track $index) {
                     <li class="flex" [class.justify-end]="l.speaker === 'adulte'">
@@ -720,6 +723,11 @@ export class WatchPage {
   /** French typography on API text: thin no-break space inside « » and before ? ! : ; */
   protected fr(text: string): string {
     return text.replace(/« /g, `«${NNBSP}`).replace(/ ([»?!:;])/g, `${NNBSP}$1`);
+  }
+
+  /** « Écouter » on the transcript: each line in order, with who spoke. */
+  protected spokenTranscript(a: CrisisAnalysisDto): string[] {
+    return a.transcript.map((l) => `${l.speaker === 'adulte' ? this.copy.adult : this.childName()} : ${l.text}`);
   }
 
   protected say(a: ActionDto): string {

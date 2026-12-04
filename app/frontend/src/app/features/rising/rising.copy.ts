@@ -27,6 +27,8 @@ export const RISING_COPY = {
     general: 'Conseil général',
   },
   evidenceSource: 'dossier et épisodes du DITEP (données fictives)',
+  listenWhat: 'cette idée',
+  listenSay: 'Vous pouvez dire',
 
   helpedTitle: 'Ça marche. Continuez doucement.',
   helpedLead: 'Gardez le même calme. Laissez-lui le temps de redescendre.',
@@ -93,6 +95,8 @@ export const PLAN_B_COPY = {
   backToPlanA: 'Revenir au plan A',
   never: 'Relais n’appelle jamais les secours à votre place.',
   loading: 'Relais prépare les étapes…',
+  listenWhat: 'les étapes du plan B',
+  listenStep: (n: number) => `Étape ${n}`,
 } as const;
 
 export const AFTER_COPY = {

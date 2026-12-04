@@ -4,6 +4,7 @@ import { capitalize, frPunct, quote } from '../../core/fr';
 import { VocabService } from '../../core/vocab.service';
 import { EvidenceComponent } from '../../ui/evidence.component';
 import { IconComponent } from '../../ui/icon.component';
+import { ReadAloudComponent } from '../../ui/read-aloud.component';
 import { RISING_COPY } from './rising.copy';
 
 /**
@@ -13,7 +14,7 @@ import { RISING_COPY } from './rising.copy';
 @Component({
   selector: 'app-action-card',
   standalone: true,
-  imports: [IconComponent, EvidenceComponent],
+  imports: [IconComponent, EvidenceComponent, ReadAloudComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -46,6 +47,10 @@ import { RISING_COPY } from './rising.copy';
           <span class="sr-only">À dire : </span>{{ say() }}
         </p>
       }
+
+      <div class="mt-3">
+        <ui-read-aloud [text]="spoken()" [what]="copy.listenWhat" />
+      </div>
 
       @if (vocab.isExpert() && action().label) {
         <p class="mt-3 min-w-0 text-caption text-ink-2">
@@ -98,6 +103,11 @@ export class ActionCardComponent {
   protected readonly copy = RISING_COPY;
 
   protected readonly say = computed(() => quote(frPunct(this.action().say ?? '')));
+  /** « Écouter »: the action, then the sentence to say. */
+  protected readonly spoken = computed(() => {
+    const a = this.action();
+    return a.say ? [a.action, `${RISING_COPY.listenSay} : ${a.say}`] : [a.action];
+  });
   protected readonly whyLines = computed(() => {
     const a = this.action();
     const lines = a.why.split(' · ').map((l) => capitalize(l.trim())).filter(Boolean);

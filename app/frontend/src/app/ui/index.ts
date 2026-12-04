@@ -19,6 +19,7 @@ import { IconComponent } from './icon.component';
 import { LikeComponent } from './like.component';
 import { PillComponent } from './pill.component';
 import { ProgressDotsComponent } from './progress-dots.component';
+import { ReadAloudComponent } from './read-aloud.component';
 import { SegmentedComponent } from './segmented.component';
 import { SheetComponent } from './sheet.component';
 import { SkeletonComponent } from './skeleton.component';
@@ -46,6 +47,7 @@ export {
   LikeComponent,
   PillComponent,
   ProgressDotsComponent,
+  ReadAloudComponent,
   SegmentedComponent,
   SheetComponent,
   SkeletonComponent,
@@ -57,6 +59,7 @@ export { avatarColors } from './avatar.component';
 export type { BarItem } from './bar-list.component';
 export type { SegmentOption } from './segmented.component';
 export type { ButtonVariant, ButtonSize } from './button.component';
+export type { ReadAloudVariant } from './read-aloud.component';
 export { ToastService } from './toast/toast.service';
 export type { Toast } from './toast/toast.service';
 export { TONE_SOFT, TONE_SOLID, TONE_TEXT, TONE_ICON, levelTone } from './tone';
@@ -82,6 +85,7 @@ export const UI = [
   LikeComponent,
   PillComponent,
   ProgressDotsComponent,
+  ReadAloudComponent,
   SegmentedComponent,
   SheetComponent,
   SkeletonComponent,

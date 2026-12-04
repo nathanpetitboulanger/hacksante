@@ -37,6 +37,7 @@ export const TODAY_COPY = {
   // Les 5 choses à savoir
   briefTitle: (n: number, child: string) => `Les ${n} choses à savoir sur ${child}`,
   briefRead: (minutes: number) => `Lecture${NNBSP}: ${minutes}${NNBSP}min`,
+  briefListenWhat: 'les choses à savoir',
   briefNew: 'Nouveau · pas encore dans son dossier',
   briefSay: 'À lui dire',
   briefWords: 'En ses mots',

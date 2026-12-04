@@ -73,6 +73,7 @@ export const WATCH_COPY = {
   reviewEyebrow: 'Journal préparé par Relais',
   reviewTitle: 'C’est redescendu. Voici ce que Relais a compris.',
   heard: 'Ce qui a été entendu',
+  listenWhat: 'ce qui a été entendu',
   adult: 'Vous',
   summary: 'En bref',
   duration: (min: number) => `Durée : ${min} min`,

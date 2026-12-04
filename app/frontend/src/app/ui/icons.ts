@@ -116,6 +116,7 @@ import {
   Mic,
   Milestone,
   Minus,
+  MonitorSmartphone,
   Moon,
   MoonStar,
   MoveHorizontal,
@@ -163,6 +164,7 @@ import {
   Sparkles,
   Split,
   Sprout,
+  Square,
   SquareCheck,
   SquarePen,
   Star,
@@ -316,6 +318,7 @@ export const APP_ICONS = {
   Mic,
   Milestone,
   Minus,
+  MonitorSmartphone,
   Moon,
   MoonStar,
   MoveHorizontal,
@@ -363,6 +366,7 @@ export const APP_ICONS = {
   Sparkles,
   Split,
   Sprout,
+  Square,
   SquareCheck,
   SquarePen,
   Star,
@@ -401,4 +405,4 @@ export const APP_ICONS = {
   Zap,
 };
 
-export const APP_ICON_NAMES: readonly string[] = ["accessibility","activity","ambulance","angry","annoyed","arrow-left","arrow-right","arrow-right-left","audio-waveform","baby","backpack","badge-check","ban","bandage","bed","bell","book-heart","book-x","brain","bus","calendar","calendar-days","calendar-heart","calendar-x","car","chart-column","check","check-circle-2","chevron-down","chevron-left","chevron-right","chevron-up","circle-alert","circle-check","circle-check-big","circle-dashed","circle-help","circle-user-round","circle-x","clipboard-list","clock","cloud-lightning","cloud-rain","cloud-sun","coffee","compass","construction","contrast","cookie","copy","dice-3","door-closed","door-open","download","droplet","dumbbell","ear","ear-off","ellipsis","eye","eye-off","file-text","fingerprint","flame","flask-conical","folder-heart","footprints","frown","gavel","graduation-cap","hammer","hand","hand-heart","hand-helping","handshake","heart","heart-crack","heart-handshake","heart-pulse","history","home","hourglass","house","house-heart","info","laugh","layers","leaf","life-buoy","lightbulb","link","list","list-checks","list-x","loader-circle","locate-fixed","lock","log-in","log-out","mail-warning","map","map-pin","map-pinned","megaphone","meh","message-circle","message-circle-heart","message-circle-warning","message-square-heart","message-square-quote","message-square-warning","mic","milestone","minus","moon","moon-star","move-horizontal","navigation","notebook-pen","package-x","party-popper","pause","phone","phone-call","phone-off","pill","pin","pin-off","play","plus","qr-code","quote","refresh-cw","repeat","route","ruler","scale","scan-eye","school","scroll-text","search","send","settings","settings-2","share-2","shield","shield-alert","shield-check","shield-plus","signpost","siren","skip-forward","sliders-horizontal","smartphone","smartphone-nfc","smile","sofa","sparkle","sparkles","split","sprout","square-check","square-pen","star","stethoscope","sun","sun-moon","sunrise","sunset","swords","thumbs-down","thumbs-up","timer","trash-2","trees","triangle-alert","type","user","user-cog","user-minus","user-plus","user-round","user-round-check","user-round-cog","user-x","users","users-round","utensils","utensils-crossed","volume-1","volume-2","volume-x","waves","wifi-off","wind","x","zap"];
+export const APP_ICON_NAMES: readonly string[] = ["accessibility","activity","ambulance","angry","annoyed","arrow-left","arrow-right","arrow-right-left","audio-waveform","baby","backpack","badge-check","ban","bandage","bed","bell","book-heart","book-x","brain","bus","calendar","calendar-days","calendar-heart","calendar-x","car","chart-column","check","check-circle-2","chevron-down","chevron-left","chevron-right","chevron-up","circle-alert","circle-check","circle-check-big","circle-dashed","circle-help","circle-user-round","circle-x","clipboard-list","clock","cloud-lightning","cloud-rain","cloud-sun","coffee","compass","construction","contrast","cookie","copy","dice-3","door-closed","door-open","download","droplet","dumbbell","ear","ear-off","ellipsis","eye","eye-off","file-text","fingerprint","flame","flask-conical","folder-heart","footprints","frown","gavel","graduation-cap","hammer","hand","hand-heart","hand-helping","handshake","heart","heart-crack","heart-handshake","heart-pulse","history","home","hourglass","house","house-heart","info","laugh","layers","leaf","life-buoy","lightbulb","link","list","list-checks","list-x","loader-circle","locate-fixed","lock","log-in","log-out","mail-warning","map","map-pin","map-pinned","megaphone","meh","message-circle","message-circle-heart","message-circle-warning","message-square-heart","message-square-quote","message-square-warning","mic","milestone","minus","monitor-smartphone","moon","moon-star","move-horizontal","navigation","notebook-pen","package-x","party-popper","pause","phone","phone-call","phone-off","pill","pin","pin-off","play","plus","qr-code","quote","refresh-cw","repeat","route","ruler","scale","scan-eye","school","scroll-text","search","send","settings","settings-2","share-2","shield","shield-alert","shield-check","shield-plus","signpost","siren","skip-forward","sliders-horizontal","smartphone","smartphone-nfc","smile","sofa","sparkle","sparkles","split","sprout","square","square-check","square-pen","star","stethoscope","sun","sun-moon","sunrise","sunset","swords","thumbs-down","thumbs-up","timer","trash-2","trees","triangle-alert","type","user","user-cog","user-minus","user-plus","user-round","user-round-check","user-round-cog","user-x","users","users-round","utensils","utensils-crossed","volume-1","volume-2","volume-x","waves","wifi-off","wind","x","zap"];
