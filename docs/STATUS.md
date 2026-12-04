@@ -93,6 +93,14 @@ the final smoke, walk and accessibility runs but are not part of the scripted de
 | 2026-12-04 | `ui-read-aloud` (new, `ui/read-aloud.component.ts`) | Pill button « Écouter » / « Arrêter », 48 px, volume / stop icon, `aria-pressed`, three small level bars while reading (static under reduced motion). Inputs: `text` (string or parts), `label`, `stopLabel`, `what` (screen-reader complement), `variant` soft / ghost / outline, `compact` (icon-only round). Calm-dark tint built in. Exported from `ui/index.ts`. |
 | 2026-12-04 | `ui/icons.ts` | Added Lucide `square` (stop) and `monitor-smartphone` (frame switch). |
 | 2026-12-04 | `assets/favicon.svg` | Fixed: its comment contained `--`, which made the SVG invalid XML (no visual change). PWA icons in `assets/icons/` (192, 512, maskable, apple-touch) come from the same mark. |
+| 2026-12-04 | `styles/base.css` (global typography) | `h1`–`h3`, `.t-h1`–`.t-h3`, `.t-display`: `text-wrap: balance`; `p`, `li`, `blockquote`, `figcaption`: `text-wrap: pretty`. Headings break into even lines and running text no longer ends on a lone word. French inversions in headings (« était-il », « a-t-il ») carry a word joiner (U+2060) so they never split; add `text-wrap` (Tailwind) to a heading to get the old wrapping back (done on the welcome and Enfants titles). No token, selector or `ui/` change. |
+
+**Visual QA pass (qa-visual-1), screens only, no feature change:** Retour du soir « déjà fait » is now a full-height
+confirmation with the drawn check; the result shows in two columns on laptops (≥ 1024 px) and its check is visible
+with reduced motion (it stayed undrawn before). `/equipe` hero percentages are larger. Carte loading skeleton has
+the site plan's rooms. Suivi Résumé: « Vigilance » moved to the top of the side column (after the brief on phones,
+unchanged order for Nadia). Entraide « Les plus utiles » no longer truncated at 390 px. Review and before/after
+shots: `.claude/orchestra/shots/qa-visual-1/`.
 
 ## Definition of done (§11)
 
