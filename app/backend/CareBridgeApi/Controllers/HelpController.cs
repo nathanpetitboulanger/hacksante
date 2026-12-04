@@ -8,9 +8,17 @@ namespace CareBridgeApi.Controllers;
 [Route("api")]
 public class HelpController : RelaisControllerBase
 {
-    private readonly IHelpRequestService _help;
+    private const int MaxTurns = 30;
+    private const int MaxTurnLength = 1000;
 
-    public HelpController(IHelpRequestService help) => _help = help;
+    private readonly IHelpRequestService _help;
+    private readonly IHelpAssistant _assistant;
+
+    public HelpController(IHelpRequestService help, IHelpAssistant assistant)
+    {
+        _help = help;
+        _assistant = assistant;
+    }
 
     [HttpPost("children/{id}/help-requests")]
     public async Task<ActionResult<HelpRequestCreatedDto>> Create(string id, CancellationToken ct)
@@ -48,6 +56,29 @@ public class HelpController : RelaisControllerBase
         if (request is null) return NotFoundProblem("Demande d’aide introuvable.");
         if (request.PersonaId != Persona.PersonaId) return Forbidden();
         return await Run(async () => Ok(await _help.CloseAsync(request, ct)));
+    }
+
+    /// <summary>Conversation avec l’assistant (demandeur seulement). Rien n’est stocké ni journalisé.</summary>
+    [HttpPost("help-requests/{id:int}/messages")]
+    public async Task<ActionResult<AssistantReplyDto>> Messages(int id, [FromBody] HelpMessagesRequest body, CancellationToken ct)
+    {
+        var request = await _help.FindAsync(id, ct);
+        if (request is null) return NotFoundProblem("Demande d’aide introuvable.");
+        if (request.PersonaId != Persona.PersonaId) return Forbidden();
+        if (request.Status == "closed")
+            return Problem(statusCode: StatusCodes.Status409Conflict, title: "Action impossible maintenant",
+                detail: "Cette demande d’aide est déjà fermée.");
+
+        var messages = body.Messages ?? new List<HelpMessageDto>();
+        var valid = messages.Count is > 0 and <= MaxTurns
+                    && messages.All(m => m.Role is "user" or "assistant" && m.Text is { Length: <= MaxTurnLength })
+                    && messages[^1].Role == "user" && !string.IsNullOrWhiteSpace(messages[^1].Text);
+        if (!valid)
+            return Problem(statusCode: StatusCodes.Status400BadRequest, title: "Conversation invalide",
+                detail: $"Jusqu’à {MaxTurns} messages de {MaxTurnLength} caractères au plus ; le dernier vient de vous.");
+
+        var turns = messages.Select(m => new ChatTurn(m.Role, m.Text)).ToList();
+        return Ok(await _assistant.ReplyAsync(request.ChildId, turns, ct));
     }
 
     private ObjectResult Forbidden() =>

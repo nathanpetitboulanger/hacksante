@@ -28,26 +28,23 @@ public sealed class HelpRequestException : Exception
 
 public class HelpRequestService : IHelpRequestService
 {
-    private const string GreetingNotified =
-        "Je suis l’assistant de Relais, une intelligence artificielle. Un accompagnateur est prévenu et va vous rappeler. Que se passe-t-il ?";
-    private const string GreetingNobody =
-        "Je suis l’assistant de Relais, une intelligence artificielle. Je n’ai pu prévenir personne : utilisez le bouton d’appel ou les numéros d’urgence. Que se passe-t-il ?";
-
     private readonly CareBridgeDbContext _db;
     private readonly IClock _clock;
     private readonly PersonaContext _persona;
     private readonly IBriefService _brief;
     private readonly IPushSender _push;
+    private readonly IHelpAssistant _assistant;
     private readonly ILogger<HelpRequestService> _log;
 
     public HelpRequestService(CareBridgeDbContext db, IClock clock, PersonaContext persona, IBriefService brief,
-        IPushSender push, ILogger<HelpRequestService> log)
+        IPushSender push, IHelpAssistant assistant, ILogger<HelpRequestService> log)
     {
         _db = db;
         _clock = clock;
         _persona = persona;
         _brief = brief;
         _push = push;
+        _assistant = assistant;
         _log = log;
     }
 
@@ -70,6 +67,7 @@ public class HelpRequestService : IHelpRequestService
             tag = $"aide-{request.Id}",
         }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
         await FanOutAsync(recipients, payload, ct);
+        await _assistant.PrimeAsync(canonicalId, ct);   // l’adulte lit l’accueil pendant que le modèle lit son prompt
 
         var brief = await _brief.GetBriefAsync(canonicalId, ct);
         var phone = brief?.WhoToCall.FirstOrDefault()?.Phone;
@@ -78,7 +76,7 @@ public class HelpRequestService : IHelpRequestService
             Id = request.Id,
             Status = request.Status,
             NotifiedCount = recipients.Count,
-            Greeting = recipients.Count > 0 ? GreetingNotified : GreetingNobody,
+            Greeting = _assistant.Greeting(recipients.Count),
             DirectCallPhone = string.IsNullOrWhiteSpace(phone) ? null : phone,
         };
     }

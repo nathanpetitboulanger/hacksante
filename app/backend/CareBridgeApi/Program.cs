@@ -73,6 +73,13 @@ var vapid = VapidKeys.Load(builder.Configuration,
 builder.Services.AddSingleton(new VapidPublicKey(vapid.PublicKey));
 builder.Services.AddSingleton<IPushSender>(new WebPushSender(vapid));
 builder.Services.AddScoped<IHelpRequestService, HelpRequestService>();
+// Assistant d’aide: Ollama local; désactivé → réponses scriptées, sans appel au modèle.
+builder.Services.Configure<AssistantOptions>(builder.Configuration.GetSection(AssistantOptions.Section));
+builder.Services.AddHttpClient<IChatModel, OllamaChatModel>();
+builder.Services.AddTransient<GuardedChat>();
+builder.Services.AddScoped<IHelpAssistant, HelpAssistant>();
+if (builder.Configuration.GetValue($"{AssistantOptions.Section}:Enabled", false))
+    builder.Services.AddHostedService<AssistantWarmup>();
 
 // CORS for the Angular dev server
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()

@@ -1137,3 +1137,25 @@ public class IncomingHelpDto
     public string Status { get; set; } = "open";
     public DateTime CreatedAt { get; set; }
 }
+
+/// <summary>Un tour de la conversation avec l’assistant (envoyé par la page, jamais stocké).</summary>
+public class HelpMessageDto
+{
+    /// <summary>user | assistant</summary>
+    public string Role { get; set; } = string.Empty;
+    public string Text { get; set; } = string.Empty;
+}
+
+/// <summary>Corps de <c>POST /help-requests/{id}/messages</c>: toute la conversation, le dernier tour vient de l’adulte.</summary>
+public class HelpMessagesRequest
+{
+    public List<HelpMessageDto>? Messages { get; set; }
+}
+
+/// <summary>Réponse de l’assistant.</summary>
+public class AssistantReplyDto
+{
+    public string Reply { get; set; } = string.Empty;
+    /// <summary>ai | scripted | safety</summary>
+    public string Mode { get; set; } = "scripted";
+}
