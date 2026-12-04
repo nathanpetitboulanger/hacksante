@@ -216,10 +216,25 @@ public static class GeneratedSeeder
             incident.Lng = row.Dbl("lng");
             incident.PlaceLabel = row.Str("lieu_label");
             incident.ResponderLabel = row.Str("responder_label");
+            MarkReviewedByReferent(db, incident);
             db.Incidents.Add(incident);
             count++;
         }
         return count;
+    }
+
+    /// <summary>
+    /// The seeded home episodes belong to the history: the child's referent already read them the next morning
+    /// (P1-4), so only episodes noted live during the demo wait in her « À relire » list.
+    /// </summary>
+    private static void MarkReviewedByReferent(CareBridgeDbContext db, Incident incident)
+    {
+        var child = db.ChildProfiles.Local.FirstOrDefault(c => c.ChildId == incident.ChildId);
+        var referent = child?.ReferentId is null ? null
+            : db.StaffMembers.Local.FirstOrDefault(m => m.StaffId == child.ReferentId);
+        if (referent is null) return;
+        incident.ReviewedBy = referent.FirstName;
+        incident.ReviewedAt = incident.IncidentDate.Date.AddDays(1).AddHours(9);
     }
 
     // ------------------------------------------------------------------------------------------

@@ -304,7 +304,7 @@ public class CrisisService : ICrisisService
             Lng = draft.Lng ?? s.Lng,
             CrisisSessionId = s.Id,
         };
-        await AddJunctionsAsync(incident, trigger, strategies, type, outcome, ct);
+        await AddJunctionsAsync(_db, _vocab, incident, trigger, strategies, type, outcome, ct);
         _db.Incidents.Add(incident);
 
         s.Status = CrisisStates.Saved;
@@ -316,17 +316,21 @@ public class CrisisService : ICrisisService
         return await EpisodeAsync(s.ChildId, incident.IncidentId, ct);
     }
 
-    /// <summary>The colleague's junction tables, as the Excel seeder fills them (§5.3), so his analytics count it too.</summary>
-    private async Task AddJunctionsAsync(Incident incident, string? trigger, List<string> strategies, string type, string outcome, CancellationToken ct)
+    /// <summary>
+    /// The colleague's junction tables, as the Excel seeder fills them (§5.3), so his analytics count it too.
+    /// Shared with the referent review (<see cref="ReviewService"/>), which rebuilds them after a correction.
+    /// </summary>
+    internal static async Task AddJunctionsAsync(CareBridgeDbContext db, Vocab vocab, Incident incident, string? trigger,
+        List<string> strategies, string type, string outcome, CancellationToken ct)
     {
-        var behaviour = await _db.BehaviourTypes.FirstOrDefaultAsync(b => b.Code == type, ct);
+        var behaviour = await db.BehaviourTypes.FirstOrDefaultAsync(b => b.Code == type, ct);
         if (behaviour is not null)
             incident.IncidentBehaviours.Add(new IncidentBehaviour { BehaviourTypeId = behaviour.BehaviourTypeId });
 
         // Same shape as ExcelSeeder: the Excel (expert) label of the trigger.
         if (trigger is not null)
         {
-            var label = _vocab.Find(trigger, "DECLENCHEUR")?.Label ?? trigger;
+            var label = vocab.Find(trigger, "DECLENCHEUR")?.Label ?? trigger;
             incident.IncidentTriggers.Add(new IncidentTrigger
             {
                 TriggerName = label.Length > 150 ? label[..150] : label,
@@ -342,9 +346,9 @@ public class CrisisService : ICrisisService
             "CRISE_SANS_ATTEINTE" => "Partially Successful",
             _ => "Ineffective",
         };
-        var outcomeRow = await _db.InterventionOutcomes.FirstOrDefaultAsync(o => o.OutcomeName == outcomeName, ct);
+        var outcomeRow = await db.InterventionOutcomes.FirstOrDefaultAsync(o => o.OutcomeName == outcomeName, ct);
         if (outcomeRow is null) return;
-        var interventions = await _db.Interventions.Where(i => i.Code != null && strategies.Contains(i.Code)).ToListAsync(ct);
+        var interventions = await db.Interventions.Where(i => i.Code != null && strategies.Contains(i.Code)).ToListAsync(ct);
         foreach (var i in interventions)
             incident.IncidentInterventions.Add(new IncidentIntervention
             {

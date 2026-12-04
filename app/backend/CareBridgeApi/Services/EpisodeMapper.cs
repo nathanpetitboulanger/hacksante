@@ -63,6 +63,9 @@ public sealed class EpisodeMapper
             Lat = transport ? null : i.Lat,
             Lng = transport ? null : i.Lng,
             Pro = _vocab.IsExpert && !transport ? Pro(i) : null,
+            Reviewed = i.ReviewedAt is DateTime at && !string.IsNullOrEmpty(i.ReviewedBy)
+                ? new EpisodeReviewDto { By = i.ReviewedBy!, At = at, Corrected = i.ReviewCorrected }
+                : null,
         };
         return dto;
     }
