@@ -33,7 +33,7 @@ Demo clock is fixed: **mardi 30 juin 2026, 18 h 30**. Data lives in `./data/rela
 7. Tab **Entraide**: first card « Pour vous · Parce qu’Axel réagit quand son adulte habituel est absent ou remplacé. »
    → heart. Open it: top reply by **Nathalie, éducatrice** « ça a apaisé la situation 5 fois sur 5 ».
 8. Header level chip (sprout icon on phones, labelled « Simple » on desktop) → **Professionnel**: labels change
-   (« mutisme et repli »). Then ⚙ **Réglages → Changer de profil → Karim**: 4 children, « Les 3 choses à savoir »,
+   (« Mutisme et repli », strategy codes under each action). Then ⚙ **Réglages → Changer de profil → Karim**: 4 children, « Les 3 choses à savoir »,
    « L’essentiel pour le trajet », no Dossier tab. **Valérie** → people icon / rail **L’équipe** (`/equipe`).
 
 Full walk with screenshots: `.claude/orchestra/shots/i1/` (`NN-step-390.png`, `NN-step-1440.png`, `demo-walk.md`).
@@ -68,7 +68,7 @@ P2-2 share sheet; P2-3 (LLM, PWA, phone frame).
 | Three personas + audience filter (driver never gets diagnosis, family context, narratives) | **done** (smoke + tests) |
 | Simple / Professionnel switch changes vocabulary and density live | **done** |
 | AI outputs labelled, no automatic emergency call, no restraint technique | **done** |
-| Tokens only, reduced motion, contrast/targets §7.8 | **done** for tokens (no hex outside `tokens.css`, no CDN / Google Fonts) and reduced motion; contrast/targets **partial** (not re-audited with Lighthouse in I1) |
+| Tokens only, reduced motion, contrast/targets §7.8 | **done**: no hex outside `tokens.css`, no CDN / Google Fonts, reduced motion clean. Audit at 390 × 844: **Lighthouse accessibility 100** on all 16 screens (welcome, Aujourd’hui, Carte, Ça monte, Plan B, Veille, the 5 Suivi tabs, Entraide feed + post, Retour du soir, Réglages, `/equipe`); **axe-core (WCAG 2.1 A/AA + best practices): 0 violations** on 18 screens (also Nos lieux, Karim’s list). Targets ≥ 48 px (≥ 64 px for the crisis controls: gauge, signs, Ça aide / Pas d’effet, Appeler / Souffle / Plan B, Je gère, avoid strip). Exceptions, all ≥ 24 px (WCAG 2.5.8 AA) with text labels: day-ribbon bars (32 × 145), heatmap cells (≈ 36 × 40), month-calendar days (44 × 44), the hall strip on the site plan (36 px high); header and secondary buttons in Ça monte / Veille are 48 px. |
 | Colleague's endpoints serve Excel data | **done** (`/api/childprofiles/J067/detail` → Axel, 27 incidents, 8 ranked interventions) |
 | « Données fictives » on every screen | **done** (the full-screen mock call shows « Simulation · aucun appel réel » instead) |
 | Deployed, rollback known, reset available, backup local instance | **partial**: reset + local instance ready; deploy and rollback documented in `docs/deploy.md`, **not run** |
@@ -90,6 +90,9 @@ defaults); `new Date()` only in `ClockService` and calendar-grid arithmetic.
 - Spec step 10 quotes « Nathalie · Éducatrice »: she is the top **reply** inside the first post (author Grégory, parent).
 - Map tiles (Nos lieux) need the network (OpenFreeMap); fallback: the « Au DITEP » tab works offline.
 - Smoke writes to the DB and resets it: never run it without `--read-only` on production.
+- Lighthouse’s unscored, experimental « label-content-name-mismatch » flags rich cards (persona cards, Plan B
+  numbers, Réglages switches, `/equipe` child cards): their accessible name holds the visible title but not every line
+  (tagline, description). WCAG 2.5.3 is met; left as is.
 
 ## Deployment
 
