@@ -18,7 +18,7 @@ let nextId = 0;
     <section class="strip rounded-md border border-border" [attr.aria-labelledby]="headId">
       <button
         type="button"
-        class="press flex min-h-touch w-full items-center gap-3 px-4 py-2 text-left"
+        class="press flex min-h-touch-lg w-full items-center gap-3 px-4 py-2 text-left"
         [attr.aria-expanded]="open()"
         [attr.aria-controls]="listId"
         (click)="open.set(!open())"

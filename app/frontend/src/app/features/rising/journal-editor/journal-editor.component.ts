@@ -201,7 +201,7 @@ const unique = (list: (string | undefined | null)[]): string[] => {
 
     <ng-template #moreBtn let-key="key" let-total="total">
       @if (total > first) {
-        <button type="button" class="press inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 text-body font-bold text-primary-700 hover:bg-surface-2" [attr.aria-expanded]="expanded().has(key)" (click)="toggleMore(key)">
+        <button type="button" class="press inline-flex min-h-touch items-center gap-1.5 rounded-full px-3 text-body font-bold text-primary-700 hover:bg-surface-2" [attr.aria-expanded]="expanded().has(key)" (click)="toggleMore(key)">
           <ui-icon [name]="expanded().has(key) ? 'chevron-up' : 'plus'" [size]="18" />
           {{ expanded().has(key) ? copy.fewer : copy.more }}
         </button>

@@ -241,8 +241,8 @@
   appearance: none;
   display: block;
   width: 100%;
-  height: var(--thumb);
-  margin: 0;
+  height: var(--touch); /* 48 px hit area around the 28 px thumb, layout unchanged */
+  margin: calc((var(--thumb) - var(--touch)) / 2) 0;
   background: transparent;
   cursor: pointer;
 }

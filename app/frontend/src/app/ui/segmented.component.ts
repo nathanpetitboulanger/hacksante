@@ -41,7 +41,7 @@ export interface SegmentOption<T extends string = string> {
           role="radio"
           [attr.aria-checked]="o.value === value()"
           [tabindex]="i === focusIndex() ? 0 : -1"
-          class="press relative flex min-h-[44px] min-w-0 flex-1 basis-0 items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-base ease-standard"
+          class="press relative flex min-h-touch min-w-0 flex-1 basis-0 items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-base ease-standard"
           [class]="(o.value === value() ? 'text-primary-700 ' : 'text-ink-2 hover:text-ink ') + density()"
           (click)="value.set(o.value)"
         >

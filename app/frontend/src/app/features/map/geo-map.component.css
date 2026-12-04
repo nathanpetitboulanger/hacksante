@@ -69,7 +69,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  min-height: 44px;
+  min-height: var(--touch);
   padding: 0 var(--sp-3) 0 var(--sp-3);
   border-radius: var(--r-full);
   border: 1px solid var(--c-border);
@@ -139,8 +139,8 @@
   overflow: hidden;
 }
 .geo .maplibregl-ctrl-group button {
-  width: 40px;
-  height: 40px;
+  width: var(--touch);
+  height: var(--touch);
 }
 .geo .geo-attrib {
   position: absolute;

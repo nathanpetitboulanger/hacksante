@@ -59,7 +59,7 @@ export class ChipComponent {
     const on = this.selected();
     return [
       'press inline-flex items-center gap-2 rounded-full border font-semibold select-none transition-[background-color,border-color,color,box-shadow] duration-fast ease-standard disabled:opacity-50 disabled:shadow-none',
-      this.size() === 'lg' ? 'min-h-touch-lg px-5 text-body-lg' : 'min-h-[44px] px-4 text-body',
+      this.size() === 'lg' ? 'min-h-touch-lg px-5 text-body-lg' : 'min-h-touch px-4 text-body',
       on
         ? 'bg-primary-700 border-primary-700 text-on-primary shadow-1'
         : 'bg-surface border-border text-ink hover:border-primary-300 hover:bg-primary-50 disabled:hover:bg-surface disabled:hover:border-border',
