@@ -178,17 +178,17 @@ export class EpisodeCardComponent {
     const e = this.episode();
     const chips: { key: string; kind: string; icon: string; label: string; cls: string; suffix?: string }[] = [];
     if (e.trigger && e.trigger.code !== 'NON_IDENTIFIE') {
-      chips.push({ key: `t-${e.trigger.code}`, kind: this.copy.trigger, icon: this.vocab.icon(e.trigger), label: this.vocab.label(e.trigger), cls: 'bg-accent-soft text-accent-ink' });
+      chips.push({ key: `t-${e.trigger.code}`, kind: this.copy.trigger, icon: this.vocab.icon(e.trigger), label: capitalize(this.vocab.label(e.trigger)), cls: 'bg-accent-soft text-accent-ink' });
     }
     for (const s of e.signs) {
-      chips.push({ key: `s-${s.code}`, kind: this.copy.signs, icon: this.vocab.icon(s), label: this.vocab.label(s), cls: 'bg-watch-soft text-watch-ink' });
+      chips.push({ key: `s-${s.code}`, kind: this.copy.signs, icon: this.vocab.icon(s), label: capitalize(this.vocab.label(s)), cls: 'bg-watch-soft text-watch-ink' });
     }
     for (const t of e.tried) {
       chips.push({
         key: `r-${t.code}`,
         kind: this.copy.tried,
         icon: t.helped ? 'check' : 'x',
-        label: this.vocab.label(t),
+        label: capitalize(this.vocab.label(t)),
         cls: t.helped ? 'bg-calm-soft text-calm-ink' : 'bg-surface-2 text-ink-2',
         suffix: t.helped ? this.copy.helped : this.copy.notHelped,
       });

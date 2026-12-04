@@ -147,9 +147,9 @@ export const FOLLOW_COPY = {
     emptyTitle: 'Pas encore assez de recul pour voir un rythme.',
     emptyText: 'Les retours du soir aideront.',
     weekTitle: 'Sa semaine',
-    weekLead: 'Chaque case : un jour et un moment de la journée.',
-    weekTopSlot: (slot: string, slotCount: number) => `Le moment le plus sensible : ${slot}, ${n(slotCount, 'fois', 'fois')}.`,
-    weekTopDay: (day: string, dayCount: number) => `Le jour le plus chargé : le ${day}, ${n(dayCount, 'fois', 'fois')}.`,
+    weekLead: 'Chaque case : un jour et un moment de la journée.',
+    weekTopSlot: (slot: string, slotCount: number) => `Le moment le plus sensible : ${slot}, ${n(slotCount, 'fois', 'fois')}.`,
+    weekTopDay: (day: string, dayCount: number) => `Le jour le plus chargé : le ${day}, ${n(dayCount, 'fois', 'fois')}.`,
     cellDetail: (day: string, slot: string, count: number, brokeOut: number) =>
       count === 0
         ? `${day}, ${slot} : aucun moment noté.`
@@ -170,7 +170,7 @@ export const FOLLOW_COPY = {
     helpsAvoid: (label: string) => `À éviter : ${label.charAt(0).toLowerCase()}${label.slice(1)}.`,
     tagAvoid: 'À éviter',
     tagHelps: 'Dans son plan',
-    global: (rate: string, tried: number) => `tous les jeunes du DITEP : ${rate} (n = ${tried})`,
+    global: (rate: string, tried: number) => `tous les jeunes du DITEP : ${rate} (n = ${tried})`,
     monthlyTitle: 'Mois par mois',
     monthlyTop: (month: string, count: number, prev?: number) =>
       prev !== undefined ? `${month} est le mois le plus chargé (${count}), contre ${prev} le mois d’avant.` : `${month} est le mois le plus chargé (${count}).`,
