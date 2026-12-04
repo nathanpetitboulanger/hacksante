@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Runtime.CompilerServices;
+using System.Text.Json;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json.Serialization;
@@ -27,6 +29,18 @@ public record ChatTurn(string Role, string Text);
 public interface IChatModel
 {
     Task<string?> ChatAsync(string system, IReadOnlyList<ChatTurn> turns, CancellationToken ct);
+
+    /// <summary>Fait lire ce prompt au modèle (mis en cache) sans attendre de vraie réponse.</summary>
+    Task WarmAsync(string system, CancellationToken ct) =>
+        ChatAsync(system, new[] { new ChatTurn("user", "Bonjour") }, ct);
+
+    /// <summary>La réponse morceau par morceau. Par défaut: toute la réponse d’un coup (rien si null).</summary>
+    async IAsyncEnumerable<string> StreamAsync(string system, IReadOnlyList<ChatTurn> turns,
+        [EnumeratorCancellation] CancellationToken ct)
+    {
+        var answer = await ChatAsync(system, turns, ct);
+        if (!string.IsNullOrEmpty(answer)) yield return answer;
+    }
 }
 
 /// <summary>Ollama local (<c>/api/chat</c>, sans flux). Toute erreur → null; aucun texte n’est journalisé.</summary>
@@ -58,6 +72,49 @@ public sealed class OllamaChatModel : IChatModel
             return null;
         }
     }
+
+    /// <summary>Lit le prompt et produit un seul mot: le prompt reste en cache, le modèle est libre aussitôt.</summary>
+    public async Task WarmAsync(string system, CancellationToken ct)
+    {
+        try
+        {
+            var request = new OllamaRequest(_options.Model, false, "30m", new OllamaOptions(1),
+                new List<OllamaMessage> { new("system", system) });
+            using var response = await _http.PostAsJsonAsync($"{_options.BaseUrl.TrimEnd('/')}/api/chat", request, ct);
+        }
+        catch (Exception)
+        {
+            // Préchauffage au mieux.
+        }
+    }
+
+    /// <summary>Flux Ollama (<c>stream: true</c>): une ligne JSON par morceau. Les erreurs remontent à l’appelant.</summary>
+    public async IAsyncEnumerable<string> StreamAsync(string system, IReadOnlyList<ChatTurn> turns,
+        [EnumeratorCancellation] CancellationToken ct)
+    {
+        var messages = new List<OllamaMessage> { new("system", system) };
+        messages.AddRange(turns.Select(t => new OllamaMessage(t.Role, t.Text)));
+        var request = new OllamaRequest(_options.Model, true, "30m", new OllamaOptions(200), messages);
+        using var message = new HttpRequestMessage(HttpMethod.Post, $"{_options.BaseUrl.TrimEnd('/')}/api/chat")
+        {
+            Content = JsonContent.Create(request),
+        };
+        using var response = await _http.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, ct);
+        response.EnsureSuccessStatusCode();
+        await using var body = await response.Content.ReadAsStreamAsync(ct);
+        using var reader = new StreamReader(body);
+        while (await reader.ReadLineAsync(ct) is { } line)
+        {
+            if (line.Length == 0) continue;
+            var chunk = JsonSerializer.Deserialize<OllamaChunk>(line);
+            if (!string.IsNullOrEmpty(chunk?.Message?.Content)) yield return chunk.Message.Content;
+            if (chunk?.Done == true) yield break;
+        }
+    }
+
+    private sealed record OllamaChunk(
+        [property: JsonPropertyName("message")] OllamaMessage? Message,
+        [property: JsonPropertyName("done")] bool Done);
 
     private sealed record OllamaRequest(
         [property: JsonPropertyName("model")] string Model,
@@ -114,6 +171,20 @@ public static class HelpGuards
 
     private static readonly Regex SentenceBreak = new(@"(?<=[.!?…][»"")]?)\s+(?=[^\s»""])", RegexOptions.Compiled);
     private static readonly Regex Spaces = new(@"\s+", RegexOptions.Compiled);
+
+    /// <summary>
+    /// Retire du tampon les phrases terminées (une phrase l’est quand la suivante commence) et les renvoie,
+    /// espaces resserrés. Le reste, peut-être incomplet, reste dans le tampon.
+    /// </summary>
+    public static List<string> TakeCompleteSentences(StringBuilder buffer)
+    {
+        var parts = SentenceBreak.Split(Spaces.Replace(buffer.ToString(), " ").TrimStart());
+        buffer.Clear().Append(parts[^1]);
+        return parts[..^1].Select(p => p.Trim()).Where(p => p.Length > 0).ToList();
+    }
+
+    /// <summary>Texte espaces resserrés.</summary>
+    public static string Squeeze(string text) => Spaces.Replace(text, " ").Trim();
 
     /// <summary>Les <paramref name="n"/> premières phrases, espaces resserrés.</summary>
     public static string FirstSentences(string text, int n = 3)
@@ -200,6 +271,70 @@ public sealed class GuardedChat
         return reply.Length == 0 ? Scripted(request) : new AssistantReplyDto { Reply = reply, Mode = "ai" };
     }
 
+    /// <summary>
+    /// Même séquence que <see cref="RunAsync"/>, mais phrase par phrase dès qu’elle est écrite, pour la lire
+    /// à voix haute sans attendre la fin. Une phrase contraire à « À éviter » arrête le flux et envoie le repli
+    /// scripté avec <c>Replace</c> (la page remplace ce qu’elle a affiché). Rien n’a pu être dit → repli scripté.
+    /// </summary>
+    public async IAsyncEnumerable<AssistantStreamEvent> StreamAsync(GuardedChatRequest request,
+        [EnumeratorCancellation] CancellationToken ct)
+    {
+        var lastUser = request.Turns.LastOrDefault(t => t.Role == "user")?.Text ?? string.Empty;
+        if (HelpGuards.IsDanger(lastUser))
+        {
+            yield return new AssistantStreamEvent(request.SafetyText, "safety", false);
+            yield break;
+        }
+        if (!_options.Enabled)
+        {
+            yield return new AssistantStreamEvent(request.Scripted(), "scripted", false);
+            yield break;
+        }
+
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        cts.CancelAfter(TimeSpan.FromSeconds(Math.Max(1, _options.TimeoutSeconds)));
+        var buffer = new StringBuilder();
+        var sent = 0;
+        var failed = false;
+        await using (var chunks = _model.StreamAsync(request.System, request.Turns, cts.Token).GetAsyncEnumerator(cts.Token))
+        {
+            while (sent < request.MaxSentences)
+            {
+                bool more;
+                try { more = await chunks.MoveNextAsync(); }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+                catch (Exception) { more = false; failed = true; }
+                if (!more) break;
+
+                buffer.Append(chunks.Current);
+                foreach (var sentence in HelpGuards.TakeCompleteSentences(buffer))
+                {
+                    if (HelpGuards.Violates(sentence, request.AvoidStems))
+                    {
+                        yield return new AssistantStreamEvent(request.Scripted(), "scripted", sent > 0);
+                        yield break;
+                    }
+                    yield return new AssistantStreamEvent(sentence, "ai", false);
+                    if (++sent == request.MaxSentences) break;
+                }
+            }
+        }
+
+        // La fin du texte (sans espace après le point) n’est une phrase sûre que si le modèle a fini normalement.
+        var rest = HelpGuards.Squeeze(buffer.ToString());
+        if (!failed && sent < request.MaxSentences && rest.Length > 0)
+        {
+            if (HelpGuards.Violates(rest, request.AvoidStems))
+            {
+                yield return new AssistantStreamEvent(request.Scripted(), "scripted", sent > 0);
+                yield break;
+            }
+            yield return new AssistantStreamEvent(rest, "ai", false);
+            sent++;
+        }
+        if (sent == 0) yield return new AssistantStreamEvent(request.Scripted(), "scripted", false);
+    }
+
     private static readonly TimeSpan PrimeLimit = TimeSpan.FromSeconds(90);
 
     /// <summary>
@@ -215,7 +350,7 @@ public sealed class GuardedChat
             try
             {
                 using var cts = new CancellationTokenSource(PrimeLimit);
-                await model.ChatAsync(system, new[] { new ChatTurn("user", "Bonjour") }, cts.Token);
+                await model.WarmAsync(system, cts.Token);
             }
             catch (Exception)
             {
@@ -228,6 +363,9 @@ public sealed class GuardedChat
         new() { Reply = request.Scripted(), Mode = "scripted" };
 }
 
+/// <summary>Une phrase du flux. <c>Replace</c>: remplacer tout ce qui a été affiché pour cette réponse.</summary>
+public sealed record AssistantStreamEvent(string Text, string Mode, bool Replace);
+
 /// <summary>Assistant d’aide: fait patienter et guide l’adulte en attendant un accompagnateur humain.</summary>
 public interface IHelpAssistant
 {
@@ -235,6 +373,8 @@ public interface IHelpAssistant
     /// <summary>Prépare le modèle au prompt de cette conversation (arrière-plan, n’attend pas la réponse).</summary>
     Task PrimeAsync(string childId, CancellationToken ct);
     Task<AssistantReplyDto> ReplyAsync(string childId, IReadOnlyList<ChatTurn> turns, CancellationToken ct);
+    /// <summary>La même réponse, phrase par phrase.</summary>
+    IAsyncEnumerable<AssistantStreamEvent> StreamAsync(string childId, IReadOnlyList<ChatTurn> turns, CancellationToken ct);
 }
 
 public class HelpAssistant : IHelpAssistant
@@ -269,18 +409,27 @@ public class HelpAssistant : IHelpAssistant
         _chat.Prime(SystemPrompt(brief, firstName));
     }
 
-    public async Task<AssistantReplyDto> ReplyAsync(string childId, IReadOnlyList<ChatTurn> turns, CancellationToken ct)
+    public async Task<AssistantReplyDto> ReplyAsync(string childId, IReadOnlyList<ChatTurn> turns, CancellationToken ct) =>
+        await _chat.RunAsync(await RequestAsync(childId, turns, ct), ct);
+
+    public async IAsyncEnumerable<AssistantStreamEvent> StreamAsync(string childId, IReadOnlyList<ChatTurn> turns,
+        [EnumeratorCancellation] CancellationToken ct)
+    {
+        var request = await RequestAsync(childId, turns, ct);
+        await foreach (var e in _chat.StreamAsync(request, ct)) yield return e;
+    }
+
+    private async Task<GuardedChatRequest> RequestAsync(string childId, IReadOnlyList<ChatTurn> turns, CancellationToken ct)
     {
         var (brief, firstName) = await LoadAsync(childId, ct);
         var avoid = brief?.Items.FirstOrDefault(i => i.Key == "avoid")?.Text;
-
-        return await _chat.RunAsync(new GuardedChatRequest(
+        return new GuardedChatRequest(
             SystemPrompt(brief, firstName),
             turns,
             HelpGuards.ActiveAvoidStems(avoid),
             SafetyText,
             () => ScriptedReply(brief),
-            MaxSentences: 3), ct);
+            MaxSentences: 3);
     }
 
     /// <summary>Résumé du demandeur (persona courante) et prénom de l’enfant.</summary>
