@@ -52,31 +52,55 @@ export class SpeechService {
     const gen = ++this.generation;
     const busy = synth.speaking || synth.pending;
     synth.cancel();
+    this.pending = 0;
     this.current.set(id);
-
-    const start = () => {
-      if (gen !== this.generation) return;
-      chunks.forEach((chunk, i) => {
-        const u = new SpeechSynthesisUtterance(chunk);
-        u.lang = this.voice?.lang ?? 'fr-FR';
-        if (this.voice) u.voice = this.voice;
-        u.rate = 0.95;
-        u.pitch = 1;
-        const last = i === chunks.length - 1;
-        u.addEventListener('end', () => {
-          if (last && gen === this.generation) this.current.set(null);
-        });
-        u.addEventListener('error', (e: SpeechSynthesisErrorEvent) => {
-          if (gen !== this.generation) return;
-          if (e.error === 'interrupted' || e.error === 'canceled') return;
-          this.current.set(null);
-        });
-        synth.speak(u);
-      });
-    };
     // Chrome may drop an utterance queued in the same tick as cancel(): give it a moment.
-    if (busy) setTimeout(start, 80);
-    else start();
+    this.ready = busy ? new Promise((r) => setTimeout(r, 80)) : Promise.resolve();
+    void this.ready.then(() => this.queue(chunks, gen));
+  }
+
+  /**
+   * Adds `text` after what `id` is saying (a reply read sentence by sentence as it is written),
+   * without cutting it; if `id` is not speaking, same as `speak`.
+   */
+  say(text: string | readonly string[], id = 'default'): void {
+    if (!this.synth || this.current() !== id) {
+      this.speak(text, id);
+      return;
+    }
+    const chunks = toChunks(speechText(text));
+    if (!chunks.length) return;
+    const gen = this.generation;
+    void this.ready.then(() => this.queue(chunks, gen));
+  }
+
+  private pending = 0;
+  private ready: Promise<void> = Promise.resolve();
+
+  private queue(chunks: readonly string[], gen: number): void {
+    const synth = this.synth;
+    if (!synth || gen !== this.generation) return;
+    for (const chunk of chunks) {
+      const u = new SpeechSynthesisUtterance(chunk);
+      u.lang = this.voice?.lang ?? 'fr-FR';
+      if (this.voice) u.voice = this.voice;
+      u.rate = 0.95;
+      u.pitch = 1;
+      this.pending++;
+      u.addEventListener('end', () => this.finished(gen));
+      u.addEventListener('error', (e: SpeechSynthesisErrorEvent) => {
+        if (gen !== this.generation) return;
+        if (e.error === 'interrupted' || e.error === 'canceled') return;
+        this.finished(gen);
+      });
+      synth.speak(u);
+    }
+  }
+
+  private finished(gen: number): void {
+    if (gen !== this.generation) return;
+    this.pending = Math.max(0, this.pending - 1);
+    if (this.pending === 0) this.current.set(null);
   }
 
   /** Same button, second tap: stop. */

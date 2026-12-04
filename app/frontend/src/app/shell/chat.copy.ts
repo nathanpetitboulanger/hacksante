@@ -15,6 +15,7 @@ export const CHAT_COPY = {
   you: 'Vous',
   assistant: 'Assistant',
   tooLong: 'Message trop long : 1000 caractères au plus.',
+  helpGreeting: 'Je suis l’assistant de Relais, une intelligence artificielle. Dites-moi ce qui se passe, je vous écoute.',
   helpTitle: 'Je veux de l’aide',
   helpLabel: 'Assistant IA · ne remplace pas un professionnel',
   helpStarting: 'Je préviens un accompagnateur…',

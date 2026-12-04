@@ -20,7 +20,7 @@ import { SessionStore } from '../core/session.store';
 import { SpeechService } from '../core/speech.service';
 import { VoiceInputService } from '../core/voice-input.service';
 import { AssistantPanelService } from '../core/assistant-panel.service';
-import { HelpApi, HelpRequestCreatedDto } from '../core/api/help.api';
+import { HelpApi, HelpRequestCreatedDto, HelpStreamError } from '../core/api/help.api';
 import { EmergencyButtonsComponent, telHref } from '../features/rising/call-sheet.component';
 import { IconButtonComponent } from '../ui/icon-button.component';
 import { IconComponent } from '../ui/icon.component';
@@ -230,6 +230,8 @@ export class ChatLauncherComponent {
   private pendingListen: string | null = null;
   private pendingSeen = false;
   private quickFails = 0;
+  /** Help mode: the adult spoke before the request was created; sent once it exists. */
+  private queued = false;
   protected readonly micBlocked = signal(false);
 
   protected readonly open = signal(false);
@@ -364,6 +366,9 @@ export class ChatLauncherComponent {
     this.helpStatus.set('starting');
     this.open.set(true);
     const gen = this.generation;
+    // The adult describes the problem at once: the mic opens before anything is said aloud.
+    this.addAssistant(this.copy.helpGreeting);
+    if (this.voice.supported) void this.listen();
     this.helpApi.create(childId).subscribe({
       next: (created) => {
         if (gen !== this.generation) {
@@ -372,12 +377,21 @@ export class ChatLauncherComponent {
         }
         this.help.set(created);
         this.helpStatus.set(created.status === 'seen' ? 'seen' : 'open');
-        this.addAssistant(created.greeting);
         this.poll = setInterval(() => this.refreshStatus(created.id, gen), 5000);
+        // Spoken before the request existed: send it now.
+        if (this.queued) {
+          this.queued = false;
+          void this.streamHelp(gen);
+        }
       },
       error: () => {
         if (gen !== this.generation) return;
         this.helpStatus.set('offline');
+        if (this.queued) {
+          this.queued = false;
+          this.thinking.set(false);
+          this.error.set(this.copy.failed);
+        }
       },
     });
   }
@@ -391,16 +405,56 @@ export class ChatLauncherComponent {
     });
   }
 
-  /** Adds an assistant bubble; in help mode it is also read aloud. */
-  private addAssistant(text: string): void {
+  /** Adds an assistant bubble and returns its id. */
+  private addAssistant(text: string): number {
     const id = this.nextId++;
     this.turns.update((t) => [...t, { id, role: 'assistant', text }]);
-    if (this.mode() !== 'help') return;
-    // Hands-free: once the reply has been read aloud, the mic opens by itself.
-    this.pendingSeen = false;
-    if (this.voice.supported) this.pendingListen = 'chat-' + id;
-    if (this.speech.supported) this.speech.speak(text, 'chat-' + id);
-    else if (this.voice.supported) void this.listen();
+    return id;
+  }
+
+  private setTurnText(id: number, text: string): void {
+    this.turns.update((t) => t.map((x) => (x.id === id ? { ...x, text } : x)));
+  }
+
+  /**
+   * Help mode: streams the reply, reading each sentence aloud as soon as it arrives, then listens
+   * again once everything has been said (hands-free, like a call).
+   */
+  private async streamHelp(gen: number): Promise<void> {
+    const help = this.help();
+    if (!help) return;
+    let turnId: number | null = null;
+    try {
+      await this.helpApi.stream(help.id, this.messages(), (e) => {
+        if (gen !== this.generation) return;
+        this.thinking.set(false);
+        if (turnId === null) turnId = this.addAssistant(e.text);
+        else if (e.replace) this.setTurnText(turnId, e.text);
+        else {
+          const id = turnId;
+          this.turns.update((t) => t.map((x) => (x.id === id ? { ...x, text: `${x.text} ${e.text}` } : x)));
+        }
+        if (e.replace) this.speech.speak(e.text, 'chat-' + turnId);
+        else this.speech.say(e.text, 'chat-' + turnId);
+      });
+    } catch (err) {
+      if (gen !== this.generation) return;
+      this.error.set(err instanceof HelpStreamError && err.status === 400 ? this.copy.tooLong : this.copy.failed);
+    }
+    if (gen !== this.generation) return;
+    this.thinking.set(false);
+    if (!this.voice.supported || this.micBlocked() || !this.open()) return;
+    const sid = turnId === null ? null : 'chat-' + turnId;
+    if (sid && this.speech.speakingId() === sid) {
+      this.pendingListen = sid;
+      this.pendingSeen = true;
+    } else void this.listen();
+  }
+
+  private messages(): ChatMessageDto[] {
+    return this.turns()
+      .slice(-MAX_TURNS)
+      .map(({ role, text }) => ({ role, text }));
   }
 
   private stopPoll(): void {
@@ -419,20 +473,18 @@ export class ChatLauncherComponent {
     const el = this.field()?.nativeElement;
     if (el) el.value = '';
     this.turns.update((t) => [...t, { id: this.nextId++, role: 'user', text }]);
-    const messages: ChatMessageDto[] = this.turns()
-      .slice(-MAX_TURNS)
-      .map(({ role, text }) => ({ role, text }));
-    // The server wants the conversation to start anywhere but end with the adult.
     this.thinking.set(true);
     const gen = this.generation;
-    const helpId = this.mode() === 'help' ? this.help()?.id : undefined;
-    if (this.mode() === 'help' && helpId === undefined) {
-      this.thinking.set(false);
-      this.error.set(this.copy.failed);
+    if (this.mode() === 'help') {
+      if (this.help()) void this.streamHelp(gen);
+      else if (this.helpStatus() === 'starting') this.queued = true;
+      else {
+        this.thinking.set(false);
+        this.error.set(this.copy.failed);
+      }
       return;
     }
-    const call = helpId !== undefined ? this.helpApi.messages(helpId, messages) : this.api.chat(childId, messages);
-    call.subscribe({
+    this.api.chat(childId, this.messages()).subscribe({
       next: (r) => {
         if (gen !== this.generation) return;
         this.thinking.set(false);
@@ -452,6 +504,7 @@ export class ChatLauncherComponent {
     this.pendingListen = null;
     this.pendingSeen = false;
     this.quickFails = 0;
+    this.queued = false;
     this.micBlocked.set(false);
     this.stopPoll();
     const help = this.help();

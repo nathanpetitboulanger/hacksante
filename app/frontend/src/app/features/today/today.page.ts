@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { combineLatest, filter, of, switchMap } from 'rxjs';
@@ -16,6 +16,7 @@ import { IconComponent } from '../../ui/icon.component';
 import { PillComponent } from '../../ui/pill.component';
 import { SkeletonComponent } from '../../ui/skeleton.component';
 import { AssistantPanelService } from '../../core/assistant-panel.service';
+import { HelpApi } from '../../core/api/help.api';
 import { BriefCardComponent } from './brief-card.component';
 import { DayCardComponent } from './day-card.component';
 import { ShareSheetComponent } from './share-sheet.component';
@@ -79,6 +80,13 @@ export class TodayPage {
   protected readonly shareOpen = signal(false);
   /** Phone-only « Je veux de l’aide »: opens the shell assistant in help mode. */
   protected readonly assistant = inject(AssistantPanelService);
+  private readonly helpApi = inject(HelpApi);
+  /** Phones show « Je veux de l’aide »: warm the model now so the first sentence gets a fast spoken reply. */
+  private readonly primeHelp = effect(() => {
+    const id = this.child()?.id;
+    if (!id || !window.matchMedia('(max-width: 767.98px)').matches) return;
+    untracked(() => this.helpApi.prime(id).subscribe({ error: () => undefined }));
+  });
 
   private readonly request = computed(() => ({
     id: this.child()?.id ?? null,
