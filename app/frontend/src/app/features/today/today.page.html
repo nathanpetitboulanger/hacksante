@@ -153,6 +153,24 @@
           @case ('ready') {
             @if (brief(); as b) {
               <app-brief-card [brief]="b" [childName]="child()?.firstName ?? ''" [transport]="isTransport()" />
+              @if (!isTransport()) {
+                <button
+                  type="button"
+                  class="share-cta press mt-3 flex min-h-touch-lg w-full items-center gap-4 rounded-lg border border-border bg-surface px-5 py-4 text-left shadow-1"
+                  aria-haspopup="dialog"
+                  (click)="shareOpen.set(true)"
+                >
+                  <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-ink">
+                    <ui-icon name="share-2" [size]="24" />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-body-lg font-bold text-ink">{{ copy.shareCta }}</span>
+                    <span class="block text-body text-ink-2">{{ copy.shareCtaSub(child()?.firstName ?? '') }}</span>
+                  </span>
+                  <ui-icon name="chevron-right" [size]="22" class="share-arrow text-ink-2" />
+                </button>
+                <app-share-sheet [(open)]="shareOpen" [brief]="b" [childName]="child()?.firstName ?? ''" />
+              }
             }
           }
           @case ('loading') {

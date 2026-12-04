@@ -70,6 +70,27 @@ export const TODAY_COPY = {
     { link: '/carte', icon: 'map', title: 'Carte', text: 'Où et quand c’est plus difficile.' },
   ],
 
+  // Partager le résumé (P2-2): a short, minimised summary for a summer or stand-in caregiver
+  shareCta: 'Partager le résumé',
+  shareCtaSub: (child: string) => `Pour la personne qui garde ${child} quelques jours`,
+  shareTitle: 'Partager le résumé',
+  shareLead: (child: string) =>
+    `Pour la personne qui garde ${child} quelques jours${NNBSP}: l’essentiel, en mots simples.`,
+  sharePreview: 'Ce que la personne verra',
+  shareHeading: (child: string) => `${child}, l’essentiel`,
+  shareSay: 'À lui dire',
+  shareCall: 'Qui appeler',
+  shareLinkLabel: 'Le lien à envoyer',
+  shareCopy: 'Copier le lien',
+  shareCopied: 'Lien copié. Vous pouvez le coller dans un message.',
+  shareCopyFailed: 'La copie n’a pas marché. Le lien est sélectionné : copiez-le à la main.',
+  shareQr: 'Ou faites scanner ce code',
+  shareQrAria: (link: string) => `Code QR du lien ${link}`,
+  shareValid: (until: string) => `Valable 7 jours, jusqu’au ${until}`,
+  sharePrivacy: 'Ce lien ne montre ni diagnostic ni histoire familiale.',
+  shareDemo: 'Démonstration : le lien n’ouvre rien pour l’instant.',
+  shareEmpty: 'Le résumé n’est pas encore prêt. Réessayez dans un instant.',
+
   retry: 'Réessayer',
   loadError: 'Connexion difficile. On réessaie.',
 } as const;

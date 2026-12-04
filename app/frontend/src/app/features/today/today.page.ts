@@ -17,6 +17,7 @@ import { PillComponent } from '../../ui/pill.component';
 import { SkeletonComponent } from '../../ui/skeleton.component';
 import { BriefCardComponent } from './brief-card.component';
 import { DayCardComponent } from './day-card.component';
+import { ShareSheetComponent } from './share-sheet.component';
 import { TODAY_COPY } from './today.copy';
 import { LOADING, Load, dataOf, episodeSentences, evidenceLines, load } from './today.data';
 
@@ -43,6 +44,7 @@ const INITIAL: TodayState = { day: LOADING, brief: LOADING };
     EvidenceComponent,
     IconComponent,
     PillComponent,
+    ShareSheetComponent,
     SkeletonComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -54,6 +56,10 @@ const INITIAL: TodayState = { day: LOADING, brief: LOADING };
     .cta { background-image: radial-gradient(130% 140% at 100% 0%, color-mix(in srgb, var(--c-primary-500) 55%, transparent) 0%, transparent 60%); }
     .cta:hover .cta-arrow { transform: translateX(3px); }
     .cta-arrow { transition: transform var(--d-fast) var(--e-standard); }
+    .share-cta { transition: box-shadow var(--d-base) var(--e-standard), background-color var(--d-fast) var(--e-standard); animation: relais-rise-in var(--d-base) var(--e-standard) 600ms both; }
+    .share-cta:hover { box-shadow: var(--sh-2); }
+    .share-cta:hover .share-arrow { transform: translateX(3px); }
+    .share-arrow { transition: transform var(--d-fast) var(--e-standard); }
   `,
 })
 export class TodayPage {
@@ -69,6 +75,7 @@ export class TodayPage {
   protected readonly isParent = computed(() => this.session.audience() === 'parent');
   protected readonly isTransport = computed(() => this.session.audience() === 'transport');
   private readonly reload = signal(0);
+  protected readonly shareOpen = signal(false);
 
   private readonly request = computed(() => ({
     id: this.child()?.id ?? null,
