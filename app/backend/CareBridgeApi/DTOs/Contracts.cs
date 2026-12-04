@@ -521,6 +521,37 @@ public class EpisodeDto
     public double? Lng { get; set; }
     /// <summary>Expert view: every remaining Excel column, keyed by its French column name.</summary>
     public Dictionary<string, string?>? Pro { get; set; }
+    /// <summary>Set once the referent has read (and maybe corrected) an episode noted in the app (P1-4).</summary>
+    public EpisodeReviewDto? Reviewed { get; set; }
+}
+
+/// <summary>Referent review of an APP / FAMILLE episode (P1-4).</summary>
+public class EpisodeReviewDto
+{
+    /// <summary>Reviewer's first name ("Valérie").</summary>
+    public string By { get; set; } = string.Empty;
+    public DateTime At { get; set; }
+    public bool Corrected { get; set; }
+}
+
+/// <summary>POST /episodes/{id}/review body: no draft = validated as is (P1-4).</summary>
+public class EpisodeReviewRequestDto
+{
+    public EpisodeDraftDto? Draft { get; set; }
+}
+
+/// <summary>GET /children/{id}/episodes/pending: an episode noted in the app, waiting for the referent (P1-4).</summary>
+public class PendingEpisodeDto
+{
+    public EpisodeDto Episode { get; set; } = new();
+    /// <summary>The episode as journal chips, ready for the shared journal editor.</summary>
+    public EpisodeDraftDto Draft { get; set; } = new();
+    /// <summary>Who noted it ("Nadia"), with their role ("Maman d’Axel").</summary>
+    public string RecordedBy { get; set; } = string.Empty;
+    public string? RecordedByRole { get; set; }
+    /// <summary>veille | ca-monte | famille</summary>
+    public string Via { get; set; } = "famille";
+    public DateTime RecordedAt { get; set; }
 }
 
 public class ResponderDto

@@ -220,6 +220,10 @@ public class Incident
     public double? Lat { get; set; }
     public double? Lng { get; set; }
     public int? CrisisSessionId { get; set; }
+    /// <summary>Referent review of an episode noted in the app (P1-4): first name of the reviewer, when, corrected or not.</summary>
+    [StringLength(100)] public string? ReviewedBy { get; set; }
+    public DateTime? ReviewedAt { get; set; }
+    public bool ReviewCorrected { get; set; }
 
     // Navigation
     public ICollection<IncidentBehaviour> IncidentBehaviours { get; set; } = new List<IncidentBehaviour>();

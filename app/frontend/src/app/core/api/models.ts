@@ -538,6 +538,35 @@ export interface EpisodeDto {
   lng?: number;
   /** Expert view: every remaining Excel column, keyed by its French column name (values may be null). */
   pro?: Record<string, string | null>;
+  /** Set once the referent has read (and maybe corrected) an episode noted in the app (P1-4). */
+  reviewed?: EpisodeReviewDto;
+}
+
+/** Referent review of an APP / FAMILLE episode (P1-4). */
+export interface EpisodeReviewDto {
+  /** Reviewer's first name ("Valérie"). */
+  by: string;
+  at: IsoDateTime;
+  corrected: boolean;
+}
+
+/** POST /episodes/{id}/review body: no draft = validated as is. */
+export interface EpisodeReviewRequestDto {
+  draft?: EpisodeDraftDto;
+}
+
+export type PendingVia = 'veille' | 'ca-monte' | 'famille';
+
+/** GET /children/{id}/episodes/pending: an episode noted in the app, waiting for the referent (P1-4). */
+export interface PendingEpisodeDto {
+  episode: EpisodeDto;
+  /** The episode as journal chips, ready for the shared journal editor. */
+  draft: EpisodeDraftDto;
+  /** Who noted it ("Nadia"), with their role. */
+  recordedBy: string;
+  recordedByRole?: string;
+  via: PendingVia;
+  recordedAt: IsoDateTime;
 }
 
 export interface ResponderDto {

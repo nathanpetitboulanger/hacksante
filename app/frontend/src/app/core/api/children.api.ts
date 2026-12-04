@@ -8,11 +8,14 @@ import {
   ChildProfileDto,
   ChildSummaryDto,
   DayDto,
+  EpisodeDraftDto,
   EpisodeDto,
   EpisodeQuery,
+  EpisodeReviewRequestDto,
   EpisodeSource,
   InsightsDto,
   IsoDate,
+  PendingEpisodeDto,
 } from './models';
 
 /** Understanding a child: list, profile, brief, day, insights, episodes, calendar (circle: CrisisApi). */
@@ -52,6 +55,17 @@ export class ChildrenApi {
     return this.http.get<EpisodeDto[]>(`${API}/children/${seg(childId)}/episodes`, {
       params: toParams(query),
     });
+  }
+
+  /** GET /children/{id}/episodes/pending — episodes noted in the app, waiting for the referent (referent only). */
+  pendingEpisodes(childId: string): Observable<PendingEpisodeDto[]> {
+    return this.http.get<PendingEpisodeDto[]>(`${API}/children/${seg(childId)}/episodes/pending`);
+  }
+
+  /** POST /episodes/{id}/review — the referent validates, optionally with a corrected draft (referent only). */
+  reviewEpisode(episodeId: number, corrected?: EpisodeDraftDto): Observable<EpisodeDto> {
+    const body: EpisodeReviewRequestDto = corrected ? { draft: corrected } : {};
+    return this.http.post<EpisodeDto>(`${API}/episodes/${seg(episodeId)}/review`, body);
   }
 
   /** GET /children/{id}/calendar?month=YYYY-MM */
