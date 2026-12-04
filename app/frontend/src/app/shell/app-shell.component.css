@@ -116,13 +116,15 @@
   }
 }
 
-/* The referent has one more header button (L'équipe): on narrow phones the level chip keeps
-   only its icon (its aria-label still says the level) so the child's name stays readable. */
+/* Narrow phones, every persona: the level chip keeps only its icon (its aria-label still says
+   the level, a tooltip too) so the child's name and unit stay readable next to it. */
 @media (max-width: 479px) {
-  .level-chip.compact {
+  .level-chip {
+    justify-content: center;
+    min-width: var(--touch);
     padding-inline: var(--sp-3);
   }
-  .level-chip.compact .level-label {
+  .level-chip .level-label {
     position: absolute;
     width: 1px;
     height: 1px;
