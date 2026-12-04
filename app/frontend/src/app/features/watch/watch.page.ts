@@ -40,6 +40,7 @@ import { ToastService } from '../../ui/toast/toast.service';
 import { WaveformComponent } from '../../ui/waveform.component';
 import { EmergencyButtonsComponent } from '../rising/call-sheet.component';
 import { JournalEditorComponent } from '../rising/journal-editor/journal-editor.component';
+import { ZoneProposalComponent } from '../map/zone-proposal.component';
 import { MockCallComponent } from './mock-call.component';
 import { WATCH_COPY } from './watch.copy';
 
@@ -74,6 +75,7 @@ const mmss = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padS
     EmergencyButtonsComponent,
     JournalEditorComponent,
     MockCallComponent,
+    ZoneProposalComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
@@ -223,13 +225,16 @@ const mmss = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padS
                 </p>
                 <p class="text-body-lg text-ink">{{ e.summary }}</p>
               </div>
+              @if (savedAt() && childId(); as id) {
+                <app-zone-proposal class="mt-4 w-full" variant="card" [childId]="id" [childName]="childName()" [at]="savedAt()" />
+              }
             }
             <div class="mt-6 flex w-full flex-col gap-3 sm:flex-row">
               <a routerLink="/suivi" [queryParams]="{ onglet: 'histoire' }" class="link-btn press flex-1">
                 <ui-icon name="book-heart" [size]="28" />
                 {{ copy.seeHistory }}
               </a>
-              <ui-button size="lg" variant="secondary" icon="audio-waveform" [block]="true" (click)="resume()">{{ copy.resume }}</ui-button>
+              <ui-button class="sm:min-w-0 sm:flex-1" size="lg" variant="secondary" icon="audio-waveform" [block]="true" (click)="resume()">{{ copy.resume }}</ui-button>
             </div>
           </section>
         }
@@ -476,6 +481,11 @@ export class WatchPage {
   protected readonly correcting = signal(false);
   protected readonly saving = signal(false);
   protected readonly episode = signal<EpisodeDto | null>(null);
+  /** Where the saved episode happened (only with the location consent): asks for a difficult place there. */
+  protected readonly savedAt = computed(() => {
+    const e = this.episode();
+    return e?.lat != null && e?.lng != null ? { lat: e.lat, lng: e.lng } : null;
+  });
 
   /** Who Relais rings without "Je gère": the first circle contact flagged callIfNoFeedback. */
   protected readonly callTarget = computed<ContactDto | null>(() => {

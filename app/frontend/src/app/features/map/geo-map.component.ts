@@ -26,6 +26,7 @@ import { PillComponent } from '../../ui/pill.component';
 import { SheetComponent } from '../../ui/sheet.component';
 import { ToastService } from '../../ui/toast/toast.service';
 import { iconSvg } from './map-icons';
+import { ZoneProposalComponent } from './zone-proposal.component';
 import { MAP_COPY } from './map.copy';
 import { circleRing, cssVar, distanceM, mediaSignal } from './map.util';
 
@@ -52,7 +53,7 @@ interface ZoneRow {
 @Component({
   selector: 'app-geo-map',
   standalone: true,
-  imports: [ButtonComponent, EmptyComponent, IconButtonComponent, IconComponent, PillComponent, SheetComponent],
+  imports: [ButtonComponent, EmptyComponent, IconButtonComponent, IconComponent, PillComponent, SheetComponent, ZoneProposalComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // MapLibre builds its own DOM (controls, markers): its stylesheet and ours must be global.
   encapsulation: ViewEncapsulation.None,
@@ -64,6 +65,8 @@ interface ZoneRow {
 export class GeoMapComponent {
   readonly geo = input.required<GeoMapDto>();
   readonly childId = input.required<string>();
+  /** Zone to focus once the map is ready (?lieu= from the Veille's « Voir sur la carte »). */
+  readonly focusOnLoad = input<number | null>(null);
   readonly openDitep = output<void>();
 
   protected readonly copy = MAP_COPY;
@@ -178,6 +181,8 @@ export class GeoMapComponent {
         this.status.set('ready');
         try {
           this.addLayers();
+          const id = this.focusOnLoad();
+          if (id !== null && this.zones().some((z) => z.id === id)) this.focusZone(id, false);
         } catch {
           /* the zones stay usable as a list */
         }
@@ -524,17 +529,22 @@ export class GeoMapComponent {
           this.saving.set(false);
           this.sheetOpen.set(false);
           this.clearDraft();
-          this.added.update((list) => [...list, zone]);
-          this.focusedId.set(zone.id);
-          this.grow(zone);
-          this.focusZone(zone.id, false);
-          this.toast.success(MAP_COPY.saved(zone.label));
+          this.onAdded(zone);
         },
         error: () => {
           this.saving.set(false);
           this.toast.show(MAP_COPY.saveError, { tone: 'watch', icon: 'wifi-off', durationMs: 5000 });
         },
       });
+  }
+
+  /** A new zone (added by hand, or accepted from Relais' proposal): grows in, focused, announced. */
+  protected onAdded(zone: ZoneDto, scrollToMap = false): void {
+    this.added.update((list) => [...list, zone]);
+    this.focusedId.set(zone.id);
+    this.grow(zone);
+    this.focusZone(zone.id, scrollToMap);
+    this.toast.success(MAP_COPY.saved(zone.label));
   }
 
   /** New circle grows from 0 with a spring (SPEC §7.5, 800 ms). */

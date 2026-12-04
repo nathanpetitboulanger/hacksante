@@ -84,6 +84,19 @@ export const MAP_COPY = {
   zoneEpisodes: (n: number) =>
     n === 0 ? 'Aucun moment difficile noté ici' : n === 1 ? '1 moment difficile noté ici' : `${n} moments difficiles notés ici`,
   zoneByYou: 'Ajouté par vous',
+  zoneByRelais: 'Repéré par Relais',
+
+  // ------------------------------------------------- automatic proposal (P1-3)
+  proposalEyebrow: 'Relais a remarqué',
+  proposalQuestion: (n: number) => `${n} épisodes ici. En faire un lieu difficile\u202f?`,
+  proposalWhy: 'Vous pourrez le retirer à tout moment.',
+  proposalYes: 'Oui',
+  proposalLater: 'Plus tard',
+  proposalAria: (n: number, label: string) => `${n} épisodes notés près de «\u202f${label}\u202f»`,
+  proposalDone: (label: string) => `«\u202f${label}\u202f» est sur votre carte, en lieu difficile.`,
+  proposalDoneSub: (child: string) => `Ceux qui s’occupent ${deName(child)} le verront aussi sur la carte.`,
+  proposalSee: 'Voir sur la carte',
+  proposalError: 'Le lieu n’a pas pu être ajouté. On réessaie\u202f?',
   ditepChip: (n: number) => `Au DITEP · ${n} épisode${n > 1 ? 's' : ''}`,
   ditepAria: (n: number) => `DITEP «\u202fLes Crêtes\u202f»\u202f: ${n} épisode${n > 1 ? 's' : ''}. Voir le plan du DITEP`,
   homeLabel: 'Maison',

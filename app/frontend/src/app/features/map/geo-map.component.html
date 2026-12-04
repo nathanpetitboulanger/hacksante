@@ -1,3 +1,5 @@
+<app-zone-proposal class="mb-4" variant="banner" [childId]="childId()" (accepted)="onAdded($event, true)" />
+
 <div class="geo-grid">
   <!-- Map, or the soft placeholder when tiles cannot load -->
   <div class="geo-map-col">
@@ -108,6 +110,8 @@
                         <span class="text-body font-bold text-ink">{{ r.zone.label }}</span>
                         @if (r.zone.source === 'user') {
                           <ui-pill size="sm" tone="accent" icon="sparkle" [label]="copy.zoneByYou" />
+                        } @else if (r.zone.source === 'auto') {
+                          <ui-pill size="sm" tone="accent" icon="sparkles" [label]="copy.zoneByRelais" />
                         }
                       </span>
                       @if (r.zone.note) {
@@ -121,7 +125,7 @@
                       <ui-icon name="map-pin" [size]="20" class="text-ink-3" />
                     }
                   </button>
-                  @if (r.zone.source === 'user') {
+                  @if (r.zone.source === 'user' || r.zone.source === 'auto') {
                     <ui-icon-button icon="trash-2" [label]="copy.deleteZone(r.zone.label)" (click)="remove(r.zone)" />
                   }
                 </li>

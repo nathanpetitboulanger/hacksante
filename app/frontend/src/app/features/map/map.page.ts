@@ -37,7 +37,7 @@ type MapTab = 'ditep' | 'lieux';
         @if (tab() === 'ditep') {
           <app-site-plan class="tab-in" [places]="d.site.places" [childName]="childName()" />
         } @else {
-          <app-geo-map class="tab-in" [geo]="d.geo" [childId]="childId()!" (openDitep)="setTab('ditep')" />
+          <app-geo-map class="tab-in" [geo]="d.geo" [childId]="childId()!" [focusOnLoad]="focusZoneId" (openDitep)="setTab('ditep')" />
         }
       } @else if (failed()) {
         <ui-empty icon="wifi-off" [title]="copy.loadErrorTitle" [text]="copy.loadErrorText" [actionLabel]="copy.retry" actionIcon="refresh-cw" (action)="load()" />
@@ -81,6 +81,8 @@ export class MapPage {
 
   protected readonly tab = signal<MapTab>(this.route.snapshot.queryParamMap.get('vue') === 'lieux' ? 'lieux' : 'ditep');
   protected readonly data = signal<MapDto | null>(null);
+  /** ?lieu=<zone id>: Nos lieux opens focused on that zone. */
+  protected readonly focusZoneId = Number(this.route.snapshot.queryParamMap.get('lieu')) || null;
   protected readonly failed = signal(false);
   protected readonly childId = computed(() => this.session.selectedChild()?.id ?? null);
   protected readonly childName = computed(() => this.session.selectedChild()?.firstName ?? '');
@@ -111,7 +113,7 @@ export class MapPage {
     this.tab.set(tab);
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { vue: tab === 'lieux' ? 'lieux' : null },
+      queryParams: { vue: tab === 'lieux' ? 'lieux' : null, lieu: null },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });
