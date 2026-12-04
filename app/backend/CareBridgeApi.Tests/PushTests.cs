@@ -42,7 +42,7 @@ public class PushTests : IClassFixture<HelpFactory>
     [Fact]
     public async Task Subscribe_is_upsert_and_moves_persona()
     {
-        var e = $"https://push.example/{Guid.NewGuid():N}";
+        var e = $"https://fcm.googleapis.com/fcm/send/{Guid.NewGuid():N}";
         Assert.Equal(HttpStatusCode.NoContent, (await _nadia.PostApiAsync("/push/subscriptions", Sub(e))).Status);
         Assert.Equal("nadia", Assert.Single(Rows(e)).PersonaId);
         Assert.Equal(HttpStatusCode.NoContent, (await _valerie.PostApiAsync("/push/subscriptions", Sub(e))).Status);
@@ -59,7 +59,7 @@ public class PushTests : IClassFixture<HelpFactory>
     [Fact]
     public async Task Remove_deletes()
     {
-        var e = $"https://push.example/{Guid.NewGuid():N}";
+        var e = $"https://fcm.googleapis.com/fcm/send/{Guid.NewGuid():N}";
         await _nadia.PostApiAsync("/push/subscriptions", Sub(e));
         Assert.Equal(HttpStatusCode.NoContent, (await _nadia.PostApiAsync("/push/subscriptions/remove", new { endpoint = e })).Status);
         Assert.Empty(Rows(e));
@@ -68,8 +68,8 @@ public class PushTests : IClassFixture<HelpFactory>
     [Fact]
     public async Task Gone_endpoint_is_cleaned_and_others_still_sent()
     {
-        var e1 = $"https://push.example/gone/{Guid.NewGuid():N}";
-        var e2 = $"https://push.example/ok/{Guid.NewGuid():N}";
+        var e1 = $"https://fcm.googleapis.com/fcm/send/gone/{Guid.NewGuid():N}";
+        var e2 = $"https://fcm.googleapis.com/fcm/send/ok/{Guid.NewGuid():N}";
         await _karim.PostApiAsync("/push/subscriptions", Sub(e1));
         await _valerie.PostApiAsync("/push/subscriptions", Sub(e2));
         var before = _factory.Push.Sent.Count;
@@ -86,9 +86,13 @@ public class PushTests : IClassFixture<HelpFactory>
     }
 
     [Theory]
-    [InlineData("http://push.example/abc")]
+    [InlineData("http://fcm.googleapis.com/abc")]
     [InlineData("/relative/path")]
     [InlineData("pas une adresse")]
+    [InlineData("https://example.com/x")]
+    [InlineData("https://localhost/x")]
+    [InlineData("https://evilfcm.googleapis.com.example.com/x")]
+    [InlineData("https://notfcm.googleapis.com/x")]
     public async Task Subscribe_rejects_non_https_endpoint(string endpoint)
     {
         var r = await _nadia.PostApiAsync("/push/subscriptions", Sub(endpoint));
@@ -99,7 +103,7 @@ public class PushTests : IClassFixture<HelpFactory>
     [Fact]
     public async Task Subscribe_rejects_oversized_keys()
     {
-        var e = $"https://push.example/{Guid.NewGuid():N}";
+        var e = $"https://fcm.googleapis.com/fcm/send/{Guid.NewGuid():N}";
         var r = await _nadia.PostApiAsync("/push/subscriptions",
             new { endpoint = e, keys = new { p256dh = new string('p', 201), auth = "a" } });
         Assert.Equal(HttpStatusCode.BadRequest, r.Status);
@@ -114,5 +118,33 @@ public class PushTests : IClassFixture<HelpFactory>
         var path = Path.Combine(Path.GetDirectoryName(_factory.DbPath)!, "vapid.json");
         Assert.True(File.Exists(path));
         Assert.Equal(UnixFileMode.UserRead | UnixFileMode.UserWrite, File.GetUnixFileMode(path));
+    }
+
+    [Theory]
+    [InlineData("https://fcm.googleapis.com/fcm/send/abc")]
+    [InlineData("https://web.push.apple.com/abc")]
+    [InlineData("https://updates.push.services.mozilla.com/wpush/v2/abc")]
+    [InlineData("https://wns2-par02p.notify.windows.com/?token=abc")]
+    public async Task Subscribe_accepts_real_push_services(string endpoint)
+    {
+        Assert.Equal(HttpStatusCode.NoContent, (await _nadia.PostApiAsync("/push/subscriptions", Sub(endpoint))).Status);
+        Assert.Single(Rows(endpoint));
+    }
+
+    [Fact]
+    public async Task Corrupt_vapid_file_is_replaced()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "relais-tests", $"corrupt-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(dir);
+        var path = Path.Combine(dir, "vapid.json");
+        File.WriteAllText(path, "{oops");
+        using var factory = RelaisFactory.On(Path.Combine(dir, "relais.db"), resetOnStart: true);
+        var key = (await factory.ClientAs("nadia").GetApiAsync("/push/public-key")).EnsureOk().J.Str("publicKey");
+        Assert.False(string.IsNullOrWhiteSpace(key));
+        var json = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path))!;
+        Assert.Equal(key, json.Str("PublicKey"));
+        if (!OperatingSystem.IsWindows())
+            Assert.Equal(UnixFileMode.UserRead | UnixFileMode.UserWrite, File.GetUnixFileMode(path));
+        Assert.Empty(Directory.GetFiles(dir, "vapid.*.tmp"));
     }
 }

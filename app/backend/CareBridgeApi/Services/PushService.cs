@@ -21,39 +21,55 @@ public static class VapidKeys
         if (!string.IsNullOrWhiteSpace(pub) && !string.IsNullOrWhiteSpace(priv)) return (subject, pub, priv);
 
         var path = Path.Combine(dbDirectory, "vapid.json");
-        if (File.Exists(path))
-        {
-            try
-            {
-                var stored = JsonSerializer.Deserialize<Stored>(File.ReadAllText(path),
-                    new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-                if (stored is not null && !string.IsNullOrWhiteSpace(stored.PublicKey) && !string.IsNullOrWhiteSpace(stored.PrivateKey))
-                    return (subject, stored.PublicKey, stored.PrivateKey);
-            }
-            catch (JsonException) { /* fichier abîmé: on régénère */ }
-        }
+        var existing = ReadValid(path);
+        if (existing is not null) return (subject, existing.PublicKey, existing.PrivateKey);
 
         var keys = VapidHelper.GenerateVapidKeys();
         Directory.CreateDirectory(dbDirectory);
-        // Écriture dans un fichier temporaire privé (0600), puis déplacement atomique sans écraser.
+        // Écriture dans un fichier temporaire privé (0600), puis déplacement atomique.
         var tmp = Path.Combine(dbDirectory, $"vapid.{Guid.NewGuid():N}.tmp");
-        var options = new FileStreamOptions { Mode = FileMode.CreateNew, Access = FileAccess.Write };
-        if (!OperatingSystem.IsWindows()) options.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
-        using (var fs = new FileStream(tmp, options))
-            JsonSerializer.Serialize(fs, new Stored(keys.PublicKey, keys.PrivateKey));
         try
         {
-            File.Move(tmp, path, overwrite: false);
+            var options = new FileStreamOptions { Mode = FileMode.CreateNew, Access = FileAccess.Write };
+            if (!OperatingSystem.IsWindows()) options.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
+            using (var fs = new FileStream(tmp, options))
+                JsonSerializer.Serialize(fs, new Stored(keys.PublicKey, keys.PrivateKey));
+
+            // Un fichier absent ou invalide est remplacé; un fichier valide apparu entre-temps (démarrage
+            // concurrent) l’emporte.
+            if (File.Exists(path))
+            {
+                var winner = ReadValid(path);
+                if (winner is not null) return (subject, winner.PublicKey, winner.PrivateKey);
+                File.Move(tmp, path, overwrite: true);
+            }
+            else
+            {
+                try { File.Move(tmp, path, overwrite: false); }
+                catch (IOException) when (ReadValid(path) is { } winner)
+                {
+                    return (subject, winner.PublicKey, winner.PrivateKey);
+                }
+            }
         }
-        catch (IOException) when (File.Exists(path))
+        finally
         {
-            File.Delete(tmp);   // un autre démarrage a gagné: on relit ses clés
-            var existing = JsonSerializer.Deserialize<Stored>(File.ReadAllText(path),
-                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-            if (existing is not null) return (subject, existing.PublicKey, existing.PrivateKey);
-            throw;
+            try { File.Delete(tmp); } catch (IOException) { /* best effort */ }
         }
         return (subject, keys.PublicKey, keys.PrivateKey);
+    }
+
+    private static Stored? ReadValid(string path)
+    {
+        try
+        {
+            if (!File.Exists(path)) return null;
+            var stored = JsonSerializer.Deserialize<Stored>(File.ReadAllText(path),
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            return stored is not null && !string.IsNullOrWhiteSpace(stored.PublicKey)
+                && !string.IsNullOrWhiteSpace(stored.PrivateKey) ? stored : null;
+        }
+        catch (Exception e) when (e is JsonException or IOException) { return null; }
     }
 }
 

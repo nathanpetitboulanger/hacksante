@@ -30,13 +30,24 @@ public class PushController : RelaisControllerBase
     private readonly CareBridgeDbContext _db;
     private readonly IClock _clock;
     private readonly VapidPublicKey _key;
+    private readonly string[] _allowedHosts;
 
-    public PushController(CareBridgeDbContext db, IClock clock, VapidPublicKey key)
+    private static readonly string[] DefaultHosts =
+        { "fcm.googleapis.com", "updates.push.services.mozilla.com", "push.apple.com", "notify.windows.com" };
+
+    public PushController(CareBridgeDbContext db, IClock clock, VapidPublicKey key, IConfiguration config)
     {
+        var configured = config.GetSection("Push:AllowedHosts").Get<string[]>();
+        _allowedHosts = configured is { Length: > 0 } ? configured : DefaultHosts;
         _db = db;
         _clock = clock;
         _key = key;
     }
+
+    /// <summary>Hôte d’un vrai service push (ou sous-domaine): évite que le serveur appelle une adresse interne.</summary>
+    private bool IsPushHost(string host) =>
+        _allowedHosts.Any(h => host.Equals(h, StringComparison.OrdinalIgnoreCase)
+                               || host.EndsWith("." + h, StringComparison.OrdinalIgnoreCase));
 
     [HttpGet("public-key")]
     public ActionResult<object> PublicKey() => Ok(new { publicKey = _key.Value });
@@ -45,7 +56,7 @@ public class PushController : RelaisControllerBase
     public async Task<IActionResult> Subscribe([FromBody] PushSubscriptionRequest body, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(body.Endpoint) || body.Endpoint.Length > 2048
-            || !Uri.TryCreate(body.Endpoint, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps
+            || !Uri.TryCreate(body.Endpoint, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps || !IsPushHost(uri.IdnHost)
             || string.IsNullOrWhiteSpace(body.Keys?.P256dh) || body.Keys.P256dh.Length > 200
             || string.IsNullOrWhiteSpace(body.Keys.Auth) || body.Keys.Auth.Length > 100)
             return Problem(statusCode: StatusCodes.Status400BadRequest, title: "Requête invalide",
