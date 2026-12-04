@@ -163,7 +163,9 @@ public class MapService : IMapService
                 Label = _vocab.IsExpert ? l.Label : (l.LabelSimple ?? l.Label),
                 Icon = l.Icon ?? place?.Icon,
                 X = l.X, Y = l.Y, W = l.W, H = l.H,
-                Kind = place?.SpaceType ?? (l.Kind == "outdoor" ? "EXTERIEUR" : "COLLECTIF"),
+                // Outdoor rooms of the plan (cour, transport, sorties) are EXTERIEUR so the UI draws them dashed;
+                // the others keep the Excel type_espace.
+                Kind = l.Kind == "outdoor" || place?.Outdoor == true ? "EXTERIEUR" : place?.SpaceType ?? "COLLECTIF",
                 Total = total,
                 Calmed = here.Count(r => r.Outcome == GuidanceService.OutcomeCalmed),
                 BrokeOut = here.Count(r => r.Outcome == "PASSAGE_A_LACTE"),
@@ -209,8 +211,8 @@ public class MapService : IMapService
                    (personal ? $" ({firstName})" : " (DITEP)");
         var what = FrenchText.ForSex(FrenchText.LowerFirst(entry.Simple), sex);
         return personal
-            ? $"Ici, ce qui a le mieux aidé {firstName}{FrenchText.Nbsp}: {what} ({tally.Helped} fois sur {tally.Tried})."
-            : $"Ici, au DITEP, ce qui aide le plus souvent{FrenchText.Nbsp}: {what} ({tally.Helped} fois sur {tally.Tried}).";
+            ? $"Ici, ce qui a le mieux aidé {firstName} ({tally.Helped} fois sur {tally.Tried}){FrenchText.Nbsp}: {what}."
+            : $"Ici, ce qui aide le plus souvent au DITEP ({tally.Helped} fois sur {tally.Tried}){FrenchText.Nbsp}: {what}.";
     }
 
     private (string Code, GuidanceService.Tally Tally)? Best(List<Row> rows)

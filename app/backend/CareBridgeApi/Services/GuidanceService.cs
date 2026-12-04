@@ -305,10 +305,10 @@ public class GuidanceService : IGuidanceService
         {
             if (s.Child.Helped > 0) why.Add($"A aidé {ctx.FirstName} {CountText(s.Child.Helped, s.Child.Tried)}");
             if (s.InFile) why.Add(why.Count == 0 ? "Noté dans son plan de crise" : "noté dans son plan de crise");
-            if (why.Count == 0 && s.Child.Tried > 0)
-                why.Add($"Essayé {s.Child.Tried} fois avec {ctx.FirstName}, sans effet net pour l'instant");
             if (why.Count == 0 && GlobalRate(s.Global) is double g)
                 why.Add($"Aide dans {FrenchText.Percent(g)} des situations au DITEP ({s.Global.Helped} sur {s.Global.Tried})");
+            if (why.Count == 0 && s.Child.Tried > 0)
+                why.Add($"Essayé {s.Child.Tried} fois avec {ctx.FirstName}, sans effet net pour l'instant");
             if (why.Count == 0) why.Add("Un geste simple qui fait souvent baisser la tension");
         }
 
@@ -371,7 +371,7 @@ public class GuidanceService : IGuidanceService
 
     /// <summary>
     /// Plan B: CONTENANCE codes flagged <c>planB</c> in vocab-fr.json, in the §4.6 order. Physical containment and
-    /// medication are never planB, so they never appear as instructions.
+    /// medication are never planB, so they never appear as instructions. Evidence: usage count only.
     /// </summary>
     private async Task<List<ActionDto>> PlanBAsync(string? childId, string? firstName, string? sex, CancellationToken ct)
     {
@@ -412,7 +412,7 @@ public class GuidanceService : IGuidanceService
             var global = Get(globalUse, e.Code);
             string why;
             if (Expert)
-                why = $"{_vocab.Label(e.Code, FamilyContainment)} · DITEP n = {global.Tried}" + (child.Tried > 0 ? $" · {firstName} n = {child.Tried}" : "");
+                why = $"DITEP n = {global.Tried}" +(child.Tried > 0 ? $" · {firstName} n = {child.Tried}" : "");
             else if (child.Tried > 0 && firstName is not null)
                 why = $"Déjà fait pour {firstName} ({child.Tried} fois)";
             else if (global.Tried > 0)
@@ -426,7 +426,9 @@ public class GuidanceService : IGuidanceService
                 Action = FrenchText.ForSex(e.Action!, sex),
                 Icon = e.Icon ?? "shield-check",
                 Why = why,
-                Evidence = new ActionEvidenceDto { ChildHelped = child.Helped, ChildTried = child.Tried, GlobalRate = GlobalRate(global) },
+                // Containment measures are safety reflexes, not strategies with a success rate: only the usage
+                // count is given (a "0 %" next to "Appelez de l'aide" would be misleading).
+                Evidence = new ActionEvidenceDto { ChildTried = child.Tried },
                 Source = child.Tried > 0 ? "child" : "general",
             };
         }).ToList();
@@ -598,7 +600,7 @@ public class GuidanceService : IGuidanceService
             if (GlobalRate(t) is double g)
                 a.Why = Expert
                     ? $"{bandLabel ?? "tous âges"} · {t.Helped}/{t.Tried} · {FrenchText.Percent(g)}"
-                    : $"Aide rarement{(bandLabel is null ? "" : " pour cet âge")}{FrenchText.Nbsp}: {t.Helped} fois sur {t.Tried}";
+                    : $"N'a aidé que {t.Helped} fois sur {t.Tried}{(bandLabel is null ? "" : " à cet âge")}";
         }
 
         var (headline, reassurance) = Headline(level, null);
@@ -630,7 +632,8 @@ public class GuidanceService : IGuidanceService
         var level = Math.Clamp(request.Level, 1, 3);
         var signs = request.Signs.Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s.Trim()).Distinct().ToList();
         var levelLabel = level switch { 3 => "Danger", 2 => "Ça monte", _ => "Premiers signes" };
-        var signLabels = signs.Select(s => _vocab.Label(s, FamilySign));
+        var sex = await _db.ChildProfiles.AsNoTracking().Where(c => c.ChildId == childId).Select(c => c.Sex).FirstOrDefaultAsync(ct);
+        var signLabels = signs.Select(s => FrenchText.ForSex(_vocab.Label(s, FamilySign), sex));
         var state = signs.Count == 0 ? levelLabel : $"{levelLabel} · {string.Join(", ", signLabels)}";
         var place = string.IsNullOrWhiteSpace(request.PlaceId) ? "Lieu non précisé" : _vocab.Label(request.PlaceId, "LIEU");
         var actionLabel = _vocab.Label(request.ActionCode);
