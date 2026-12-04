@@ -104,15 +104,28 @@ prévenu et le rappelle. L’IA fait patienter et guide ; l’humain reste celui
   - `POST /help-requests/{id}/seen` (accompagnateur) et `POST /help-requests/{id}/close` (demandeur).
   - `GET /help-requests/incoming` → demandes `open`/`seen` des enfants dont la persona courante est dans le cercle,
     sauf les siennes, avec prénom, rôle et numéro du demandeur.
-- Assistant : service `HelpAssistant`, modèle local **`gemma3:1b`** via Ollama (choisi par Gabriel pour la
-  vitesse ; le modèle est un réglage, changeable sans code), réponses courtes (≤ 3 phrases, consigne dans le prompt,
+- Assistant : service `HelpAssistant`, modèle local **`qwen2.5:3b`** via Ollama (Gabriel a écarté `gemma3:1b` après
+  essai : ~8 s, réponses répétitives, conseil contraire au résumé ; `qwen2.5:3b` : ~2,4 s à chaud, court, en
+  « vous » ; le modèle est un réglage, changeable sans code), réponses courtes (≤ 3 phrases, consigne dans le prompt,
   `num_predict` ≈ 200), délai max 20 s puis repli scripté pour ce tour. Prompt système en français :
   rôle (assistant de Relais qui fait patienter et guide en attendant un accompagnateur humain), le résumé de l’enfant
   **tel que la persona demandeuse le voit** (`BriefService`), règles : pas de diagnostic, pas de décision à la place
   de l’adulte, dire qu’il est une IA si on demande, en cas de danger (blessure, mise en danger) dire d’appeler le
   15 / 17 / 112 et rappeler que les numéros sont à l’écran, ne jamais dire qu’il appelle les secours.
+- **Garde-fous dans le code (obligatoires : l’essai de `qwen2.5:3b` a proposé « isoler Axel » alors que le résumé
+  dit de ne pas l’isoler, et n’a pas cité 15/17/112 pour un enfant qui saigne)** — choix du builder :
+  1. *Danger* : si le dernier message de l’adulte contient un mot de danger (liste en français, insensible à la casse
+     et aux accents : sang, saigne, blessé, frappe, coup, respire, étouffe, tombé, couteau, se fait mal, inconscient,
+     convulse, brûlé…), la réponse est un **texte fixe** sans appeler le modèle : appeler le 15, le 17 ou le 112
+     (numéros à l’écran), rester près de l’enfant, l’accompagnateur est prévenu. `mode: 'safety'`.
+  2. *« À éviter »* : si la réponse du modèle contient un mot-clé tiré des consignes « À éviter » de l’enfant
+     (ex. « isol- » pour « Ne l’obligez pas à s’isoler »), elle est remplacée par la réponse scriptée.
+  3. *Longueur* : réponse coupée à 3 phrases ; *tutoiement* : pas de filtre, consigne dans le prompt.
+  4. *Préchauffage* : au démarrage du back-end (si activé), une requête courte charge le modèle en mémoire
+     (`keep_alive` long), pour éviter ~18 s au premier message.
+  5. Écran : « L’assistant réfléchit… » pendant l’attente.
 - Configuration : `Assistant:Enabled` (bool ; **vrai en Development, faux par défaut ailleurs** — choix du builder),
-  `Assistant:BaseUrl` (`http://localhost:11434`), `Assistant:Model` (`gemma3:1b`). Désactivé, Ollama absent, modèle
+  `Assistant:BaseUrl` (`http://localhost:11434`), `Assistant:Model` (`qwen2.5:3b`). Désactivé, Ollama absent, modèle
   non téléchargé, délai dépassé ou réponse vide →
   **réponse scriptée** construite depuis le résumé (« À lui dire », « Ce qui l’apaise », « À éviter ») ; la réponse
   porte `mode: 'scripted'`.
@@ -145,7 +158,8 @@ prévenu et le rappelle. L’IA fait patienter et guide ; l’humain reste celui
 - Nom des fichiers et découpage interne (suivre les patterns `features/*` et `Services/*` existants).
 
 ## Vérification attendue
-- Back-end : tests xUnit pour la création/notification/statuts, `incoming` par persona, le repli scripté (Ollama injoignable),
+- Back-end : tests xUnit pour la création/notification/statuts, `incoming` par persona, le repli scripté (Ollama injoignable), les garde-fous (mot de danger → texte fixe sans appel au modèle ;
+  réponse contenant un mot « À éviter » → remplacée),
   et le contenu du prompt (résumé réduit pour Karim). Suite complète verte.
 - Push : deux navigateurs (profil Valérie abonné dans l’un, Nadia demande dans l’autre) → notification système reçue,
   tap → bandeau ; souscription expirée nettoyée (test back-end).
