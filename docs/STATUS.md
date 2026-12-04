@@ -39,11 +39,14 @@ says ok; it is kept as `data/relais-app.db.bak-<date>`).
    « Merci Nadia. C’est noté, et ça aidera Valérie demain. » + « Pour demain » tip (memory card fades in after ~2 s).
 7. Tab **Entraide**: first card « Pour vous · Parce qu’Axel réagit quand son adulte habituel est absent ou
    remplacé. » → heart. Open it: top reply by **Nathalie, éducatrice** « ça a apaisé la situation 5 fois sur 5 ».
-8. Header level chip (sprout icon on phones, « Simple » on desktop) → **Professionnel**: labels change (« Mutisme et
+8. *(Optional, not in the scored path)* Tab **Vidéos** (6th tab, rail on laptops): two looping clips, swipe up for
+   the next one, thumbs up / down. A mockup (see Pitch extras); skip it if time is short.
+9. Header level chip (sprout icon on phones, « Simple » on desktop) → **Professionnel**: labels change (« Mutisme et
    repli », strategy codes). ⚙ **Réglages → Changer de profil → Karim**: 4 children, « L’essentiel pour le trajet »,
    no Dossier tab. **Valérie** → people icon / rail **L’équipe** (`/equipe`, « 51 % »).
 
-Script and screenshots: `.claude/orchestra/shots/final-qa/` (`walk.cjs`: `BASE=… WIDTH=390|1440 [REDUCED=1]
+Script and screenshots: `.claude/orchestra/shots/final-qa/`, re-run after the Vidéos tab in
+`.claude/orchestra/shots/final-regression/` (`walk.cjs`: `BASE=… WIDTH=390|1440 [REDUCED=1]
 [FRAME=1 ONLY=22]`; `NN-step-<width>[-reduced|-frame].png`, `walk-*.md`).
 
 ## Numbers safe for the pitch (all computed from the official Excel)
@@ -94,6 +97,12 @@ business code. The colleague’s `/api/childprofiles/J067/detail` serves Excel d
   shortcuts « Ça monte » and « Veille ». The service worker caches the shell, **never `/api`**, network-first for
   pages. Stale version: DevTools → Application → Service workers → Unregister.
 
+- **Vidéos tab (mockup, not wired)**: `/videos`, 6th item of the bottom bar and the rail. TikTok-style vertical feed of
+  two looping clips (`assets/videos/clip-1.mp4`, `clip-2.mp4`, ≈ 6.5 MB, muted; tap the video for sound). « J’aime » /
+  « Je n’aime pas » are local only (nothing saved, nothing sent to the API, lost on reload). The visible clip plays on
+  its own, except with reduced motion (system or Réglages): then the round **play** button starts it. Off-screen
+  clips load lazily; the service worker never caches `.mp4` files.
+
 ## Design system changes (for the pitch team)
 
 | Date | Component | Change |
@@ -102,6 +111,7 @@ business code. The colleague’s `/api/childprofiles/J067/detail` serves Excel d
 | 2026-12-04 | `ui/icons.ts` | Added Lucide `square` (stop) and `monitor-smartphone` (frame switch). |
 | 2026-12-04 | `assets/favicon.svg` | Fixed: its comment contained `--` (invalid XML), no visual change. PWA icons in `assets/icons/` (192, 512, maskable, apple-touch) come from the same mark. |
 | 2026-12-04 | `styles/base.css` (global typography) | `h1`–`h3`, `.t-h1`–`.t-h3`, `.t-display`: `text-wrap: balance`; `p`, `li`, `blockquote`, `figcaption`: `text-wrap: pretty`. French inversions in headings (« était-il ») carry a word joiner (U+2060); add `text-wrap` (Tailwind) to a heading to get the old wrapping back (done on the welcome and Enfants titles). No token, selector or `ui/` change. |
+| 2026-12-04 | Shell bottom bar (`shell/app-shell.component.css`, not `ui/`) | Six tabs since the Vidéos tab: columns weigh 3fr (two left tabs) / 2fr (three right tabs), never narrower than their label, so the raised « Ça monte » button stays centred (exact from 430 px, ≤ 6 px off at 390, 15 px at 360) and no label touches another from 360 px; labels a little tighter (−0.025em) below 400 px, side padding 2 px at 360–389 px. Below 360 px: six equal columns (labels may overlap). No token or `ui/` change. |
 | 2026-12-04 | Shell bottom bar (`shell/app-shell.component.html`, not `ui/`) | 8 px side padding on the phone bottom bar, so « Aujourd’hui » no longer touches the screen edge (or the phone-frame corner). No token or `ui/` change. |
 
 Visual QA passes (screens only, `.claude/orchestra/shots/qa-visual-1/`, `qa-visual-2/`): Retour du soir « déjà fait »
@@ -126,6 +136,8 @@ like their screens; « Vigilance » at the top of the Suivi side column; staff r
   calmed him, not why.
 - Veille no-answer delay is **20 s** (demo pacing), not the copy table’s « 3 minutes ».
 - Spec step 10’s « Nathalie · Éducatrice » is the top **reply** inside the first post (author Grégory, parent).
+- **Vidéos tab** is a mockup: two fixed clips, votes kept in memory only, no backend, no data from the Excel. The
+  clips are served `no-cache` with an ETag (revalidated, 304 when unchanged), like every non-hashed file.
 - Nos lieux map tiles need the network (OpenFreeMap); offline fallback: the « Au DITEP » tab.
 - Lighthouse’s unscored « label-content-name-mismatch » flags rich cards (accessible name = visible title, not every
   line). WCAG 2.5.3 is met; left as is.
@@ -137,6 +149,16 @@ PWA (manifest 200 `application/manifest+json`, SW active, 49 cached files, none 
 the 4 places; Karim’s `/day`, `/brief`, `/episodes` hold no home or family episode after Nadia’s Veille save at home;
 `/equipe` 59/116 and 89/300. **One bug fixed:** Karim’s brief « Ce qui l’apaise » evidence said « au DITEP et à la
 maison » while his counts are DITEP-only; it now says where the counted tries happened (test added).
+
+## Post-freeze regression (final-regression, 2026-12-04, after the Vidéos tab)
+
+Clean tree, `docker compose -p final-regression up --build` on port 8102 with a fresh `data/`: smoke **44/44** + B2–B4,
+backend tests **65/65**, demo walk **29/29** at 390 px, 1440 px and 390 px reduced motion, steps 1–6 in the phone
+frame: **0 console errors, 0 HTTP ≥ 400**. Vidéos at 360 / 390 / 1440: both clips 200/206 `video/mp4`, loop, votes
+toggle, « Données fictives » banner, nothing autoplays under reduced motion; `sw.js` never caches `.mp4`.
+**Fixed:** six-tab bottom bar (labels overlapped at 360–390 px, « Ça monte » 31 px left of centre); Vidéos page
+(autoplay ignored reduced motion, no keyboard play/pause, votes without `aria-pressed`, hard-coded colours,
+both clips preloaded in full).
 
 ## Deployment
 
