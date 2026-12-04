@@ -3,7 +3,7 @@
 **Verdict:** every P0 and the P1 / P2 polish are in. Final regression on a clean production container
 (`relais-web:final-qa`, fresh `data/`): smoke **45/45**, backend tests **65/65**, §9 demo walk **29/29** at 390 px,
 1440 px and 390 px with reduced motion, steps 1–6 inside the phone frame at 1440 px: **0 console errors, 0 HTTP ≥ 400**.
-**Live at https://relais.nathan-petitboulanger.fr** (commit `167c255`, deployed 2026-12-04 ~09:50; see the end). **Feature freeze 13:00 Paris: after that, bug fixes only.**
+**Live at https://relais.nathan-petitboulanger.fr** (commit `4b30b3b`, deployed 2026-12-04 ~13:30; see the end). **Feature freeze 13:00 Paris: after that, bug fixes only.**
 
 ## Run it
 
@@ -162,17 +162,20 @@ both clips preloaded in full).
 
 ## Deployment
 
-**Live: https://relais.nathan-petitboulanger.fr** — commit `167c255` (`feat/final-app`), image `relais-web:latest`
-(`38e9f5a62391`), deployed 2026-12-04 ~09:50 Paris with `./deploy.sh` (procedure: `docs/deploy.md`). VPS health ok
-(78 children, 421 incidents, 36 forum posts, demo clock 30 juin 2026 18 h 30). Checks on the public URL:
-`scripts/smoke.sh --read-only` **43/43**; headless Chromium at 390 and 1440: welcome + Nadia → Aujourd’hui render
-(« Bonsoir Nadia. », the 12 h 13 card), **0 console errors, 0 HTTP ≥ 400**.
+**Live: https://relais.nathan-petitboulanger.fr** — commit **`4b30b3b`** (`feat/final-app`, post-freeze regression
+green), deployed 2026-12-04 **~13:30 Paris** with `./deploy.sh` by the dispatcher (procedure: `docs/deploy.md`). VPS
+loopback health ok (first probe got a connection reset while the app was starting; the retry was ok).
+Checks on the public URL after the deploy: `scripts/smoke.sh --read-only` **43/43**; headless Chromium at 390 and 1440:
+Nadia → Aujourd’hui (12 h 13 card) and `/videos` (2 clips) render, **0 console errors, 0 HTTP ≥ 400**.
 
-- **Rollback to the mockup:** `ssh <VPS> 'cd /root/code/relais && docker tag relais-web:mockup relais-web:latest && APP_PORT=8090 docker compose -p relais up -d'`.
-  Note: `relais-web:previous` now points to the **same** new image (two deploys of 167c255 ran back to back), so use
-  `relais-web:mockup`, not `previous`, to get the mockup back.
+Deploy history today: `167c255` (~09:50) → `b664f0d` (first Vidéos tab, deployed by hand) → `4b30b3b` (~13:30).
+Images on the VPS: `relais-web:latest` = 4b30b3b, `relais-web:previous` = the b664f0d image, `relais-web:mockup` = the
+original FastAPI/React mockup.
+
+- **Rollback to the previous deploy (b664f0d):**
+  `ssh root@72.60.94.113 'cd /root/code/relais && docker tag relais-web:previous relais-web:latest && APP_PORT=8090 docker compose -p relais up -d'`
+- **Rollback to the mockup:** same command with `relais-web:mockup` instead of `relais-web:previous`.
 - **Reset the demo data before the pitch:** Réglages → « Réinitialiser la démo » (or
   `curl -X POST -H 'X-Persona: valerie' https://relais.nathan-petitboulanger.fr/api/demo/reset`). Never run the full
   smoke (without `--read-only`) against production.
-- **Redeploy:** once after the 13:00 freeze from the board's « READY FOR REDEPLOY <commit> » line (done by the dispatcher).
 - Backup: `./serve.sh --docker` locally (http://localhost:8090).
