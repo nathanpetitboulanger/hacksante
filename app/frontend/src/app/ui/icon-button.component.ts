@@ -7,7 +7,7 @@ export type IconButtonVariant = 'ghost' | 'soft' | 'primary' | 'outline';
 const VARIANTS: Record<IconButtonVariant, string> = {
   ghost: 'text-ink-2 hover:bg-surface-2 hover:text-ink',
   soft: 'bg-surface-2 text-ink hover:bg-primary-100',
-  primary: 'bg-primary-700 text-on-primary hover:bg-primary-900 shadow-1',
+  primary: 'bg-primary-700 text-on-primary hover:bg-primary-hover shadow-1',
   outline: 'bg-surface text-ink border border-border hover:bg-surface-2 shadow-1',
 };
 

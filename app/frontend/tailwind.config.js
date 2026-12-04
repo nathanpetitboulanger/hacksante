@@ -52,6 +52,9 @@ module.exports = {
       // Derived in base.css: text on solid primary / solid tones, correct in both themes.
       'on-primary': v('c-on-primary'),
       'on-solid': v('c-on-solid'),
+      // Dark ink on bright fills (watch, accent) in both themes; primary hover (darker in light, lighter in calm-dark).
+      'on-bright': v('c-on-bright'),
+      'primary-hover': v('c-primary-hover'),
     },
     fontFamily: {
       sans: v('font-sans'),

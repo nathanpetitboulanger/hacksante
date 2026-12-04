@@ -49,7 +49,7 @@ const WHERE_ICON = { ditep: 'school', home: 'house', transport: 'bus' } as const
                 </span>
               </span>
               <ui-icon [name]="slotIcon(s)" [size]="18" class="text-ink-2" />
-              <span class="t-num text-[0.75rem] font-semibold leading-none text-ink-3" aria-hidden="true">{{ hour(s.start) }}</span>
+              <span class="t-num text-caption font-semibold leading-none text-ink-2" aria-hidden="true">{{ hour(s.start) }}</span>
             </button>
           </li>
         }
@@ -72,7 +72,8 @@ const WHERE_ICON = { ditep: 'school', home: 'house', transport: 'bus' } as const
   styles: `
     .bar { transform-origin: bottom; animation: grow var(--d-slow) var(--e-standard) both; }
     @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-    .now-dot { animation: relais-pulse 2.4s var(--e-standard) infinite; }
+    .now-dot::after { content: ''; position: absolute; inset: 0; border-radius: 999px; background: inherit; animation: now-pulse 2.4s var(--e-standard) infinite; }
+    @keyframes now-pulse { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
   `,
 })
 export class DayRibbonComponent {

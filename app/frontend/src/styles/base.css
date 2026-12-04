@@ -28,6 +28,37 @@
   --c-on-solid: var(--c-ink);
   color-scheme: dark;
 }
+/* Text on bright fills (watch yellow, apricot): always the dark ink, in both themes. */
+:root {
+  --c-on-bright: var(--c-ink);
+  --c-primary-hover: var(--c-primary-900);
+}
+/*
+ * calm-dark: tokens.css only redefines surfaces, ink and primary-500..700. Everything soft
+ * (primary-50/100/300, the tension scale's -soft / -ink, accent) is derived here from those
+ * tokens with color-mix, so tinted cards, pills, banners and avatars stay quiet on the dark
+ * background and their text keeps AA contrast (light ink on a dark tint). No new colour.
+ */
+[data-theme='calm-dark'] {
+  --c-on-bright: var(--c-bg);
+  --c-primary-hover: var(--c-primary-600);
+  --c-primary-50: color-mix(in srgb, var(--c-primary-500) 12%, var(--c-surface));
+  --c-primary-100: color-mix(in srgb, var(--c-primary-500) 22%, var(--c-surface));
+  --c-primary-300: color-mix(in srgb, var(--c-primary-500) 55%, var(--c-surface));
+  --c-calm-soft: color-mix(in srgb, var(--c-calm) 26%, var(--c-surface));
+  --c-calm-ink: color-mix(in srgb, var(--c-calm) 30%, var(--c-ink));
+  --c-watch-soft: color-mix(in srgb, var(--c-watch) 18%, var(--c-surface));
+  --c-watch-ink: color-mix(in srgb, var(--c-watch) 55%, var(--c-ink));
+  --c-tension-soft: color-mix(in srgb, var(--c-tension) 24%, var(--c-surface));
+  --c-tension-ink: color-mix(in srgb, var(--c-tension) 35%, var(--c-ink));
+  --c-danger-soft: color-mix(in srgb, var(--c-danger) 26%, var(--c-surface));
+  --c-danger-ink: color-mix(in srgb, var(--c-danger) 30%, var(--c-ink));
+  --c-accent-soft: color-mix(in srgb, var(--c-accent) 16%, var(--c-surface));
+  --c-accent-ink: color-mix(in srgb, var(--c-accent) 60%, var(--c-ink));
+  --sh-1: 0 1px 2px color-mix(in srgb, var(--c-bg) 60%, transparent);
+  --sh-2: 0 6px 16px color-mix(in srgb, var(--c-bg) 70%, transparent), 0 2px 4px color-mix(in srgb, var(--c-bg) 50%, transparent);
+  --sh-3: 0 18px 40px color-mix(in srgb, var(--c-bg) 80%, transparent), 0 4px 10px color-mix(in srgb, var(--c-bg) 60%, transparent);
+}
 
 /* ---------- reset (modern, small; Tailwind preflight is disabled) ---------- */
 *,
@@ -188,10 +219,10 @@ h3,
 :focus {
   outline: none;
 }
+/* 2 px ring, 2 px offset (SPEC §7.8). The outline follows each control's own radius. */
 :focus-visible {
   outline: 2px solid var(--c-focus);
   outline-offset: 2px;
-  border-radius: var(--r-sm);
 }
 
 /* ---------- utilities ---------- */
@@ -243,8 +274,11 @@ h3,
 .press {
   transition: transform var(--d-instant) var(--e-standard);
 }
-.press:active:not(:disabled) {
+.press:active:not(:disabled):not([aria-disabled='true']) {
   transform: scale(0.97);
+}
+[aria-disabled='true'] {
+  cursor: not-allowed;
 }
 .scrollbar-none {
   scrollbar-width: none;
@@ -301,6 +335,9 @@ h3,
 }
 
 /* Page change: cross-fade + 8 px rise on the main content only (router View Transitions). */
+.app-main {
+  view-transition-name: relais-main;
+}
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -312,22 +349,65 @@ h3,
   animation: relais-rise-in var(--d-base) var(--e-standard) both;
 }
 
-/* Reduced motion: system setting or in-app toggle. No translate/scale/loops, short fades. */
+/* Opening Ça monte: circular reveal from the centre button; the new page (already calm-dark)
+   grows over the old one. The shell sets data-reveal and --reveal-x / --reveal-y (motion.ts). */
+html[data-reveal] .app-main {
+  view-transition-name: none;
+}
+/* The new page is a live snapshot: switch the theme instantly under the circle. */
+html[data-reveal] body,
+html[data-reveal] body * {
+  transition: none !important;
+}
+html[data-reveal]::view-transition-old(root) {
+  animation: none;
+}
+html[data-reveal]::view-transition-new(root) {
+  animation: relais-reveal var(--d-hero) var(--e-standard) both;
+}
+@keyframes relais-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 100%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--reveal-x, 50%) var(--reveal-y, 100%));
+  }
+}
+
+/*
+ * Reduced motion (system setting or the in-app toggle, <html data-motion="reduced">):
+ * no translate, no scale, no loops. Every keyframe animation becomes a short opacity fade,
+ * transitions keep colour and opacity only. motion.ts helpers check the same two signals.
+ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
+    animation-name: relais-fade-in !important;
     animation-duration: var(--d-fast) !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
+    transition-property: opacity, color, background-color, border-color, outline-color, fill, stroke !important;
     transition-duration: var(--d-fast) !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
+  }
+  .press:active {
+    transform: none !important;
   }
 }
 [data-motion='reduced'] *,
 [data-motion='reduced'] *::before,
 [data-motion='reduced'] *::after {
+  animation-name: relais-fade-in !important;
   animation-duration: var(--d-fast) !important;
+  animation-delay: 0s !important;
   animation-iteration-count: 1 !important;
+  transition-property: opacity, color, background-color, border-color, outline-color, fill, stroke !important;
   transition-duration: var(--d-fast) !important;
+  transition-delay: 0s !important;
   scroll-behavior: auto !important;
+}
+[data-motion='reduced'] .press:active {
+  transform: none !important;
 }

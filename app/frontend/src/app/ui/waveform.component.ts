@@ -23,7 +23,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
   styles: `
     .ring { background: var(--c-primary-50); }
     .ring.danger { background: var(--c-danger-soft); }
-    .halo { border: 2px solid var(--c-primary-300); opacity: .6; }
+    .halo { border: 2px solid var(--c-primary-500); opacity: .35; }
     .danger .halo { border-color: var(--c-tension); }
     .bar { background: var(--c-primary-600); transform-origin: center; transform: scaleY(.35); }
     .danger .bar { background: var(--c-tension); }

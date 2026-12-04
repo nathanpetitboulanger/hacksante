@@ -12,7 +12,7 @@ interface Step {
 }
 
 const STEPS: Step[] = [
-  { level: 1, label: 'Premiers signes', icon: 'eye', on: 'bg-watch text-primary-900 border-watch', bar: 'bg-watch' },
+  { level: 1, label: 'Premiers signes', icon: 'eye', on: 'bg-watch text-on-bright border-watch', bar: 'bg-watch' },
   { level: 2, label: 'Ça monte', icon: 'flame', on: 'bg-tension text-on-solid border-tension', bar: 'bg-tension' },
   { level: 3, label: 'Danger', icon: 'siren', on: 'bg-danger text-on-solid border-danger', bar: 'bg-danger' },
 ];

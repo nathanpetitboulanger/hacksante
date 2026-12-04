@@ -22,10 +22,10 @@ export const TONE_BORDER: Record<Tone, string> = {
 export const TONE_SOLID: Record<Tone, string> = {
   neutral: 'bg-ink-2 text-on-solid',
   calm: 'bg-calm text-on-solid',
-  watch: 'bg-watch text-primary-900',
+  watch: 'bg-watch text-on-bright',
   tension: 'bg-tension text-on-solid',
   danger: 'bg-danger text-on-solid',
-  accent: 'bg-accent text-primary-900',
+  accent: 'bg-accent text-on-bright',
 };
 
 export const TONE_TEXT: Record<Tone, string> = {

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 
 /** Token pairs (background, ink) for avatars: the colleague's five-colour idea, on our palette. */
 const PALETTE: { bg: string; blob: string; ink: string }[] = [
-  { bg: 'var(--c-primary-50)', blob: 'var(--c-primary-100)', ink: 'var(--c-primary-900)' },
+  { bg: 'var(--c-primary-50)', blob: 'var(--c-primary-100)', ink: 'var(--c-primary-700)' },
   { bg: 'var(--c-accent-soft)', blob: 'var(--c-accent)', ink: 'var(--c-accent-ink)' },
   { bg: 'var(--c-calm-soft)', blob: 'var(--c-primary-300)', ink: 'var(--c-calm-ink)' },
   { bg: 'var(--c-watch-soft)', blob: 'var(--c-watch)', ink: 'var(--c-watch-ink)' },

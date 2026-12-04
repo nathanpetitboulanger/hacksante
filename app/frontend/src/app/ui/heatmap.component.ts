@@ -18,11 +18,11 @@ const WEEKDAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'];
   host: { class: 'block' },
   template: `
     <div class="overflow-x-auto scrollbar-none">
-      <table class="w-full min-w-[340px] border-separate" style="border-spacing: 4px">
+      <table class="w-full min-w-[296px] border-separate" style="border-spacing: 3px">
         <caption class="sr-only">{{ caption() }}</caption>
         <thead>
           <tr>
-            <th scope="col" class="w-10"><span class="sr-only">Jour</span></th>
+            <th scope="col" class="w-9"><span class="sr-only">Jour</span></th>
             @for (s of slots(); track s.id) {
               <th scope="col" class="px-0.5 pb-1 text-center text-caption font-semibold text-ink-3">
                 <span aria-hidden="true">{{ s.id }}</span>
@@ -39,7 +39,7 @@ const WEEKDAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'];
                 <td class="p-0">
                   <button
                     type="button"
-                    class="cell press flex h-10 w-full min-w-[30px] items-center justify-center rounded-sm text-caption font-bold transition-transform duration-fast"
+                    class="cell press flex h-10 w-full min-w-[24px] items-center justify-center rounded-sm text-caption font-bold transition-[filter,box-shadow] duration-fast hover:brightness-95 hover:shadow-1"
                     [class]="tint(cell.count)"
                     [style.animation-delay.ms]="c * 20"
                     [attr.aria-label]="day + ', ' + slots()[c].label + ' : ' + plural(cell.count)"
@@ -95,7 +95,7 @@ export class HeatmapComponent {
   protected tint(count: number): string {
     if (count <= 0) return 'bg-surface-2 text-ink-3';
     if (count === 1) return 'bg-watch-soft text-watch-ink';
-    if (count <= 3) return 'bg-watch text-primary-900';
+    if (count <= 3) return 'bg-watch text-on-bright';
     return 'bg-tension text-on-solid';
   }
 
