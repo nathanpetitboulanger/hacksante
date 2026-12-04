@@ -86,6 +86,10 @@ export class LegacyApi {
     return this.http.get<SupportInstructionDto[]>(`${this.baseUrl}/supportinstructions`, { params });
   }
 
+  getInstruction(id: number): Observable<SupportInstructionDto> {
+    return this.http.get<SupportInstructionDto>(`${this.baseUrl}/supportinstructions/${id}`);
+  }
+
   createInstruction(dto: SupportInstructionCreateDto): Observable<SupportInstructionDto> {
     return this.http.post<SupportInstructionDto>(`${this.baseUrl}/supportinstructions`, dto);
   }
@@ -105,6 +109,10 @@ export class LegacyApi {
     let params = new HttpParams();
     if (childId) params = params.set('childId', childId);
     return this.http.get<ObservationDto[]>(`${this.baseUrl}/observations`, { params });
+  }
+
+  getObservation(id: number): Observable<ObservationDto> {
+    return this.http.get<ObservationDto>(`${this.baseUrl}/observations/${id}`);
   }
 
   createObservation(dto: ObservationCreateDto): Observable<ObservationDto> {

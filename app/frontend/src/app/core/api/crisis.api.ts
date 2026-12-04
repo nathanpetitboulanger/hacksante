@@ -5,14 +5,15 @@ import { API, seg } from './http';
 import {
   CrisisAckDto,
   CrisisAnalysisDto,
-  CrisisEscalateDto,
+  CrisisEscalationDto,
   CrisisSessionCreateDto,
   CrisisSessionDto,
+  ContactDto,
   EpisodeDraftDto,
   EpisodeDto,
 } from './models';
 
-/** Veille: the mocked on-device crisis detector session and its journal. */
+/** Veille: the mocked on-device crisis detector session, its journal, and the circle (CrisisController). */
 @Injectable({ providedIn: 'root' })
 export class CrisisApi {
   private readonly http = inject(HttpClient);
@@ -28,8 +29,8 @@ export class CrisisApi {
   }
 
   /** POST /crisis-sessions/{id}/escalate — no feedback after the delay: ring the first circle contact (mock). */
-  escalate(sessionId: number): Observable<CrisisEscalateDto> {
-    return this.http.post<CrisisEscalateDto>(`${API}/crisis-sessions/${seg(sessionId)}/escalate`, {});
+  escalate(sessionId: number): Observable<CrisisEscalationDto> {
+    return this.http.post<CrisisEscalationDto>(`${API}/crisis-sessions/${seg(sessionId)}/escalate`, {});
   }
 
   /** POST /crisis-sessions/{id}/end — "C'est redescendu": transcript, summary, journal draft. */
@@ -40,5 +41,15 @@ export class CrisisApi {
   /** POST /crisis-sessions/{id}/journal — human-validated draft becomes an episode (Source = APP). */
   saveJournal(sessionId: number, draft: EpisodeDraftDto): Observable<EpisodeDto> {
     return this.http.post<EpisodeDto>(`${API}/crisis-sessions/${seg(sessionId)}/journal`, draft);
+  }
+
+  /** GET /children/{id}/circle — who to call, in order. */
+  circle(childId: string): Observable<ContactDto[]> {
+    return this.http.get<ContactDto[]>(`${API}/children/${seg(childId)}/circle`);
+  }
+
+  /** PUT /children/{id}/circle — replaces the whole circle; returns it as saved. */
+  updateCircle(childId: string, contacts: ContactDto[]): Observable<ContactDto[]> {
+    return this.http.put<ContactDto[]>(`${API}/children/${seg(childId)}/circle`, contacts);
   }
 }

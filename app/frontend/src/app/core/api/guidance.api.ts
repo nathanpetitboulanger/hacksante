@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { API, seg, toParams } from './http';
-import { AgeBand, GuidanceDto, GuidanceLevel, GuidanceObservationDto, GuidanceQuery } from './models';
+import { AgeBand, GuidanceDto, GuidanceLevel, GuidanceQuery, ObservationCreateRequest } from './models';
 
 /** Ça monte: ranked turnkey actions (Plan A / Plan B) and logged observations. */
 @Injectable({ providedIn: 'root' })
@@ -21,8 +21,8 @@ export class GuidanceApi {
     return this.http.get<GuidanceDto>(`${API}/guidance/generic`, { params: toParams({ ageBand, level }) });
   }
 
-  /** POST /children/{id}/observations — "Ça aide" / "Pas d'effet". */
-  observe(childId: string, observation: GuidanceObservationDto): Observable<void> {
+  /** POST /children/{id}/observations — "Ça aide" / "Pas d'effet" (204). */
+  observe(childId: string, observation: ObservationCreateRequest): Observable<void> {
     return this.http.post<void>(`${API}/children/${seg(childId)}/observations`, observation);
   }
 }

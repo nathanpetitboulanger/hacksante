@@ -7,7 +7,6 @@ import {
   CalendarDto,
   ChildProfileDto,
   ChildSummaryDto,
-  ContactDto,
   DayDto,
   EpisodeDto,
   EpisodeQuery,
@@ -16,7 +15,7 @@ import {
   IsoDate,
 } from './models';
 
-/** Understanding a child: list, profile, brief, day, insights, episodes, calendar, circle. */
+/** Understanding a child: list, profile, brief, day, insights, episodes, calendar (circle: CrisisApi). */
 @Injectable({ providedIn: 'root' })
 export class ChildrenApi {
   private readonly http = inject(HttpClient);
@@ -60,15 +59,5 @@ export class ChildrenApi {
     return this.http.get<CalendarDto>(`${API}/children/${seg(childId)}/calendar`, {
       params: toParams({ month }),
     });
-  }
-
-  /** GET /children/{id}/circle — who to call. */
-  circle(childId: string): Observable<ContactDto[]> {
-    return this.http.get<ContactDto[]>(`${API}/children/${seg(childId)}/circle`);
-  }
-
-  /** PUT /children/{id}/circle */
-  updateCircle(childId: string, contacts: ContactDto[]): Observable<ContactDto[]> {
-    return this.http.put<ContactDto[]>(`${API}/children/${seg(childId)}/circle`, contacts);
   }
 }

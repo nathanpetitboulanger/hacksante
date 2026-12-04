@@ -46,9 +46,9 @@ export interface IncidentDto {
   incidentDate: string;
   displayDate: string;
   context: string;
-  durationMinutes: number;
+  durationMinutes?: number;
   severity: SeverityLevel;
-  description: string;
+  description?: string;
   behaviours: string[];
   primaryTrigger?: string | null;
   triggerConfirmed: boolean;
@@ -60,27 +60,29 @@ export interface IncidentCreateDto {
   childId: string;
   incidentDate: string;
   context: string;
-  durationMinutes: number;
+  durationMinutes?: number;
   severity: SeverityLevel;
-  description: string;
+  description?: string;
   behaviourNames: string[];
   trigger?: string | null;
   triggerConfirmed: boolean;
   interventionName?: string | null;
   outcomeName?: string | null;
+  interventionId?: number;
+  outcomeId?: number;
 }
 
 export interface ChildProfileDto {
   childId: string;
   firstName: string;
-  lastName: string;
-  dateOfBirth: string;
+  lastName?: string;
+  dateOfBirth?: string;
   photoUrl?: string | null;
-  communicationType: string;
+  communicationType?: string;
   developmentalNotes?: string | null;
   knownConditions?: string | null;
   knownTriggersSummary?: string | null;
-  emergencyContactRef: string;
+  emergencyContactRef?: string;
   carePlanReference?: string | null;
   isActive: boolean;
   createdAt: string;
@@ -92,14 +94,14 @@ export interface ChildProfileDto {
 export interface ChildProfileCreateDto {
   childId?: string;
   firstName: string;
-  lastName: string;
-  dateOfBirth: string;
+  lastName?: string;
+  dateOfBirth?: string;
   photoUrl?: string;
-  communicationType: string;
+  communicationType?: string;
   developmentalNotes?: string;
   knownConditions?: string;
   knownTriggersSummary?: string;
-  emergencyContactRef: string;
+  emergencyContactRef?: string;
   carePlanReference?: string;
   isActive: boolean;
 }
