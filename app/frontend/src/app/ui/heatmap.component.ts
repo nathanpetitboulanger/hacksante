@@ -56,9 +56,9 @@ const WEEKDAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'];
     </div>
     <p class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-ink-2" aria-hidden="true">
       <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm bg-surface-2"></span>Aucun</span>
-      <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm bg-watch-soft"></span>1</span>
-      <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm bg-watch"></span>2 à 3</span>
-      <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm bg-tension"></span>4 et plus</span>
+      <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm bg-watch-soft"></span>{{ legend()[0] }}</span>
+      <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm bg-watch"></span>{{ legend()[1] }}</span>
+      <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm bg-tension"></span>{{ legend()[2] }}</span>
     </p>
   `,
   styles: `
@@ -69,6 +69,8 @@ const WEEKDAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'];
 export class HeatmapComponent {
   readonly cells = input.required<HeatmapCellDto[]>();
   readonly caption = input('Épisodes par jour et par moment de la journée');
+  /** Tint thresholds [watch, tension]: below the first = soft, from the second = tension (one child: 2, 4). */
+  readonly steps = input<readonly [number, number]>([2, 4]);
   readonly cellSelect = output<HeatmapCellDto>();
 
   private readonly meta = inject(MetaStore);
@@ -92,10 +94,17 @@ export class HeatmapComponent {
     );
   });
 
+  protected readonly legend = computed(() => {
+    const [watch, tension] = this.steps();
+    const range = (a: number, b: number) => (a === b ? String(a) : `${a} à ${b}`);
+    return [range(1, watch - 1), range(watch, tension - 1), `${tension} et plus`];
+  });
+
   protected tint(count: number): string {
+    const [watch, tension] = this.steps();
     if (count <= 0) return 'bg-surface-2 text-ink-3';
-    if (count === 1) return 'bg-watch-soft text-watch-ink';
-    if (count <= 3) return 'bg-watch text-on-bright';
+    if (count < watch) return 'bg-watch-soft text-watch-ink';
+    if (count < tension) return 'bg-watch text-on-bright';
     return 'bg-tension text-on-solid';
   }
 
