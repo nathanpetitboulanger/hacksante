@@ -25,11 +25,11 @@
                     </span>
                     {{ copy.heroRisk(pro()) }}
                   </p>
-                  <div class="flex items-end gap-3">
+                  <div class="compare-row flex items-end gap-4">
                     <ui-stat [value]="h.risk.pct" suffix="%" tone="tension" />
-                    <p class="pb-2 text-body text-ink-2">{{ copy.heroOutcome(pro()) }}<br />{{ copy.heroRatio(h.risk.count, h.risk.of, pro()) }}</p>
+                    <p class="pb-1 text-body text-ink-2">{{ copy.heroOutcome(pro()) }}<br />{{ copy.heroRatio(h.risk.count, h.risk.of, pro()) }}</p>
                   </div>
-                  <div class="track mt-2" aria-hidden="true"><div class="fill bg-tension" [style.width.%]="h.risk.width"></div></div>
+                  <div class="track mt-3" aria-hidden="true"><div class="fill bg-tension" [style.width.%]="h.risk.width"></div></div>
                 </div>
                 <div class="compare">
                   <p class="mb-1 flex items-center gap-2 text-body font-bold text-ink">
@@ -38,11 +38,11 @@
                     </span>
                     {{ copy.heroBaseline(pro()) }}
                   </p>
-                  <div class="flex items-end gap-3">
+                  <div class="compare-row flex items-end gap-4">
                     <ui-stat [value]="h.baseline.pct" suffix="%" tone="calm" />
-                    <p class="pb-2 text-body text-ink-2">{{ copy.heroOutcome(pro()) }}<br />{{ copy.heroRatio(h.baseline.count, h.baseline.of, pro()) }}</p>
+                    <p class="pb-1 text-body text-ink-2">{{ copy.heroOutcome(pro()) }}<br />{{ copy.heroRatio(h.baseline.count, h.baseline.of, pro()) }}</p>
                   </div>
-                  <div class="track mt-2" aria-hidden="true"><div class="fill bg-calm" [style.width.%]="h.baseline.width"></div></div>
+                  <div class="track mt-3" aria-hidden="true"><div class="fill bg-calm" [style.width.%]="h.baseline.width"></div></div>
                 </div>
               </div>
 

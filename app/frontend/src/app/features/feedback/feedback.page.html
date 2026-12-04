@@ -1,4 +1,4 @@
-<div class="content-wrap flow mx-auto pb-6 pt-4 md:max-w-[720px] md:pt-10">
+<div class="content-wrap flow mx-auto pb-6 pt-4 md:max-w-[720px] md:pt-10" [class.is-result]="step() === 'result' && !showDone()">
   @if (loading()) {
     <!-- Skeleton matching question 1 -->
     <div aria-hidden="true">
@@ -45,6 +45,8 @@
           }
         </header>
 
+        <!-- Laptop: the day on the left, tomorrow and the memory on the right (all in one view). -->
+        <div class="result-grid flex flex-col gap-5">
         <div class="ribbon-in">
           @if (resultDay(); as d) {
             <app-day-card
@@ -63,6 +65,7 @@
           }
         </div>
 
+        <div class="flex min-w-0 flex-col gap-5">
         <section class="tip-card rounded-lg bg-primary-700 p-5 text-on-primary shadow-2 md:p-6" aria-labelledby="tomorrow-title">
           <h2 id="tomorrow-title" class="mb-2 flex items-center gap-2 text-body font-bold uppercase tracking-wide text-on-primary">
             <ui-icon [name]="r.tomorrowTip.icon" [size]="20" />
@@ -107,6 +110,8 @@
         }
 
         <ui-button variant="secondary" size="lg" icon="sun" [block]="true" link="/aujourdhui">{{ copy.close }}</ui-button>
+        </div>
+        </div>
       </div>
     }
   } @else {

@@ -19,6 +19,16 @@
   animation: team-grow var(--d-hero) var(--e-standard) 200ms both;
 }
 
+/* The two hero percentages are the point of the page: bigger, sitting on the sentence's baseline. */
+.compare ::ng-deep .text-display {
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.compare-row {
+  min-height: 64px;
+}
+
 .takeaway {
   box-shadow: inset 0 0 0 1px var(--c-border);
 }

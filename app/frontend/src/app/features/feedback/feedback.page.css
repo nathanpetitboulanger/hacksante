@@ -17,6 +17,9 @@ textarea.is-dictating { border-color: var(--c-tension); }
 .check-ring { stroke-dasharray: 252; stroke-dashoffset: 252; animation: draw var(--d-hero) var(--e-standard) 80ms forwards; opacity: .35; }
 .check-mark { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw var(--d-slow) var(--e-standard) 520ms forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
+/* Reduced motion swaps every keyframe for a fade: show the check already drawn. */
+@media (prefers-reduced-motion: reduce) { .check-ring, .check-mark { stroke-dashoffset: 0; } }
+:host-context([data-motion='reduced']) .check-ring, :host-context([data-motion='reduced']) .check-mark { stroke-dashoffset: 0; }
 .result-head h1, .result-head p { animation: relais-rise-in var(--d-slow) var(--e-standard) 700ms both; }
 .ribbon-in { animation: relais-rise-in var(--d-slow) var(--e-standard) 850ms both; }
 .tip-card { animation: relais-rise-in var(--d-slow) var(--e-standard) 1500ms both; }
@@ -25,3 +28,9 @@ textarea.is-dictating { border-color: var(--c-tension); }
 .actions { background: linear-gradient(to bottom, transparent, var(--c-bg) 40%); padding-bottom: max(var(--sp-4), env(safe-area-inset-bottom)); }
 .slot-chip { display: flex; }
 .slot-chip ::ng-deep button { width: 100%; min-height: var(--touch); }
+
+/* Result on a laptop: two columns so the whole « merci » moment fits in one view. */
+@media (min-width: 1024px) {
+  .content-wrap.is-result { max-width: 1080px; }
+  .result-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: var(--sp-6); }
+}
