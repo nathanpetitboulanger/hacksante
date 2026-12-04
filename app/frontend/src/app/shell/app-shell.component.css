@@ -30,6 +30,32 @@
   background: color-mix(in srgb, var(--c-surface) 94%, transparent);
   box-shadow: 0 -6px 20px color-mix(in srgb, var(--c-primary-900) 6%, transparent);
 }
+/* Six tabs (NAV_ITEMS): two before the raised « Ça monte » button, three after it. The left
+   columns weigh 3fr and the right ones 2fr so both sides get the same width and the button
+   sits at the centre of the bar; each column still keeps at least its label's width, so
+   « Aujourd’hui » and « Entraide » never collide with their neighbours (360 px and up). */
+.tab-grid {
+  grid-template-columns:
+    minmax(max-content, 3fr) minmax(max-content, 3fr) max-content
+    minmax(max-content, 2fr) minmax(max-content, 2fr) minmax(max-content, 2fr);
+}
+.tab-grid > li {
+  padding-inline: 1.5px;
+}
+@media (max-width: 399px) {
+  .tab-grid .tab-label {
+    letter-spacing: -0.025em;
+  }
+}
+/* Below 360 px the labels cannot all fit: equal columns, as before. */
+@media (max-width: 359px) {
+  .bottom-bar {
+    padding-inline: var(--sp-2);
+  }
+  .tab-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
 .tab.is-active {
   color: var(--c-primary-700);
 }
