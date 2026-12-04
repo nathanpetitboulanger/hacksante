@@ -4,6 +4,11 @@
     @if (status() !== 'fallback') {
       <section class="geo-frame" [class.is-picking]="picking()" role="region" [attr.aria-label]="copy.geoMapLabel">
         <div #mapEl class="geo-map"></div>
+        <p class="geo-attrib">
+          <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>
+          · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a>
+          · {{ copy.osmCredit }} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs d’OpenStreetMap</a>
+        </p>
 
         @if (status() === 'loading') {
           <div class="geo-loading" aria-hidden="true"></div>

@@ -73,6 +73,7 @@ export const MAP_COPY = {
   // ------------------------------------------------------------ Nos lieux
   geoLead: 'Les endroits qui apaisent et ceux qui sont plus difficiles, autour de la maison.',
   geoMapLabel: 'Carte des lieux du quotidien',
+  osmCredit: 'Données',
   geoNotice: 'Positions fictives',
   zoneKinds: { calm: 'Lieu qui apaise', stress: 'Lieu difficile' },
   zoneKindHints: {

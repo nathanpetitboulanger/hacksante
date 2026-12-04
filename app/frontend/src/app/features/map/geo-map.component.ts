@@ -151,7 +151,7 @@ export class GeoMapComponent {
         style: STYLE_URL,
         bounds: [geo.bounds[0], geo.bounds[1]],
         fitBoundsOptions: { padding: { top: 72, bottom: 88, left: 32, right: 32 } },
-        attributionControl: { compact: true },
+        attributionControl: false, // French credits rendered by the template (the tile server's are in English)
         dragRotate: false,
         pitchWithRotate: false,
         maxZoom: 18,
