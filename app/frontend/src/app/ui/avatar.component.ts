@@ -1,12 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
-/** Token pairs (background, ink) for avatars: the colleague's five-colour idea, on our palette. */
+/**
+ * Token sets (background, blob, ink) for avatars, on our palette. Six clearly different looks
+ * (light teal, deep teal, green, apricot, sunflower, terracotta) so people seen side by side
+ * rarely share one.
+ */
 const PALETTE: { bg: string; blob: string; ink: string }[] = [
-  { bg: 'var(--c-primary-50)', blob: 'var(--c-primary-100)', ink: 'var(--c-primary-700)' },
+  { bg: 'var(--c-calm-soft)', blob: 'var(--c-calm)', ink: 'var(--c-calm-ink)' },
+  { bg: 'var(--c-primary-700)', blob: 'var(--c-primary-500)', ink: 'var(--c-on-primary)' },
   { bg: 'var(--c-accent-soft)', blob: 'var(--c-accent)', ink: 'var(--c-accent-ink)' },
-  { bg: 'var(--c-calm-soft)', blob: 'var(--c-primary-300)', ink: 'var(--c-calm-ink)' },
   { bg: 'var(--c-watch-soft)', blob: 'var(--c-watch)', ink: 'var(--c-watch-ink)' },
-  { bg: 'var(--c-tension-soft)', blob: 'var(--c-accent)', ink: 'var(--c-tension-ink)' },
+  { bg: 'var(--c-primary-100)', blob: 'var(--c-primary-300)', ink: 'var(--c-primary-700)' },
+  { bg: 'var(--c-tension-soft)', blob: 'var(--c-tension)', ink: 'var(--c-tension-ink)' },
 ];
 
 /** Three soft blob shapes, picked by the same hash. */
@@ -17,14 +22,31 @@ const BLOBS = [
 ];
 
 /**
- * The colleague's deterministic avatar colour generator (hash = hash*31 + charCode, unsigned),
- * kept as is and mapped on the token palette (SPEC §7.3).
+ * Fixed salt of the hash: chosen so the demo cast gets distinct colours (Axel apricot,
+ * Nadia light teal, Karim green, Valérie deep teal; Karim's four children all differ).
  */
+const SALT = 175;
+
+/** FNV-1a then a murmur3 finaliser: short seeds ("nadia", "J067") spread over the palette. */
+function seedHash(seed: string): number {
+  let h = (0x811c9dc5 ^ SALT) >>> 0;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+
+/** Deterministic avatar colours and blob for a seed (SPEC §7.3). */
 export function avatarColors(seed: string): { bg: string; blob: string; ink: string; shape: string } {
-  let hash = 0;
-  for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  const hash = seedHash(seed);
   const p = PALETTE[hash % PALETTE.length];
-  return { ...p, shape: BLOBS[(hash >>> 3) % BLOBS.length] };
+  return { ...p, shape: BLOBS[(hash >>> 8) % BLOBS.length] };
 }
 
 /**
