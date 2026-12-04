@@ -99,8 +99,11 @@ the final smoke, walk and accessibility runs but are not part of the scripted de
 confirmation with the drawn check; the result shows in two columns on laptops (≥ 1024 px) and its check is visible
 with reduced motion (it stayed undrawn before). `/equipe` hero percentages are larger. Carte loading skeleton has
 the site plan's rooms. Suivi Résumé: « Vigilance » moved to the top of the side column (after the brief on phones,
-unchanged order for Nadia). Entraide « Les plus utiles » no longer truncated at 390 px. Review and before/after
-shots: `.claude/orchestra/shots/qa-visual-1/`.
+unchanged order for Nadia). Entraide « Les plus utiles » no longer truncated at 390 px. Round 2: staff roles follow
+the Excel `equipe.genre` (« Éducatrice spécialisée », « Moniteur-éducateur »; inclusive form only if unknown) and
+Valérie reads her own label « Éducatrice spécialisée, référente » as Axel's referent (Pro); the Suivi skeleton has
+the shape of each tab; Consignes cards keep the text on its own line with edit / delete beside the details. Review
+and before/after shots: `.claude/orchestra/shots/qa-visual-1/`.
 
 ## Definition of done (§11)
 
