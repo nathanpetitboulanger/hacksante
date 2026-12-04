@@ -425,8 +425,8 @@ public class MapService : IMapService
         var triggerText = trigger is null || trigger == "NON_IDENTIFIE"
             ? null
             : FrenchText.LowerFirst(_vocab.Code(trigger, "DECLENCHEUR").Label);
-        var note = $"Repéré par Relais{FrenchText.Nbsp}: {nearby.Count} épisodes notés ici" +
-                   (triggerText is null ? "." : $", souvent {triggerText}.");
+        // No count here: the zone list counts the episodes inside the circle itself.
+        var note = "Plusieurs moments difficiles notés ici" + (triggerText is null ? "." : $", souvent {triggerText}.");
 
         return new ZoneProposalDto
         {
