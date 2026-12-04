@@ -28,17 +28,13 @@ public class CareBridgeDbContext : DbContext
             e.HasKey(p => p.ChildId);
             e.Property(p => p.ChildId).HasMaxLength(20);
             e.Property(p => p.FirstName).HasMaxLength(100).IsRequired();
-            e.Property(p => p.LastName).HasMaxLength(100).IsRequired();
+            e.Property(p => p.LastName).HasMaxLength(100);
             e.Property(p => p.PhotoUrl).HasMaxLength(500);
-            e.Property(p => p.CommunicationType).HasMaxLength(250).IsRequired();
+            e.Property(p => p.CommunicationType).HasMaxLength(250);
             e.Property(p => p.KnownTriggersSummary).HasMaxLength(500);
-            e.Property(p => p.EmergencyContactRef).HasMaxLength(200).IsRequired();
+            e.Property(p => p.EmergencyContactRef).HasMaxLength(200);
             e.Property(p => p.CarePlanReference).HasMaxLength(100);
-            e.Property(p => p.DevelopmentalNotes).HasColumnType("nvarchar(max)");
-            e.Property(p => p.KnownConditions).HasColumnType("nvarchar(max)");
             e.Property(p => p.IsActive).HasDefaultValue(true);
-            e.Property(p => p.CreatedAt).HasDefaultValueSql("SYSUTCDATETIME()");
-            e.Property(p => p.UpdatedAt).HasDefaultValueSql("SYSUTCDATETIME()");
         });
 
         // BehaviourTypes
@@ -62,7 +58,6 @@ public class CareBridgeDbContext : DbContext
             e.Property(i => i.Context).HasMaxLength(100).IsRequired();
             e.Property(i => i.Severity).HasMaxLength(20).IsRequired();
             e.Property(i => i.RecordedByRole).HasMaxLength(100);
-            e.Property(i => i.Description).HasColumnType("nvarchar(max)");
             e.HasOne(i => i.Child)
               .WithMany(c => c.Incidents)
               .HasForeignKey(i => i.ChildId)
@@ -117,7 +112,6 @@ public class CareBridgeDbContext : DbContext
             e.ToTable("InterventionOutcomes");
             e.HasKey(o => o.OutcomeId);
             e.Property(o => o.OutcomeName).HasMaxLength(50).IsRequired();
-            e.Property(o => o.EffectivenessScore).HasColumnType("decimal(3,2)");
             e.HasIndex(o => o.OutcomeName).IsUnique();
         });
 
@@ -185,7 +179,6 @@ public class CareBridgeDbContext : DbContext
             e.Property(o => o.ChildId).HasMaxLength(20).IsRequired();
             e.Property(o => o.ObservedState).HasMaxLength(100).IsRequired();
             e.Property(o => o.EnvironmentContext).HasMaxLength(100).IsRequired();
-            e.Property(o => o.RecommendedGuidance).HasColumnType("nvarchar(max)");
             e.HasOne(o => o.Child)
               .WithMany(c => c.Observations)
               .HasForeignKey(o => o.ChildId)

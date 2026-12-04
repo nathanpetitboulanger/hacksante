@@ -9,20 +9,20 @@ public class ChildProfileDto
 {
     public string ChildId { get; set; } = string.Empty;
     public string FirstName { get; set; } = string.Empty;
-    public string LastName { get; set; } = string.Empty;
-    public DateTime DateOfBirth { get; set; }
+    public string? LastName { get; set; }
+    public DateTime? DateOfBirth { get; set; }
     public string? PhotoUrl { get; set; }
-    public string CommunicationType { get; set; } = string.Empty;
+    public string? CommunicationType { get; set; }
     public string? DevelopmentalNotes { get; set; }
     public string? KnownConditions { get; set; }
     public string? KnownTriggersSummary { get; set; }
-    public string EmergencyContactRef { get; set; } = string.Empty;
+    public string? EmergencyContactRef { get; set; }
     public string? CarePlanReference { get; set; }
     public bool IsActive { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
 
-    public int Age => DateOfBirth == default ? 0 : (int)((DateTime.UtcNow - DateOfBirth).TotalDays / 365.25);
+    public int Age => DateOfBirth is not DateTime dob ? 0 : (int)((DateTime.UtcNow - dob).TotalDays / 365.25);
 
     public List<string> KnownTriggers =>
         string.IsNullOrWhiteSpace(KnownTriggersSummary)
@@ -34,14 +34,14 @@ public class ChildProfileCreateDto
 {
     public string? ChildId { get; set; }
     public string FirstName { get; set; } = string.Empty;
-    public string LastName { get; set; } = string.Empty;
-    public DateTime DateOfBirth { get; set; }
+    public string? LastName { get; set; }
+    public DateTime? DateOfBirth { get; set; }
     public string? PhotoUrl { get; set; }
-    public string CommunicationType { get; set; } = string.Empty;
+    public string? CommunicationType { get; set; }
     public string? DevelopmentalNotes { get; set; }
     public string? KnownConditions { get; set; }
     public string? KnownTriggersSummary { get; set; }
-    public string EmergencyContactRef { get; set; } = string.Empty;
+    public string? EmergencyContactRef { get; set; }
     public string? CarePlanReference { get; set; }
     public bool IsActive { get; set; } = true;
 }
@@ -76,7 +76,7 @@ public class OutcomeDto
 {
     public int OutcomeId { get; set; }
     public string OutcomeName { get; set; } = string.Empty;
-    public decimal EffectivenessScore { get; set; }
+    public double EffectivenessScore { get; set; }
 }
 
 // ============================================================================
@@ -100,7 +100,7 @@ public class IncidentDto
     public DateTime IncidentDate { get; set; }
     public string DisplayDate { get; set; } = string.Empty;
     public string Context { get; set; } = string.Empty;
-    public int DurationMinutes { get; set; }
+    public int? DurationMinutes { get; set; }
     public string Severity { get; set; } = "Medium";
     public string? Description { get; set; }
     public List<string> Behaviours { get; set; } = new();
@@ -115,7 +115,7 @@ public class IncidentCreateDto
     public string ChildId { get; set; } = string.Empty;
     public DateTime IncidentDate { get; set; }
     public string Context { get; set; } = string.Empty;
-    public int DurationMinutes { get; set; }
+    public int? DurationMinutes { get; set; }
     public string Severity { get; set; } = "Medium";
     public string? Description { get; set; }
     public List<string> BehaviourNames { get; set; } = new();

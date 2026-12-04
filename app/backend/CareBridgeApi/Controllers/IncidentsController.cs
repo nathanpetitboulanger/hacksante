@@ -220,11 +220,11 @@ public class IncidentsController : ControllerBase
         {
             var score = name switch
             {
-                "Successful" => 1.00m,
-                "Partially Successful" => 0.50m,
-                "Ineffective" => 0.00m,
-                "Adverse" => -1.00m,
-                _ => 0.00m
+                "Successful" => 1.00,
+                "Partially Successful" => 0.50,
+                "Ineffective" => 0.00,
+                "Adverse" => -1.00,
+                _ => 0.00
             };
             o = new InterventionOutcome { OutcomeName = name, EffectivenessScore = score };
             _db.InterventionOutcomes.Add(o);

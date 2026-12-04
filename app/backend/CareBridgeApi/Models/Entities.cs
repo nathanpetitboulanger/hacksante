@@ -16,20 +16,16 @@ public class ChildProfile
     [StringLength(100)]
     public string FirstName { get; set; } = string.Empty;
 
-    [Required]
     [StringLength(100)]
-    public string LastName { get; set; } = string.Empty;
+    public string? LastName { get; set; }
 
-    [Required]
-    [Column(TypeName = "date")]
-    public DateTime DateOfBirth { get; set; }
+    public DateTime? DateOfBirth { get; set; }
 
     [StringLength(500)]
     public string? PhotoUrl { get; set; }
 
-    [Required]
     [StringLength(250)]
-    public string CommunicationType { get; set; } = string.Empty;
+    public string? CommunicationType { get; set; }
 
     public string? DevelopmentalNotes { get; set; }
 
@@ -38,9 +34,8 @@ public class ChildProfile
     [StringLength(500)]
     public string? KnownTriggersSummary { get; set; }
 
-    [Required]
     [StringLength(200)]
-    public string EmergencyContactRef { get; set; } = string.Empty;
+    public string? EmergencyContactRef { get; set; }
 
     [StringLength(100)]
     public string? CarePlanReference { get; set; }
@@ -111,8 +106,7 @@ public class Incident
     [StringLength(100)]
     public string Context { get; set; } = string.Empty;
 
-    [Required]
-    public int DurationMinutes { get; set; }
+    public int? DurationMinutes { get; set; }
 
     [Required]
     [StringLength(20)]
@@ -221,8 +215,7 @@ public class InterventionOutcome
     public string OutcomeName { get; set; } = string.Empty;
 
     [Required]
-    [Column(TypeName = "decimal(3,2)")]
-    public decimal EffectivenessScore { get; set; }
+    public double EffectivenessScore { get; set; }
 
     public ICollection<IncidentIntervention> IncidentInterventions { get; set; } = new List<IncidentIntervention>();
 }
@@ -334,7 +327,6 @@ public class ChildSupportInstruction
     [StringLength(150)]
     public string? ValidatedBy { get; set; }
 
-    [Column(TypeName = "date")]
     public DateTime? LastReviewedAt { get; set; }
 
     public bool IsActive { get; set; } = true;

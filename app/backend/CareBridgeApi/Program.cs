@@ -8,12 +8,9 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// EF Core DbContext (SQL Server LocalDB - Windows Authentication, no password)
+// EF Core DbContext (SQLite file, created on first start)
 builder.Services.AddDbContext<CareBridgeDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection"),
-        sql => sql.MigrationsAssembly(typeof(CareBridgeDbContext).Assembly.FullName)
-    ));
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // CORS for Angular dev server (no security, single-PC dev)
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
