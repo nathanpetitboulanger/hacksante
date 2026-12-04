@@ -257,16 +257,20 @@ public class CrisisService : ICrisisService
         var code = $"APP{appCount + 1:0000}";
         while (await _db.Incidents.AnyAsync(i => i.IncidentCode == code, ct)) code = $"APP{++appCount + 1:0000}";
 
+        // "manual" = noted from Ça monte → Après (the adult's taps), "detector" = the Veille.
+        var via = s.Source == "manual" ? "avec Ça monte" : "avec la veille de Relais";
+        var basis = s.Source == "manual"
+            ? "à partir des gestes notés pendant le moment difficile, puis vérifié."
+            : "à partir d'un brouillon préparé par IA puis vérifié.";
         var incident = new Incident
         {
             IncidentCode = code,
             ChildId = s.ChildId,
             IncidentDate = when,
-            Context = placeLabel is null ? "Noté avec la veille de Relais" : $"Noté avec la veille de Relais · {placeLabel}",
+            Context = placeLabel is null ? $"Noté {via}" : $"Noté {via} · {placeLabel}",
             DurationMinutes = minutes,
             Severity = gravity switch { 0 => "Low", 1 => "Medium", _ => "High" },
-            Description = $"Épisode noté par {persona?.FirstName ?? "un proche"} avec la veille de Relais, "
-                          + "à partir d'un brouillon préparé par IA puis vérifié.",
+            Description = $"Épisode noté par {persona?.FirstName ?? "un proche"} {via}, {basis}",
             RecordedByRole = persona?.Audience switch
             {
                 Audiences.Parent => "PARENT",
