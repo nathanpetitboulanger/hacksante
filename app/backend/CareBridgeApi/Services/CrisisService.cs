@@ -60,17 +60,14 @@ public class CrisisService : ICrisisService
     private readonly Vocab _vocab;
     private readonly PersonaContext _persona;
     private readonly IConfiguration _config;
-    private readonly IInsightsService _insights;
 
-    public CrisisService(CareBridgeDbContext db, IClock clock, Vocab vocab, PersonaContext persona, IConfiguration config,
-        IInsightsService insights)
+    public CrisisService(CareBridgeDbContext db, IClock clock, Vocab vocab, PersonaContext persona, IConfiguration config)
     {
         _db = db;
         _clock = clock;
         _vocab = vocab;
         _persona = persona;
         _config = config;
-        _insights = insights;
     }
 
     /// <summary>"Je gère" countdown: <c>Demo:AckSeconds</c> (default 20; real product: 180).</summary>
@@ -353,64 +350,13 @@ public class CrisisService : ICrisisService
             });
     }
 
-    /// <summary>The saved episode as B2 renders it; a minimal mapping of our own when B2's episodes are not available.</summary>
+    /// <summary>The saved episode, rendered by B2's mapper (same DTO as GET /children/{id}/episodes).</summary>
     private async Task<EpisodeDto?> EpisodeAsync(string childId, int incidentId, CancellationToken ct)
     {
-        try
-        {
-            var all = await _insights.GetEpisodesAsync(childId, new EpisodeQuery { Source = "APP" }, ct);
-            var found = all.FirstOrDefault(e => e.Id == incidentId);
-            if (found is not null) return found;
-        }
-        catch (NotImplementedException)
-        {
-            // B2 not merged yet: fall through.
-        }
-
-        var i = await _db.Incidents.AsNoTracking().FirstOrDefaultAsync(x => x.IncidentId == incidentId, ct);
-        if (i is null) return null;
-        var helpedOutcome = i.Outcome == "DESESCALADE_REUSSIE";
-        var outcome = _vocab.Find(i.Outcome, "EVOLUTION");
-        return new EpisodeDto
-        {
-            Id = i.IncidentId,
-            Code = i.IncidentCode,
-            Date = DateOnly.FromDateTime(i.IncidentDate),
-            Time = i.IncidentDate.ToString("HH:mm"),
-            WeekdayLabel = i.Weekday ?? RelaisPhrases.Weekday(DateOnly.FromDateTime(i.IncidentDate)),
-            Slot = i.Slot,
-            Place = i.PlaceId is null
-                ? (i.PlaceLabel is null ? null : new CodeDto
-                {
-                    Code = "HORS_DITEP",
-                    Label = i.PlaceLabel,
-                    Icon = i.PlaceLabel.Contains("maison", StringComparison.OrdinalIgnoreCase) ? "house" : "map-pin",
-                })
-                : _vocab.Place(i.PlaceId),
-            Source = i.Source,
-            Trigger = i.TriggerCode is null ? null : _vocab.Code(i.TriggerCode, "DECLENCHEUR"),
-            Signs = _vocab.Codes(i.SignCodes, "SIGNE_PRECURSEUR"),
-            Tried = PersonaContext.SplitCodes(i.StrategyCodes).Select(c =>
-            {
-                var code = _vocab.Code(c, "DESESCALADE");
-                return new TriedCodeDto { Code = code.Code, Label = code.Label, Icon = code.Icon, Helped = helpedOutcome };
-            }).ToList(),
-            Outcome = new ToneCodeDto
-            {
-                Code = i.Outcome ?? string.Empty,
-                Label = _vocab.Label(i.Outcome, "EVOLUTION"),
-                Icon = outcome?.Icon,
-                Tone = outcome?.Tone ?? "neutral",
-            },
-            Type = _vocab.Code(i.ViolenceType ?? string.Empty, "TYPE_VIOLENCE"),
-            Minutes = i.DurationMinutes,
-            Gravity = i.Gravity ?? 0,
-            Summary = i.Context,
-            Narrative = _persona.IsTransport ? null : i.Description,
-            FamilyInformed = i.FamilyInformed ?? false,
-            Lat = i.Lat,
-            Lng = i.Lng,
-        };
+        var facts = await ChildFacts.LoadAsync(_db, _clock, childId, ct);
+        var incident = facts?.Episodes.FirstOrDefault(e => e.IncidentId == incidentId)
+                       ?? await _db.Incidents.AsNoTracking().FirstOrDefaultAsync(e => e.IncidentId == incidentId, ct);
+        return facts is null || incident is null ? null : new EpisodeMapper(facts, _vocab, _persona, _clock).Map(incident);
     }
 
     // ------------------------------------------------------------------

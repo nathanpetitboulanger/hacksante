@@ -123,92 +123,9 @@ public class FeedbackController : RelaisControllerBase
         return $"Merci {persona.FirstName}. C'est noté, et ça aidera {helps} demain.";
     }
 
-    /// <summary>B2's tip (§4.6) when available; otherwise a minimal builder of the same rules (2, 3, 4).</summary>
-    private async Task<TipDto> TipAsync(ChildProfile child, DateOnly date, CancellationToken ct)
-    {
-        try
-        {
-            var tip = await _day.GetTipAsync(child.ChildId, date, ct);
-            if (tip is not null && !string.IsNullOrWhiteSpace(tip.Text)) return tip;
-        }
-        catch (NotImplementedException)
-        {
-            // B2 not merged yet.
-        }
-        return await FallbackTipAsync(child, date, ct);
-    }
-
-    private async Task<TipDto> FallbackTipAsync(ChildProfile child, DateOnly date, CancellationToken ct)
-    {
-        var now = _clock.LiveNow;
-        var rows = await _db.Incidents.AsNoTracking()
-            .Where(i => i.ChildId == child.ChildId && i.IncidentDate <= now && i.StrategyCodes != null)
-            .Select(i => new { i.StrategyCodes, i.Outcome })
-            .ToListAsync(ct);
-        var stats = rows
-            .SelectMany(i => PersonaContext.SplitCodes(i.StrategyCodes).Distinct()
-                .Select(c => (Code: c, Helped: i.Outcome == "DESESCALADE_REUSSIE")))
-            .GroupBy(x => x.Code)
-            .Select(g => (Code: g.Key, Tried: g.Count(), Helped: g.Count(x => x.Helped)))
-            .Where(s => s.Tried >= 2 && _vocab.Find(s.Code, "DESESCALADE")?.Polarity == "do")
-            .OrderByDescending(s => (s.Helped + 1.0) / (s.Tried + 2)).ThenByDescending(s => s.Tried).ThenBy(s => s.Code)
-            .ToList();
-        var fileHelps = PersonaContext.SplitCodes(child.KnownHelpCodes);
-        var top3 = stats.Select(s => s.Code).Concat(fileHelps).Distinct().Take(3).ToList();
-        var best = top3.FirstOrDefault() ?? "STR_PRESENCE_CALME";
-        var name = child.FirstName;
-
-        TipDto Action(string code, string lead)
-        {
-            var e = _vocab.Find(code, "DESESCALADE");
-            var action = e?.Action ?? _vocab.Label(code, "DESESCALADE");
-            var s = stats.FirstOrDefault(x => x.Code == code);
-            var why = s.Code is not null
-                ? $"A aidé {name} {s.Helped} fois sur {s.Tried}."
-                : fileHelps.Contains(code) ? $"Noté dans le plan de crise {Elide("de", name)}." : "Aide souvent au DITEP.";
-            return new TipDto
-            {
-                Text = (lead + " " + (lead.EndsWith(':') ? LowerFirst(action) : action)).Trim(),
-                Why = why,
-                Icon = e?.Icon ?? "lightbulb",
-                ActionCode = code,
-            };
-        }
-
-        // Rule 2: an event of tone "tension" today or yesterday (the child's, the unit's or the establishment's).
-        var yesterday = date.AddDays(-1);
-        var events = await _db.LifeEvents.AsNoTracking()
-            .Where(e => (e.Date == date || e.Date == yesterday)
-                        && (e.ChildId == child.ChildId || (e.ChildId == null && (e.UnitId == child.UnitId || e.UnitId == null))))
-            .OrderByDescending(e => e.Date)
-            .ToListAsync(ct);
-        var tense = events.FirstOrDefault(e => _vocab.Find(e.Type, "TYPE_EVENEMENT")?.Tone == "tension");
-        if (tense is not null)
-        {
-            var label = _vocab.Find(tense.Type, "TYPE_EVENEMENT")?.Simple ?? tense.Type;
-            var when = tense.Date == date ? "aujourd'hui" : "hier";
-            return Action(best, $"{label} {when}.");
-        }
-
-        // Rule 3: tomorrow is not a DITEP day for this child.
-        var tomorrow = date.AddDays(1);
-        var calendar = await _db.CalendarDays.AsNoTracking().FirstOrDefaultAsync(d => d.Date == tomorrow, ct);
-        var presence = PersonaContext.SplitCodes(child.PresenceDays);
-        var abbr = tomorrow.DayOfWeek switch
-        {
-            DayOfWeek.Monday => "LUN", DayOfWeek.Tuesday => "MAR", DayOfWeek.Wednesday => "MER",
-            DayOfWeek.Thursday => "JEU", DayOfWeek.Friday => "VEN", DayOfWeek.Saturday => "SAM", _ => "DIM",
-        };
-        var ditepTomorrow = calendar?.Status == "OUVERT" && (presence.Count == 0 || presence.Contains(abbr));
-        if (!ditepTomorrow)
-        {
-            var code = top3.Contains("STR_ANTICIPATION_VISUELLE") ? "STR_ANTICIPATION_VISUELLE" : best;
-            return Action(code, $"Demain, pas de DITEP. Gardez les repères{Thin}:");
-        }
-
-        // Rule 4: the child's best strategy with its evidence.
-        return Action(best, string.Empty);
-    }
+    /// <summary>Tomorrow's tip (spec §4.6), built by B2's TipService through the day service.</summary>
+    private async Task<TipDto> TipAsync(ChildProfile child, DateOnly date, CancellationToken ct) =>
+        await _day.GetTipAsync(child.ChildId, date, ct) ?? new TipDto();
 
     /// <summary>"Relais a remarqué : …" when the same tag is in ≥ 3 of the last 7 feedbacks (not saved: the user decides).</summary>
     private async Task<MemoryNoteDto?> MemoryProposalAsync(ChildProfile child, CancellationToken ct)
