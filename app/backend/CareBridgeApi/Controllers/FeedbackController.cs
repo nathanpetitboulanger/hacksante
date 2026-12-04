@@ -161,13 +161,14 @@ public class FeedbackController : RelaisControllerBase
         TipDto Action(string code, string lead)
         {
             var e = _vocab.Find(code, "DESESCALADE");
+            var action = e?.Action ?? _vocab.Label(code, "DESESCALADE");
             var s = stats.FirstOrDefault(x => x.Code == code);
             var why = s.Code is not null
                 ? $"A aidé {name} {s.Helped} fois sur {s.Tried}."
                 : fileHelps.Contains(code) ? $"Noté dans le plan de crise {Elide("de", name)}." : "Aide souvent au DITEP.";
             return new TipDto
             {
-                Text = (lead + " " + (e?.Action ?? _vocab.Label(code, "DESESCALADE"))).Trim(),
+                Text = (lead + " " + (lead.EndsWith(':') ? LowerFirst(action) : action)).Trim(),
                 Why = why,
                 Icon = e?.Icon ?? "lightbulb",
                 ActionCode = code,

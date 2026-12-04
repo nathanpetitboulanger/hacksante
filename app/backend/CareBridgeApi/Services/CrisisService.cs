@@ -283,6 +283,9 @@ public class CrisisService : ICrisisService
             Slot = RelaisPhrases.SlotFor(TimeOnly.FromDateTime(when)),
             PlaceId = place?.PlaceId,
             ResponderId = staff?.StaffId,
+            ResponderLabel = staff is null && persona is not null
+                ? $"{persona.FirstName} ({RelaisPhrases.LowerFirst(persona.RoleLabel)})"
+                : null,
             ResponderKnowsChild = true,
             TriggerCode = trigger ?? "NON_IDENTIFIE",
             SignCodes = signs.Count == 0 ? null : string.Join(';', signs),
@@ -319,8 +322,17 @@ public class CrisisService : ICrisisService
         if (behaviour is not null)
             incident.IncidentBehaviours.Add(new IncidentBehaviour { BehaviourTypeId = behaviour.BehaviourTypeId });
 
+        // Same shape as ExcelSeeder: the Excel (expert) label of the trigger.
         if (trigger is not null)
-            incident.IncidentTriggers.Add(new IncidentTrigger { TriggerName = trigger, IsConfirmed = true, ConfidenceLevel = "Confirmed" });
+        {
+            var label = _vocab.Find(trigger, "DECLENCHEUR")?.Label ?? trigger;
+            incident.IncidentTriggers.Add(new IncidentTrigger
+            {
+                TriggerName = label.Length > 150 ? label[..150] : label,
+                IsConfirmed = true,
+                ConfidenceLevel = "Confirmed",
+            });
+        }
 
         if (strategies.Count == 0) return;
         var outcomeName = outcome switch
@@ -333,7 +345,12 @@ public class CrisisService : ICrisisService
         if (outcomeRow is null) return;
         var interventions = await _db.Interventions.Where(i => i.Code != null && strategies.Contains(i.Code)).ToListAsync(ct);
         foreach (var i in interventions)
-            incident.IncidentInterventions.Add(new IncidentIntervention { InterventionId = i.InterventionId, OutcomeId = outcomeRow.OutcomeId });
+            incident.IncidentInterventions.Add(new IncidentIntervention
+            {
+                InterventionId = i.InterventionId,
+                OutcomeId = outcomeRow.OutcomeId,
+                WasSustained = outcomeName == "Successful",
+            });
     }
 
     /// <summary>The saved episode as B2 renders it; a minimal mapping of our own when B2's episodes are not available.</summary>
@@ -363,7 +380,12 @@ public class CrisisService : ICrisisService
             WeekdayLabel = i.Weekday ?? RelaisPhrases.Weekday(DateOnly.FromDateTime(i.IncidentDate)),
             Slot = i.Slot,
             Place = i.PlaceId is null
-                ? (i.PlaceLabel is null ? null : new CodeDto { Code = "MAISON", Label = i.PlaceLabel, Icon = "house" })
+                ? (i.PlaceLabel is null ? null : new CodeDto
+                {
+                    Code = "HORS_DITEP",
+                    Label = i.PlaceLabel,
+                    Icon = i.PlaceLabel.Contains("maison", StringComparison.OrdinalIgnoreCase) ? "house" : "map-pin",
+                })
                 : _vocab.Place(i.PlaceId),
             Source = i.Source,
             Trigger = i.TriggerCode is null ? null : _vocab.Code(i.TriggerCode, "DECLENCHEUR"),

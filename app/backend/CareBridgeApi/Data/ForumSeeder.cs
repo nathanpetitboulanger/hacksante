@@ -147,17 +147,16 @@ public static class ForumSeeder
             };
 
             // Up to 3 "do" strategies tried ≥ 2 times, by successes then rate.
-            var best = stats.Values
-                .Where(s => s.Tried >= 2 && ctx.Vocab.Polarity(s.Code) == "do")
-                .OrderByDescending(s => s.Helped).ThenByDescending(s => s.Rate).ThenBy(s => s.Code, StringComparer.Ordinal)
-                .Take(3)
-                .ToList();
+            // Decision (B4): when no "do" strategy reaches 2 tries, keep the best single try so no thread is empty.
+            var best = BestDo(stats, ctx, minTried: 2);
+            if (best.Count == 0) best = BestDo(stats, ctx, minTried: 1).Take(1).ToList();
             var replyAt = created;
+            var usedExamples = new HashSet<string>();
             foreach (var s in best)
             {
-                replyAt = replyAt.AddHours(5 + StableHash(trigger + s.Code) % 20);
+                replyAt = NextReplyTime(replyAt, trigger + s.Code);
                 var author = ctx.BestStaff(rows, s.Code);
-                var example = ctx.Example(rows, s.Code);
+                var example = ctx.Example(rows, s.Code, usedExamples);
                 post.Replies.Add(new ForumReply
                 {
                     Text = $"{ctx.Vocab.Simple("DESESCALADE", s.Code)}. Chez nous, ça a apaisé la situation {s.Helped} fois sur {s.Tried}."
@@ -172,18 +171,19 @@ public static class ForumSeeder
             }
 
             // One "what did not work" reply: least successful strategy (n ≥ 3), preferring an "avoid" code.
+            // Decision (B4): only strategies that calmed less than half the time, so the sentence is never
+            // contradicted by its own numbers (e.g. a firm reminder of the rule worked 3 times out of 4 here).
             var chosen = best.Select(b => b.Code).ToHashSet();
-            var minBestRate = best.Count == 0 ? 1.0 : best.Min(b => b.Rate);
-            var candidates = stats.Values.Where(s => s.Tried >= 3 && !chosen.Contains(s.Code)).ToList();
+            var candidates = stats.Values.Where(s => s.Tried >= 3 && s.Rate < 0.5 && !chosen.Contains(s.Code)).ToList();
             var worst = candidates.Where(s => ctx.Vocab.Polarity(s.Code) == "avoid")
                             .OrderBy(s => s.Rate).ThenByDescending(s => s.Tried).ThenBy(s => s.Code, StringComparer.Ordinal).FirstOrDefault()
-                        ?? candidates.Where(s => s.Rate < minBestRate)
+                        ?? candidates
                             .OrderBy(s => s.Rate).ThenByDescending(s => s.Tried).ThenBy(s => s.Code, StringComparer.Ordinal).FirstOrDefault();
             if (worst is not null)
             {
                 var avoid = ctx.Vocab.Polarity(worst.Code) == "avoid";
                 var lead = avoid ? "Ce qui n'a pas marché chez nous" : "Ce qui a moins bien marché chez nous";
-                replyAt = replyAt.AddHours(6 + StableHash(trigger + worst.Code) % 20);
+                replyAt = NextReplyTime(replyAt, trigger + worst.Code);
                 post.Replies.Add(new ForumReply
                 {
                     Text = $"{lead}{Thin}: {LowerFirst(ctx.Vocab.Simple("DESESCALADE", worst.Code))} ({worst.Helped} sur {worst.Tried}).",
@@ -231,7 +231,7 @@ public static class ForumSeeder
             var body = ov?.Body ?? Anonymise(i, ctx);
 
             var created = ctx.DemoNow.Date.AddDays(-(10 + k * 6))
-                .Add(i.IncidentDate.TimeOfDay).AddHours(3);
+                .AddHours(17 + StableHash(i.IncidentCode) % 4).AddMinutes(StableHash(i.IncidentCode + "m") % 60);
             var age = ctx.AgeOf(i.ChildId);
             var post = new ForumPost
             {
@@ -248,17 +248,28 @@ public static class ForumSeeder
             }.WithStaffAuthor(i.ResponderId is not null && ctx.Staff.TryGetValue(i.ResponderId, out var st) ? st : null, ctx);
 
             // One evidence reply: how often the technique used here calmed things at the DITEP overall.
-            if (top is not null && globalStats.TryGetValue(top, out var g))
+            // Without a technique in the Excel row, the strategy that calmed this trigger most often instead.
+            var replyCode = top;
+            Stat? g = null;
+            string scope = "toutes situations confondues";
+            if (top is not null) globalStats.TryGetValue(top, out g);
+            else if (i.TriggerCode is { } t && t != Unidentified)
             {
-                var by = ctx.BestStaff(ctx.Incidents, top, exceptStaffId: post.AuthorStaffId);
+                g = BestDo(StrategyStats(ctx.Incidents.Where(x => x.TriggerCode == t)), ctx, minTried: 2).FirstOrDefault();
+                replyCode = g?.Code;
+                scope = "dans ce genre de situation";
+            }
+            if (replyCode is not null && g is not null)
+            {
+                var by = ctx.BestStaff(ctx.Incidents, replyCode, exceptStaffId: post.AuthorStaffId);
                 post.Replies.Add(new ForumReply
                 {
-                    Text = $"{ctx.Vocab.Simple("DESESCALADE", top)}. Au DITEP, toutes situations confondues, ça a apaisé {g.Helped} fois sur {g.Tried}.",
-                    StrategyCode = top,
+                    Text = $"{ctx.Vocab.Simple("DESESCALADE", replyCode)}. Au DITEP, {scope}, ça a apaisé {g.Helped} fois sur {g.Tried}.",
+                    StrategyCode = replyCode,
                     EvidenceHelped = g.Helped,
                     EvidenceTried = g.Tried,
                     BaseLikes = Math.Min(g.Helped, 10) * 2 + StableHash(i.IncidentCode) % 5,
-                    CreatedAt = Min(created.AddHours(20 + StableHash(i.IncidentCode + top) % 20), ctx.DemoNow.AddHours(-1)),
+                    CreatedAt = Min(NextReplyTime(created, i.IncidentCode + replyCode), ctx.DemoNow.AddHours(-1)),
                     Source = "EXCEL",
                 }.WithStaffAuthor(by, ctx));
             }
@@ -267,6 +278,14 @@ public static class ForumSeeder
             yield return post;
         }
     }
+
+    /// <summary>"do" strategies tried at least <paramref name="minTried"/> times, by successes then rate (top 3).</summary>
+    private static List<Stat> BestDo(Dictionary<string, Stat> stats, Ctx ctx, int minTried) =>
+        stats.Values
+            .Where(s => s.Tried >= minTried && ctx.Vocab.Polarity(s.Code) == "do")
+            .OrderByDescending(s => s.Helped).ThenByDescending(s => s.Rate).ThenBy(s => s.Code, StringComparer.Ordinal)
+            .Take(3)
+            .ToList();
 
     /// <summary>§5.7.2 anonymisation, used only when forum-extra.json has no hand-polished override.</summary>
     private static string Anonymise(Incident i, Ctx ctx)
@@ -369,6 +388,16 @@ public static class ForumSeeder
 
     private static DateTime Min(DateTime a, DateTime b) => a < b ? a : b;
 
+    /// <summary>A few hours to a day after <paramref name="previous"/>, always in daytime (08:00–21:59).</summary>
+    private static DateTime NextReplyTime(DateTime previous, string key)
+    {
+        var h = StableHash(key);
+        var next = previous.AddHours(3 + h % 18);
+        if (next.Hour < 8) next = next.Date.AddHours(8 + h % 4);
+        else if (next.Hour >= 22) next = next.Date.AddDays(1).AddHours(8 + h % 4);
+        return next.AddMinutes(h % 60 - next.Minute);
+    }
+
     private static T WithStaffAuthor<T>(this T target, StaffMember? s, Ctx ctx) where T : class
     {
         var name = s?.FirstName ?? "L'équipe du DITEP";
@@ -440,13 +469,15 @@ public static class ForumSeeder
         }
 
         /// <summary>"Avec un enfant de 7 ans, dans la cour : apaisé en 10 minutes." from a matching calmed incident.</summary>
-        public string? Example(IEnumerable<Incident> rows, string strategy)
+        public string? Example(IEnumerable<Incident> rows, string strategy, HashSet<string> used)
         {
             var i = rows.Where(x => x.Outcome == Success && Split(x.StrategyCodes).Contains(strategy))
-                .OrderByDescending(x => x.DurationMinutes is not null && x.PlaceId is not null)
+                .OrderBy(x => used.Contains(x.IncidentCode))
+                .ThenByDescending(x => x.DurationMinutes is not null && x.PlaceId is not null)
                 .ThenBy(x => x.IncidentCode, StringComparer.Ordinal)
                 .FirstOrDefault();
             if (i is null) return null;
+            used.Add(i.IncidentCode);
             var age = AgeOf(i.ChildId);
             var female = Children.TryGetValue(i.ChildId, out var c) && string.Equals(c.Sex, "F", StringComparison.OrdinalIgnoreCase);
             var who = age is null

@@ -17,8 +17,13 @@ public static class RelaisPhrases
     /// <summary>No-break space, inside « ».</summary>
     public const string Nbsp = " ";
 
-    /// <summary>« text »</summary>
-    public static string Quote(string s) => "«" + Nbsp + s + Nbsp + "»";
+    /// <summary>« text » (inner « » become “ ”, the French nested quotes).</summary>
+    public static string Quote(string s)
+    {
+        var inner = Regex.Replace(s, @"«\s*", "“");
+        inner = Regex.Replace(inner, @"\s*»", "”");
+        return "«" + Nbsp + inner + Nbsp + "»";
+    }
 
     /// <summary>
     /// Completes "{prénom} réagit …" for each Excel trigger code (DEC_*), in plain words.
