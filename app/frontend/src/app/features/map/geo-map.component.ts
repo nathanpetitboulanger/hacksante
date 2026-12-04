@@ -17,7 +17,6 @@ import type { FeatureCollection } from 'geojson';
 import type { GeoJSONSource, MapLayerMouseEvent, Map as MlMap, Marker } from 'maplibre-gl';
 import { MapApi } from '../../core/api/map.api';
 import { GeoMapDto, ZoneDto, ZoneKind } from '../../core/api/models';
-import { ClockService } from '../../core/clock.service';
 import { animate, prefersReducedMotion } from '../../core/motion';
 import { ButtonComponent } from '../../ui/button.component';
 import { EmptyComponent } from '../../ui/empty.component';
@@ -71,7 +70,6 @@ export class GeoMapComponent {
   protected readonly kindIcon = KIND_ICON;
   private readonly api = inject(MapApi);
   private readonly toast = inject(ToastService);
-  private readonly clock = inject(ClockService);
   private readonly zone = inject(NgZone);
   protected readonly isDesktop = mediaSignal('(min-width: 1024px)');
 
@@ -581,9 +579,5 @@ export class GeoMapComponent {
 
   protected kindWord(kind: ZoneKind): string {
     return MAP_COPY.zoneKinds[kind];
-  }
-
-  protected pointsDate(iso: string): string {
-    return this.clock.shortDate(iso);
   }
 }

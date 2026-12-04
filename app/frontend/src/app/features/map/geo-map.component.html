@@ -31,10 +31,17 @@
             <ui-button variant="secondary" icon="locate-fixed" [loading]="locating()" (click)="useMyPosition()">{{ copy.myPosition }}</ui-button>
             <ui-button variant="ghost" class="geo-cancel" (click)="cancelPicking()">{{ copy.cancel }}</ui-button>
           } @else if (status() === 'ready') {
-            <ui-button variant="primary" icon="plus" class="geo-add" (click)="startPicking()">{{ copy.addPlace }}</ui-button>
+            <div class="geo-bottom-stack">
+              @if (rows().length === 0) {
+                <p class="geo-empty-card">
+                  <span class="geo-empty-icon"><ui-icon name="map-pinned" [size]="22" /></span>
+                  <span>{{ copy.emptyTitle }}</span>
+                </p>
+              }
+              <ui-button variant="primary" icon="plus" class="geo-add" (click)="startPicking()">{{ copy.addPlace }}</ui-button>
+            </div>
           }
         </div>
-
       </section>
     } @else {
       <section class="geo-fallback" role="status">
@@ -64,7 +71,9 @@
   <!-- The zones as a list: text alternative of the map, and the fallback -->
   <div class="geo-list-col">
     @if (rows().length === 0) {
+      <!-- on mobile the map itself carries the empty state; the list repeats it on desktop and in the fallback -->
       <ui-empty
+        [class.max-lg:hidden]="status() !== 'fallback'"
         icon="map-pinned"
         [title]="copy.emptyTitle"
         [actionLabel]="status() === 'ready' ? copy.addPlace : null"

@@ -147,69 +147,6 @@
 }
 
 /* ------------------------------------------------------------ markers */
-.geo-zone-marker {
-  position: relative;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.geo-zone-dot {
-  display: inline-flex;
-  width: 32px;
-  height: 32px;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--r-full);
-  background: var(--c-zone-calm);
-  color: var(--c-on-solid);
-  border: 2.5px solid var(--c-surface);
-  box-shadow: var(--sh-2);
-  transition: transform var(--d-base) var(--e-spring);
-}
-.geo-zone-marker[data-kind='stress'] .geo-zone-dot {
-  background: var(--c-zone-stress);
-}
-.geo-zone-label {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  max-width: 180px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  padding: 2px 10px;
-  border-radius: var(--r-full);
-  background: var(--c-surface);
-  color: var(--c-ink);
-  font-family: var(--font-sans);
-  font-size: var(--fs-caption);
-  line-height: var(--lh-caption);
-  font-weight: 700;
-  box-shadow: var(--sh-1);
-}
-.geo-zone-marker:hover .geo-zone-dot,
-.geo-zone-marker.is-focused .geo-zone-dot {
-  transform: scale(1.15);
-}
-.geo-zone-marker.is-focused .geo-zone-label {
-  background: var(--c-ink);
-  color: var(--c-surface);
-}
-.geo-zone-marker:focus-visible {
-  outline: 3px solid var(--c-focus);
-  outline-offset: 3px;
-  border-radius: var(--r-full);
-}
-.geo-zone-marker.is-new .geo-zone-dot {
-  animation: geo-pop var(--d-hero) var(--e-spring) both;
-}
-.geo-zone-marker.is-new .geo-zone-label {
-  animation: relais-fade-in var(--d-slow) var(--e-standard) 200ms both;
-}
 @keyframes geo-pop {
   from {
     transform: scale(0);
@@ -503,10 +440,48 @@
   border-color: var(--c-danger);
 }
 
+/* ------------------------------------------------------------ empty state on the map */
+.geo .geo-bottom-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  max-width: 340px;
+}
+.geo .geo-empty-card {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-weight: 600;
+  box-shadow: var(--sh-3);
+  animation: relais-rise-in var(--d-slow) var(--e-standard) backwards;
+}
+@media (min-width: 1024px) {
+  /* the list column carries the empty state on desktop */
+  .geo .geo-empty-card {
+    display: none;
+  }
+}
+.geo .geo-empty-icon {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-full);
+  background: var(--c-primary-50);
+  color: var(--c-primary-700);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .geo-zone-marker.is-new .geo-zone-dot,
   .geo-draft-marker,
-  .geo-kind-check {
+  .geo-kind-check,
+  .geo .geo-empty-card {
     animation: none;
   }
 }
