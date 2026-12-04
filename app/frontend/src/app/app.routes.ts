@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { landingRedirect, sessionGuard } from './core/session.guard';
 import { ShellRouteData } from './shell/nav-items';
+import { referentGuard } from './features/team/team.guard';
 
 // Orchestrator-owned after T0 (SPEC §8.1). French paths (SPEC §3.5), lazy pages.
 // Route data: { chrome: false } hides the shell chrome, { immersive: true } is a full-screen
@@ -91,6 +92,13 @@ export const routes: Routes = [
             loadComponent: () => import('./features/forum/post.page').then((m) => m.PostPage),
           },
         ],
+      },
+      {
+        // Establishment insights, referent persona only (P2-1).
+        path: 'equipe',
+        title: 'L’équipe',
+        canActivate: [referentGuard],
+        loadComponent: () => import('./features/team/team.page').then((m) => m.TeamPage),
       },
       {
         path: 'enfants',
