@@ -1,5 +1,18 @@
 import { animate, style, transition, trigger } from '@angular/animations';
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  Injector,
+  OnInit,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+} from '@angular/core';
 import { EpisodeDraftDto, PendingEpisodeDto } from '../../core/api/models';
 import { ClockService } from '../../core/clock.service';
 import { capitalize } from '../../core/fr';
@@ -186,4 +199,25 @@ export class PendingReviewComponent {
 
   protected readonly copy = FOLLOW_COPY.review;
   protected readonly reduced = prefersReducedMotion();
+
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly injector = inject(Injector);
+
+  constructor() {
+    // The last item validated (often after a long correction, far down the page):
+    // bring the calm « Tout est relu » back into view.
+    let before = -1;
+    effect(() => {
+      const count = this.items().length;
+      if (before > 0 && count === 0) {
+        untracked(() =>
+          afterNextRender(
+            () => (this.host.nativeElement as HTMLElement).scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }),
+            { injector: this.injector },
+          ),
+        );
+      }
+      before = count;
+    });
+  }
 }
