@@ -246,7 +246,7 @@ public class ForumService : IForumService
             Body = body,
             AuthorName = persona.FirstName,
             AuthorBadge = BadgeFor(persona),
-            AuthorRoleLabel = persona.RoleLabel,
+            AuthorRoleLabel = PublicRoleLabel(persona),
             AuthorAvatarSeed = persona.AvatarSeed,
             PersonaId = persona.PersonaId,
             AuthorStaffId = persona.StaffId,
@@ -279,7 +279,7 @@ public class ForumService : IForumService
             Text = text,
             AuthorName = persona.FirstName,
             AuthorBadge = BadgeFor(persona),
-            AuthorRoleLabel = persona.RoleLabel,
+            AuthorRoleLabel = PublicRoleLabel(persona),
             AuthorAvatarSeed = persona.AvatarSeed,
             PersonaId = persona.PersonaId,
             AuthorStaffId = persona.StaffId,
@@ -405,6 +405,13 @@ public class ForumService : IForumService
         var dot = line.IndexOf(". ", StringComparison.Ordinal);
         return dot > 0 ? line[..(dot + 1)] : line;
     }
+
+    /// <summary>
+    /// Role shown on the forum without the child's name (moderation rule §4.8):
+    /// "Maman d'Axel" → "Maman".
+    /// </summary>
+    private static string PublicRoleLabel(Persona p) =>
+        System.Text.RegularExpressions.Regex.Replace(p.RoleLabel ?? string.Empty, @"\s+(d['’]\s?|de\s+|du\s+)\p{Lu}[\p{L}-]*$", string.Empty).Trim();
 
     private static string BadgeFor(Persona p) => p.Audience == Audiences.Parent ? "parent" : "pro";
 
