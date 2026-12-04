@@ -1,21 +1,72 @@
-using Microsoft.EntityFrameworkCore;
+using System.Text.Encodings.Web;
+using System.Text.Json.Serialization;
 using CareBridgeApi.Data;
+using CareBridgeApi.Services;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // ----- Services -----
-builder.Services.AddControllers();
+builder.Services.AddRouting(o => o.LowercaseUrls = true);
+builder.Services.AddControllers()
+    .AddJsonOptions(o =>
+    {
+        // camelCase properties (ASP.NET default), dictionary keys as-is, enums as strings,
+        // nulls omitted (TS optional fields). DateOnly / TimeOnly are supported natively in .NET 8.
+        o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+        o.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+        // Keep French text readable (é, «, NBSP) instead of \uXXXX escapes; responses are JSON, never inlined in HTML.
+        o.JsonSerializerOptions.Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping;
+    });
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<NotImplementedExceptionHandler>();
+
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Relais API", Version = "v1" });
+    // Two DTO families share class names (colleague's DTOs vs the Relais contract).
+    c.CustomSchemaIds(t => (t.Namespace == "CareBridgeApi.DTOs" ? "Legacy" : "") + SchemaName(t));
+    c.MapType<DateOnly>(() => new OpenApiSchema { Type = "string", Format = "date" });
+    c.MapType<TimeOnly>(() => new OpenApiSchema { Type = "string", Format = "time" });
+    // "Authorize" with a persona id (nadia, karim, valerie) to call the persona routes from Swagger UI.
+    c.AddSecurityDefinition("persona", new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.ApiKey,
+        In = ParameterLocation.Header,
+        Name = PersonaContext.HeaderName,
+        Description = "Demo persona id: nadia, karim or valerie",
+    });
+    c.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "persona" } }]
+            = Array.Empty<string>(),
+    });
+});
 
 // EF Core DbContext (SQLite file, created on first start)
-builder.Services.AddDbContext<CareBridgeDbContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+                       ?? "Data Source=data/relais-app.db";
+builder.Services.AddDbContext<CareBridgeDbContext>(options => options.UseSqlite(connectionString));
 
-// CORS for Angular dev server (no security, single-PC dev)
+// Relais services
+builder.Services.AddSingleton<IClock, DemoClock>();
+builder.Services.AddSingleton<VocabCatalog>();
+builder.Services.AddScoped<PersonaContext>();
+builder.Services.AddScoped<Vocab>();
+builder.Services.AddScoped<IInsightsService, InsightsService>();
+builder.Services.AddScoped<IBriefService, BriefService>();
+builder.Services.AddScoped<IDayService, DayService>();
+builder.Services.AddScoped<IGuidanceService, GuidanceService>();
+builder.Services.AddScoped<IMapService, MapService>();
+builder.Services.AddScoped<ICrisisService, CrisisService>();
+builder.Services.AddScoped<IForumService, ForumService>();
+
+// CORS for the Angular dev server
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
                     ?? new[] { "http://localhost:4200" };
-
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
@@ -27,27 +78,51 @@ builder.Services.AddCors(options =>
     });
 });
 
-builder.Services.AddHttpsRedirection(o => o.HttpsPort = null); // dev only - allow http
-
 var app = builder.Build();
 
-// ----- Pipeline -----
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
-
-// Auto-create database & seed on first run (no security, single-PC dev)
+// ----- Database: create data/ dir, optional reset, create schema, seed once -----
 using (var scope = app.Services.CreateScope())
 {
+    var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("Startup");
+    var dataSource = new SqliteConnectionStringBuilder(connectionString).DataSource;
+    var dir = Path.GetDirectoryName(Path.GetFullPath(dataSource));
+    if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+
     var db = scope.ServiceProvider.GetRequiredService<CareBridgeDbContext>();
+    if (app.Configuration.GetValue("Seed:ResetOnStart", false))
+    {
+        logger.LogWarning("Seed:ResetOnStart=true: deleting {DataSource}", dataSource);
+        db.Database.EnsureDeleted();
+    }
     db.Database.EnsureCreated();
-    DbSeeder.SeedIfEmpty(db);
+    DbSeeder.SeedIfEmpty(db, logger);
+    logger.LogInformation("Relais API ready: database {DataSource}, demo clock {Now:yyyy-MM-ddTHH:mm}",
+        dataSource, scope.ServiceProvider.GetRequiredService<IClock>().Now);
 }
 
+// ----- Pipeline -----
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+
+// Swagger in every environment (the jury and the colleague use it)
+app.UseSwagger();
+app.UseSwaggerUI(o => o.DocumentTitle = "Relais API");
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseCors();
+app.UseMiddleware<PersonaContextMiddleware>();
+
 app.MapControllers();
-app.MapGet("/", () => Results.Redirect("/swagger"));
+// Unknown /api routes are a 404 ProblemDetails, never the SPA page.
+app.MapFallback("/api/{**rest}", () => Results.Problem(statusCode: StatusCodes.Status404NotFound,
+    title: "Introuvable", detail: "Cette adresse d'API n'existe pas."));
+// Angular client-side routes (/aujourdhui, /carte…) → index.html from wwwroot
+app.MapFallbackToFile("index.html");
 
 app.Run();
+
+static string SchemaName(Type t) =>
+    t.IsGenericType
+        ? t.Name[..t.Name.IndexOf('`')] + "Of" + string.Concat(t.GetGenericArguments().Select(SchemaName))
+        : t.Name;
