@@ -21,4 +21,4 @@ Works with the host's Node 26 and in `node:22-alpine`. Without a backend, dev bu
 
 Icons: Lucide, registered in `ui/icons.ts`. To add one, put its kebab-case name in `scripts/icons.txt`, then run `node scripts/make-icons.cjs && node scripts/check-icons.cjs scripts/icons.txt`. Use `<ui-icon name="map-pin" />`.
 
-Contract choices: see `API-NOTES.md`. Screenshots for review: `screenshots/t0/` (`node scripts/screenshots.cjs`, which needs `npm install --no-save playwright-core` and a local Chromium).
+API contract notes (shapes, serialisation, endpoint → service map): see [`docs/api-contract-notes.md`](../../docs/api-contract-notes.md). Screenshots for review: `screenshots/t0/` (`node scripts/screenshots.cjs`, which needs `npm install --no-save playwright-core` and a local Chromium).
