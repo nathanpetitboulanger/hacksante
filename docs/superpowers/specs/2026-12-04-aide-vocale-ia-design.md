@@ -69,8 +69,8 @@ prévenu et le rappelle. L’IA fait patienter et guide ; l’humain reste celui
   reste disponible sur `/aide`, pour ne jamais bloquer l’accès direct à un humain.
 - Personne à prévenir (aucun proche n’utilise l’app) : `/aide` fonctionne quand même ; statut honnête
   « Aucun accompagnateur n’a pu être prévenu », le lien d’appel direct mis en avant, urgences visibles (choix du
-  builder). On ne dit jamais « prévenu » si aucun push ni bandeau n’a pu atteindre quelqu’un… sauf qu’un bandeau
-  in-app est toujours possible : le statut dit « prévenu » dès qu’au moins un proche utilise l’app.
+  builder). Le statut dit « Un accompagnateur est prévenu » dès qu’au moins un proche utilise l’app (il recevra le
+  push s’il est abonné, sinon le bandeau à sa prochaine ouverture).
 - **Téléphone hors ligne** (serveur injoignable) : `/aide` s’ouvre quand même, avec un message « L’assistant n’est pas
   joignable », 15 · 17 · 112 et le lien d’appel direct ; pas de fausse conversation (choix du builder).
 
