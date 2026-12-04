@@ -124,9 +124,10 @@ public sealed class EpisodeMapper
         var slot = ChildFacts.SlotOf(i);
         var today = _clock.Today;
 
+        var moment = ChildFacts.AtDitep(i) ? Fr.SlotWhen(slot) : Fr.TimeOfDay(slot);
         string when = date == today ? Fr.TodayWhen(slot)
-            : date == today.AddDays(-1) ? $"Hier, {Fr.SlotWhen(slot)}"
-            : $"{Fr.UpperFirst(Fr.Date(date, today.Year))}, {Fr.SlotWhen(slot)}";
+            : date == today.AddDays(-1) ? $"Hier, {moment}"
+            : $"{Fr.UpperFirst(Fr.Date(date, today.Year))}, {moment}";
 
         string where;
         if (!string.IsNullOrEmpty(i.PlaceId))

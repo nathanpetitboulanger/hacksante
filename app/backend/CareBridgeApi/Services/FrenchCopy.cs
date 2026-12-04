@@ -41,7 +41,7 @@ public static class Fr
     public static string MonthName(int month) => Months[month - 1];
 
     /// <summary>"12 h 13".</summary>
-    public static string Time(TimeOnly t) => $"{t.Hour} h {t.Minute:00}";
+    public static string Time(TimeOnly t) => $"{t.Hour} h {t.Minute:00}";
 
     public static string Time(DateTime t) => Time(TimeOnly.FromDateTime(t));
 
@@ -120,6 +120,20 @@ public static class Fr
         "S4" => "à midi",
         "S5" => "l'après-midi",
         "S6" => "au goûter et au retour",
+        "S7" => "en soirée",
+        "S8" => "au coucher",
+        "S9" => "la nuit",
+        _ => "dans la journée",
+    };
+
+    /// <summary>Time of day without the DITEP activity, for episodes at home or outside: "le matin", "en fin d'après-midi".</summary>
+    public static string TimeOfDay(string? slot) => slot switch
+    {
+        "S1" => "au lever",
+        "S2" or "S3" => "le matin",
+        "S4" => "à midi",
+        "S5" => "l'après-midi",
+        "S6" => "en fin d'après-midi",
         "S7" => "en soirée",
         "S8" => "au coucher",
         "S9" => "la nuit",
