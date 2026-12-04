@@ -25,6 +25,19 @@ const TERMS = {
 
 export type TermKey = keyof typeof TERMS;
 
+/** One-word name of each slot, for grid headers and tight places (same in both vocabularies). */
+const SLOT_SHORT: Record<SlotId, string> = {
+  S1: 'Lever',
+  S2: 'Arrivée',
+  S3: 'Classe',
+  S4: 'Midi',
+  S5: 'Après-midi',
+  S6: 'Goûter',
+  S7: 'Soirée',
+  S8: 'Coucher',
+  S9: 'Nuit',
+};
+
 const LEVELS: Record<Level, { label: string; icon: string; tone: Tone }> = {
   calm: { label: 'Plutôt serein', icon: 'smile', tone: 'calm' },
   watch: { label: 'À surveiller', icon: 'eye', tone: 'watch' },
@@ -86,6 +99,11 @@ export class VocabService {
     const s = this.meta.slot(slot);
     if (!s) return slot ?? '';
     return this.session.isExpert() ? s.label : s.simple;
+  }
+
+  /** "Lever", "Midi", "Après-midi"… (falls back to the full label). */
+  slotShort(slot: SlotId | string | null | undefined): string {
+    return SLOT_SHORT[slot as SlotId] ?? this.slotLabel(slot);
   }
 
   slotIcon(slot: SlotId | string | null | undefined): string {

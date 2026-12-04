@@ -57,12 +57,6 @@ const NEW_TRIGGER_MIN = 3;
             </div>
             <div>
               <ui-heatmap class="-mx-3 sm:mx-0" [cells]="heatmap()" (cellSelect)="cell.set($event)" />
-              <p class="sr-only">{{ copy.slotKey }}</p>
-              <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-caption text-ink-2" role="list" [attr.aria-label]="copy.slotKey">
-                @for (k of slotKey(); track k.id) {
-                  <li><span class="font-bold text-ink">{{ k.id }}</span> {{ k.label }}</li>
-                }
-              </ul>
               <p class="mt-3 min-h-[3rem] rounded-md bg-surface-2 px-4 py-2.5 text-body text-ink" aria-live="polite">
                 {{ cellText() }}
               </p>
@@ -199,15 +193,6 @@ export class RhythmTabComponent {
     if (!c) return this.copy.cellHint;
     const day = WEEKDAYS[c.weekday - 1];
     return this.copy.cellDetail(day.charAt(0).toUpperCase() + day.slice(1), lowerFirst(this.vocab.slotLabel(c.slot)), c.count, c.brokeOut);
-  });
-
-  /** Plain names of the slot columns that have episodes ("S4 à midi"): the grid only shows ids. */
-  protected readonly slotKey = computed(() => {
-    const used = new Set(this.heatmap().filter((c) => c.count > 0).map((c) => c.slot));
-    return this.meta
-      .slots()
-      .filter((s) => used.has(s.id))
-      .map((s) => ({ id: s.id, label: lowerFirst(this.vocab.slotLabel(s.id)) }));
   });
 
   protected readonly weekendCount = computed(

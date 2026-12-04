@@ -155,7 +155,6 @@ export const FOLLOW_COPY = {
         ? `${day}, ${slot} : aucun moment noté.`
         : `${day}, ${slot} : ${n(count, 'moment', 'moments')}${brokeOut ? `, dont ${brokeOut} où la crise a éclaté` : ', tous apaisés avant la crise'}.`,
     cellHint: 'Touchez une case pour le détail.',
-    slotKey: 'Les moments de la journée',
     weekendNote: (count: number) => `Les ${n(count, 'moment', 'moments')} du week-end, à la maison, ne sont pas dans ce tableau.`,
     whereTitle: 'Où ?',
     whereTop: (a: string, b?: string) => (b ? `Surtout ${a} et ${b}.` : `Surtout ${a}.`),
