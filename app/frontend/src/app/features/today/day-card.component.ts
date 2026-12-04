@@ -206,7 +206,8 @@ export class DayCardComponent {
   protected readonly sheetTitle = computed(() => {
     const s = this.selected();
     if (!s) return '';
-    return `${this.slotName(s)} · ${this.clock.time(s.start)} à ${this.clock.time(s.end)}`;
+    // The time range wraps as one piece: « À midi (repas, récré) · » / « 12 h à 13 h 30 ».
+    return `${this.slotName(s)} · ${this.clock.time(s.start)}\u00a0à\u00a0${this.clock.time(s.end)}`;
   });
 
   protected openSlot(s: DaySlotDto): void {

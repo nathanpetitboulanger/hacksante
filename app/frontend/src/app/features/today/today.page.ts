@@ -6,7 +6,7 @@ import { ChildrenApi } from '../../core/api/children.api';
 import { BriefDto, DayDto, EpisodeDto } from '../../core/api/models';
 import { ClockService } from '../../core/clock.service';
 import { MetaStore } from '../../core/meta.store';
-import { typo } from '../../core/fr';
+import { lowerFirst, typo } from '../../core/fr';
 import { SessionStore } from '../../core/session.store';
 import { VocabService } from '../../core/vocab.service';
 import { ButtonComponent } from '../../ui/button.component';
@@ -19,7 +19,7 @@ import { BriefCardComponent } from './brief-card.component';
 import { DayCardComponent } from './day-card.component';
 import { ShareSheetComponent } from './share-sheet.component';
 import { TODAY_COPY } from './today.copy';
-import { LOADING, Load, dataOf, episodeSentences, evidenceLines, load } from './today.data';
+import { LOADING, Load, dataOf, episodeSentences, evidenceLines, homeSentences, load, todayWhen } from './today.data';
 
 interface TodayState {
   day: Load<DayDto>;
@@ -115,21 +115,44 @@ export class TodayPage {
 
   // ------------------------------------------------------- today's episodes
 
-  /** Today's episodes recorded by the DITEP (not the family's own notes). */
+  /** Today's episodes from the DITEP journal (Excel) only. */
   protected readonly ditepEpisodes = computed(() => {
     const d = this.day();
     if (!d) return [];
-    return d.slots.flatMap((s) => s.episodes).filter((e) => e.source !== 'FAMILLE');
+    return d.slots.flatMap((s) => s.episodes).filter((e) => e.source === 'EXCEL');
   });
+  /** Today's episodes noted in the app or by the family (Veille, Après): their own card. Never for the driver. */
+  protected readonly elsewhereEpisodes = computed(() => {
+    const d = this.day();
+    if (!d || this.isTransport()) return [];
+    return d.slots.flatMap((s) => s.episodes).filter((e) => e.source !== 'EXCEL');
+  });
+  /** "Ce soir à la maison", "Cet après-midi dans la voiture"; generic when they differ. */
+  protected readonly elsewhereTitle = computed(() => {
+    const eps = this.elsewhereEpisodes();
+    const whens = new Set(eps.map((e) => todayWhen(e.slot)));
+    const places = new Set(eps.map((e) => this.placeText(e)));
+    const place = places.size === 1 ? [...places][0] : null;
+    if (!place) return TODAY_COPY.elsewhereFallback;
+    return TODAY_COPY.elsewhereTitle(whens.size === 1 ? [...whens][0] : 'Aujourd’hui', lowerFirst(place));
+  });
+  protected readonly elsewhereAtHome = computed(() => this.elsewhereEpisodes().every((e) => e.place?.icon === 'house'));
   protected readonly ditepClosed = computed(() => {
     const c = this.day()?.calendar;
     if (!c || c.status === 'OUVERT') return null;
     return c.reason ?? (c.status === 'WEEKEND' ? 'c’est le week-end' : 'vacances');
   });
 
+  private placeText(e: EpisodeDto): string | null {
+    return e.place ? (this.meta.place(e.place.code)?.simple ?? e.place.label) : null;
+  }
+
   protected sentence(e: EpisodeDto) {
-    const place = e.place ? (this.meta.place(e.place.code)?.simple ?? e.place.label) : null;
-    return episodeSentences(e, place, this.child()?.sex);
+    return episodeSentences(e, this.placeText(e), this.child()?.sex);
+  }
+
+  protected homeSentence(e: EpisodeDto) {
+    return homeSentences(e, this.child()?.sex, this.persona()?.firstName);
   }
 
   // ------------------------------------------------------------ feedback

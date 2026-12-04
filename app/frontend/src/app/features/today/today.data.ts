@@ -53,6 +53,28 @@ export function episodeSentences(e: EpisodeDto, place: string | null, sex: Sex |
   return { head: `${when}, ${what}${where}.`, sub };
 }
 
+/** "Ce soir" for a slot, "Aujourd’hui" without one. */
+export function todayWhen(slot: SlotId | undefined): string {
+  return (slot && TODAY_WHEN[slot]) || 'Aujourd’hui';
+}
+
+/**
+ * One episode noted outside the DITEP journal (Veille, Après, family), under a title that already says
+ * when and where ("Ce soir à la maison"): "Un moment de tension." / "Apaisé en 6 minutes, avec vous."
+ * `me` is the signed-in persona's first name, so their own name reads "vous".
+ */
+export function homeSentences(e: EpisodeDto, sex: Sex | undefined, me: string | undefined): { head: string; sub: string } {
+  const calmed = e.outcome.tone === 'calm';
+  const head = calmed ? 'Un moment de tension.' : e.outcome.tone === 'danger' ? 'Une crise.' : 'Une crise, sans blessure ni casse.';
+  const name = e.responder?.firstName;
+  const who = name ? (name === me ? ', avec vous' : ` avec ${name}`) : '';
+  const agree = sex === 'F' ? 'e' : '';
+  let sub: string;
+  if (calmed) sub = e.minutes ? `Apaisé${agree} en ${plural(e.minutes, 'minute')}${who}.` : `Apaisé${agree}${who}.`;
+  else sub = e.minutes ? `Cela a duré ${plural(e.minutes, 'minute')}.` : 'Prenez soin de vous aussi.';
+  return { head, sub };
+}
+
 /** Splits one evidence paragraph into short lines (one sentence each) for "Pourquoi ?". */
 export function evidenceLines(text: string): string[] {
   return text

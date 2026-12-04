@@ -14,6 +14,10 @@ export const TODAY_COPY = {
   ditepQuietSub: 'L’équipe n’a noté aucun moment difficile.',
   ditepClosed: (reason: string) => `Pas de DITEP aujourd’hui : ${reason}.`,
   atHomeTitle: 'Aujourd’hui à la maison',
+  // Episodes noted outside the DITEP journal today (Veille, Après, family): "Ce soir à la maison"
+  elsewhereTitle: (when: string, place: string) => `${when} ${place}`,
+  elsewhereFallback: 'Aujourd’hui, hors du DITEP',
+  elsewhereSource: { APP: 'Noté avec Relais', FAMILLE: 'Noté par la famille', EXCEL: 'Noté par le DITEP' } as const,
 
   // Sa journée
   dayTitle: 'Sa journée',

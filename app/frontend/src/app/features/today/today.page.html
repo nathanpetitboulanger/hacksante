@@ -63,6 +63,36 @@
                 <p class="mt-1 text-body text-ink-2">{{ copy.ditepQuietSub }}</p>
               </ui-card>
             }
+            <!-- Noted at home / with Relais today (Veille, Après): never mixed into the DITEP card -->
+            @if (elsewhereEpisodes().length) {
+              <section
+                class="ep-card relative mt-4 overflow-hidden rounded-lg border border-border bg-surface shadow-1 lg:mt-5"
+                aria-labelledby="elsewhere-title"
+              >
+                <span class="absolute inset-y-0 left-0 w-1.5 bg-primary-500" aria-hidden="true"></span>
+                <div class="py-4 pl-6 pr-5">
+                  <h2 id="elsewhere-title" class="t-eyebrow mb-2 flex items-center gap-1.5">
+                    <ui-icon [name]="elsewhereAtHome() ? 'house' : 'map-pin'" [size]="18" />
+                    {{ elsewhereTitle() }}
+                  </h2>
+                  <ul class="flex flex-col gap-4" role="list">
+                    @for (e of elsewhereEpisodes(); track e.id) {
+                      <li>
+                        <p class="t-h2 text-ink">{{ homeSentence(e).head }}</p>
+                        <p class="mt-0.5 text-body-lg text-ink-2">{{ homeSentence(e).sub }}</p>
+                        <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+                          <ui-pill [tone]="e.outcome.tone" [icon]="vocab.icon(e.outcome)" [label]="vocab.label(e.outcome) + ' · ' + clock.time(e.time)" />
+                          <span class="inline-flex items-center gap-1.5 text-caption font-semibold text-ink-2">
+                            <ui-icon [name]="e.source === 'APP' ? 'sparkles' : 'notebook-pen'" [size]="16" />
+                            {{ copy.elsewhereSource[e.source] }}
+                          </span>
+                        </div>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              </section>
+            }
           }
           @case ('error') {
             <ui-card>
