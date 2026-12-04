@@ -37,9 +37,18 @@ tty=()
 if [ -t 0 ]; then tty+=(-i); fi
 if [ -t 1 ]; then tty+=(-t); fi
 
+uid="$(id -u)"; gid="$(id -g)"
 mkdir -p "$NUGET_CACHE"
+# The .NET CLI's named mutexes fail for a UID that has no /etc/passwd entry,
+# so give the container a minimal passwd/group that knows the current user.
+ident="${RELAIS_DOTNET_IDENT:-$HOME/.cache/relais-dotnet-ident}"
+mkdir -p "$ident"
+printf 'root:x:0:0:root:/root:/bin/sh\nrelais:x:%s:%s:relais:/tmp:/bin/sh\n' "$uid" "$gid" > "$ident/passwd"
+printf 'root:x:0:\nrelais:x:%s:\n' "$gid" > "$ident/group"
+
 exec docker run --rm "${tty[@]+"${tty[@]}"}" \
-  --user "$(id -u):$(id -g)" \
+  --user "$uid:$gid" \
+  -v "$ident/passwd:/etc/passwd:ro" -v "$ident/group:/etc/group:ro" \
   -e HOME=/tmp -e DOTNET_CLI_HOME=/tmp -e NUGET_PACKAGES=/nuget \
   -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 -e DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
   "${extra[@]+"${extra[@]}"}" \
