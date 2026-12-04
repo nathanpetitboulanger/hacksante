@@ -8,9 +8,6 @@ namespace CareBridgeApi.Controllers;
 [Route("api")]
 public class HelpController : RelaisControllerBase
 {
-    private const int MaxTurns = 30;
-    private const int MaxTurnLength = 1000;
-
     private readonly IHelpRequestService _help;
     private readonly IHelpAssistant _assistant;
 
@@ -69,15 +66,9 @@ public class HelpController : RelaisControllerBase
             return Problem(statusCode: StatusCodes.Status409Conflict, title: "Action impossible maintenant",
                 detail: "Cette demande d’aide est déjà fermée.");
 
-        var messages = body.Messages ?? new List<HelpMessageDto>();
-        var valid = messages.Count is > 0 and <= MaxTurns
-                    && messages.All(m => m.Role is "user" or "assistant" && m.Text is { Length: <= MaxTurnLength })
-                    && messages[^1].Role == "user" && !string.IsNullOrWhiteSpace(messages[^1].Text);
-        if (!valid)
+        if (body.ToTurns() is not { } turns)
             return Problem(statusCode: StatusCodes.Status400BadRequest, title: "Conversation invalide",
-                detail: $"Jusqu’à {MaxTurns} messages de {MaxTurnLength} caractères au plus ; le dernier vient de vous.");
-
-        var turns = messages.Select(m => new ChatTurn(m.Role, m.Text)).ToList();
+                detail: HelpMessagesRequest.InvalidDetail);
         return Ok(await _assistant.ReplyAsync(request.ChildId, turns, ct));
     }
 

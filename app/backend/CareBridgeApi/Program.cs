@@ -78,6 +78,7 @@ builder.Services.Configure<AssistantOptions>(builder.Configuration.GetSection(As
 builder.Services.AddHttpClient<IChatModel, OllamaChatModel>();
 builder.Services.AddTransient<GuardedChat>();
 builder.Services.AddScoped<IHelpAssistant, HelpAssistant>();
+builder.Services.AddScoped<IChatAssistant, ChatAssistant>();
 if (builder.Configuration.GetValue($"{AssistantOptions.Section}:Enabled", false))
     builder.Services.AddHostedService<AssistantWarmup>();
 

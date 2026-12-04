@@ -1149,7 +1149,21 @@ public class HelpMessageDto
 /// <summary>Corps de <c>POST /help-requests/{id}/messages</c>: toute la conversation, le dernier tour vient de l’adulte.</summary>
 public class HelpMessagesRequest
 {
+    public const int MaxTurns = 30;
+    public const int MaxTurnLength = 1000;
+    public const string InvalidDetail = "Jusqu’à 30 messages de 1000 caractères au plus ; le dernier vient de vous.";
+
     public List<HelpMessageDto>? Messages { get; set; }
+
+    /// <summary>Tours validés (1 à 30, ≤ 1000 caractères, rôles connus, dernier = user non vide), sinon null.</summary>
+    public List<CareBridgeApi.Services.ChatTurn>? ToTurns()
+    {
+        var messages = Messages ?? new List<HelpMessageDto>();
+        var valid = messages.Count is > 0 and <= MaxTurns
+                    && messages.All(m => m is not null && m.Role is "user" or "assistant" && m.Text is { Length: <= MaxTurnLength })
+                    && messages[^1].Role == "user" && !string.IsNullOrWhiteSpace(messages[^1].Text);
+        return valid ? messages.Select(m => new CareBridgeApi.Services.ChatTurn(m.Role, m.Text)).ToList() : null;
+    }
 }
 
 /// <summary>Réponse de l’assistant.</summary>
