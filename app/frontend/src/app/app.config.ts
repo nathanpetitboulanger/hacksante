@@ -14,6 +14,7 @@ import { MetaStore } from './core/meta.store';
 import { prefersReducedMotion } from './core/motion';
 import { personaInterceptor } from './core/persona.interceptor';
 import { RelaisTitleStrategy } from './core/title.strategy';
+import { typographyInterceptor } from './core/typography.interceptor';
 import { APP_ICONS } from './ui/icons';
 
 export const appConfig: ApplicationConfig = {
@@ -30,7 +31,7 @@ export const appConfig: ApplicationConfig = {
         },
       }),
     ),
-    provideHttpClient(withFetch(), withInterceptors([personaInterceptor])),
+    provideHttpClient(withFetch(), withInterceptors([personaInterceptor, typographyInterceptor])),
     provideAnimations(),
     importProvidersFrom(LucideAngularModule.pick(APP_ICONS)),
     { provide: TitleStrategy, useClass: RelaisTitleStrategy },
