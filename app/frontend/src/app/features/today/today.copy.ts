@@ -77,6 +77,7 @@ export const TODAY_COPY = {
 
   // Partager le résumé (P2-2): a short, minimised summary for a summer or stand-in caregiver
   shareCta: 'Partager le résumé',
+  callSomeone: 'Appeler quelqu’un',
   shareCtaSub: (child: string) => `Pour la personne qui garde ${child} quelques jours`,
   shareTitle: 'Partager le résumé',
   shareLead: (child: string) =>

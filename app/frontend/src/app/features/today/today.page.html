@@ -6,6 +6,11 @@
     <p class="mt-1 text-body-lg text-ink-2">{{ lead() }}</p>
   </header>
 
+  <!-- Phone only: call someone straight from the home screen -->
+  <div class="mb-5 flex justify-center md:hidden">
+    <ui-button size="lg" icon="phone" (click)="callOpen.set(true)">{{ copy.callSomeone }}</ui-button>
+  </div>
+
   <div class="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-8">
     <!-- Left column (mobile: the whole page, in order) -->
     <div class="contents lg:flex lg:flex-col lg:gap-5">
@@ -252,3 +257,5 @@
     </div>
   </div>
 </div>
+
+<app-call-sheet [(open)]="callOpen" [contacts]="callContacts()" [emergency]="emergency" />

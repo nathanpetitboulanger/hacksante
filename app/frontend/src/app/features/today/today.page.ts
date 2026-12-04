@@ -15,6 +15,7 @@ import { EvidenceComponent } from '../../ui/evidence.component';
 import { IconComponent } from '../../ui/icon.component';
 import { PillComponent } from '../../ui/pill.component';
 import { SkeletonComponent } from '../../ui/skeleton.component';
+import { CallSheetComponent, DEFAULT_EMERGENCY } from '../rising/call-sheet.component';
 import { BriefCardComponent } from './brief-card.component';
 import { DayCardComponent } from './day-card.component';
 import { ShareSheetComponent } from './share-sheet.component';
@@ -39,6 +40,7 @@ const INITIAL: TodayState = { day: LOADING, brief: LOADING };
     RouterLink,
     BriefCardComponent,
     ButtonComponent,
+    CallSheetComponent,
     CardComponent,
     DayCardComponent,
     EvidenceComponent,
@@ -76,6 +78,9 @@ export class TodayPage {
   protected readonly isTransport = computed(() => this.session.audience() === 'transport');
   private readonly reload = signal(0);
   protected readonly shareOpen = signal(false);
+  /** Phone-only « Appeler quelqu’un » button → « Qui appeler ? » sheet. */
+  protected readonly callOpen = signal(false);
+  protected readonly emergency = DEFAULT_EMERGENCY;
 
   private readonly request = computed(() => ({
     id: this.child()?.id ?? null,
@@ -100,6 +105,7 @@ export class TodayPage {
   protected readonly briefState = computed(() => this.state().brief);
   protected readonly day = computed(() => dataOf(this.dayState()));
   protected readonly brief = computed(() => dataOf(this.briefState()));
+  protected readonly callContacts = computed(() => this.brief()?.whoToCall ?? []);
 
   // ------------------------------------------------------------------ hero
 
