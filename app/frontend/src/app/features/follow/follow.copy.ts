@@ -1,6 +1,6 @@
 // French copy of Suivi (SPEC §4.7, §4.9, §4.11, §7.6, §7.7). Owned by F6.
 import { MemoryKind, Mood, SleepQuality, LowMoment, EpisodeSource } from '../../core/api/models';
-import { NBSP, quote } from '../../core/fr';
+import { NBSP, de, que, quote } from '../../core/fr';
 
 export type FollowTab = 'resume' | 'histoire' | 'rythme' | 'memoire' | 'dossier';
 
@@ -10,7 +10,7 @@ const n = (count: number, one: string, many: string, none?: string): string =>
 export const FOLLOW_COPY = {
   pageTitle: 'Suivi',
   eyebrow: 'Comprendre',
-  title: (child: string) => `Le suivi de ${child}`,
+  title: (child: string) => `Le suivi ${de(child)}`,
   titleFallback: 'Suivi',
   lead: (child: string) => `Qui est ${child}, ce qui s’est passé, et ce qui revient.`,
   tabsLabel: 'Sections du suivi',
@@ -48,7 +48,7 @@ export const FOLLOW_COPY = {
     kpiFamily: (rate: string) => `La famille a été prévenue dans ${rate} des cas.`,
     kpiSource: (total: number) => `D’après ${total} moments notés, au DITEP et à la maison.`,
     inTheirWords: 'En ses mots',
-    inTheirWordsLead: (child: string) => `Ce que ${child} a dit après des moments difficiles.`,
+    inTheirWordsLead: (child: string) => `Ce ${que(child)} a dit après des moments difficiles.`,
     forces: 'Ses forces',
     forcesLead: 'Sur quoi s’appuyer pour changer d’air.',
     needs: 'Ses besoins',
@@ -77,7 +77,7 @@ export const FOLLOW_COPY = {
   // ------------------------------------------------------------- Retours de la maison
   homeFeedback: {
     title: 'Retours de la maison',
-    lead: (author: string) => `Ce que ${author} a noté le soir. Utile pour préparer demain.`,
+    lead: (author: string) => `Ce ${que(author)} a noté le soir. Utile pour préparer demain.`,
     leadGeneric: 'Ce que la famille a noté le soir.',
     empty: 'Pas encore de retour du soir cette semaine.',
     today: 'Ce soir',

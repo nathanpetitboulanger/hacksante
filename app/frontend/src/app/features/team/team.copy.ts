@@ -1,4 +1,4 @@
-import { NNBSP, percentFr, plural } from '../../core/fr';
+import { NNBSP, de, percentFr, plural } from '../../core/fr';
 
 /**
  * French strings of "L'équipe" (/equipe, referent only). Words before numbers: every block opens
@@ -121,7 +121,7 @@ export const TEAM_COPY = {
   childNew: (n: number) => (n === 1 ? '1 découverte' : `${n} découvertes`),
   childNewTag: 'Nouveau',
   childNothingNew: 'Rien de nouveau : son dossier est à jour.',
-  childOpen: (name: string) => `Ouvrir le suivi de ${name}`,
+  childOpen: (name: string) => `Ouvrir le suivi ${de(name)}`,
 
   // --- Method
   methodSummary: 'Comment c’est calculé ?',

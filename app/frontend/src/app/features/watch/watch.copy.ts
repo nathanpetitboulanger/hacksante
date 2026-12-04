@@ -1,4 +1,6 @@
 // French copy of Veille, the mocked on-device crisis detector (SPEC §4.4, §7.7).
+import { de } from '../../core/fr';
+
 export const WATCH_COPY = {
   pageTitle: 'Veille',
   demo: 'Démonstration',
@@ -85,7 +87,7 @@ export const WATCH_COPY = {
   // saved
   savedTitle: 'C’est noté.',
   savedLead: 'Merci. Ce que vous venez de noter aidera la prochaine personne.',
-  savedIn: (child: string) => `Ajouté à l’histoire de ${child}`,
+  savedIn: (child: string) => `Ajouté à l’histoire ${de(child)}`,
   seeHistory: 'Voir son histoire',
   resume: 'Reprendre la veille',
   noChild: 'Choisissez un enfant pour utiliser la veille.',

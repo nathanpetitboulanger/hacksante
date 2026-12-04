@@ -1,4 +1,5 @@
 import { Audience } from '../../core/api/models';
+import { de } from '../../core/fr';
 
 // French copy of the child list (SPEC §3.5 children/, §7.7).
 export const CHILDREN_COPY = {
@@ -30,7 +31,7 @@ export const CHILDREN_COPY = {
     watch: (n: number) => (n === 1 ? '1 à surveiller' : `${n} à surveiller`),
     calm: (n: number) => (n === 1 ? '1 plutôt serein' : `${n} plutôt sereins`),
   },
-  open: (name: string) => `Voir la journée de ${name}`,
+  open: (name: string) => `Voir la journée ${de(name)}`,
   loading: 'Chargement des enfants…',
   empty: 'Aucun enfant pour ce profil.',
   emptyText: 'Changez de profil pour découvrir Relais avec un autre adulte.',
