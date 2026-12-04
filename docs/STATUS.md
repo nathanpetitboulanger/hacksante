@@ -71,8 +71,8 @@ the final smoke, walk and accessibility runs but are not part of the scripted de
   phone (a same-origin iframe, so sheets, the bottom bar, View Transitions and the Ça monte reveal behave exactly as on
   a phone). The room around the phone dims when the screen inside goes calm-dark. Remembered per browser; turn it off
   with « Quitter le cadre » (top right), the same switch inside the phone, or `?cadre=non`. Never active under
-  1024 px. Reloading keeps the current screen. Check once on the pitch laptop that no thin scrollbar strip shows on
-  the phone’s right edge (seen only in headless screenshots).
+  1024 px. Reloading keeps the current screen. The inner scrollbar is hidden (checked at 1× and 2× pixel density: the
+  phone’s right edge is clean on scrolling screens).
 - **« Écouter » (read-aloud, on the device, French voice).** On the brief card of Aujourd’hui (title + 5 items), the
   Ça monte action card (the action, then « Vous pouvez dire : … »), Plan B (« Étape 1 : … »), and the Veille
   transcript (« Vous : … », « Axel : … »). Second tap = « Arrêter »; leaving the screen stops it. Text is cleaned for
@@ -94,6 +94,7 @@ the final smoke, walk and accessibility runs but are not part of the scripted de
 | 2026-12-04 | `ui/icons.ts` | Added Lucide `square` (stop) and `monitor-smartphone` (frame switch). |
 | 2026-12-04 | `assets/favicon.svg` | Fixed: its comment contained `--`, which made the SVG invalid XML (no visual change). PWA icons in `assets/icons/` (192, 512, maskable, apple-touch) come from the same mark. |
 | 2026-12-04 | `styles/base.css` (global typography) | `h1`–`h3`, `.t-h1`–`.t-h3`, `.t-display`: `text-wrap: balance`; `p`, `li`, `blockquote`, `figcaption`: `text-wrap: pretty`. Headings break into even lines and running text no longer ends on a lone word. French inversions in headings (« était-il », « a-t-il ») carry a word joiner (U+2060) so they never split; add `text-wrap` (Tailwind) to a heading to get the old wrapping back (done on the welcome and Enfants titles). No token, selector or `ui/` change. |
+| 2026-12-04 | Shell bottom bar (`shell/app-shell.component.html`, not `ui/`) | 8 px side padding on the phone bottom bar, so « Aujourd’hui » no longer touches the screen edge (or the phone-frame corner). No token or `ui/` change. |
 
 **Visual QA pass (qa-visual-1), screens only, no feature change:** Retour du soir « déjà fait » is now a full-height
 confirmation with the drawn check; the result shows in two columns on laptops (≥ 1024 px) and its check is visible
@@ -136,6 +137,12 @@ defaults); `new Date()` only in `ClockService` and calendar-grid arithmetic.
   brief item 5 says « 7 épisodes au DITEP en juin… » (home episodes, incl. a Veille save at home, are not counted
   there; « Aujourd’hui : … » still mentions every moment of the day); `/equipe` child cards « 27 épisodes cette
   année, en tout »; Enfants list « … en 30 jours, en tout ».
+- **Aujourd’hui after the demo's Veille save**: the « Aujourd’hui au DITEP » card keeps only the DITEP (Excel)
+  episode (« Ce midi, un moment de tension dans la cour. »); the Veille / Après save shows in its own card below,
+  « Ce soir à la maison » · « Un moment de tension. » · « Apaisé en 6 minutes, avec vous. » · « Noté avec Relais ».
+  Never shown to the driver. Off-site places now read as phrases everywhere (« À la maison », « Dans la voiture »,
+  « au supermarché »), e.g. Histoire « Ce soir, à la maison : un moment de tension… ». Known gap: `/day` still returns
+  a home episode to the driver, so Karim’s « En soirée » ribbon sheet lists it (backend audience filter, not done).
 - **« Pour vous » scoring**: the observed-trigger term is weighted by frequency (3 × count / max) instead of the
   spec's flat 3 for the top 3, so the adult's-absence post reliably ranks first for Axel.
 - **Karim**: the driver persona is generated; the Excel also has a young person named Karim (`J040`), unrelated.
