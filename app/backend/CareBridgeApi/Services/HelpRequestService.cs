@@ -95,27 +95,55 @@ public class HelpRequestService : IHelpRequestService
         return result;
     }
 
-    /// <summary>Envoie à chaque appareil de chaque destinataire; une erreur d’envoi n’échoue jamais la demande.</summary>
+    private static readonly TimeSpan PushTimeout = TimeSpan.FromSeconds(5);
+
+    /// <summary>
+    /// Envoie à chaque appareil de chaque destinataire, en parallèle, avec un délai global de 5 s.
+    /// Une erreur (base, envoi, délai) n’échoue jamais la demande, déjà enregistrée.
+    /// </summary>
     private async Task FanOutAsync(List<string> recipients, string payload, CancellationToken ct)
     {
         if (recipients.Count == 0) return;
-        var endpoints = await _db.PushEndpoints.Where(e => recipients.Contains(e.PersonaId)).ToListAsync(ct);
-        var gone = new List<PushEndpoint>();
-        foreach (var endpoint in endpoints)
+        try
         {
-            try
-            {
-                if (await _push.SendAsync(endpoint, payload, ct) == PushResult.Gone) gone.Add(endpoint);
-            }
-            catch (Exception e)
-            {
-                _log.LogWarning("Envoi push en échec pour {Persona}: {Type}", endpoint.PersonaId, e.GetType().Name);
-            }
+            var endpoints = await _db.PushEndpoints.AsNoTracking().Where(e => recipients.Contains(e.PersonaId)).ToListAsync(ct);
+            if (endpoints.Count == 0) return;
+
+            using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            cts.CancelAfter(PushTimeout);
+            var sends = endpoints.Select(e => SendOneAsync(e, payload, cts.Token)).ToList();
+            var all = Task.WhenAll(sends);
+            // Un envoi qui ignorerait l’annulation ne retient pas la réponse au-delà du délai.
+            await Task.WhenAny(all, Task.Delay(PushTimeout + TimeSpan.FromMilliseconds(250), ct));
+            cts.Cancel();
+
+            var goneIds = endpoints.Zip(sends, (e, t) => (e, t))
+                .Where(x => x.t.IsCompletedSuccessfully && x.t.Result == PushResult.Gone)
+                .Select(x => x.e.Id).ToList();
+            if (goneIds.Count > 0)
+                await _db.PushEndpoints.Where(e => goneIds.Contains(e.Id)).ExecuteDeleteAsync(CancellationToken.None);
         }
-        if (gone.Count > 0)
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
-            _db.PushEndpoints.RemoveRange(gone);
-            await _db.SaveChangesAsync(ct);
+            throw;   // le client a quitté: on ne masque pas l’annulation de la requête
+        }
+        catch (Exception e)
+        {
+            _log.LogWarning("Envoi push en échec: {Type}", e.GetType().Name);
+        }
+    }
+
+    private async Task<PushResult> SendOneAsync(PushEndpoint endpoint, string payload, CancellationToken ct)
+    {
+        try
+        {
+            await Task.Yield();   // une exception synchrone de l’envoi reste dans la tâche
+            return await _push.SendAsync(endpoint, payload, ct);
+        }
+        catch (Exception e)
+        {
+            _log.LogWarning("Envoi push en échec pour {Persona}: {Type}", endpoint.PersonaId, e.GetType().Name);
+            return PushResult.Failed;
         }
     }
 

@@ -68,7 +68,10 @@ builder.Services.AddScoped<ICrisisService, CrisisService>();
 builder.Services.AddScoped<IForumService, ForumService>();
 builder.Services.AddScoped<ITeamService, TeamService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
-builder.Services.AddSingleton<IPushSender, NoopPushSender>();   // remplacé par l’envoi Web Push réel
+var vapid = VapidKeys.Load(builder.Configuration,
+    Path.GetDirectoryName(Path.GetFullPath(new SqliteConnectionStringBuilder(connectionString).DataSource))!);
+builder.Services.AddSingleton(new VapidPublicKey(vapid.PublicKey));
+builder.Services.AddSingleton<IPushSender>(new WebPushSender(vapid));
 builder.Services.AddScoped<IHelpRequestService, HelpRequestService>();
 
 // CORS for the Angular dev server

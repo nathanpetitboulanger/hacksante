@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.Json.Nodes;
 using CareBridgeApi.Data;
 using CareBridgeApi.Models;
+using CareBridgeApi.Services;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CareBridgeApi.Tests;
@@ -123,5 +124,18 @@ public class HelpRequestTests : IClassFixture<HelpFactory>
         var hidden = (await Ids(_valerie)).First(c => !karimIds.Contains(c));
 
         Assert.Equal(HttpStatusCode.Forbidden, (await _karim.PostApiAsync($"/children/{hidden}/help-requests")).Status);
+    }
+
+    [Fact]
+    public async Task Throwing_sender_does_not_fail_the_request()
+    {
+        SeedEndpoint("karim");
+        _factory.Push.Next = _ => throw new InvalidOperationException("push service down");
+        try
+        {
+            var created = await CreateAsNadia();
+            Assert.Equal("open", created.Str("status"));
+        }
+        finally { _factory.Push.Next = _ => PushResult.Sent; }
     }
 }
