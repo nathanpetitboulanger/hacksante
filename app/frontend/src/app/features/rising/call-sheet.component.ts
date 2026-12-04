@@ -74,7 +74,7 @@ export class EmergencyButtonsComponent {
       <ui-avatar [seed]="contact().name" [name]="contact().name" [size]="48" [decorative]="true" />
       <span class="min-w-0 flex-1">
         <span class="block truncate text-body-lg font-bold text-ink">{{ contact().name }}</span>
-        <span class="block truncate text-caption text-ink-2">{{ contact().relation }}</span>
+        <span class="line-clamp-2 block text-caption text-ink-2">{{ contact().relation }}</span>
       </span>
       <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-700 text-on-primary" aria-hidden="true">
         <ui-icon name="phone" [size]="22" />

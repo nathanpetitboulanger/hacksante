@@ -136,7 +136,7 @@
 
 @if (showNav()) {
   <!-- Mobile bottom bar (< 1024 px) -->
-  <nav class="bottom-bar fixed inset-x-0 bottom-0 z-nav border-t border-border backdrop-blur-md lg:hidden" aria-label="Navigation principale">
+  <nav class="bottom-bar fixed inset-x-0 bottom-0 z-nav border-t border-border px-2 backdrop-blur-md lg:hidden" aria-label="Navigation principale">
     <ul class="mx-auto grid h-nav max-w-[560px] grid-cols-5 items-end" role="list">
       @for (item of nav; track item.path) {
         <li class="flex justify-center">

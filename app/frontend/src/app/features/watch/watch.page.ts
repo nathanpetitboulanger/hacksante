@@ -354,7 +354,7 @@ const mmss = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padS
                 </button>
               </ui-countdown-ring>
               @if (callTarget(); as c) {
-                <p class="max-w-[340px] text-center text-caption text-ink-2">{{ copy.iManageHint(c.name, s.ackDeadlineSeconds) }}</p>
+                <p class="max-w-[340px] text-balance text-center text-caption text-ink-2">{{ copy.iManageHint(c.name, s.ackDeadlineSeconds) }}</p>
               }
               <ui-button variant="ghost" icon="leaf" (click)="end()">{{ copy.calmedDown }}</ui-button>
             } @else {

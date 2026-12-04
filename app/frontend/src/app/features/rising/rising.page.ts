@@ -135,7 +135,7 @@ const LG = '(min-width: 1024px)';
           <button type="button" class="press flex min-h-touch-lg w-full items-center gap-3 rounded-md border border-dashed border-border px-4 py-3 text-left hover:bg-surface-2" aria-haspopup="dialog" (click)="ageOpen.set(true)">
             <ui-icon name="user-round" [size]="24" class="text-primary-600" />
             <span class="min-w-0 flex-1">
-              <span class="block text-body-lg font-bold text-ink">{{ copy.unknownChild }}</span>
+              <span class="block text-balance text-body-lg font-bold text-ink">{{ copy.unknownChild }}</span>
               <span class="block text-caption text-ink-2">{{ copy.unknownChildHint }}</span>
             </span>
             <ui-icon name="chevron-right" [size]="22" class="text-ink-2" />

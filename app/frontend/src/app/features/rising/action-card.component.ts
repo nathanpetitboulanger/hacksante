@@ -86,7 +86,8 @@ import { RISING_COPY } from './rising.copy';
     }
     .btn-yes { background: var(--c-primary-700); color: var(--c-on-primary); box-shadow: var(--sh-1); }
     .btn-yes:hover { background: var(--c-primary-600); }
-    .btn-no { background: var(--c-surface-2); color: var(--c-ink); border: 1px solid var(--c-border); }
+    /* Secondary answer: one size down, so « Pas d’effet » stays on one line at 390 px. */
+    .btn-no { background: var(--c-surface-2); color: var(--c-ink); border: 1px solid var(--c-border); font-size: var(--fs-body); padding: 0 var(--sp-3); }
     .btn-no:hover { background: var(--c-border); }
   `,
 })
