@@ -70,6 +70,12 @@ const HIDDEN_PRO = new Set(['id_incident']);
         </ul>
       }
 
+      @if (episode().reviewed; as r) {
+        <p class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-calm-soft px-3 py-1 text-caption font-semibold text-calm-ink">
+          <ui-icon name="badge-check" [size]="16" />{{ copy.reviewed(r.by, r.corrected) }}
+        </p>
+      }
+
       @if (episode().responder || showFamily()) {
         <p class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-ink-2">
           @if (episode().responder; as r) {

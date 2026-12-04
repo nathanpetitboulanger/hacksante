@@ -7,11 +7,13 @@ import {
   BriefDto,
   CalendarDto,
   ChildProfileDto,
+  EpisodeDraftDto,
   EpisodeDto,
   FeedbackDto,
   InsightsDto,
   MemoryKind,
   MemoryNoteDto,
+  PendingEpisodeDto,
 } from '../../core/api/models';
 import { SessionStore } from '../../core/session.store';
 
@@ -27,6 +29,8 @@ interface Bundle {
   episodes: EpisodeDto[];
   memory: MemoryNoteDto[];
   feedbacks: FeedbackDto[];
+  /** Referent only: episodes noted in the app, waiting for review (P1-4). */
+  pending: PendingEpisodeDto[];
 }
 
 /**
@@ -59,6 +63,7 @@ export class FollowStore {
   readonly episodes = computed(() => this._bundle()?.episodes ?? []);
   readonly memory = computed(() => this._bundle()?.memory ?? []);
   readonly feedbacks = computed(() => this._bundle()?.feedbacks ?? []);
+  readonly pending = computed(() => this._bundle()?.pending ?? []);
   readonly calendars = this._calendars.asReadonly();
   readonly calendarLoading = this._calendarLoading.asReadonly();
 
@@ -125,6 +130,7 @@ export class FollowStore {
       episodes: soft(this.children.episodes(id), [] as EpisodeDto[]),
       memory: soft(this.memoryApi.list(id), [] as MemoryNoteDto[]),
       feedbacks: this.isReferent() || this.audience() === 'parent' ? soft(this.feedbackApi.list(id, 14), [] as FeedbackDto[]) : of([]),
+      pending: this.isReferent() ? soft(this.children.pendingEpisodes(id), [] as PendingEpisodeDto[]) : of([] as PendingEpisodeDto[]),
     });
   }
 
@@ -141,6 +147,32 @@ export class FollowStore {
       },
       error: () => this._calendarLoading.set(null),
     });
+  }
+
+  // ------------------------------------------------------------- review (referent, P1-4)
+
+  /**
+   * « Valider » (no draft) or « Corriger » then validate (draft). The reviewed episode replaces its
+   * old version in Histoire and leaves « À relire ». A correction changes the statistics, so the
+   * rest of the page refetches quietly (old content stays on screen).
+   */
+  review(item: PendingEpisodeDto, corrected?: EpisodeDraftDto): Observable<EpisodeDto> {
+    const id = this.childId()!;
+    return this.children.reviewEpisode(item.episode.id, corrected).pipe(
+      map((episode) => {
+        this._bundle.update((b) =>
+          b
+            ? {
+                ...b,
+                pending: b.pending.filter((p) => p.episode.id !== episode.id),
+                episodes: b.episodes.map((e) => (e.id === episode.id ? episode : e)),
+              }
+            : b,
+        );
+        if (corrected) this.load(id);
+        return episode;
+      }),
+    );
   }
 
   // ------------------------------------------------------------- memory

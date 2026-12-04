@@ -1,5 +1,6 @@
 // French copy of Suivi (SPEC §4.7, §4.9, §4.11, §7.6, §7.7). Owned by F6.
-import { MemoryKind, Mood, SleepQuality, LowMoment, EpisodeSource } from '../../core/api/models';
+import { MemoryKind, Mood, SleepQuality, LowMoment, EpisodeSource, PendingVia } from '../../core/api/models';
+import { InstructionPriority, InstructionType } from '../../core/api/legacy.models';
 import { NBSP, de, que, quote } from '../../core/fr';
 
 export type FollowTab = 'resume' | 'histoire' | 'rythme' | 'memoire' | 'dossier';
@@ -99,6 +100,68 @@ export const FOLLOW_COPY = {
     5: { label: 'Journée très difficile', icon: 'annoyed', tone: 'tension' },
   } as Record<Mood, { label: string; icon: string; tone: 'calm' | 'neutral' | 'watch' | 'tension' }>,
 
+  // ------------------------------------------------------------- À relire (referent, P1-4)
+  review: {
+    title: 'À relire',
+    count: (count: number) => n(count, 'moment', 'moments'),
+    lead: (child: string) => `Notés avec Relais à la maison ou sur la route. Un coup d’œil, puis validez : c’est vous qui confirmez l’histoire ${de(child)}.`,
+    by: (name: string, role?: string) => (role ? `${name} · ${role}` : name),
+    via: {
+      veille: 'Avec la veille',
+      'ca-monte': 'Avec Ça monte',
+      famille: 'Noté par la famille',
+    } as Record<PendingVia, string>,
+    viaIcon: { veille: 'audio-waveform', 'ca-monte': 'flame', famille: 'house-heart' } as Record<PendingVia, string>,
+    aiNote: 'Brouillon préparé par IA à partir de l’enregistrement · à vérifier',
+    aiNoteManual: 'Préparé à partir des gestes notés sur le moment · à vérifier',
+    validate: 'Valider',
+    correct: 'Corriger',
+    saveCorrected: 'Enregistrer et valider',
+    cancel: 'Annuler',
+    correcting: 'Touchez les choix pour corriger.',
+    validated: (author: string) => `C’est relu. ${author} le verra dans son histoire.`,
+    corrected: 'Corrigé et relu. Les chiffres sont à jour.',
+    error: 'Ça n’a pas marché. Réessayez dans un instant.',
+    allDoneTitle: 'Tout est relu',
+    allDoneText: 'Rien de nouveau depuis votre dernier passage.',
+    episodeOf: (when: string) => `Moment de ${when}`,
+  },
+
+  // ------------------------------------------------------------- Consignes (referent, P1-4)
+  instructions: {
+    title: 'Consignes',
+    lead: (child: string) => `Ce qu’il faut faire, et ce qu’il vaut mieux éviter, avec ${child}. D’après son plan de crise et l’équipe.`,
+    types: { DO: 'À faire', DONT: 'À éviter' } as Record<InstructionType, string>,
+    typeIcon: { DO: 'check-circle-2', DONT: 'ban' } as Record<InstructionType, string>,
+    typeEmpty: { DO: 'Aucune consigne « à faire » pour l’instant.', DONT: 'Rien à éviter de noté pour l’instant.' } as Record<InstructionType, string>,
+    priorities: { Critical: 'Essentielle', High: 'Importante', Standard: 'Habituelle' } as Record<InstructionPriority, string>,
+    priorityLabel: 'Importance',
+    typeLabel: 'Type de consigne',
+    textLabel: 'La consigne',
+    textHint: 'Une phrase simple, que tout le monde comprend.',
+    textPlaceholder: 'Par exemple : lui montrer ce qui va se passer ensuite, avec une image.',
+    reviewed: (date: string, by?: string) => (by ? `Revue le ${date} par ${by}` : `Revue le ${date}`),
+    sourceNew: 'Équipe éducative',
+    add: 'Ajouter une consigne',
+    addTitle: 'Nouvelle consigne',
+    editTitle: 'Modifier la consigne',
+    save: 'Enregistrer',
+    cancel: 'Annuler',
+    edit: (text: string) => `Modifier : ${text}`,
+    remove: (text: string) => `Supprimer : ${text}`,
+    confirmRemove: 'Supprimer cette consigne ?',
+    confirmYes: 'Supprimer',
+    confirmNo: 'Garder',
+    added: 'Consigne ajoutée.',
+    saved: 'Consigne mise à jour.',
+    removed: 'Consigne supprimée.',
+    tooShort: 'Écrivez au moins quelques mots.',
+    error: 'Ça n’a pas marché. Réessayez dans un instant.',
+    loadError: 'Impossible de charger les consignes.',
+    retry: 'Réessayer',
+    count: (count: number) => n(count, 'consigne', 'consignes'),
+  },
+
   // ------------------------------------------------------------- Histoire
   history: {
     title: 'Son histoire',
@@ -138,6 +201,7 @@ export const FOLLOW_COPY = {
     showMore: (count: number) => `Voir ${n(count, 'moment plus ancien', 'moments plus anciens')}`,
     emptyTitle: 'Aucun épisode noté pour l’instant. Tant mieux.',
     emptyAction: 'Noter un moment difficile',
+    reviewed: (by: string, corrected: boolean) => (corrected ? `Relu et corrigé par ${by}` : `Relu par ${by}`),
     emptyFilteredTitle: 'Aucun moment avec ces filtres.',
     emptyFilteredText: 'Essayez un autre lieu ou un autre moment de la journée.',
   },

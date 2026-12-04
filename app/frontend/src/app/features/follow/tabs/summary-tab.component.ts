@@ -14,12 +14,13 @@ import { FOLLOW_COPY } from '../follow.copy';
 import { FollowStore } from '../follow.store';
 import { longDate } from '../follow.util';
 import { HomeFeedbackComponent } from '../home-feedback.component';
+import { PendingReviewComponent } from '../pending-review.component';
 
 /** Suivi → Résumé: identity, KPIs in plain words, the brief, « En ses mots », forces, besoins, who to call. */
 @Component({
   selector: 'app-follow-summary-tab',
   standalone: true,
-  imports: [AvatarComponent, CardComponent, IconComponent, PillComponent, StatComponent, BriefCardComponent, HomeFeedbackComponent],
+  imports: [AvatarComponent, CardComponent, IconComponent, PillComponent, StatComponent, BriefCardComponent, HomeFeedbackComponent, PendingReviewComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -27,6 +28,11 @@ import { HomeFeedbackComponent } from '../home-feedback.component';
       <div class="grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-6">
         <!-- main column -->
         <div class="flex min-w-0 flex-col gap-5">
+          <!-- referent: episodes noted with Relais, to read first (P1-4) -->
+          @if (store.isReferent()) {
+            <app-follow-pending-review class="anim" [items]="store.pending()" [childName]="p.firstName" [preferredTriggers]="knownTriggers()" />
+          }
+
           <!-- identity -->
           <ui-card padding="lg" class="anim">
             <h2 class="sr-only">{{ copy.identityLabel }}</h2>
@@ -246,6 +252,12 @@ export class SummaryTabComponent {
   });
 
   protected readonly longDate = (iso: string): string => longDate(iso);
+
+  /** Triggers in the child's file, then the ones seen in episodes: offered first when correcting. */
+  protected readonly knownTriggers = computed(() => [
+    ...(this.store.profile()?.knownTriggers ?? []).map((c) => c.code),
+    ...(this.store.insights()?.byTrigger ?? []).map((c) => c.code),
+  ]);
 
   protected tel(c: ContactDto): string {
     return c.phone.replace(/\s+/g, '');

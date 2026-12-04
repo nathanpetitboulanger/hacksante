@@ -5,6 +5,7 @@ import { CardComponent } from '../../../ui/card.component';
 import { IconComponent } from '../../../ui/icon.component';
 import { FOLLOW_COPY } from '../follow.copy';
 import { FollowStore } from '../follow.store';
+import { InstructionsEditorComponent } from '../instructions-editor.component';
 import { longDate, monthsBetween } from '../follow.util';
 
 interface Section {
@@ -24,7 +25,7 @@ interface Section {
 @Component({
   selector: 'app-follow-file-tab',
   standalone: true,
-  imports: [CardComponent, IconComponent],
+  imports: [CardComponent, IconComponent, InstructionsEditorComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -60,6 +61,11 @@ interface Section {
             </p>
           }
         </ui-card>
+
+        <!-- referent: the DO / DON'T instructions of the crisis plan, editable (P1-4) -->
+        @if (store.isReferent()) {
+          <app-follow-instructions-editor [childId]="p.id" [childName]="p.firstName" />
+        }
 
         <div class="grid gap-5 md:grid-cols-2 lg:gap-6">
           @for (s of sections(); track s.key) {
