@@ -24,7 +24,7 @@
 
   <ItemGroup>
     <!-- Committed seed JSON (Excel export + generated data), read at first start -->
-    <Content Include="Seed/**/*.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Update="Seed/**/*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
