@@ -27,10 +27,14 @@ import { heartBurst } from '../core/motion';
       @if (showLabel()) {
         <span>{{ label() }}</span>
       }
-      <!-- Rolling count: a new span per value, sliding in from the direction of the change. -->
+      <!-- Rolling count (SPEC §7.5): the old value rolls out while the new one rolls in, in the
+           direction of the change. Nothing moves on first paint; reduced motion swaps in place. -->
       <span class="roll t-num relative inline-flex overflow-hidden" aria-hidden="true">
-        @for (c of [count()]; track c) {
-          <span class="roll-digit" [class.down]="direction() < 0">{{ c }}</span>
+        @for (r of [roll()]; track r.key) {
+          @if (r.prev !== null) {
+            <span class="roll-out" [class.down]="r.down">{{ r.prev }}</span>
+          }
+          <span class="roll-in" [class.moving]="r.prev !== null" [class.down]="r.down">{{ r.now }}</span>
         }
       </span>
     </button>
@@ -39,11 +43,19 @@ import { heartBurst } from '../core/motion';
     :host ::ng-deep .heart-on svg { fill: var(--c-tension); stroke: var(--c-tension); }
     :host ::ng-deep .heart-on svg path { animation: heart-fill var(--d-base) var(--e-standard) both; }
     @keyframes heart-fill { from { fill-opacity: 0; } to { fill-opacity: 1; } }
-    .roll { height: var(--lh-body); }
-    .roll-digit { display: inline-block; animation: roll-up var(--d-base) var(--e-standard) both; }
-    .roll-digit.down { animation-name: roll-down; }
-    @keyframes roll-up { from { transform: translateY(70%); opacity: 0; } to { transform: none; opacity: 1; } }
-    @keyframes roll-down { from { transform: translateY(-70%); opacity: 0; } to { transform: none; opacity: 1; } }
+    .roll { height: var(--lh-body); line-height: var(--lh-body); }
+    .roll-in, .roll-out { display: inline-block; }
+    .roll-in.moving { animation: roll-in-up var(--d-base) var(--e-spring) both; }
+    .roll-in.moving.down { animation-name: roll-in-down; }
+    .roll-out { position: absolute; left: 0; top: 0; animation: roll-out-up var(--d-base) var(--e-standard) forwards; }
+    .roll-out.down { animation-name: roll-out-down; }
+    @keyframes roll-in-up { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes roll-in-down { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes roll-out-up { from { transform: none; opacity: 1; } to { transform: translateY(-100%); opacity: 0; } }
+    @keyframes roll-out-down { from { transform: none; opacity: 1; } to { transform: translateY(100%); opacity: 0; } }
+    /* Reduced motion: the global rule turns keyframes into a fade-in, so drop the leaving value. */
+    @media (prefers-reduced-motion: reduce) { .roll-out { display: none; } }
+    :host-context([data-motion='reduced']) .roll-out { display: none; }
   `,
 })
 export class LikeComponent {
@@ -56,12 +68,14 @@ export class LikeComponent {
 
   private readonly heart = viewChild.required<ElementRef<HTMLElement>>('heart');
   private lastCount: number | null = null;
-  /** +1 when the count went up (roll up), -1 when it went down. */
-  protected readonly direction = computed(() => {
-    const c = this.count();
+  private rolls = 0;
+  /** Current and previous count; a new key per change so the digits re-render and roll. */
+  protected readonly roll = computed(() => {
+    const now = this.count();
     const prev = this.lastCount;
-    this.lastCount = c;
-    return prev === null || c >= prev ? 1 : -1;
+    this.lastCount = now;
+    if (prev === null || prev === now) return { now, prev: null, down: false, key: this.rolls };
+    return { now, prev, down: now < prev, key: ++this.rolls };
   });
 
   protected toggle(): void {
