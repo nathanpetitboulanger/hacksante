@@ -29,6 +29,18 @@
       }
     </ul>
     <div class="mt-auto flex flex-col gap-1">
+      @if (isReferent()) {
+        <a
+          [routerLink]="teamNav.path"
+          routerLinkActive="is-active"
+          #teamRla="routerLinkActive"
+          [attr.aria-current]="teamRla.isActive ? 'page' : null"
+          class="rail-link press flex min-h-touch items-center gap-3 rounded-md px-3 text-body font-semibold text-ink-2 hover:bg-surface-2 hover:text-ink"
+        >
+          <span class="inline-flex h-9 w-9 items-center justify-center"><ui-icon [name]="teamNav.icon" [size]="22" /></span>
+          <span>{{ teamNav.label }}</span>
+        </a>
+      }
       <a
         routerLink="/veille"
         routerLinkActive="is-active"
@@ -95,13 +107,17 @@
       <button
         type="button"
         class="level-chip press inline-flex min-h-touch items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-caption font-bold text-ink shadow-1 hover:bg-surface-2"
+        [class.compact]="isReferent()"
         [attr.aria-label]="'Vocabulaire : ' + vocab.levelName() + '. Changer'"
         [attr.aria-pressed]="session.isExpert()"
         (click)="toggleLevel()"
       >
         <ui-icon [name]="session.isExpert() ? 'graduation-cap' : 'sprout'" [size]="18" />
-        <span>{{ vocab.levelName() }}</span>
+        <span class="level-label">{{ vocab.levelName() }}</span>
       </button>
+      @if (isReferent() && !immersive()) {
+        <ui-icon-button [icon]="teamNav.icon" [label]="teamNav.label" [link]="teamNav.path" class="lg:hidden" />
+      }
       <ui-icon-button icon="settings" label="Réglages" link="/reglages" class="lg:hidden" />
     </div>
   </header>

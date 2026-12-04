@@ -15,6 +15,9 @@ export const NAV_ITEMS: NavItem[] = [
   { path: '/suivi', label: 'Suivi', icon: 'book-heart' },
 ];
 
+/** Establishment insights, shown only to the referent persona (rail + mobile header), outside the 5 tabs. */
+export const TEAM_NAV_ITEM: NavItem = { path: '/equipe', label: 'L’équipe', icon: 'users' };
+
 /** Route data understood by the shell. */
 export interface ShellRouteData {
   /** Hide header and navigation (welcome). */

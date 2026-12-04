@@ -16,7 +16,7 @@ import { PillComponent } from '../ui/pill.component';
 import { SheetComponent } from '../ui/sheet.component';
 import { ToastHostComponent } from '../ui/toast/toast.component';
 import { BrandMarkComponent } from './brand-mark.component';
-import { NAV_ITEMS, ShellRouteData } from './nav-items';
+import { NAV_ITEMS, ShellRouteData, TEAM_NAV_ITEM } from './nav-items';
 
 /**
  * App shell: data banner, skip link, header (child + level chip + settings), mobile bottom
@@ -58,6 +58,9 @@ export class AppShellComponent {
   private readonly titles = inject(TitleStrategy) as RelaisTitleStrategy;
 
   protected readonly nav = NAV_ITEMS;
+  protected readonly teamNav = TEAM_NAV_ITEM;
+  /** "L'équipe" is only offered to the referent persona. */
+  protected readonly isReferent = computed(() => this.session.audience() === 'referent');
   protected readonly switcherOpen = signal(false);
 
   private readonly routeData = toSignal(

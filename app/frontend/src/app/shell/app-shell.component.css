@@ -115,3 +115,19 @@
     --toast-bottom: var(--sp-6);
   }
 }
+
+/* The referent has one more header button (L'équipe): on narrow phones the level chip keeps
+   only its icon (its aria-label still says the level) so the child's name stays readable. */
+@media (max-width: 479px) {
+  .level-chip.compact {
+    padding-inline: var(--sp-3);
+  }
+  .level-chip.compact .level-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
