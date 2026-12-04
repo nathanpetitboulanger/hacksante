@@ -1,0 +1,17 @@
+# Production compose on the VPS (shipped by deploy/deploy.sh as $VPS_PATH/docker-compose.yml).
+# Same contract as the mockup: image relais-web:latest, loopback port APP_PORT → 8000, ./data volume,
+# health /api/health. The database file is data/relais-app.db (the mockup's data/relais.db is untouched).
+services:
+  web:
+    image: relais-web:latest
+    # Kept so that the rollback to relais-web:previous (the FastAPI mockup) still gets its settings;
+    # the .NET app ignores these variables.
+    env_file: .env
+    environment:
+      Seed__ResetOnStart: "false"
+      Demo__Now: "2026-06-30T18:30:00"
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:${APP_PORT}:8000"
+    restart: unless-stopped

@@ -12,3 +12,6 @@ app/backend/CareBridgeApi/data/
 *.db
 *.db-shm
 *.db-wal
+
+# deploy bundle staging (deploy/deploy.sh)
+.deploy-build/
