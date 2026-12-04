@@ -29,6 +29,7 @@ export const routes: Routes = [
       {
         path: 'retour-du-soir',
         title: 'Retour du soir',
+        data: { immersive: true } satisfies ShellRouteData,
         loadComponent: () => import('./features/feedback/feedback.page').then((m) => m.FeedbackPage),
       },
       {
