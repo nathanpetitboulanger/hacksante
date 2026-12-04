@@ -1,0 +1,29 @@
+{
+  "_readme": [
+    "GENERATED CONTENT (spec G4, geometry of section 5.5). SVG plan of the fictional DITEP « Les Crêtes », one room per Excel 'lieux' row.",
+    "Join on 'id' = lieux.lieu_id. 'label' is the plan label (expert vocabulary, close to the Excel 'libelle'); 'labelSimple' is the novice room name; 'icon' is the Lucide name from vocab-fr.json LIEU.",
+    "kind: 'indoor' (solid outline) or 'outdoor' (dashed outline: L04, L10, L13). area groups rooms visually (day building, boarding, outside).",
+    "Statistics, tints and the Excel 'caracteristiques' line are computed by the backend, not stored here."
+  ],
+  "name": "DITEP « Les Crêtes » (plan fictif)",
+  "viewBox": "0 0 360 520",
+  "width": 360,
+  "height": 520,
+  "roomRadius": 14,
+  "outdoorStroke": "dashed",
+  "places": [
+    { "id": "L01", "label": "Classe", "labelSimple": "La classe", "icon": "graduation-cap", "kind": "indoor", "area": "jour", "x": 20, "y": 20, "w": 150, "h": 90 },
+    { "id": "L02", "label": "Atelier", "labelSimple": "L'atelier", "icon": "hammer", "kind": "indoor", "area": "jour", "x": 190, "y": 20, "w": 150, "h": 90 },
+    { "id": "L06", "label": "Hall / couloirs", "labelSimple": "Le hall et les couloirs", "icon": "door-open", "kind": "indoor", "area": "jour", "x": 20, "y": 120, "w": 320, "h": 36 },
+    { "id": "L05", "label": "Réfectoire", "labelSimple": "La cantine", "icon": "utensils", "kind": "indoor", "area": "jour", "x": 20, "y": 166, "w": 150, "h": 80 },
+    { "id": "L12", "label": "Bureau / infirmerie", "labelSimple": "L'infirmerie", "icon": "stethoscope", "kind": "indoor", "area": "jour", "x": 190, "y": 166, "w": 70, "h": 80 },
+    { "id": "L11", "label": "Salle d'apaisement", "labelSimple": "La salle calme", "icon": "leaf", "kind": "indoor", "area": "jour", "x": 270, "y": 166, "w": 70, "h": 80 },
+    { "id": "L04", "label": "Cour", "labelSimple": "La cour", "icon": "trees", "kind": "outdoor", "area": "dehors", "x": 20, "y": 256, "w": 200, "h": 100 },
+    { "id": "L03", "label": "Gymnase", "labelSimple": "Le gymnase", "icon": "dumbbell", "kind": "indoor", "area": "jour", "x": 230, "y": 256, "w": 110, "h": 100 },
+    { "id": "L07", "label": "Salle de vie internat", "labelSimple": "La salle de vie du soir", "icon": "sofa", "kind": "indoor", "area": "internat", "x": 20, "y": 366, "w": 130, "h": 70 },
+    { "id": "L08", "label": "Chambres", "labelSimple": "Les chambres", "icon": "bed", "kind": "indoor", "area": "internat", "x": 160, "y": 366, "w": 110, "h": 70 },
+    { "id": "L09", "label": "Couloir internat", "labelSimple": "Le couloir du soir", "icon": "milestone", "kind": "indoor", "area": "internat", "x": 280, "y": 366, "w": 60, "h": 70 },
+    { "id": "L10", "label": "Transport", "labelSimple": "Le taxi et le minibus", "icon": "bus", "kind": "outdoor", "area": "dehors", "x": 20, "y": 446, "w": 150, "h": 54 },
+    { "id": "L13", "label": "Sortie extérieure", "labelSimple": "Les sorties", "icon": "map-pin", "kind": "outdoor", "area": "dehors", "x": 190, "y": 446, "w": 150, "h": 54 }
+  ]
+}

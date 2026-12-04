@@ -1,0 +1,40 @@
+{
+  "_readme": [
+    "GENERATED CONTENT (spec G9). Mock output of the on-device crisis detector for Axel (J067): bedtime scenario at home.",
+    "transcript, summary and draft are copied as is from docs/SPEC.md section 5.6. Codes are Excel codes only (his file trigger DEC_SOIR_COUCHER, his signs, his best strategy).",
+    "atSeconds = offset from the start of the recording; durationSeconds = 6 minutes, matching draft.minutes.",
+    "draft.typeCode is not given by the spec: VIO_SYMBOLIQUE (opposition, refus) is the Excel type closest to « Laisse-moi ! J'veux pas ! ». lat/lng = home position of geo.json.",
+    "severity: reason lines shown when the session is simulated as 'benign' or 'severe' (section 4.4). Nothing is ever dialled automatically."
+  ],
+  "childId": "J067",
+  "scenario": "coucher",
+  "durationSeconds": 360,
+  "severity": {
+    "benign": { "severity": "benign", "reason": "Voix qui monte, puis silence (simulation)" },
+    "severe": { "severity": "severe", "reason": "Cris prolongés et mots de danger (simulation)" }
+  },
+  "transcript": [
+    { "atSeconds": 0, "speaker": "adulte", "text": "« Axel, c'est l'heure d'éteindre. On va se coucher. »" },
+    { "atSeconds": 14, "speaker": "enfant", "text": "(silence, puis un petit rire)" },
+    { "atSeconds": 31, "speaker": "adulte", "text": "« Tu ne veux pas me répondre ? »" },
+    { "atSeconds": 44, "speaker": "enfant", "text": "« Laisse-moi ! J'veux pas ! »" },
+    { "atSeconds": 72, "speaker": "adulte", "text": "« Regarde : d'abord le pyjama, après l'histoire, et ensuite dodo. »" },
+    { "atSeconds": 118, "speaker": "enfant", "text": "« … C'est laquelle, l'histoire ? »" },
+    { "atSeconds": 131, "speaker": "adulte", "text": "« Celle que tu choisis. Je reste à côté. »" },
+    { "atSeconds": 149, "speaker": "enfant", "text": "« D'accord. »" }
+  ],
+  "summary": "Montée de tension au moment du coucher. Axel s'est tu, puis a eu un rire nerveux. Vous lui avez montré la suite de la soirée : il s'est apaisé en 6 minutes.",
+  "draft": {
+    "triggerCode": "DEC_SOIR_COUCHER",
+    "signCodes": ["PRE_MUTISME_REPLI", "PRE_RIRE_NERVEUX"],
+    "strategyCodes": ["STR_ANTICIPATION_VISUELLE"],
+    "helpedCodes": ["STR_ANTICIPATION_VISUELLE"],
+    "outcome": "DESESCALADE_REUSSIE",
+    "typeCode": "VIO_SYMBOLIQUE",
+    "minutes": 6,
+    "placeLabel": "Maison",
+    "lat": 43.0142,
+    "lng": 0.8021
+  },
+  "confidenceNote": "Brouillon préparé par IA à partir de l'enregistrement simulé · à vérifier avant d'enregistrer"
+}

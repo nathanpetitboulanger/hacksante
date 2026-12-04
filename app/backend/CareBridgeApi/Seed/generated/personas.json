@@ -1,0 +1,231 @@
+{
+  "_readme": [
+    "GENERATED CONTENT (spec G1, G2, G11). Demo personas, Axel's circle of contacts, document statuses and access-journal lines.",
+    "Valérie is the Excel staff member P10 (equipe.json); her childIds are every jeunes row with id_referent = P10. Olivier in the circle is the Excel staff member P19. Nadia and Karim are generated; Nadia's family context is the Excel jeunes.J067.contexte_familial.",
+    "Karim's round = 4 JOUR-1 children without ASE placement (spec G1). Note: the Excel also has a young person named Karim (J040, INT-3), unrelated to this persona.",
+    "settings follows SettingsDto. Consents default to false (privacy by default, the consent sheet asks on first launch) except imageRights for Nadia, which mirrors the signed droit à l'image.",
+    "circle: phone numbers are fake (06 00 00 00 0x). personaId marks the contact who is also a persona, so the crisis service skips the current user and, for the driver, calls the parent first (section 4.4). Notification = notifyOnCrisis; the no-feedback call goes to the first contact by 'order' with callIfNoFeedback, excluding the current persona.",
+    "documents: generated statuses only. Contrat de séjour start = Excel date_admission and objectives = Excel besoins (read them from jeunes.json); crisis-plan date = Excel date_maj_plan_de_crise.",
+    "accessJournal: minutesBeforeDemoNow is the source of truth, relative to the demo clock demoNow; 'at' is the resulting local time, given for readability."
+  ],
+  "demoNow": "2026-06-30T18:30:00",
+  "personas": [
+    {
+      "id": "nadia",
+      "firstName": "Nadia",
+      "roleLabel": "Maman d'Axel",
+      "tagline": "Je veux comprendre ses journées et savoir quoi faire quand ça monte.",
+      "audience": "parent",
+      "trainingLevel": "novice",
+      "avatarSeed": "nadia",
+      "childIds": ["J067"],
+      "defaultChildId": "J067",
+      "excelStaffId": null,
+      "excelContextRef": "jeunes.J067.contexte_familial",
+      "source": "GENERATED",
+      "settings": {
+        "trainingLevel": "novice",
+        "largeText": false,
+        "reducedMotion": false,
+        "legibleFont": false,
+        "consents": { "audio": false, "location": false, "shareCircle": false, "imageRights": true }
+      }
+    },
+    {
+      "id": "karim",
+      "firstName": "Karim",
+      "roleLabel": "Chauffeur du taxi collectif",
+      "tagline": "Chaque matin, je conduis quatre enfants. L'essentiel me suffit.",
+      "audience": "transport",
+      "trainingLevel": "novice",
+      "avatarSeed": "karim",
+      "childIds": ["J067", "J043", "J060", "J059"],
+      "defaultChildId": "J067",
+      "round": {
+        "label": "Tournée du taxi collectif · unité « Les Sources »",
+        "childIds": ["J067", "J043", "J060", "J059"]
+      },
+      "excelStaffId": null,
+      "excelContextRef": "lieux.L10",
+      "source": "GENERATED",
+      "settings": {
+        "trainingLevel": "novice",
+        "largeText": false,
+        "reducedMotion": false,
+        "legibleFont": false,
+        "consents": { "audio": false, "location": false, "shareCircle": false, "imageRights": false }
+      }
+    },
+    {
+      "id": "valerie",
+      "firstName": "Valérie",
+      "roleLabel": "Éducatrice spécialisée, référente",
+      "tagline": "Je suis référente de sept enfants. Je partage ce que je sais avec ceux qui prennent le relais.",
+      "audience": "referent",
+      "trainingLevel": "expert",
+      "avatarSeed": "valerie",
+      "childIds": ["J004", "J005", "J015", "J016", "J037", "J064", "J067"],
+      "defaultChildId": "J067",
+      "excelStaffId": "P10",
+      "excelContextRef": "equipe.P10",
+      "source": "EXCEL",
+      "settings": {
+        "trainingLevel": "expert",
+        "largeText": false,
+        "reducedMotion": false,
+        "legibleFont": false,
+        "consents": { "audio": false, "location": false, "shareCircle": false, "imageRights": false }
+      }
+    }
+  ],
+  "circle": {
+    "J067": [
+      {
+        "id": "C1",
+        "name": "Nadia",
+        "relation": "Sa maman",
+        "phone": "06 00 00 00 05",
+        "notifyOnCrisis": true,
+        "callIfNoFeedback": true,
+        "order": 1,
+        "personaId": "nadia",
+        "staffId": null,
+        "source": "GENERATED"
+      },
+      {
+        "id": "C2",
+        "name": "Valérie",
+        "relation": "Sa référente au DITEP",
+        "phone": "06 00 00 00 01",
+        "notifyOnCrisis": true,
+        "callIfNoFeedback": false,
+        "order": 2,
+        "personaId": "valerie",
+        "staffId": "P10",
+        "source": "EXCEL"
+      },
+      {
+        "id": "C3",
+        "name": "Mamie Jo",
+        "relation": "Sa grand-mère",
+        "phone": "06 00 00 00 02",
+        "notifyOnCrisis": true,
+        "callIfNoFeedback": true,
+        "order": 3,
+        "personaId": null,
+        "staffId": null,
+        "source": "GENERATED"
+      },
+      {
+        "id": "C4",
+        "name": "Olivier",
+        "relation": "Moniteur-éducateur, il le connaît bien",
+        "phone": "06 00 00 00 03",
+        "notifyOnCrisis": false,
+        "callIfNoFeedback": false,
+        "order": 4,
+        "personaId": null,
+        "staffId": "P19",
+        "source": "EXCEL"
+      },
+      {
+        "id": "C5",
+        "name": "DITEP « Les Crêtes »",
+        "relation": "Standard de l'établissement",
+        "phone": "06 00 00 00 04",
+        "notifyOnCrisis": false,
+        "callIfNoFeedback": false,
+        "order": 5,
+        "personaId": null,
+        "staffId": null,
+        "source": "GENERATED"
+      }
+    ]
+  },
+  "documents": {
+    "J067": {
+      "contratSejour": { "status": "signe", "statusLabel": "Signé", "signedOn": "2025-09-01", "validUntil": "2026-08-31", "note": "À renouveler avant le 31 août 2026" },
+      "droitImage": { "status": "accorde", "statusLabel": "Accordé", "decidedOn": "2025-09-01", "scope": "Usage interne au DITEP uniquement, aucune diffusion" }
+    },
+    "J043": {
+      "contratSejour": { "status": "signe", "statusLabel": "Signé", "signedOn": "2025-08-31", "validUntil": "2026-08-31", "note": "À renouveler avant le 31 août 2026" },
+      "droitImage": { "status": "en_attente", "statusLabel": "En attente de signature", "decidedOn": null, "scope": null }
+    },
+    "J060": {
+      "contratSejour": { "status": "signe", "statusLabel": "Signé", "signedOn": "2025-09-01", "validUntil": "2026-08-31", "note": "À renouveler avant le 31 août 2026" },
+      "droitImage": { "status": "accorde", "statusLabel": "Accordé", "decidedOn": "2025-09-01", "scope": "Usage interne au DITEP uniquement, aucune diffusion" }
+    },
+    "J059": {
+      "contratSejour": { "status": "signe", "statusLabel": "Signé", "signedOn": "2025-09-01", "validUntil": "2026-08-31", "note": "À renouveler avant le 31 août 2026" },
+      "droitImage": { "status": "accorde", "statusLabel": "Accordé", "decidedOn": "2025-09-01", "scope": "Usage interne au DITEP uniquement, aucune diffusion" }
+    },
+    "J004": {
+      "contratSejour": { "status": "signe", "statusLabel": "Signé", "signedOn": "2025-09-01", "validUntil": "2026-08-31", "note": "À renouveler avant le 31 août 2026" },
+      "droitImage": { "status": "refuse", "statusLabel": "Refusé par la famille", "decidedOn": "2025-09-01", "scope": null }
+    },
+    "J005": {
+      "contratSejour": { "status": "signe", "statusLabel": "Signé", "signedOn": "2025-09-01", "validUntil": "2026-08-31", "note": "À renouveler avant le 31 août 2026" },
+      "droitImage": { "status": "accorde", "statusLabel": "Accordé", "decidedOn": "2025-09-01", "scope": "Usage interne au DITEP uniquement, aucune diffusion" }
+    },
+    "J015": {
+      "contratSejour": { "status": "signe", "statusLabel": "Signé", "signedOn": "2025-09-01", "validUntil": "2026-08-31", "note": "À renouveler avant le 31 août 2026" },
+      "droitImage": { "status": "en_attente", "statusLabel": "En attente de signature", "decidedOn": null, "scope": null }
+    },
+    "J016": {
+      "contratSejour": { "status": "signe", "statusLabel": "Signé", "signedOn": "2025-09-01", "validUntil": "2026-08-31", "note": "À renouveler avant le 31 août 2026" },
+      "droitImage": { "status": "accorde", "statusLabel": "Accordé", "decidedOn": "2025-09-01", "scope": "Usage interne au DITEP uniquement, aucune diffusion" }
+    },
+    "J037": {
+      "contratSejour": { "status": "signe", "statusLabel": "Signé (avec le service de l'ASE)", "signedOn": "2025-09-01", "validUntil": "2026-08-31", "note": "À renouveler avant le 31 août 2026" },
+      "droitImage": { "status": "accorde", "statusLabel": "Accordé par le service de l'ASE", "decidedOn": "2025-09-15", "scope": "Usage interne au DITEP uniquement, aucune diffusion" }
+    },
+    "J064": {
+      "contratSejour": { "status": "signe", "statusLabel": "Signé (avec le service de l'ASE)", "signedOn": "2025-09-01", "validUntil": "2026-08-31", "note": "À renouveler avant le 31 août 2026" },
+      "droitImage": { "status": "refuse", "statusLabel": "Refusé", "decidedOn": "2025-09-15", "scope": null }
+    }
+  },
+  "accessJournal": [
+    {
+      "id": "A1", "childId": "J067", "action": "brief_updated",
+      "actor": { "name": "Relais", "roleLabel": "Résumé automatique", "personaId": null, "staffId": null },
+      "text": "Relais a mis à jour le résumé d'Axel.",
+      "minutesBeforeDemoNow": 750, "at": "2026-06-30T06:00:00"
+    },
+    {
+      "id": "A2", "childId": "J067", "action": "brief_viewed",
+      "actor": { "name": "Karim", "roleLabel": "Chauffeur du taxi collectif", "personaId": "karim", "staffId": null },
+      "text": "Karim a consulté le résumé d'Axel.",
+      "minutesBeforeDemoNow": 648, "at": "2026-06-30T07:42:00"
+    },
+    {
+      "id": "A3", "childId": "J067", "action": "file_viewed",
+      "actor": { "name": "Valérie", "roleLabel": "Éducatrice spécialisée, référente", "personaId": "valerie", "staffId": "P10" },
+      "text": "Valérie a consulté le dossier d'Axel.",
+      "minutesBeforeDemoNow": 565, "at": "2026-06-30T09:05:00"
+    },
+    {
+      "id": "A4", "childId": "J067", "action": "episode_added",
+      "actor": { "name": "Olivier", "roleLabel": "Moniteur-éducateur", "personaId": null, "staffId": "P19" },
+      "text": "Olivier a ajouté un épisode au journal d'Axel.",
+      "minutesBeforeDemoNow": 359, "at": "2026-06-30T12:31:00"
+    },
+    {
+      "id": "A5", "childId": "J067", "action": "feedback_viewed",
+      "actor": { "name": "Valérie", "roleLabel": "Éducatrice spécialisée, référente", "personaId": "valerie", "staffId": "P10" },
+      "text": "Valérie a lu votre retour du soir.",
+      "minutesBeforeDemoNow": 2020, "at": "2026-06-29T08:50:00"
+    },
+    {
+      "id": "A6", "childId": "J067", "action": "brief_viewed",
+      "actor": { "name": "Karim", "roleLabel": "Chauffeur du taxi collectif", "personaId": "karim", "staffId": null },
+      "text": "Karim a consulté le résumé d'Axel.",
+      "minutesBeforeDemoNow": 2090, "at": "2026-06-29T07:40:00"
+    },
+    {
+      "id": "A7", "childId": "J067", "action": "file_viewed",
+      "actor": { "name": "Céline", "roleLabel": "Psychologue", "personaId": null, "staffId": "P34" },
+      "text": "Céline, psychologue, a consulté le dossier d'Axel.",
+      "minutesBeforeDemoNow": 6010, "at": "2026-06-26T14:20:00"
+    }
+  ]
+}

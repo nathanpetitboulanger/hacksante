@@ -1,0 +1,45 @@
+{
+  "_readme": [
+    "GENERATED CONTENT (spec G10). Memory notes of kind 'ai' and 'parent' for Axel (J067).",
+    "Notes of kind 'file' are NOT here: the seeder derives them from the Excel (besoins, fragilites, facteurs_protecteurs, section 5.3).",
+    "createdOn is computed from the demo clock (2026-06-30T18:30): daysBeforeDemoNow is the source, createdOn is the resulting date.",
+    "Note 3 restates the Excel jeunes.J067.facteurs_protecteurs (« Goût pour la musique ou les animaux »)."
+  ],
+  "notes": [
+    {
+      "id": "M1",
+      "childId": "J067",
+      "kind": "ai",
+      "text": "Montrer la suite du programme l'aide presque toujours.",
+      "source": "Relais (IA) · d'après 5 épisodes sur 5",
+      "evidenceCodes": ["STR_ANTICIPATION_VISUELLE"],
+      "daysBeforeDemoNow": 3,
+      "createdOn": "2026-06-27",
+      "pinned": true
+    },
+    {
+      "id": "M2",
+      "childId": "J067",
+      "kind": "parent",
+      "text": "Éviter de parler de la visite annulée devant lui.",
+      "source": "Nadia (sa maman)",
+      "authorPersonaId": "nadia",
+      "evidenceCodes": ["DEC_SEPARATION_FAMILLE"],
+      "daysBeforeDemoNow": 9,
+      "createdOn": "2026-06-21",
+      "pinned": false
+    },
+    {
+      "id": "M3",
+      "childId": "J067",
+      "kind": "ai",
+      "text": "Il aime la musique et les animaux : un bon sujet pour changer d'air.",
+      "source": "Relais (IA) · d'après son dossier",
+      "excelRef": "jeunes.J067.facteurs_protecteurs",
+      "evidenceCodes": [],
+      "daysBeforeDemoNow": 14,
+      "createdOn": "2026-06-16",
+      "pinned": false
+    }
+  ]
+}

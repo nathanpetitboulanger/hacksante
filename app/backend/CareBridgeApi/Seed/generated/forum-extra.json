@@ -1,0 +1,264 @@
+{
+  "_readme": [
+    "GENERATED CONTENT (spec G8.3 and section 5.7). Read by ForumSeeder.",
+    "posts: about 10 hand-written posts (parents, former young people, professionals), adapted from the mockup's tips (branch spec/app-design, backend/app/seed/tips.json). topic = vocab-fr.json FORUM_TOPICS id. triggerCode (optional) = Excel DEC_* code used by the 'Pour vous' score. strategyCode on a reply = Excel STR_* code. fromDataset = false. No 'evidence' on these replies (only dataset replies carry Excel counts).",
+    "Authors: badge parent | pro | ancien | equipe-relais. staffId points to an Excel equipe row when the author is a DITEP professional (first name and role from the Excel). Other names are generated and never collide with any of the 78 Excel first names (checked by tools/validate_seed.py).",
+    "Dates: daysBeforeDemoNow + time, relative to the demo clock 2026-06-30T18:30. Likes are hand-set.",
+    "overrides: hand-polished anonymised bodies for the 8 'retours d'expérience' posts of section 5.7.2, keyed by Excel id_incident. Selection rule: evolution = DESESCALADE_REUSSIE, len(recit_libre) >= 250, first incident per distinct declencheur_identifie_equipe (NON_IDENTIFIE counted as one value), lowest ids first. Each override gives the body (first names replaced by « l'enfant » / « le jeune » from 12 years, staff names and roles kept, trailing administrative sentences removed) and the title. The title follows « Ce qui a marché : {first technique simple label} »; INC0009 and INC0023 have no technique in the Excel, so their title names the situation instead.",
+    "Never name a young person and never describe a physical restraint technique in any forum text."
+  ],
+  "posts": [
+    {
+      "id": "X01",
+      "topic": "prendre-soin-de-soi",
+      "triggerCode": null,
+      "title": "Après une grosse crise, je suis vidée",
+      "body": "Hier soir, la crise a duré presque une heure. Il dort maintenant, et moi je n'arrive pas à me poser. Comment vous faites pour souffler après ?",
+      "author": { "name": "Sandra", "badge": "parent", "roleLabel": "Maman d'un garçon de 8 ans", "avatarSeed": "sandra", "staffId": null },
+      "daysBeforeDemoNow": 3, "time": "22:40",
+      "likes": 24,
+      "validatedByPro": true,
+      "replies": [
+        { "id": "X01-R1", "author": { "name": "Kévin", "badge": "pro", "roleLabel": "Chef de service", "avatarSeed": "kevin", "staffId": "P38" },
+          "text": "Après une situation difficile, appelez le référent, même si tout s'est bien fini : ça vous aide aussi. Vous n'avez pas à porter ça seule.",
+          "strategyCode": null, "likes": 18, "validatedByPro": true, "daysBeforeDemoNow": 2, "time": "08:15" },
+        { "id": "X01-R2", "author": { "name": "Mehdi", "badge": "parent", "roleLabel": "Papa d'une fille de 12 ans", "avatarSeed": "mehdi", "staffId": null },
+          "text": "Moi, je sors cinq minutes sur le pas de la porte, je respire, et j'écris trois lignes sur ce qui s'est passé. Le lendemain, je relis à tête reposée.",
+          "strategyCode": null, "likes": 11, "validatedByPro": false, "daysBeforeDemoNow": 2, "time": "21:02" },
+        { "id": "X01-R3", "author": { "name": "Céline", "badge": "pro", "roleLabel": "Psychologue", "avatarSeed": "celine", "staffId": "P34" },
+          "text": "Ce que vous ressentez est normal. Dormir, manger, parler à quelqu'un : ce n'est pas du luxe, c'est ce qui vous permet de tenir. L'équipe peut aussi vous proposer un temps d'échange.",
+          "strategyCode": null, "likes": 9, "validatedByPro": true, "daysBeforeDemoNow": 1, "time": "12:30" }
+      ]
+    },
+    {
+      "id": "X02",
+      "topic": "prendre-soin-de-soi",
+      "triggerCode": null,
+      "title": "Le droit de passer le relais",
+      "body": "J'ai longtemps cru que demander de l'aide, c'était avouer que je n'y arrivais pas. Depuis que ma sœur prend les enfants un mercredi sur deux, je suis plus patiente le reste de la semaine. Et vous, qui vous relaie ?",
+      "author": { "name": "Aurore", "badge": "parent", "roleLabel": "Maman de jumeaux de 10 ans", "avatarSeed": "aurore", "staffId": null },
+      "daysBeforeDemoNow": 12, "time": "20:10",
+      "likes": 15,
+      "validatedByPro": true,
+      "replies": [
+        { "id": "X02-R1", "author": { "name": "Fabrice", "badge": "parent", "roleLabel": "Papa de trois enfants", "avatarSeed": "fabrice", "staffId": null },
+          "text": "Ma mère, le dimanche après-midi. Au début, je culpabilisais. Maintenant, je vois que mon fils est content aussi.",
+          "strategyCode": null, "likes": 8, "validatedByPro": false, "daysBeforeDemoNow": 11, "time": "09:45" },
+        { "id": "X02-R2", "author": { "name": "Émilie", "badge": "pro", "roleLabel": "Éducatrice spécialisée", "avatarSeed": "emilie", "staffId": "P05" },
+          "text": "Passer le relais, c'est aussi montrer à l'enfant qu'il y a plusieurs adultes fiables autour de lui. C'est bon pour lui aussi.",
+          "strategyCode": "STR_CHANGEMENT_INTERLOCUTEUR", "likes": 12, "validatedByPro": true, "daysBeforeDemoNow": 10, "time": "17:20" }
+      ]
+    },
+    {
+      "id": "X03",
+      "topic": "refus",
+      "triggerCode": null,
+      "title": "Quand j'étais en crise",
+      "body": "Quand j'étais en crise, ce qui m'aidait, c'était qu'on reste là sans me parler. Les questions, les « pourquoi tu fais ça ? », ça me faisait monter encore plus. Juste quelqu'un à côté, calme.",
+      "author": { "name": "Kenzo", "badge": "ancien", "roleLabel": "Ancien jeune, 19 ans", "avatarSeed": "kenzo", "staffId": null },
+      "daysBeforeDemoNow": 20, "time": "16:45",
+      "likes": 31,
+      "validatedByPro": true,
+      "replies": [
+        { "id": "X03-R1", "author": { "name": "Thierry", "badge": "pro", "roleLabel": "Éducateur spécialisé", "avatarSeed": "thierry", "staffId": "P04" },
+          "text": "Merci pour ce témoignage. Ne pas demander « pourquoi ? » en pleine montée : on en parle après, quand c'est redescendu.",
+          "strategyCode": "STR_PRESENCE_CALME", "likes": 19, "validatedByPro": true, "daysBeforeDemoNow": 19, "time": "09:10" },
+        { "id": "X03-R2", "author": { "name": "Leïla", "badge": "parent", "roleLabel": "Maman d'un garçon de 7 ans", "avatarSeed": "leila", "staffId": null },
+          "text": "Je vais essayer. J'ai toujours tendance à vouloir comprendre tout de suite.",
+          "strategyCode": null, "likes": 6, "validatedByPro": false, "daysBeforeDemoNow": 18, "time": "21:30" }
+      ]
+    },
+    {
+      "id": "X04",
+      "topic": "famille",
+      "triggerCode": "DEC_RETOUR_WE",
+      "title": "Le dimanche soir, avant le retour",
+      "body": "Le dimanche soir, j'avais une boule au ventre. Ce qui m'aidait : savoir exactement comment allait se passer le lundi. Qui viendrait me chercher, à quelle heure, avec qui je serais.",
+      "author": { "name": "Inès", "badge": "ancien", "roleLabel": "Ancienne jeune, 20 ans", "avatarSeed": "ines", "staffId": null },
+      "daysBeforeDemoNow": 16, "time": "19:05",
+      "likes": 22,
+      "validatedByPro": true,
+      "replies": [
+        { "id": "X04-R1", "author": { "name": "Christophe", "badge": "parent", "roleLabel": "Papa d'un garçon de 9 ans", "avatarSeed": "christophe", "staffId": null },
+          "text": "On fait maintenant un petit planning en images le dimanche. Ça ne règle pas tout, mais les lundis sont plus doux.",
+          "strategyCode": "STR_ANTICIPATION_VISUELLE", "likes": 14, "validatedByPro": false, "daysBeforeDemoNow": 15, "time": "20:40" },
+        { "id": "X04-R2", "author": { "name": "Joris", "badge": "pro", "roleLabel": "Éducateur spécialisé", "avatarSeed": "joris", "staffId": "P01" },
+          "text": "Préparer le sac ensemble la veille et parler du premier moment de la journée, ça rassure beaucoup.",
+          "strategyCode": "STR_ANTICIPATION_VISUELLE", "likes": 10, "validatedByPro": true, "daysBeforeDemoNow": 14, "time": "08:05" }
+      ]
+    },
+    {
+      "id": "X05",
+      "topic": "soir",
+      "triggerCode": "DEC_SOIR_COUCHER",
+      "title": "Le coucher, chaque soir une bataille",
+      "body": "Tous les soirs, c'est pareil : il se relève, rit, refuse de se coucher, et ça finit en cris. Je suis à bout. Des idées ?",
+      "author": { "name": "Leïla", "badge": "parent", "roleLabel": "Maman d'un garçon de 7 ans", "avatarSeed": "leila", "staffId": null },
+      "daysBeforeDemoNow": 9, "time": "22:15",
+      "likes": 27,
+      "validatedByPro": true,
+      "replies": [
+        { "id": "X05-R1", "author": { "name": "Fabrice", "badge": "parent", "roleLabel": "Papa de trois enfants", "avatarSeed": "fabrice", "staffId": null },
+          "text": "On a mis des images sur la porte de la chambre : pyjama, dents, histoire, dodo. Il les décroche une par une.",
+          "strategyCode": "STR_ANTICIPATION_VISUELLE", "likes": 21, "validatedByPro": false, "daysBeforeDemoNow": 8, "time": "07:50" },
+        { "id": "X05-R2", "author": { "name": "Amandine", "badge": "pro", "roleLabel": "Veilleuse de nuit", "avatarSeed": "amandine", "staffId": "P42" },
+          "text": "Une lampe douce et une histoire courte évitent beaucoup de montées. Toujours dans le même ordre, tous les soirs.",
+          "strategyCode": "STR_REDUCTION_STIMULI", "likes": 16, "validatedByPro": true, "daysBeforeDemoNow": 8, "time": "23:10" },
+        { "id": "X05-R3", "author": { "name": "Mehdi", "badge": "parent", "roleLabel": "Papa d'une fille de 12 ans", "avatarSeed": "mehdi", "staffId": null },
+          "text": "Chuchotez. Souvent, l'enfant baisse la voix pour vous entendre.",
+          "strategyCode": null, "likes": 9, "validatedByPro": false, "daysBeforeDemoNow": 7, "time": "21:00" }
+      ]
+    },
+    {
+      "id": "X06",
+      "topic": "changements",
+      "triggerCode": "DEC_CHANGEMENT_REFERENT",
+      "title": "Quand son éducatrice habituelle est absente",
+      "body": "Chaque fois que son éducatrice est absente, la journée se passe mal. Il ne connaît pas le remplaçant et il se ferme complètement. Comment préparer ces jours-là ?",
+      "author": { "name": "Christophe", "badge": "parent", "roleLabel": "Papa d'un garçon de 9 ans", "avatarSeed": "christophe", "staffId": null },
+      "daysBeforeDemoNow": 6, "time": "18:20",
+      "likes": 19,
+      "validatedByPro": true,
+      "replies": [
+        { "id": "X06-R1", "author": { "name": "Olivier", "badge": "pro", "roleLabel": "Moniteur-éducateur", "avatarSeed": "olivier", "staffId": "P19" },
+          "text": "Quand c'est possible, prévenez-le la veille et dites-lui le prénom de l'adulte qui sera là. Lui montrer le déroulé de la journée aide aussi.",
+          "strategyCode": "STR_ANTICIPATION_VISUELLE", "likes": 17, "validatedByPro": true, "daysBeforeDemoNow": 5, "time": "08:40" },
+        { "id": "X06-R2", "author": { "name": "Sandra", "badge": "parent", "roleLabel": "Maman d'un garçon de 8 ans", "avatarSeed": "sandra", "staffId": null },
+          "text": "On demande que le remplaçant vienne dire bonjour le matin, devant nous. Ça change beaucoup.",
+          "strategyCode": null, "likes": 12, "validatedByPro": false, "daysBeforeDemoNow": 5, "time": "19:30" },
+        { "id": "X06-R3", "author": { "name": "Kenzo", "badge": "ancien", "roleLabel": "Ancien jeune, 19 ans", "avatarSeed": "kenzo", "staffId": null },
+          "text": "Un adulte que je ne connaissais pas, pour moi, c'était un inconnu. Il fallait qu'il gagne ma confiance avant de me demander quoi que ce soit.",
+          "strategyCode": null, "likes": 15, "validatedByPro": false, "daysBeforeDemoNow": 4, "time": "17:55" }
+      ]
+    },
+    {
+      "id": "X07",
+      "topic": "sensoriel",
+      "triggerCode": "DEC_BRUIT_SENSORIEL",
+      "title": "Les courses au supermarché",
+      "body": "Le bruit, la lumière, l'attente en caisse : on ressort souvent en larmes tous les deux. Comment vous faites ?",
+      "author": { "name": "Mehdi", "badge": "parent", "roleLabel": "Papa d'une fille de 12 ans", "avatarSeed": "mehdi", "staffId": null },
+      "daysBeforeDemoNow": 25, "time": "13:20",
+      "likes": 13,
+      "validatedByPro": true,
+      "replies": [
+        { "id": "X07-R1", "author": { "name": "Aurore", "badge": "parent", "roleLabel": "Maman de jumeaux de 10 ans", "avatarSeed": "aurore", "staffId": null },
+          "text": "On y va le mardi matin, quand c'est calme. Et chacun a une mission simple : porter le sac, chercher le pain.",
+          "strategyCode": null, "likes": 10, "validatedByPro": false, "daysBeforeDemoNow": 24, "time": "10:05" },
+        { "id": "X07-R2", "author": { "name": "Pierre", "badge": "pro", "roleLabel": "Accompagnant éducatif et social", "avatarSeed": "pierre", "staffId": "P24" },
+          "text": "Prévoyez un casque anti-bruit et un endroit où vous éloigner un moment. Et annoncez combien de temps ça va durer.",
+          "strategyCode": "STR_REDUCTION_STIMULI", "likes": 11, "validatedByPro": true, "daysBeforeDemoNow": 23, "time": "18:35" }
+      ]
+    },
+    {
+      "id": "X08",
+      "topic": "sensoriel",
+      "triggerCode": null,
+      "title": "Dans le taxi, le matin",
+      "body": "Je conduis des enfants de 6 à 11 ans. Ce qui marche pour moi : une petite boîte à objets sensoriels sous le siège passager, et placer l'enfant qui monte vite derrière le passager, jamais derrière moi.",
+      "author": { "name": "Gérard", "badge": "pro", "roleLabel": "Chauffeur de transport adapté, 8 ans", "avatarSeed": "gerard", "staffId": null },
+      "daysBeforeDemoNow": 33, "time": "07:10",
+      "likes": 12,
+      "validatedByPro": false,
+      "replies": [
+        { "id": "X08-R1", "author": { "name": "Leïla", "badge": "parent", "roleLabel": "Maman d'un garçon de 7 ans", "avatarSeed": "leila", "staffId": null },
+          "text": "Merci, je vais en parler au chauffeur de mon fils.",
+          "strategyCode": null, "likes": 3, "validatedByPro": false, "daysBeforeDemoNow": 32, "time": "19:15" },
+        { "id": "X08-R2", "author": { "name": "Ludovic", "badge": "pro", "roleLabel": "Enseignant spécialisé", "avatarSeed": "ludovic", "staffId": "P33" },
+          "text": "Et si le trajet a été difficile, prévenez l'équipe en arrivant : on accueille l'enfant autrement.",
+          "strategyCode": null, "likes": 8, "validatedByPro": true, "daysBeforeDemoNow": 31, "time": "09:20" }
+      ]
+    },
+    {
+      "id": "X09",
+      "topic": "ecole",
+      "triggerCode": "DEC_FRUSTRATION_SCOLAIRE",
+      "title": "Quand je ratais un exercice devant les autres",
+      "body": "Je préférais casser mon crayon plutôt que montrer que je n'y arrivais pas. Ce qui m'a aidée : une enseignante qui me laissait recommencer à côté d'elle, loin des autres.",
+      "author": { "name": "Inès", "badge": "ancien", "roleLabel": "Ancienne jeune, 20 ans", "avatarSeed": "ines", "staffId": null },
+      "daysBeforeDemoNow": 40, "time": "17:30",
+      "likes": 17,
+      "validatedByPro": true,
+      "replies": [
+        { "id": "X09-R1", "author": { "name": "Sonia", "badge": "pro", "roleLabel": "Enseignante spécialisée", "avatarSeed": "sonia", "staffId": "P31" },
+          "text": "Proposer de faire la moitié maintenant et le reste après, ça évite le tout ou rien.",
+          "strategyCode": "STR_NEGOCIATION", "likes": 13, "validatedByPro": true, "daysBeforeDemoNow": 39, "time": "12:10" },
+        { "id": "X09-R2", "author": { "name": "Fabrice", "badge": "parent", "roleLabel": "Papa de trois enfants", "avatarSeed": "fabrice", "staffId": null },
+          "text": "Pour les devoirs, on fait dix minutes avec un minuteur visuel, puis une pause.",
+          "strategyCode": "STR_ANTICIPATION_VISUELLE", "likes": 7, "validatedByPro": false, "daysBeforeDemoNow": 38, "time": "20:25" }
+      ]
+    },
+    {
+      "id": "X10",
+      "topic": "entre-enfants",
+      "triggerCode": "DEC_CONFLIT_PAIR",
+      "title": "Les disputes entre frères et sœurs",
+      "body": "Avec trois enfants à la maison, une dispute pour une console peut tout faire exploser. Comment vous gérez ?",
+      "author": { "name": "Fabrice", "badge": "parent", "roleLabel": "Papa de trois enfants", "avatarSeed": "fabrice", "staffId": null },
+      "daysBeforeDemoNow": 28, "time": "19:40",
+      "likes": 11,
+      "validatedByPro": true,
+      "replies": [
+        { "id": "X10-R1", "author": { "name": "Aurore", "badge": "parent", "roleLabel": "Maman de jumeaux de 10 ans", "avatarSeed": "aurore", "staffId": null },
+          "text": "Je sépare d'abord, sans chercher qui a commencé. On en parle après, chacun son tour.",
+          "strategyCode": "STR_PAUSE_ACCOMPAGNEE", "likes": 9, "validatedByPro": false, "daysBeforeDemoNow": 27, "time": "21:05" },
+        { "id": "X10-R2", "author": { "name": "Damien", "badge": "pro", "roleLabel": "Accompagnant éducatif et social", "avatarSeed": "damien", "staffId": "P23" },
+          "text": "Proposez un choix simple à chacun : « Tu joues maintenant ou après le goûter ? »",
+          "strategyCode": "STR_CHOIX_LIMITE", "likes": 10, "validatedByPro": true, "daysBeforeDemoNow": 26, "time": "10:30" }
+      ]
+    },
+    {
+      "id": "X11",
+      "topic": "refus",
+      "triggerCode": "DEC_REFUS_DEMANDE",
+      "title": "Ado : « On en reparle dans 10 minutes ? »",
+      "body": "Avec mon fils de 15 ans, dès que je dis non, ça monte. J'ai essayé une phrase : « On en reparle dans 10 minutes ? » Ça lui laisse une sortie sans perdre la face.",
+      "author": { "name": "Yasmina", "badge": "parent", "roleLabel": "Maman d'un garçon de 15 ans", "avatarSeed": "yasmina", "staffId": null },
+      "daysBeforeDemoNow": 45, "time": "21:50",
+      "likes": 20,
+      "validatedByPro": true,
+      "replies": [
+        { "id": "X11-R1", "author": { "name": "Kenzo", "badge": "ancien", "roleLabel": "Ancien jeune, 19 ans", "avatarSeed": "kenzo", "staffId": null },
+          "text": "À cet âge-là, j'avais besoin de ne pas perdre la face devant les autres. Cette phrase, c'est exactement ça.",
+          "strategyCode": null, "likes": 14, "validatedByPro": false, "daysBeforeDemoNow": 44, "time": "16:00" },
+        { "id": "X11-R2", "author": { "name": "Romain", "badge": "pro", "roleLabel": "Éducateur spécialisé", "avatarSeed": "romain", "staffId": "P08" },
+          "text": "Reconnaître que c'est frustrant avant de redire non, ça aide aussi : « Je comprends que ça t'énerve. »",
+          "strategyCode": "STR_RECONNAISSANCE_EMOTION", "likes": 12, "validatedByPro": true, "daysBeforeDemoNow": 43, "time": "09:35" }
+      ]
+    }
+  ],
+  "overrides": {
+    "INC0002": {
+      "title": "Ce qui a marché : aménager la consigne avec lui",
+      "body": "Au retour du week-end, l'enfant ne veut pas dire ce qui s'est passé et repousse les adultes. On note : sa voix monte, il provoque avec des mots. Joris (ES) négocie un aménagement de la consigne, puis propose deux options : continuer ici ou faire une pause. L'enfant s'apprêtait à abîmer l'affichage. Il s'apaise en quelques minutes et rejoint le groupe."
+    },
+    "INC0003": {
+      "title": "Ce qui a marché : aménager la consigne avec lui",
+      "body": "Rien de particulier n'est identifié ; le jeune est décrit comme « ailleurs » depuis le matin. On note : il s'isole du groupe, se tait et se referme. Isabelle (ME) négocie un aménagement de la consigne, puis reste à proximité, calme, sans le solliciter. Le jeune parlait de se faire du mal, sans passer à l'acte. Il finit par s'asseoir et accepte de parler plus tard."
+    },
+    "INC0005": {
+      "title": "Ce qui a marché : détendre avec une touche d'humour",
+      "body": "La consigne de ranger est vécue par l'enfant comme une contrainte de trop. Avant l'incident : il provoque avec des mots, se lève et quitte sa place. Joris (ES) tente de désamorcer par l'humour, puis propose une activité pour se défouler (marcher, dessiner). L'enfant parlait de se faire du mal, sans passer à l'acte. La tension retombe ; il accepte de revenir au calme avec l'adulte."
+    },
+    "INC0009": {
+      "title": "Retour d'expérience : quand l'adulte habituel est absent",
+      "body": "L'adulte référent du jeune est en formation ; la journée se fait avec un intérimaire. Aucun signe annonciateur n'est repéré, la situation bascule rapidement. Le jeune parlait de se faire du mal, sans passer à l'acte. Il s'apaise en quelques minutes et rejoint le groupe."
+    },
+    "INC0014": {
+      "title": "Ce qui a marché : montrer la suite du programme (images, planning)",
+      "body": "Changement d'équipe en cours de journée ; l'enfant réagit à l'absence de son adulte habituel. Avant l'incident : il se lève et quitte sa place, ses gestes répétés s'accélèrent. Olivier (ME) montre l'emploi du temps visuel et annonce la suite ; il le reprend aussi devant le groupe. L'enfant saisit une chaise sans la lancer. La tension retombe ; il accepte de revenir au calme avec l'adulte."
+    },
+    "INC0019": {
+      "title": "Ce qui a marché : passer le relais à un adulte qu'il connaît bien",
+      "body": "La sanction annoncée est vécue par le jeune comme une punition arbitraire. Signes repérés : il se lève et quitte sa place, se tait et se referme. Romain (ES) passe le relais à un adulte que le jeune connaît mieux, et reformule ce qu'il exprime. Le jeune saisit une chaise sans la lancer. La tension retombe ; il accepte de revenir au calme avec l'adulte."
+    },
+    "INC0023": {
+      "title": "Retour d'expérience : après une mauvaise nouvelle",
+      "body": "L'annonce d'un refus (orientation ou visite) laisse l'enfant en colère et silencieux. Aucun signe annonciateur n'est repéré, la situation bascule rapidement. L'enfant parlait de se faire du mal, sans passer à l'acte. Il se calme progressivement et reprend l'activité."
+    },
+    "INC0024": {
+      "title": "Ce qui a marché : montrer la suite du programme (images, planning)",
+      "body": "Au moment de passer à l'activité suivante, l'enfant se bloque et refuse de suivre le groupe. Signes repérés : il se tait et se referme, ses gestes répétés s'accélèrent. Olivier (ME) montre l'emploi du temps visuel et annonce la suite. L'enfant montrait les signes d'une crise imminente. Il finit par s'asseoir et accepte de parler plus tard."
+    }
+  }
+}
