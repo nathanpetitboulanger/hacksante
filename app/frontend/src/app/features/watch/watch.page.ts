@@ -402,8 +402,6 @@ const mmss = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padS
     }
   `,
   styles: `
-    /* Tailwind's .ring utility also matches ui-waveform's inner .ring span: drop its blue box-shadow. */
-    ui-waveform ::ng-deep .ring { box-shadow: none; }
     .state-in { animation: relais-rise-in var(--d-slow) var(--e-standard) both; }
     .demo-tag { display: inline-flex; align-items: center; gap: var(--sp-2); border-radius: var(--r-full); background: var(--c-surface-2); padding: var(--sp-1) var(--sp-3); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 700; color: var(--c-ink-2); }
     .live-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--c-calm); animation: relais-pulse 2.4s var(--e-standard) infinite; }

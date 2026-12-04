@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 /**
- * Veille listening visual: a breathing ring with gently moving bars (4 s loop).
+ * Veille listening visual: a breathing disc with gently moving bars (4 s loop).
  * Purely decorative (no audio exists: the detector is a mock).
  *   <ui-waveform [active]="listening" tone="primary" />
  */
@@ -11,7 +11,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-flex items-center justify-center', 'aria-hidden': 'true' },
   template: `
-    <span class="ring relative flex items-center justify-center rounded-full" [class.is-active]="active()" [class]="toneClass()" [style.width.px]="size()" [style.height.px]="size()">
+    <span class="wave-disc relative flex items-center justify-center rounded-full" [class.is-active]="active()" [class]="toneClass()" [style.width.px]="size()" [style.height.px]="size()">
       <span class="halo absolute inset-0 rounded-full"></span>
       <span class="relative flex h-1/3 items-center gap-[3px]">
         @for (b of bars(); track $index) {
@@ -21,8 +21,9 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
     </span>
   `,
   styles: `
-    .ring { background: var(--c-primary-50); }
-    .ring.danger { background: var(--c-danger-soft); }
+    /* Not "ring": that is a Tailwind utility (focus halo box-shadow). */
+    .wave-disc { background: var(--c-primary-50); }
+    .wave-disc.danger { background: var(--c-danger-soft); }
     .halo { border: 2px solid var(--c-primary-500); opacity: .35; }
     .danger .halo { border-color: var(--c-tension); }
     .bar { background: var(--c-primary-600); transform-origin: center; transform: scaleY(.35); }
@@ -31,7 +32,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
     .is-active .bar { animation: wave 1.6s var(--e-standard) infinite alternate; }
     @keyframes breathe { 0%,100% { transform: scale(1); opacity: .55; } 50% { transform: scale(1.12); opacity: .15; } }
     @keyframes wave { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
-    :host-context([data-theme='calm-dark']) .ring { background: var(--c-surface-2); }
+    :host-context([data-theme='calm-dark']) .wave-disc { background: var(--c-surface-2); }
   `,
 })
 export class WaveformComponent {
