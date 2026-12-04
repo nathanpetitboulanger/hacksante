@@ -392,13 +392,15 @@ export class RisingPage {
       )
       .subscribe((p) => this.knownSigns.set(p?.knownSigns.map((s) => s.code) ?? []));
 
-    // Guidance follows child / age band / level / signs.
-    const query = computed<Query & { tick: number }>(() => ({
+    // Guidance follows child / age band / level / signs / saved vocabulary.
+    const query = computed<Query & { tick: number; vocab: number }>(() => ({
       childId: this.childId(),
       age: this.age(),
       level: this.level(),
       signs: this.signs(),
       tick: this.retryTick(),
+      // Why-lines and labels are built by the server in the saved vocabulary.
+      vocab: this.session.settingsVersion(),
     }));
     toObservable(query)
       .pipe(

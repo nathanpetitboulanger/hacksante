@@ -93,10 +93,11 @@ export class MapPage {
       const id = this.childId();
       untracked(() => this.load(id));
     });
-    // Room and trigger labels come resolved in the caller's vocabulary: refresh in place.
+    // Room and trigger labels come resolved in the caller's vocabulary: refresh in place once
+    // the new level is saved on the server (settingsVersion), not on the click itself.
     let firstLevel = true;
     effect(() => {
-      this.session.isExpert();
+      this.session.settingsVersion();
       if (firstLevel) {
         firstLevel = false;
         return;

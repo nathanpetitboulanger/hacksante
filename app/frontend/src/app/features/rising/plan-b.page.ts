@@ -156,7 +156,8 @@ export class PlanBPage {
   protected readonly emergency = computed(() => this.guidance()?.emergency ?? DEFAULT_EMERGENCY);
 
   constructor() {
-    const key = computed(() => `${this.childId() ?? ''}|${this.age() ?? ''}`);
+    // Refetch when the saved vocabulary changes too: the server words the steps for it.
+    const key = computed(() => `${this.childId() ?? ''}|${this.age() ?? ''}|${this.session.settingsVersion()}`);
     toObservable(key)
       .pipe(
         switchMap(() => {

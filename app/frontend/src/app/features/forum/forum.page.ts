@@ -266,9 +266,10 @@ export class ForumPage {
 
   constructor() {
     this.state.claim(this.session.personaId());
-    toObservable(this.query)
+    // The saved vocabulary is part of the key: the "Pour vous" reasons are worded by the server.
+    toObservable(computed(() => ({ query: this.query(), vocab: this.session.settingsVersion() })))
       .pipe(
-        map((query) => ({ query, key: JSON.stringify([this.session.personaId(), query]) })),
+        map(({ query, vocab }) => ({ query, key: JSON.stringify([this.session.personaId(), query, vocab]) })),
         distinctUntilChanged((a, b) => a.key === b.key),
         tap(({ key }) => {
           const cached = this.state.cache;

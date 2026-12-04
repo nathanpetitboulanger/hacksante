@@ -10,10 +10,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { catchError, forkJoin, of, timer } from 'rxjs';
+import { catchError, forkJoin, of, skip, timer } from 'rxjs';
 import { CrisisApi } from '../../core/api/crisis.api';
 import { GuidanceApi } from '../../core/api/guidance.api';
 import {
@@ -25,10 +25,10 @@ import {
   EpisodeDraftDto,
   EpisodeDto,
 } from '../../core/api/models';
-import { SettingsApi } from '../../core/api/settings.api';
 import { NNBSP, quote } from '../../core/fr';
 import { springUp, staggerIn } from '../../core/motion';
 import { SessionStore } from '../../core/session.store';
+import { SettingsService } from '../../core/settings.service';
 import { AiNoteComponent } from '../../ui/ai-note.component';
 import { AvatarComponent } from '../../ui/avatar.component';
 import { ButtonComponent } from '../../ui/button.component';
@@ -444,7 +444,7 @@ export class WatchPage {
   private readonly store = inject(SessionStore);
   private readonly crisisApi = inject(CrisisApi);
   private readonly guidanceApi = inject(GuidanceApi);
-  private readonly settingsApi = inject(SettingsApi);
+  private readonly settings = inject(SettingsService);
   private readonly toast = inject(ToastService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
@@ -501,6 +501,13 @@ export class WatchPage {
 
   constructor() {
     this.destroyRef.onDestroy(() => this.clearTimers());
+    // A saved vocabulary change while listening: re-word the prefetched top action.
+    toObservable(this.store.settingsVersion)
+      .pipe(skip(1), takeUntilDestroyed())
+      .subscribe(() => {
+        const id = this.childId();
+        if (id && this.state() !== 'off') this.prefetchTopAction(id);
+      });
   }
 
   // ------------------------------------------------------------------ off → listening
@@ -514,8 +521,7 @@ export class WatchPage {
   }
 
   protected acceptConsent(): void {
-    this.store.patchSettings({ consents: { ...this.store.settings().consents, audio: true, shareCircle: true } });
-    this.settingsApi.update(this.store.settings()).subscribe({ error: () => undefined });
+    this.settings.patch({ consents: { ...this.store.settings().consents, audio: true, shareCircle: true } }, 0);
     this.consentOpen.set(false);
     this.startListening();
   }
@@ -527,13 +533,7 @@ export class WatchPage {
     this.listenSeconds.set(0);
     this.restartTimer('listen');
     // Prefetch what the detected sheet shows: the top action ("ça monte") and the circle.
-    this.guidanceApi
-      .forChild(id, { level: 2 })
-      .pipe(catchError(() => of(null)), takeUntilDestroyed(this.destroyRef))
-      .subscribe((g) => {
-        this.topAction.set(g?.steps[0] ?? null);
-        if (g) this.circle.set(g.whoToCall.filter((c) => c.notifyOnCrisis));
-      });
+    this.prefetchTopAction(id);
     this.crisisApi
       .circle(id)
       .pipe(catchError(() => of(null)), takeUntilDestroyed(this.destroyRef))
@@ -541,6 +541,16 @@ export class WatchPage {
         if (!list) return;
         const me = this.store.persona()?.firstName;
         this.circle.set(list.filter((c) => c.notifyOnCrisis && c.name !== me));
+      });
+  }
+
+  private prefetchTopAction(id: string): void {
+    this.guidanceApi
+      .forChild(id, { level: 2 })
+      .pipe(catchError(() => of(null)), takeUntilDestroyed(this.destroyRef))
+      .subscribe((g) => {
+        this.topAction.set(g?.steps[0] ?? null);
+        if (g && !this.circle().length) this.circle.set(g.whoToCall.filter((c) => c.notifyOnCrisis));
       });
   }
 

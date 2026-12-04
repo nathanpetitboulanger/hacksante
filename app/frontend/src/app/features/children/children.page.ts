@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { catchError, of, switchMap } from 'rxjs';
 import { ChildrenApi } from '../../core/api/children.api';
 import { ChildSummaryDto, Level } from '../../core/api/models';
 import { withFixture } from '../../core/api/with-fixture';
@@ -167,13 +169,17 @@ export class ChildrenPage {
   );
 
   constructor() {
-    withFixture(this.api.list(), () => this.session.children()).subscribe({
-      next: (list) => {
-        if (list.length) this.session.setChildren(list);
+    // Loads now, and again (list kept on screen) once a vocabulary change is saved: the
+    // "today" reasons are worded by the server.
+    toObservable(this.session.settingsVersion)
+      .pipe(
+        switchMap(() => withFixture(this.api.list(), () => this.session.children()).pipe(catchError(() => of(null)))),
+        takeUntilDestroyed(),
+      )
+      .subscribe((list) => {
+        if (list?.length) this.session.setChildren(list);
         this.loading.set(false);
-      },
-      error: () => this.loading.set(false),
-    });
+      });
   }
 
   protected lastLine(c: ChildSummaryDto): string {
