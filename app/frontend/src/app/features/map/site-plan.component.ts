@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { SitePlaceDto, SlotId } from '../../core/api/models';
 import { ClockService } from '../../core/clock.service';
@@ -36,7 +37,7 @@ interface RoomView {
 @Component({
   selector: 'app-site-plan',
   standalone: true,
-  imports: [IconComponent, SheetComponent, RoomDetailComponent],
+  imports: [NgTemplateOutlet, IconComponent, SheetComponent, RoomDetailComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   templateUrl: './site-plan.component.html',

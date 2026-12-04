@@ -7,14 +7,12 @@
 @media (min-width: 1024px) {
   .site-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
     align-items: start;
     gap: var(--sp-8);
   }
   .side {
     order: 2;
-    position: sticky;
-    top: calc(var(--header-h) + var(--sp-10));
   }
   .plan-col {
     order: 1;
@@ -28,6 +26,9 @@
   max-width: 520px;
   margin-inline: auto;
   aspect-ratio: 360 / 520;
+  /* desktop: the whole plan fits under the header */
+  max-width: min(520px, calc((100dvh - 260px) * 360 / 520));
+  min-width: min(100%, 320px);
   container-type: inline-size;
   /* one plan unit (viewBox px) in real px */
   --u: calc(100cqw / 360);
@@ -132,11 +133,12 @@
   min-width: 0;
 }
 .room-icon {
+  --s: clamp(18px, calc(18 * var(--u)), 24px);
   color: color-mix(in oklab, var(--tone) 70%, var(--c-ink));
   transition: color 400ms var(--e-standard);
 }
 .room-label {
-  font-size: max(var(--fs-caption), calc(14.5 * var(--u)));
+  font-size: clamp(var(--fs-caption), calc(14.5 * var(--u)), 1.125rem);
   line-height: 1.15;
   font-weight: 700;
   overflow-wrap: break-word;
@@ -297,9 +299,25 @@
   background: transparent;
 }
 .slider input[type='range']:focus-visible {
-  outline: 2px solid var(--c-focus);
-  outline-offset: 4px;
-  border-radius: var(--r-full);
+  outline: none;
+}
+.slider input[type='range']:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 3px var(--c-surface),
+    0 0 0 5px var(--c-focus),
+    var(--sh-2);
+}
+.slider input[type='range']:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 3px var(--c-surface),
+    0 0 0 5px var(--c-focus);
+}
+
+/* mobile: the time controls stay in the thumb zone while the plan scrolls */
+.dock {
+  position: sticky;
+  bottom: calc(var(--nav-h) + var(--sp-3) + env(safe-area-inset-bottom));
+  z-index: 5;
 }
 
 .ticks {
@@ -343,7 +361,7 @@
 }
 
 .panel-in {
-  animation: relais-rise-in var(--d-slow) var(--e-spring) both;
+  animation: relais-rise-in var(--d-slow) var(--e-spring) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -368,4 +386,9 @@
 }
 :host-context([data-motion='reduced']) .play.is-playing::after {
   animation: none;
+}
+
+.room-icon ::ng-deep svg {
+  width: var(--s);
+  height: var(--s);
 }

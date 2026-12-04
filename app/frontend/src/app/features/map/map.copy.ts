@@ -3,6 +3,8 @@ import { SlotId } from '../../core/api/models';
 
 const one = (word: string) => word.replace(/s$/, '');
 const plural = (n: number, word: string) => (n > 1 ? word : one(word));
+/** "de Nadia" / "d’Axel" (elision before a vowel or a mute h). */
+export const deName = (name: string) => (/^[aeiouyhàâéèêëîïôöûüAEIOUYHÀÂÉÈÊËÎÏÔÖÛÜ]/.test(name) ? `d’${name}` : `de ${name}`);
 
 export const MAP_COPY = {
   pageTitle: 'Carte',
@@ -13,8 +15,8 @@ export const MAP_COPY = {
   tabGeo: 'Nos lieux',
 
   // ------------------------------------------------------------ Au DITEP
-  siteLead: (name: string) => `Où les moments difficiles de ${name} ont eu lieu au DITEP «\u202fLes Crêtes\u202f», cette année.`,
-  planLabel: (name: string) => `Plan du DITEP «\u202fLes Crêtes\u202f», coloré selon les moments difficiles de ${name}`,
+  siteLead: (name: string) => `Où les moments difficiles ${deName(name)} ont eu lieu au DITEP, cette année.`,
+  planLabel: (name: string) => `Plan du DITEP «\u202fLes Crêtes\u202f», coloré selon les moments difficiles ${deName(name)}`,
   siteSourceNote: 'D’après le journal du DITEP · données fictives',
   allDay: 'Toute la journée',
   allDayHint: 'Toute l’année scolaire',
@@ -84,6 +86,7 @@ export const MAP_COPY = {
   ditepChip: (n: number) => `Au DITEP · ${n} épisode${n > 1 ? 's' : ''}`,
   ditepAria: (n: number) => `DITEP «\u202fLes Crêtes\u202f»\u202f: ${n} épisode${n > 1 ? 's' : ''}. Voir le plan du DITEP`,
   homeLabel: 'Maison',
+  pointsLegend: (n: number) => (n > 1 ? `${n} moments notés à la maison ou en sortie` : '1 moment noté à la maison ou en sortie'),
   pointAria: (label: string, date: string) => `${label}, ${date}`,
   flyTo: (label: string) => `Voir «\u202f${label}\u202f» sur la carte`,
 
@@ -174,5 +177,5 @@ export const PLACE_SHORT: Record<string, string> = {
   L09: 'Couloir du soir',
   L10: 'Taxi et minibus',
   L11: 'Salle calme',
-  L12: 'Infirmerie',
+  L12: 'Soins',
 };

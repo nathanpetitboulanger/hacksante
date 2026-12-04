@@ -1,66 +1,77 @@
+<!-- Time controls: a sticky dock in the thumb zone on mobile, a side card on desktop -->
+<ng-template #controls>
+  <div class="flex items-center gap-3">
+    <button
+      type="button"
+      class="play press inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-primary-700 text-on-primary shadow-2 hover:bg-primary-900"
+      [class.is-playing]="playing()"
+      [attr.aria-label]="playing() ? copy.pause : copy.play"
+      [attr.aria-pressed]="playing()"
+      (click)="togglePlay()"
+    >
+      <ui-icon [name]="playing() ? 'pause' : 'play'" [size]="24" [stroke]="2" />
+    </button>
+    <div class="min-w-0 flex-1">
+      <p class="now-title truncate text-body-lg font-extrabold leading-tight text-ink">{{ current().title }}</p>
+      <p class="t-num truncate text-caption text-ink-2">{{ current().hint }}</p>
+    </div>
+    @if (slot() !== null) {
+      <button
+        type="button"
+        class="all-day press inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-caption font-bold text-ink-2 shadow-1 hover:bg-surface-2"
+        (click)="showAllDay()"
+      >
+        <ui-icon name="sun-moon" [size]="18" />
+        <span>{{ copy.allDay }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="slider mt-3" [class.is-all]="slot() === null" [style.--fill]="slot() === null ? '0%' : ((slotIndex() - 1) / 8) * 100 + '%'">
+    <input
+      type="range"
+      min="1"
+      max="9"
+      step="1"
+      [value]="slotIndex() || 1"
+      [attr.aria-label]="copy.sliderLabel"
+      [attr.aria-valuetext]="sliderText()"
+      (input)="onSlider($any($event.target).value)"
+    />
+    <div class="ticks" aria-hidden="true">
+      @for (t of ticks(); track t.id; let i = $index) {
+        <span class="tick" [style.left]="t.pos" [class.is-on]="slotIndex() === i + 1">
+          <ui-icon [name]="t.icon" [size]="16" />
+        </span>
+      }
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #captionTpl>
+  <p class="caption flex items-start gap-2 text-body font-semibold text-ink" aria-live="polite">
+    <ui-icon name="sparkles" [size]="20" class="mt-0.5 shrink-0 text-primary-700" />
+    <span>{{ caption() }}</span>
+  </p>
+</ng-template>
+
 <div class="site-grid">
-  <!-- Time controls + the sentence to conclude -->
-  <div class="side flex flex-col gap-4">
-    <section class="controls rounded-lg border border-border bg-surface p-4 shadow-1" [attr.aria-label]="copy.sliderLabel">
-      <div class="flex items-center gap-3">
-        <button
-          type="button"
-          class="play press inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-700 text-on-primary shadow-2 hover:bg-primary-900"
-          [class.is-playing]="playing()"
-          [attr.aria-label]="playing() ? copy.pause : copy.play"
-          [attr.aria-pressed]="playing()"
-          (click)="togglePlay()"
-        >
-          <ui-icon [name]="playing() ? 'pause' : 'play'" [size]="26" [stroke]="2" />
-        </button>
-        <div class="min-w-0 flex-1">
-          <p class="now-title text-body-lg font-extrabold leading-tight text-ink">{{ current().title }}</p>
-          <p class="t-num text-caption text-ink-2">{{ current().hint }}</p>
+  @if (isDesktop()) {
+    <div class="side flex flex-col gap-4">
+      <section class="rounded-lg border border-border bg-surface p-5 shadow-1" [attr.aria-label]="copy.sliderLabel">
+        <ng-container [ngTemplateOutlet]="controls" />
+        <div class="mt-4 rounded-md bg-surface-2 px-3 py-3">
+          <ng-container [ngTemplateOutlet]="captionTpl" />
         </div>
-        <button
-          type="button"
-          class="all-day press inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-3 text-caption font-bold transition-colors duration-fast"
-          [class]="slot() === null ? 'border-primary-700 bg-primary-50 text-primary-700' : 'border-border bg-surface text-ink-2 hover:bg-surface-2'"
-          [attr.aria-pressed]="slot() === null"
-          (click)="showAllDay()"
-        >
-          <ui-icon name="sun-moon" [size]="18" />
-          <span>{{ copy.allDay }}</span>
-        </button>
-      </div>
+      </section>
 
-      <div class="slider mt-4" [class.is-all]="slot() === null" [style.--fill]="slot() === null ? '0%' : ((slotIndex() - 1) / 8) * 100 + '%'">
-        <input
-          type="range"
-          min="1"
-          max="9"
-          step="1"
-          [value]="slotIndex() || 1"
-          [attr.aria-label]="copy.sliderLabel"
-          [attr.aria-valuetext]="sliderText()"
-          (input)="onSlider($any($event.target).value)"
-        />
-        <div class="ticks" aria-hidden="true">
-          @for (t of ticks(); track t.id; let i = $index) {
-            <span class="tick" [style.left]="t.pos" [class.is-on]="slotIndex() === i + 1">
-              <ui-icon [name]="t.icon" [size]="16" />
-            </span>
-          }
-        </div>
-      </div>
-
-      <p class="caption mt-4 flex items-start gap-2 rounded-md bg-surface-2 px-3 py-2.5 text-body font-semibold text-ink" aria-live="polite">
-        <ui-icon name="sparkles" [size]="20" class="mt-0.5 text-primary-700" />
-        <span>{{ caption() }}</span>
-      </p>
-    </section>
-
-    @if (isDesktop()) {
       <section class="panel rounded-lg border border-border bg-surface p-5 shadow-1" aria-live="polite">
         @if (selected(); as p) {
-          <div class="panel-in" [attr.data-key]="p.id">
-            <app-room-detail [place]="p" [childName]="childName()" [showTitle]="true" />
-          </div>
+          @for (k of [p.id]; track k) {
+            <div class="panel-in">
+              <app-room-detail [place]="p" [childName]="childName()" [showTitle]="true" />
+            </div>
+          }
         } @else {
           <div class="flex items-start gap-3">
             <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700">
@@ -73,11 +84,16 @@
           </div>
         }
       </section>
-    }
-  </div>
+    </div>
+  }
 
-  <!-- The plan -->
   <div class="plan-col">
+    @if (!isDesktop()) {
+      <div class="mb-4">
+        <ng-container [ngTemplateOutlet]="captionTpl" />
+      </div>
+    }
+
     <div class="plan" role="group" [attr.aria-label]="copy.planLabel(childName())">
       <svg class="ground" viewBox="0 0 360 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs>
@@ -119,6 +135,12 @@
         </button>
       }
     </div>
+
+    @if (!isDesktop()) {
+      <section class="dock mt-4 rounded-xl border border-border bg-surface p-3 shadow-3" [attr.aria-label]="copy.sliderLabel">
+        <ng-container [ngTemplateOutlet]="controls" />
+      </section>
+    }
 
     <!-- Legend in words (colour is never the only signal) -->
     <div class="legend mt-4 flex flex-wrap items-center gap-x-4 gap-y-2" role="list" [attr.aria-label]="copy.legendTitle">

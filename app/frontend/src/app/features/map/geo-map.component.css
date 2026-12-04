@@ -101,7 +101,7 @@
   position: absolute;
   left: var(--sp-3);
   right: var(--sp-3);
-  bottom: var(--sp-6);
+  bottom: 40px;
   z-index: 3;
   display: flex;
   justify-content: center;
@@ -394,7 +394,7 @@
     box-shadow var(--d-base),
     border-color var(--d-base),
     transform var(--d-base) var(--e-standard);
-  animation: relais-rise-in var(--d-base) var(--e-standard) both;
+  animation: relais-rise-in var(--d-base) var(--e-standard) backwards;
 }
 .geo .geo-zone-item[data-kind='stress'] {
   border-left-color: var(--c-zone-stress);

@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  NgZone,
   ViewEncapsulation,
   afterNextRender,
   computed,
@@ -13,7 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import type { FeatureCollection } from 'geojson';
-import type { GeoJSONSource, Map as MlMap, Marker } from 'maplibre-gl';
+import type { GeoJSONSource, MapLayerMouseEvent, Map as MlMap, Marker } from 'maplibre-gl';
 import { MapApi } from '../../core/api/map.api';
 import { GeoMapDto, ZoneDto, ZoneKind } from '../../core/api/models';
 import { ClockService } from '../../core/clock.service';
@@ -71,6 +72,7 @@ export class GeoMapComponent {
   private readonly api = inject(MapApi);
   private readonly toast = inject(ToastService);
   private readonly clock = inject(ClockService);
+  private readonly zone = inject(NgZone);
   protected readonly isDesktop = mediaSignal('(min-width: 1024px)');
 
   protected readonly status = signal<'loading' | 'ready' | 'fallback'>('loading');
@@ -119,7 +121,6 @@ export class GeoMapComponent {
   private readonly nameInput = viewChild<ElementRef<HTMLInputElement>>('nameInput');
   private ml: MapLib | null = null;
   private map: MlMap | null = null;
-  private readonly markers = new Map<number, Marker>();
   private draftMarker: Marker | null = null;
   private growing: { id: number; factor: number } | null = null;
   private loadTimer: ReturnType<typeof setTimeout> | null = null;
@@ -166,18 +167,29 @@ export class GeoMapComponent {
     map.touchZoomRotate.disableRotation();
     map.addControl(new this.ml.NavigationControl({ showCompass: false }), 'top-right');
     this.loadTimer = setTimeout(() => this.status() === 'loading' && this.fallback(), LOAD_TIMEOUT_MS);
-    map.on('error', () => {
-      if (this.status() === 'loading') this.fallback();
-    });
-    map.on('load', () => {
-      if (this.loadTimer) clearTimeout(this.loadTimer);
-      if (this.status() === 'fallback') return;
-      this.addLayers();
-      this.status.set('ready');
-    });
-    map.on('click', (e) => {
-      if (this.picking()) this.pick(e.lngLat.lat, e.lngLat.lng);
-    });
+    // MapLibre fires some events from its worker messages, outside Angular's zone.
+    map.on('error', () =>
+      this.zone.run(() => {
+        if (this.status() === 'loading') this.fallback();
+      }),
+    );
+    map.on('load', () =>
+      this.zone.run(() => {
+        if (this.loadTimer) clearTimeout(this.loadTimer);
+        if (this.status() === 'fallback') return;
+        this.status.set('ready');
+        try {
+          this.addLayers();
+        } catch {
+          /* the zones stay usable as a list */
+        }
+      }),
+    );
+    map.on('click', (e) =>
+      this.zone.run(() => {
+        if (this.picking()) this.pick(e.lngLat.lat, e.lngLat.lng);
+      }),
+    );
   }
 
   private fallback(): void {
@@ -190,7 +202,6 @@ export class GeoMapComponent {
       /* already gone */
     }
     this.map = null;
-    this.markers.clear();
   }
 
   private addLayers(): void {
@@ -198,27 +209,31 @@ export class GeoMapComponent {
     if (!map) return;
     const calm = cssVar('--c-zone-calm');
     const stress = cssVar('--c-zone-stress');
-    const kindColor = ['match', ['get', 'kind'], 'calm', calm, stress];
+    const surface = cssVar('--c-surface');
+    const kindColor = ['match', ['get', 'kind'], 'calm', calm, stress] as never;
+    const focused = ['boolean', ['get', 'focused'], false];
+    this.loadIcons(map);
+
     map.addSource('zones', { type: 'geojson', data: this.zonesData() });
+    map.addSource('zone-points', { type: 'geojson', data: this.zonePointsData(), promoteId: 'id' });
     map.addLayer({
       id: 'zones-fill',
       type: 'fill',
       source: 'zones',
-      paint: {
-        'fill-color': kindColor as never,
-        'fill-opacity': ['case', ['boolean', ['get', 'focused'], false], 0.34, 0.2] as never,
-      },
+      paint: { 'fill-color': kindColor, 'fill-opacity': ['case', focused, 0.32, 0.18] as never },
     });
     map.addLayer({
       id: 'zones-line',
       type: 'line',
       source: 'zones',
       paint: {
-        'line-color': kindColor as never,
-        'line-width': ['case', ['boolean', ['get', 'focused'], false], 3, 1.5] as never,
-        'line-opacity': 0.75,
+        'line-color': kindColor,
+        'line-width': ['case', focused, 3, 1.5] as never,
+        'line-opacity': 0.8,
+        'line-dasharray': [2, 1.5],
       },
     });
+
     const g = this.geo();
     map.addSource('points', {
       type: 'geojson',
@@ -236,7 +251,7 @@ export class GeoMapComponent {
       type: 'circle',
       source: 'points',
       paint: {
-        'circle-radius': 6,
+        'circle-radius': 5,
         'circle-color': [
           'match',
           ['get', 'tone'],
@@ -250,12 +265,88 @@ export class GeoMapComponent {
           cssVar('--c-danger'),
           cssVar('--c-ink-2'),
         ] as never,
-        'circle-stroke-width': 2.5,
-        'circle-stroke-color': cssVar('--c-surface'),
+        'circle-stroke-width': 2,
+        'circle-stroke-color': surface,
       },
     });
-    for (const z of this.zones()) this.addZoneMarker(z, false);
+
+    // Zone centres: a coloured dot with an icon (shape + colour + word, never colour alone).
+    const grow = ['coalesce', ['feature-state', 'grow'], 1];
+    map.addLayer({
+      id: 'zone-dot',
+      type: 'circle',
+      source: 'zone-points',
+      paint: {
+        'circle-radius': ['*', ['case', focused, 17, 14], grow] as never,
+        'circle-color': kindColor,
+        'circle-stroke-width': 3,
+        'circle-stroke-color': surface,
+      },
+    });
+    map.addLayer({
+      id: 'zone-icon',
+      type: 'symbol',
+      source: 'zone-points',
+      layout: {
+        'icon-image': ['match', ['get', 'kind'], 'calm', 'relais-leaf', 'relais-alert'] as never,
+        'icon-size': 0.72,
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true,
+      },
+    });
+    // Labels with MapLibre's collision placement: they move around the dot instead of overlapping.
+    map.addLayer({
+      id: 'zone-label',
+      type: 'symbol',
+      source: 'zone-points',
+      layout: {
+        'text-field': ['get', 'label'],
+        'text-font': ['Noto Sans Bold'],
+        'text-size': ['case', focused, 15, 13.5] as never,
+        'text-variable-anchor': ['top', 'bottom', 'right', 'left'],
+        'text-radial-offset': 1.5,
+        'text-justify': 'auto',
+        'text-max-width': 9,
+        'text-padding': 4,
+      },
+      paint: {
+        'text-color': cssVar('--c-ink'),
+        'text-halo-color': surface,
+        'text-halo-width': 2,
+        'text-halo-blur': 0.5,
+      },
+    });
+    const onZone = (e: MapLayerMouseEvent) =>
+      this.zone.run(() => {
+        if (this.picking()) return;
+        const id = Number(e.features?.[0]?.properties?.['id']);
+        if (Number.isFinite(id)) this.focusZone(id, false);
+      });
+    map.on('click', 'zone-dot', onZone);
+    map.on('click', 'zone-label', onZone);
+    for (const layer of ['zone-dot', 'zone-label']) {
+      map.on('mouseenter', layer, () => (map.getCanvas().style.cursor = this.picking() ? 'crosshair' : 'pointer'));
+      map.on('mouseleave', layer, () => (map.getCanvas().style.cursor = ''));
+    }
     this.addFixedMarkers();
+  }
+
+  /** White Lucide icons as map images (2× for crisp rendering). */
+  private loadIcons(map: MlMap): void {
+    const stroke = cssVar('--c-surface') || 'white';
+    for (const [id, name] of [
+      ['relais-leaf', 'leaf'],
+      ['relais-alert', 'triangle-alert'],
+    ] as const) {
+      const svg = iconSvg(name, 40, 2.25);
+      svg.setAttribute('stroke', stroke);
+      svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      const img = new Image(40, 40);
+      img.onload = () => {
+        if (this.map === map && !map.hasImage(id)) map.addImage(id, img, { pixelRatio: 2 });
+      };
+      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
+    }
   }
 
   private zonesData(): FeatureCollection {
@@ -273,47 +364,43 @@ export class GeoMapComponent {
     };
   }
 
+  private zonePointsData(): FeatureCollection {
+    const focused = this.focusedId();
+    return {
+      type: 'FeatureCollection',
+      features: this.zones().map((z) => ({
+        type: 'Feature',
+        properties: { id: z.id, kind: z.kind, label: z.label, focused: z.id === focused },
+        geometry: { type: 'Point', coordinates: [z.lng, z.lat] },
+      })),
+    };
+  }
+
   private refreshZones(): void {
     (this.map?.getSource('zones') as GeoJSONSource | undefined)?.setData(this.zonesData());
   }
 
-  private addZoneMarker(z: ZoneDto, isNew: boolean): void {
-    if (!this.map || !this.ml) return;
-    const el = document.createElement('button');
-    el.type = 'button';
-    el.className = `geo-zone-marker${isNew ? ' is-new' : ''}`;
-    el.dataset['kind'] = z.kind;
-    el.setAttribute('aria-label', `${MAP_COPY.zoneKinds[z.kind]} : ${z.label}`);
-    const dot = document.createElement('span');
-    dot.className = 'geo-zone-dot';
-    dot.appendChild(iconSvg(KIND_ICON[z.kind], 16, 2));
-    const label = document.createElement('span');
-    label.className = 'geo-zone-label';
-    label.textContent = z.label;
-    el.append(dot, label);
-    el.addEventListener('click', (ev) => {
-      ev.stopPropagation();
-      this.focusZone(z.id, false);
-    });
-    const marker = new this.ml.Marker({ element: el, anchor: 'center' }).setLngLat([z.lng, z.lat]).addTo(this.map);
-    this.markers.set(z.id, marker);
+  private refreshZonePoints(): void {
+    (this.map?.getSource('zone-points') as GeoJSONSource | undefined)?.setData(this.zonePointsData());
   }
 
   private addFixedMarkers(): void {
     if (!this.map || !this.ml) return;
     const g = this.geo();
-    if (g.home) {
-      const home = document.createElement('div');
-      home.className = 'geo-home-marker';
-      home.setAttribute('aria-hidden', 'true');
+    // The home pin, unless a zone already sits on it (e.g. « Le jardin de la maison »).
+    const home = g.home;
+    if (home && !this.zones().some((z) => distanceM(home, z) < 60)) {
+      const el = document.createElement('div');
+      el.className = 'geo-home-marker';
+      el.setAttribute('aria-hidden', 'true');
       const dot = document.createElement('span');
       dot.className = 'geo-home-dot';
       dot.appendChild(iconSvg('house', 18, 2));
       const label = document.createElement('span');
       label.className = 'geo-home-label';
       label.textContent = MAP_COPY.homeLabel;
-      home.append(dot, label);
-      new this.ml.Marker({ element: home, anchor: 'center' }).setLngLat([g.home.lng, g.home.lat]).addTo(this.map);
+      el.append(dot, label);
+      new this.ml.Marker({ element: el, anchor: 'center' }).setLngLat([home.lng, home.lat]).addTo(this.map);
     }
     const ditep = document.createElement('button');
     ditep.type = 'button';
@@ -337,8 +424,8 @@ export class GeoMapComponent {
     const z = this.zones().find((x) => x.id === id);
     if (!z) return;
     this.focusedId.set(id);
-    this.markers.forEach((m, mid) => m.getElement().classList.toggle('is-focused', mid === id));
     this.refreshZones();
+    this.refreshZonePoints();
     if (this.map) {
       const opts = { center: [z.lng, z.lat] as [number, number], zoom: Math.max(this.map.getZoom(), 16) };
       if (prefersReducedMotion()) this.map.jumpTo(opts);
@@ -440,8 +527,8 @@ export class GeoMapComponent {
           this.sheetOpen.set(false);
           this.clearDraft();
           this.added.update((list) => [...list, zone]);
+          this.focusedId.set(zone.id);
           this.grow(zone);
-          this.addZoneMarker(zone, true);
           this.focusZone(zone.id, false);
           this.toast.success(MAP_COPY.saved(zone.label));
         },
@@ -454,23 +541,27 @@ export class GeoMapComponent {
 
   /** New circle grows from 0 with a spring (SPEC §7.5, 800 ms). */
   private grow(zone: ZoneDto): void {
-    if (!this.map || prefersReducedMotion()) {
+    const map = this.map;
+    this.refreshZonePoints();
+    if (!map || prefersReducedMotion()) {
       this.refreshZones();
       return;
     }
-    this.growing = { id: zone.id, factor: 0 };
+    const setFactor = (v: number) => {
+      this.growing = { id: zone.id, factor: Math.max(0, v) };
+      this.refreshZones();
+      map.setFeatureState({ source: 'zone-points', id: zone.id }, { grow: Math.max(0, v) });
+    };
+    setFactor(0);
     animate(0, 1, {
       type: 'spring',
-      stiffness: 140,
-      damping: 11,
-      duration: 0.8,
-      onUpdate: (v: number) => {
-        this.growing = { id: zone.id, factor: Math.max(0, v) };
-        this.refreshZones();
-      },
+      stiffness: 160,
+      damping: 12,
+      onUpdate: setFactor,
       onComplete: () => {
         this.growing = null;
         this.refreshZones();
+        map.setFeatureState({ source: 'zone-points', id: zone.id }, { grow: 1 });
       },
     });
   }
@@ -479,10 +570,9 @@ export class GeoMapComponent {
     this.api.deleteZone(z.id).subscribe({
       next: () => {
         this.removed.update((s) => new Set([...s, z.id]));
-        this.markers.get(z.id)?.remove();
-        this.markers.delete(z.id);
         if (this.focusedId() === z.id) this.focusedId.set(null);
         this.refreshZones();
+        this.refreshZonePoints();
         this.toast.show(MAP_COPY.deleted(z.label), { tone: 'neutral', icon: 'trash-2' });
       },
       error: () => this.toast.show(MAP_COPY.deleteError, { tone: 'watch', icon: 'wifi-off' }),
