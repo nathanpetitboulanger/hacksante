@@ -1,7 +1,7 @@
 # Relais — status for the pitch team (2026-12-04, before 05:00)
 
 **Verdict:** every P0 is in, the §9 demo runs end to end at 390 px and 1440 px with **0 console errors**, smoke
-**45/45** and backend tests **42/42** green on the production container. **Not deployed yet** (I2).
+**45/45** and backend tests **48/48** green on the production container. **Not deployed yet** (I2).
 
 ## Run it
 
@@ -52,10 +52,11 @@ T0-A/B/C foundation · B1 Excel + generated seed (78 children, 416 + 5 incidents
 5 units, 166 rhythm rows, 217 calendar days, 88 codes) · B2–B4 APIs · F1 design system · F2 welcome, consent,
 settings, children, privacy page · F3 Aujourd’hui + Retour du soir · F4 Carte (site plan + Nos lieux MapLibre) ·
 F5 Ça monte, Plan B, Après, Veille · F6 Suivi (Résumé, Histoire, Rythme, Mémoire, Dossier, Retours de la maison) ·
-F7 Entraide · I1 · P1-1 demo reset · P1-2 · P1-3 generic guidance (« Un enfant que je ne connais pas ») · P1-4
-« Retours de la maison » · P1-5 42 xUnit tests · P2-1 `/equipe`.
-**Not done:** I2 deploy; P1-3 automatic zone proposal; P1-4 journal validation queue and instruction editor;
-P2-2 share sheet; P2-3 (LLM, PWA, phone frame).
+F7 Entraide · I1 · P1-1 demo reset · P1-2 · P1-3 generic guidance (« Un enfant que je ne connais pas ») and
+automatic difficult-place proposal · P1-4 « Retours de la maison », « À relire » review queue, Consignes editor ·
+P1-5 48 xUnit tests · P2-1 `/equipe` · P2-2 « Partager le résumé ».
+**Not done:** I2 deploy; P2-3 (LLM, PWA, phone frame). The P1-3 / P1-4 / P2-2 additions merged late were covered by
+the final smoke, walk and accessibility runs but are not part of the scripted demo.
 
 ## Definition of done (§11)
 
