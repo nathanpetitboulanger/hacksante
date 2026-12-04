@@ -14,6 +14,11 @@
 
 Demo clock is fixed: **mardi 30 juin 2026, 18 h 30**. Data lives in `./data/relais-app.db`.
 
+**Upgrading from an earlier local run:** run `./serve.sh --reset-db --docker` once (or stop the app and delete
+`data/relais-app.db`). The schema gained columns and the DB is created with `EnsureCreated`, so an old file makes
+episodes and insights fail with HTTP 500 while `/api/health` still says ok. The old file is kept as
+`data/relais-app.db.bak-<date>`; Réglages → Réinitialiser la démo also repairs it.
+
 ## Demo path (exact taps, phone width)
 
 1. Reset. Open `/` → « Qui êtes-vous aujourd’hui ? » → tap **Nadia** → **Tout accepter**.
