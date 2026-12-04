@@ -8,7 +8,8 @@ export interface SegmentOption<T extends string = string> {
 }
 
 /**
- * 2–4 options (tabs inside a screen, sort). Radio-group semantics with arrow-key navigation.
+ * 2–5 options (tabs inside a screen, sort). From 5 options, phones get a denser style so
+ * every label stays whole at 390 px. Radio-group semantics with arrow-key navigation.
  *   <ui-segmented label="Vue de la carte" [options]="tabs" [(value)]="tab" />
  */
 @Component({
@@ -40,8 +41,8 @@ export interface SegmentOption<T extends string = string> {
           role="radio"
           [attr.aria-checked]="o.value === value()"
           [tabindex]="i === focusIndex() ? 0 : -1"
-          class="press relative flex min-h-[44px] min-w-0 flex-1 basis-0 items-center justify-center gap-2 rounded-full px-3 text-body font-semibold transition-colors duration-base ease-standard"
-          [class]="o.value === value() ? 'text-primary-700' : 'text-ink-2 hover:text-ink'"
+          class="press relative flex min-h-[44px] min-w-0 flex-1 basis-0 items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-base ease-standard"
+          [class]="(o.value === value() ? 'text-primary-700 ' : 'text-ink-2 hover:text-ink ') + density()"
           (click)="value.set(o.value)"
         >
           @if (o.icon) {
@@ -63,6 +64,9 @@ export class SegmentedComponent {
   /** Accessible name of the group. */
   readonly label = input.required<string>();
 
+  protected readonly density = computed(() =>
+    this.options().length >= 5 ? 'px-0.5 text-caption tracking-tight sm:px-3 sm:text-body sm:tracking-normal' : 'px-3 text-body',
+  );
   protected readonly index = computed(() => this.options().findIndex((o) => o.value === this.value()));
   /** The option reachable with Tab: the selected one, else the first (never all -1). */
   protected readonly focusIndex = computed(() => Math.max(0, this.index()));
