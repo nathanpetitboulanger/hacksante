@@ -1,6 +1,6 @@
 // DEV FIXTURE (SPEC §8.1 rule 3): used by withFixture() only when the API is missing.
 // Remove at integration (I1). Children come from the Excel `jeunes` sheet (ids, first
-// names, sex, age at 01/09/2025, unit, last episode); personas follow SPEC §1.4 / G1.
+// names, sex, age at 01/09/2025, unit, last episode); personas mirror Seed/generated/personas.json (G1).
 import { ChildSummaryDto, PersonaDto, SessionDto, SettingsDto } from '../../core/api/models';
 
 export const PERSONAS_FIXTURE: PersonaDto[] = [
@@ -8,7 +8,7 @@ export const PERSONAS_FIXTURE: PersonaDto[] = [
     id: 'nadia',
     firstName: 'Nadia',
     roleLabel: 'Maman d’Axel',
-    tagline: 'Je veux savoir comment s’est passée sa journée, et quoi faire ce soir.',
+    tagline: 'Je veux comprendre ses journées et savoir quoi faire quand ça monte.',
     audience: 'parent',
     trainingLevel: 'novice',
     avatarSeed: 'nadia',
@@ -18,7 +18,7 @@ export const PERSONAS_FIXTURE: PersonaDto[] = [
     id: 'karim',
     firstName: 'Karim',
     roleLabel: 'Chauffeur du taxi collectif',
-    tagline: 'Je conduis quatre enfants matin et soir. Je veux savoir l’essentiel.',
+    tagline: 'Chaque matin, je conduis quatre enfants. L’essentiel me suffit.',
     audience: 'transport',
     trainingLevel: 'novice',
     avatarSeed: 'karim',
@@ -28,10 +28,10 @@ export const PERSONAS_FIXTURE: PersonaDto[] = [
     id: 'valerie',
     firstName: 'Valérie',
     roleLabel: 'Éducatrice spécialisée, référente',
-    tagline: 'Je suis la référente de sept enfants aux Sources.',
+    tagline: 'Je suis référente de sept enfants. Je partage ce que je sais avec ceux qui prennent le relais.',
     audience: 'referent',
     trainingLevel: 'expert',
-    avatarSeed: 'P10',
+    avatarSeed: 'valerie',
     childCount: 7,
   },
 ];
@@ -56,21 +56,21 @@ const child = (
 });
 
 const AXEL: ChildSummaryDto = {
-  ...child('J067', 'Axel', 'G', 7, 7, '2026-06-30'),
+  ...child('J067', 'Axel', 'G', 7, 12, '2026-06-30'),
   todayLevel: 'tension',
   todayReason: 'Un moment de tension ce midi, apaisé en 3 minutes.',
 };
 
-const settings = (trainingLevel: 'novice' | 'expert'): SettingsDto => ({
+const settings = (trainingLevel: 'novice' | 'expert', imageRights = false): SettingsDto => ({
   trainingLevel,
   largeText: false,
   reducedMotion: false,
   legibleFont: false,
-  consents: { audio: false, location: false, shareCircle: false, imageRights: false },
+  consents: { audio: false, location: false, shareCircle: false, imageRights },
 });
 
 export const SESSIONS_FIXTURE: Record<string, SessionDto> = {
-  nadia: { persona: PERSONAS_FIXTURE[0], settings: settings('novice'), children: [AXEL], defaultChildId: 'J067' },
+  nadia: { persona: PERSONAS_FIXTURE[0], settings: settings('novice', true), children: [AXEL], defaultChildId: 'J067' },
   karim: {
     persona: PERSONAS_FIXTURE[1],
     settings: settings('novice'),
