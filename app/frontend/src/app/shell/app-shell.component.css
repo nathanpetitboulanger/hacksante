@@ -47,11 +47,14 @@
     letter-spacing: -0.025em;
   }
 }
+/* 360-389 px: the six labels need the bar's side padding. */
+@media (min-width: 360px) and (max-width: 389px) {
+  .bottom-bar {
+    padding-inline: 2px;
+  }
+}
 /* Below 360 px the labels cannot all fit: equal columns, as before. */
 @media (max-width: 359px) {
-  .bottom-bar {
-    padding-inline: var(--sp-2);
-  }
   .tab-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
