@@ -141,7 +141,7 @@
           <p class="t-eyebrow mb-2">{{ copy.eyebrow }}</p>
           <h1 id="q1" class="t-display">{{ copy.moodQuestion(childName()) }}</h1>
           <p class="mt-2 text-body text-ink-2">{{ copy.moodHint }}</p>
-          <div class="mt-8 grid grid-cols-5 gap-2 sm:gap-3" role="radiogroup" aria-labelledby="q1">
+          <div class="mt-8 grid grid-cols-5 gap-1.5 sm:gap-3" role="radiogroup" aria-labelledby="q1">
             @for (m of moods; track m; let i = $index) {
               <button
                 type="button"
@@ -154,7 +154,7 @@
                 (click)="pickMood(m)"
               >
                 <app-mood-face [mood]="m" [size]="44" [stroke]="mood() === m ? 2 : 1.75" />
-                <span class="text-caption font-bold leading-tight" [class.text-ink]="mood() !== m">{{ moodLabel(m) }}</span>
+                <span class="text-caption font-bold leading-tight tracking-tight sm:tracking-normal" [class.text-ink]="mood() !== m">{{ moodLabel(m) }}</span>
               </button>
             }
           </div>
