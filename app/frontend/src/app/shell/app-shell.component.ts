@@ -1,9 +1,10 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRouteSnapshot, NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet, TitleStrategy } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRouteSnapshot, NavigationCancel, NavigationEnd, NavigationError, Router, RouterLink, RouterLinkActive, RouterOutlet, TitleStrategy } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { SettingsApi } from '../core/api/settings.api';
+import { clearReveal, prepareReveal, tokenSeconds } from '../core/motion';
 import { RelaisTitleStrategy } from '../core/title.strategy';
 import { SessionStore } from '../core/session.store';
 import { VocabService } from '../core/vocab.service';
@@ -77,13 +78,34 @@ export class AppShellComponent {
   });
 
   constructor() {
-    // Per-route theme on <html data-theme>.
-    effect(() => {
-      const theme = this.routeData().theme;
-      const html = this.doc.documentElement;
-      if (theme) html.setAttribute('data-theme', theme);
-      else html.removeAttribute('data-theme');
-    });
+    // Per-route theme on <html data-theme>, applied synchronously on NavigationEnd: that runs
+    // inside the View Transition update, so the old page is captured in its theme and the new
+    // one (e.g. Ça monte, calm-dark) in its own: the cross-fade / circular reveal carries it.
+    this.router.events
+      .pipe(
+        filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => {
+        const theme = collectData(this.router.routerState.snapshot.root).theme;
+        const html = this.doc.documentElement;
+        if (theme) html.setAttribute('data-theme', theme);
+        else html.removeAttribute('data-theme');
+        if (html.hasAttribute('data-reveal')) setTimeout(clearReveal, tokenSeconds('d-hero') * 1000 + 150);
+      });
+    this.router.events
+      .pipe(
+        filter((e) => e instanceof NavigationCancel || e instanceof NavigationError),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => clearReveal());
+  }
+
+  /** The raised centre button: Ça monte opens with a circular reveal from the button. */
+  protected openRising(event: MouseEvent): void {
+    if (this.router.url.startsWith('/ca-monte')) return;
+    const target = event.currentTarget as HTMLElement;
+    prepareReveal(target.querySelector('.primary-btn') ?? target);
   }
 
   protected toggleLevel(): void {

@@ -18,6 +18,7 @@
             [attr.aria-current]="rla.isActive ? 'page' : null"
             class="rail-link press flex min-h-touch items-center gap-3 rounded-md px-3 text-body font-semibold text-ink-2 transition-colors duration-fast hover:bg-surface-2 hover:text-ink"
             [class.rail-primary]="item.primary"
+            (click)="item.primary && openRising($event)"
           >
             <span class="inline-flex h-9 w-9 items-center justify-center rounded-full" [class]="item.primary ? 'bg-primary-700 text-on-primary shadow-1' : ''">
               <ui-icon [name]="item.icon" [size]="22" />
@@ -111,7 +112,6 @@
   tabindex="-1"
   class="app-main relative"
   [class.with-chrome]="chrome()"
-  style="view-transition-name: relais-main"
 >
   <router-outlet />
 </main>
@@ -119,7 +119,7 @@
 @if (showNav()) {
   <!-- Mobile bottom bar (< 1024 px) -->
   <nav class="bottom-bar fixed inset-x-0 bottom-0 z-nav border-t border-border backdrop-blur-md lg:hidden" aria-label="Navigation principale">
-    <ul class="mx-auto grid h-nav max-w-[560px] grid-cols-5 items-end px-1" role="list">
+    <ul class="mx-auto grid h-nav max-w-[560px] grid-cols-5 items-end" role="list">
       @for (item of nav; track item.path) {
         <li class="flex justify-center">
           @if (item.primary) {
@@ -129,11 +129,12 @@
               #rla="routerLinkActive"
               [attr.aria-current]="rla.isActive ? 'page' : null"
               class="tab-primary press -mt-7 flex flex-col items-center gap-1 pb-2"
+              (click)="openRising($event)"
             >
               <span class="primary-btn inline-flex h-touch-lg w-touch-lg items-center justify-center rounded-full bg-primary-700 text-on-primary shadow-3 ring-4 ring-bg">
                 <ui-icon [name]="item.icon" [size]="30" />
               </span>
-              <span class="text-[0.8125rem] font-bold leading-none text-primary-700">{{ item.label }}</span>
+              <span class="tab-label whitespace-nowrap text-caption font-bold leading-none text-primary-700">{{ item.label }}</span>
             </a>
           } @else {
             <a
@@ -146,7 +147,7 @@
               <span class="tab-icon inline-flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-base">
                 <ui-icon [name]="item.icon" [size]="24" />
               </span>
-              <span class="text-[0.8125rem] font-semibold leading-none">{{ item.label }}</span>
+              <span class="tab-label whitespace-nowrap text-caption font-semibold leading-none">{{ item.label }}</span>
             </a>
           }
         </li>
