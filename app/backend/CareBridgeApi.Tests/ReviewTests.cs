@@ -89,10 +89,13 @@ public class ReviewTests : IClassFixture<RelaisFactory>
 
         draft["triggerCode"] = "DEC_CHANGEMENT_REFERENT";
         draft["minutes"] = 12;
+        draft["placeLabel"] = "Dans la voiture";
         var reviewed = (await _valerie.PostApiAsync($"/episodes/{id}/review", new JsonObject { ["draft"] = draft })).EnsureOk().J;
         Assert.True(reviewed["reviewed"]!["corrected"]!.GetValue<bool>());
         Assert.Equal("DEC_CHANGEMENT_REFERENT", reviewed["trigger"].Str("code"));
         Assert.Equal(12, reviewed.Int("minutes"));
+        Assert.Contains("dans la voiture", reviewed.Str("summary"));
+        Assert.DoesNotContain("au dans", reviewed.Str("summary"));
 
         var stored = (await _valerie.GetApiAsync("/children/J067/episodes?source=APP")).EnsureOk().J.Items()
             .First(e => e.Int("id") == id);

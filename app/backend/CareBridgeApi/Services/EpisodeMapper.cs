@@ -142,7 +142,10 @@ public sealed class EpisodeMapper
         else if (!string.IsNullOrWhiteSpace(i.PlaceLabel))
         {
             var p = Fr.LowerFirst(i.PlaceLabel!.Trim());
-            where = "aeiouyéèêàâîôh".Contains(p[0]) ? "à l’" + p : "au " + p;
+            // Journal chips such as "Dans la voiture", "Dehors" or "Chez Mamie Jo" already read as a place phrase.
+            var hasPreposition = new[] { "dans ", "chez ", "à ", "au ", "aux ", "en ", "sur ", "devant " }
+                .Any(prefix => p.StartsWith(prefix, StringComparison.Ordinal)) || p == "dehors";
+            where = hasPreposition ? p : "aeiouyéèêàâîôh".Contains(p[0]) ? "à l’" + p : "au " + p;
         }
         else where = "";
 
