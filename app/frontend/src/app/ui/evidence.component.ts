@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { IconComponent } from './icon.component';
 
 let nextId = 0;
@@ -6,6 +6,7 @@ let nextId = 0;
 /**
  * "Pourquoi ?" disclosure: the counts and sources behind a piece of advice.
  *   <ui-evidence [lines]="item.evidence" source="Dossier DITEP et 22 épisodes" />
+ * `lines` takes one string (BriefItemDto.evidence) or several.
  */
 @Component({
   selector: 'ui-evidence',
@@ -27,9 +28,9 @@ let nextId = 0;
     </button>
     @if (open()) {
       <div [id]="panelId" class="evidence mt-1 rounded-md border border-border bg-surface-2 px-4 py-3">
-        @if (lines().length) {
+        @if (items().length) {
           <ul class="flex flex-col gap-1.5" role="list">
-            @for (line of lines(); track $index) {
+            @for (line of items(); track $index) {
               <li class="flex gap-2 text-body text-ink">
                 <ui-icon name="check" [size]="18" class="mt-0.5 text-primary-600" />
                 <span>{{ line }}</span>
@@ -50,7 +51,11 @@ let nextId = 0;
   styles: `.evidence { animation: relais-rise-in var(--d-base) var(--e-standard) both; }`,
 })
 export class EvidenceComponent {
-  readonly lines = input<string[]>([]);
+  readonly lines = input<string | readonly string[] | null | undefined>([]);
+  protected readonly items = computed(() => {
+    const value = this.lines();
+    return typeof value === 'string' ? (value.trim() ? [value] : []) : (value ?? []);
+  });
   readonly source = input<string | null>(null);
   readonly summary = input('Pourquoi ?');
   readonly open = model(false);

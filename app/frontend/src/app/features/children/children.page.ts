@@ -31,7 +31,7 @@ import { CHILDREN_COPY } from './children.copy';
               <ui-avatar [seed]="c.avatarSeed" [name]="c.firstName" [size]="72" [decorative]="true" />
               <span class="min-w-0 flex-1">
                 <span class="block text-h2 font-extrabold text-ink">{{ c.firstName }}</span>
-                <span class="block text-body text-ink-2">{{ copy.age(c.age) }} · {{ c.unitName }}</span>
+                <span class="block text-body text-ink-2">{{ copy.subtitle(c.age, c.unitName) }}</span>
                 <span class="mt-2 flex flex-wrap items-center gap-2">
                   <ui-pill [level]="c.todayLevel" size="sm" />
                 </span>
