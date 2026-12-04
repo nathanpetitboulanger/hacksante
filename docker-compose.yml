@@ -1,0 +1,14 @@
+# Production-like local run: ./serve.sh --docker  →  http://localhost:${RELAIS_PORT:-8090}
+# Parallel workers: RELAIS_IMAGE=relais-web:<slug> RELAIS_PORT=<port> docker compose -p <slug> up --build
+services:
+  web:
+    build: .
+    image: ${RELAIS_IMAGE:-relais-web:latest}
+    environment:
+      Seed__ResetOnStart: ${SEED_RESET_ON_START:-false}
+      Demo__Now: ${DEMO_NOW:-2026-06-30T18:30:00}
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "${RELAIS_PORT:-8090}:8000"
+    restart: unless-stopped
