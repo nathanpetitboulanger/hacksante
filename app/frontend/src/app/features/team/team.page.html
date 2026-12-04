@@ -1,0 +1,277 @@
+<div class="team content-wrap py-6 md:py-10">
+  <p class="t-eyebrow mb-2">{{ copy.eyebrow }}</p>
+  <h1 class="t-display mb-2">{{ copy.title }}</h1>
+
+  @switch (state()) {
+    @case ('ready') {
+      @if (data(); as d) {
+        <p class="lead mb-8 max-w-[60ch] text-body-lg text-ink-2">{{ lead() }}</p>
+
+        <!-- 1. Hero: the first adult knows the child, or not -->
+        @if (hero(); as h) {
+          <section class="block-in mb-6" style="--i: 0" aria-labelledby="team-hero">
+            <ui-card [hero]="true" padding="lg">
+              <p class="mb-2 flex items-center gap-2 text-caption font-bold text-accent-ink">
+                <ui-icon name="sparkles" [size]="18" />
+                <span>{{ copy.heroEyebrow }}</span>
+              </p>
+              <h2 id="team-hero" class="hero-title mb-6 max-w-[34ch] text-ink">{{ copy.heroTitle(pro()) }}</h2>
+
+              <div class="grid gap-5 md:grid-cols-2 md:gap-8">
+                <div class="compare">
+                  <p class="mb-1 flex items-center gap-2 text-body font-bold text-ink">
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-tension-soft text-tension-ink">
+                      <ui-icon name="user-x" [size]="18" />
+                    </span>
+                    {{ copy.heroRisk(pro()) }}
+                  </p>
+                  <div class="flex items-end gap-3">
+                    <ui-stat [value]="h.risk.pct" suffix="%" tone="tension" />
+                    <p class="pb-2 text-body text-ink-2">{{ copy.heroOutcome(pro()) }}<br />{{ copy.heroRatio(h.risk.count, h.risk.of, pro()) }}</p>
+                  </div>
+                  <div class="track mt-2" aria-hidden="true"><div class="fill bg-tension" [style.width.%]="h.risk.width"></div></div>
+                </div>
+                <div class="compare">
+                  <p class="mb-1 flex items-center gap-2 text-body font-bold text-ink">
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-calm-soft text-calm-ink">
+                      <ui-icon name="user-round-check" [size]="18" />
+                    </span>
+                    {{ copy.heroBaseline(pro()) }}
+                  </p>
+                  <div class="flex items-end gap-3">
+                    <ui-stat [value]="h.baseline.pct" suffix="%" tone="calm" />
+                    <p class="pb-2 text-body text-ink-2">{{ copy.heroOutcome(pro()) }}<br />{{ copy.heroRatio(h.baseline.count, h.baseline.of, pro()) }}</p>
+                  </div>
+                  <div class="track mt-2" aria-hidden="true"><div class="fill bg-calm" [style.width.%]="h.baseline.width"></div></div>
+                </div>
+              </div>
+
+              <p class="takeaway mt-6 flex gap-3 rounded-md bg-surface px-4 py-3 text-body-lg font-semibold text-ink">
+                <ui-icon name="lightbulb" [size]="22" class="mt-0.5 shrink-0 text-accent-ink" />
+                <span>{{ h.takeaway }}</span>
+              </p>
+            </ui-card>
+          </section>
+        }
+
+        <div class="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <!-- 2. The file does not say everything -->
+          <section class="block-in" style="--i: 1" aria-labelledby="team-file">
+            <ui-card padding="lg" class="h-full">
+              <h2 id="team-file" class="mb-4">{{ copy.fileTitle(pro()) }}</h2>
+              <ui-stat [value]="d.newTriggers.count" [suffix]="'sur ' + d.newTriggers.of" tone="accent" [label]="copy.fileStat(pro())" />
+              @if (fileSplit(); as f) {
+                <div class="split mt-5" aria-hidden="true">
+                  <div class="split-new bg-accent" [style.width.%]="f.newPct"></div>
+                  <div class="split-known bg-surface-2" [style.width.%]="f.knownPct"></div>
+                </div>
+                <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-caption text-ink-2">
+                  <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm bg-accent"></span>{{ copy.fileBarNew }} · {{ f.rateText }}</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm border border-border bg-surface-2"></span>{{ copy.fileBarKnown }} · {{ f.known }}</span>
+                </p>
+              }
+              <p class="mt-5 flex gap-2.5 text-body text-ink">
+                <span class="shrink-0 self-start"><ui-pill tone="accent" icon="sparkles" [label]="copy.childNewTag" size="sm" /></span>
+                <span>{{ copy.fileTakeaway }}</span>
+              </p>
+            </ui-card>
+          </section>
+
+          <!-- 3. Four key facts -->
+          <section class="block-in" style="--i: 2" aria-labelledby="team-facts">
+            <h2 id="team-facts" class="sr-only">{{ copy.factsTitle }}</h2>
+            <ul class="grid h-full gap-4 sm:grid-cols-2" role="list">
+              <li>
+                <ui-card class="h-full">
+                  <p class="fact-title"><ui-icon name="eye" [size]="20" class="text-primary-700" />{{ copy.signsTitle(pro()) }}</p>
+                  <ui-stat [value]="pct(d.earlySigns.rate)" suffix="%" [label]="copy.signsText(d.earlySigns.count, d.earlySigns.of, pro())" />
+                </ui-card>
+              </li>
+              <li>
+                <ui-card class="h-full">
+                  <p class="fact-title"><ui-icon name="timer" [size]="20" class="text-primary-700" />{{ copy.durationTitle(pro()) }}</p>
+                  <div class="flex items-end gap-5">
+                    <div>
+                      <ui-stat [value]="d.medianMinutesCalmed ?? 0" suffix="min" tone="calm" />
+                      <p class="text-caption font-semibold text-calm-ink">{{ copy.durationCalmed(pro()) }}</p>
+                    </div>
+                    <div>
+                      <ui-stat [value]="d.medianMinutesBrokeOut ?? 0" suffix="min" tone="tension" />
+                      <p class="text-caption font-semibold text-tension-ink">{{ copy.durationBroke(pro()) }}</p>
+                    </div>
+                  </div>
+                  <p class="mt-2 text-body text-ink-2">{{ copy.durationText(d.medianMinutesCalmed ?? 0, d.medianMinutesBrokeOut ?? 0, pro()) }}</p>
+                </ui-card>
+              </li>
+              <li>
+                <ui-card class="h-full">
+                  <p class="fact-title"><ui-icon name="house-heart" [size]="20" class="text-primary-700" />{{ copy.familyTitle(pro()) }}</p>
+                  <ui-stat [value]="pct(d.familyInformed.rate)" suffix="%" tone="watch" [label]="copy.familyText(d.familyInformed.count, d.familyInformed.of, pro())" />
+                </ui-card>
+              </li>
+              <li>
+                <ui-card class="h-full">
+                  <p class="fact-title"><ui-icon name="user-minus" [size]="20" class="text-primary-700" />{{ copy.staffTitle(pro()) }}</p>
+                  <div class="flex items-end gap-5">
+                    <div>
+                      <ui-stat [value]="pct(d.staffing.risk.rate)" suffix="%" tone="tension" />
+                      <p class="text-caption font-semibold text-tension-ink">{{ copy.staffRisk }}</p>
+                    </div>
+                    <div>
+                      <ui-stat [value]="pct(d.staffing.baseline.rate)" suffix="%" />
+                      <p class="text-caption font-semibold text-ink-2">{{ copy.staffBase }}</p>
+                    </div>
+                  </div>
+                  <p class="mt-2 text-body text-ink-2">{{ copy.staffText(d.staffing.risk.rate, d.staffing.baseline.rate, pro()) }}</p>
+                </ui-card>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- 4. Strategies -->
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+          <section class="block-in" style="--i: 3" aria-labelledby="team-best">
+            <ui-card padding="lg" class="h-full">
+              <h2 id="team-best" class="mb-1 flex items-center gap-2">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-calm-soft text-calm-ink"><ui-icon name="leaf" [size]="20" /></span>
+                {{ copy.bestTitle(pro()) }}
+              </h2>
+              <p class="mb-5 text-body text-ink-2">{{ bestSentence() }}</p>
+              <ui-bar-list [items]="best()" />
+            </ui-card>
+          </section>
+          <section class="block-in" style="--i: 4" aria-labelledby="team-avoid">
+            <ui-card padding="lg" class="h-full">
+              <h2 id="team-avoid" class="mb-1 flex items-center gap-2">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-tension-soft text-tension-ink"><ui-icon name="ban" [size]="20" /></span>
+                {{ copy.avoidTitle(pro()) }}
+              </h2>
+              <p class="mb-5 text-body text-ink-2">{{ avoidSentence() }}</p>
+              <ui-bar-list [items]="avoid()" />
+              <p class="mt-5 text-caption text-ink-2">{{ copy.strategyNote(minTried) }}</p>
+            </ui-card>
+          </section>
+        </div>
+
+        <!-- 5. Where and when -->
+        <h2 class="block-in mb-4 mt-10" style="--i: 5">{{ copy.whereTitle }}</h2>
+        <div class="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <section class="block-in" style="--i: 6" aria-labelledby="team-when">
+            <ui-card padding="lg" class="h-full">
+              <h3 id="team-when" class="mb-1 flex items-center gap-2"><ui-icon name="calendar-days" [size]="20" class="text-primary-700" />{{ copy.whenTitle(pro()) }}</h3>
+              <p class="mb-4 text-body text-ink-2">{{ whenSentence() }}</p>
+              <ui-heatmap [cells]="d.heatmap" [steps]="heatSteps()" (cellSelect)="selectedCell.set($event)" />
+              <p class="cell-note mt-3 min-h-touch rounded-md bg-surface-2 px-4 py-3 text-body" [class.text-ink]="selectedCell()" [class.text-ink-2]="!selectedCell()" aria-live="polite">
+                {{ selectedCell() ? cellSentence() : copy.cellHint }}
+              </p>
+            </ui-card>
+          </section>
+          <section class="block-in" style="--i: 7" aria-labelledby="team-places">
+            <ui-card padding="lg" class="h-full">
+              <h3 id="team-places" class="mb-1 flex items-center gap-2"><ui-icon name="map-pin" [size]="20" class="text-primary-700" />{{ copy.placesTitle(pro()) }}</h3>
+              <p class="mb-5 text-body text-ink-2">{{ placesSentence() }}</p>
+              <ui-bar-list [items]="places()" />
+            </ui-card>
+          </section>
+        </div>
+        <section class="block-in mt-6" style="--i: 8" aria-labelledby="team-triggers">
+          <ui-card padding="lg">
+            <h3 id="team-triggers" class="mb-1 flex items-center gap-2"><ui-icon name="zap" [size]="20" class="text-primary-700" />{{ copy.triggersTitle(pro()) }}</h3>
+            <p class="mb-5 max-w-[70ch] text-body text-ink-2">{{ triggersSentence() }}</p>
+            <ui-bar-list [items]="triggers()" />
+          </ui-card>
+        </section>
+
+        <!-- 6. Her children -->
+        @if (children().length) {
+          <section class="block-in mt-10" style="--i: 9" aria-labelledby="team-children">
+            <h2 id="team-children" class="mb-1">{{ copy.childrenTitle(children().length) }}</h2>
+            <p class="mb-5 max-w-[60ch] text-body text-ink-2">{{ copy.childrenLead(pro()) }}</p>
+            <ul class="grid gap-4 md:grid-cols-2" role="list">
+              @for (c of children(); track c.id; let i = $index) {
+                <li class="child-in" [style.animation-delay.ms]="i * 50">
+                  <button
+                    type="button"
+                    class="child press group flex h-full w-full flex-col gap-3 rounded-lg border border-border bg-surface p-4 text-left shadow-1 transition-[box-shadow,border-color,transform] duration-base ease-standard hover:-translate-y-px hover:border-primary-300 hover:shadow-2"
+                    [attr.aria-label]="copy.childOpen(c.firstName)"
+                    (click)="openChild(c)"
+                  >
+                    <span class="flex w-full items-center gap-3">
+                      <ui-avatar [seed]="c.avatarSeed" [name]="c.firstName" [size]="48" [decorative]="true" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-body-lg font-extrabold text-ink">{{ c.firstName }}</span>
+                        <span class="block truncate text-caption text-ink-2">{{ childLine(c) }}</span>
+                      </span>
+                      <ui-pill [level]="c.todayLevel" size="sm" />
+                    </span>
+                    @if (c.todayReason) {
+                      <span class="flex items-center gap-2 text-body text-ink">
+                        <ui-icon [name]="vocab.levelIcon(c.todayLevel)" [size]="18" class="shrink-0 text-ink-2" />
+                        {{ c.todayReason }}
+                      </span>
+                    }
+                    @if (c.newTriggers.length) {
+                      <span class="flex flex-wrap gap-1.5">
+                        @for (t of c.newTriggers; track t.code) {
+                          <span class="new-tag inline-flex max-w-full items-start gap-1.5 rounded-md bg-accent-soft px-2.5 py-1 text-caption font-semibold text-accent-ink">
+                            <ui-icon name="sparkles" [size]="16" class="mt-0.5 shrink-0" />
+                            <span>{{ copy.childNewTag }} · {{ capitalize(vocab.label(t)) }}</span>
+                          </span>
+                        }
+                      </span>
+                    }
+                    @if (c.discoveries[0]; as first) {
+                      <span class="discovery text-body text-ink-2">{{ first }}</span>
+                    } @else {
+                      <span class="text-body text-ink-2">{{ copy.childNothingNew }}</span>
+                    }
+                    <span class="mt-auto flex w-full items-center justify-between border-t border-border pt-3 text-caption font-semibold text-ink-2">
+                      <span>{{ copy.childEpisodes(c.episodes, pro()) }}</span>
+                      <span class="inline-flex items-center gap-1 text-primary-700">
+                        Voir son suivi
+                        <ui-icon name="chevron-right" [size]="18" class="transition-transform duration-fast group-hover:translate-x-0.5" />
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+
+        <!-- Method -->
+        <div class="mt-10 max-w-[70ch]">
+          <ui-evidence [summary]="copy.methodSummary" [lines]="copy.methodLines(pro())" [source]="copy.methodSource(d.scope.episodes)" />
+        </div>
+      }
+    }
+
+    @case ('error') {
+      <ui-empty icon="wifi-off" [title]="copy.errorTitle" [text]="copy.errorText" [actionLabel]="copy.retry" actionIcon="refresh-cw" (action)="load()" />
+    }
+
+    @case ('forbidden') {
+      <ui-empty icon="lock" [title]="copy.forbiddenTitle" [text]="copy.forbiddenText" [actionLabel]="copy.forbiddenAction" actionIcon="sun" (action)="goToday()" />
+    }
+
+    @default {
+      <div role="status" [attr.aria-label]="copy.loading">
+        <ui-skeleton class="mb-8 max-w-[60ch]" [lines]="2" />
+        <ui-skeleton variant="block" height="300px" class="mb-6" />
+        <div class="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <ui-skeleton variant="block" height="280px" />
+          <div class="grid gap-4 sm:grid-cols-2">
+            @for (i of [1, 2, 3, 4]; track i) {
+              <ui-skeleton variant="block" height="160px" />
+            }
+          </div>
+        </div>
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+          <ui-skeleton variant="block" height="320px" />
+          <ui-skeleton variant="block" height="320px" />
+        </div>
+      </div>
+    }
+  }
+</div>

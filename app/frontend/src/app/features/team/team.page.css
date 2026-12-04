@@ -1,0 +1,77 @@
+.hero-title {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  font-weight: var(--fw-h1);
+  letter-spacing: -0.01em;
+}
+
+/* Comparison bars of the hero: the risk bar fills from the left, once. */
+.track {
+  height: 12px;
+  border-radius: var(--r-full);
+  background: var(--c-surface-2);
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  border-radius: var(--r-full);
+  transform-origin: left;
+  animation: team-grow var(--d-hero) var(--e-standard) 200ms both;
+}
+
+.takeaway {
+  box-shadow: inset 0 0 0 1px var(--c-border);
+}
+
+/* "Le dossier ne dit pas tout": one bar split new / known. */
+.split {
+  display: flex;
+  height: 14px;
+  gap: 3px;
+}
+.split-new,
+.split-known {
+  height: 100%;
+  border-radius: var(--r-full);
+  transform-origin: left;
+  animation: team-grow var(--d-hero) var(--e-standard) 300ms both;
+}
+.split-known {
+  box-shadow: inset 0 0 0 1px var(--c-border);
+}
+
+.fact-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+/* Sections arrive one after another, calmly (SPEC §7.5). */
+.block-in {
+  animation: relais-rise-in var(--d-slow) var(--e-standard) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.child-in {
+  animation: relais-rise-in var(--d-slow) var(--e-standard) both;
+}
+
+.discovery {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes team-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
