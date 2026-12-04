@@ -31,7 +31,7 @@ prévenu et le rappelle. L’IA fait patienter et guide ; l’humain reste celui
 - L’IA dit qu’elle appelle les secours (Relais « n’appelle jamais les secours à votre place »).
 - Le nom de la personne prévenue apparaît à l’écran de celui qui demande de l’aide (demande de Gabriel :
   « on dit pas qui on appelle » ; on dit « un accompagnateur »).
-- La démo casse sans réseau ou sans clé API.
+- La démo casse sans réseau ou sans modèle local lancé.
 - L’IA voit plus que ce que la personne a le droit de voir (Karim, chauffeur, a un résumé réduit à 3 points).
 
 ## Contraintes
@@ -39,7 +39,11 @@ prévenu et le rappelle. L’IA fait patienter et guide ; l’humain reste celui
   étiquetée ; « Une IA utile doit éclairer la décision humaine, jamais la remplacer ». Données fictives.
 - Le SPEC dit l’IA « simulée, jamais requise pour la démo », un vrai LLM étant un extra derrière un drapeau : la
   version IA est donc **derrière une configuration**, avec un **repli scripté automatique**.
-- Clé API côté serveur uniquement (jamais dans le front). Back-end C# .NET 8 → SDK officiel Anthropic C#.
+- **Pas de clé API** (Gabriel n’en a pas) : le modèle est **local**, servi par **Ollama** sur la machine du serveur
+  (`http://localhost:11434`), appelé par le back-end C# .NET 8 en HTTP (`HttpClient`, API `/api/chat` d’Ollama, sans
+  nouvelle bibliothèque). Le front ne parle jamais au modèle.
+- Machine de dev : 16 Go de RAM, 8 cœurs, pas de carte graphique dédiée → petit modèle sur processeur. Le serveur
+  déployé ne fera probablement pas tourner de modèle : en production, mode scripté.
 - Gel des fonctionnalités à 13:00 (STATUS.md) : travail local sur la branche, déploiement = décision de l’équipe.
 - Pas de test runner front ; back-end : xUnit (`CareBridgeApi.Tests`, 65 tests).
 - **Web Push** : il faut un service worker (le `sw.js` existant, enregistré **seulement en build de production** :
@@ -50,8 +54,8 @@ prévenu et le rappelle. L’IA fait patienter et guide ; l’humain reste celui
 
 ## Approches considérées
 1. **IA réelle à la voix (retenue).** Voix du navigateur (reconnaissance + synthèse vocale) ; le back-end appelle
-   Claude avec le résumé de l’enfant ; accompagnateur prévenu dans l’app ; repli scripté sans clé/réseau.
-   Coût : une clé API côté serveur ; reconnaissance vocale fiable sur Chrome Android, moins sur iPhone (d’où le champ
+   un petit modèle local (Ollama) avec le résumé de l’enfant ; proches prévenus par push ; repli scripté sans
+   modèle/réseau. Coût : Ollama à installer sur la machine ; réponses moins fiables qu’un grand modèle ; reconnaissance vocale fiable sur Chrome Android, moins sur iPhone (d’où le champ
    texte).
 2. Assistant scripté sans IA : sûr et hors ligne, mais ne comprend pas ce qu’on lui dit. Gardé comme **repli** de (1).
 3. Vrais appels téléphoniques via un service de téléphonie : le plus réaliste, mais service payant, numéros, trop
@@ -100,15 +104,16 @@ prévenu et le rappelle. L’IA fait patienter et guide ; l’humain reste celui
   - `POST /help-requests/{id}/seen` (accompagnateur) et `POST /help-requests/{id}/close` (demandeur).
   - `GET /help-requests/incoming` → demandes `open`/`seen` des enfants dont la persona courante est dans le cercle,
     sauf les siennes, avec prénom, rôle et numéro du demandeur.
-- Assistant : service `HelpAssistant`, modèle **`claude-opus-5-5`**, effort `low` (latence de conversation),
-  réponses courtes (≤ 3 phrases, consigne dans le prompt), `max_tokens` ≈ 400. Prompt système en français :
+- Assistant : service `HelpAssistant`, modèle local **`gemma3:1b`** via Ollama (choisi par Gabriel pour la
+  vitesse ; le modèle est un réglage, changeable sans code), réponses courtes (≤ 3 phrases, consigne dans le prompt,
+  `num_predict` ≈ 200), délai max 20 s puis repli scripté pour ce tour. Prompt système en français :
   rôle (assistant de Relais qui fait patienter et guide en attendant un accompagnateur humain), le résumé de l’enfant
   **tel que la persona demandeuse le voit** (`BriefService`), règles : pas de diagnostic, pas de décision à la place
   de l’adulte, dire qu’il est une IA si on demande, en cas de danger (blessure, mise en danger) dire d’appeler le
   15 / 17 / 112 et rappeler que les numéros sont à l’écran, ne jamais dire qu’il appelle les secours.
-- Configuration : `Assistant:Enabled` (bool ; **vrai en Development, faux par défaut ailleurs** : le déploiement
-  n’envoie rien à Claude tant que l’équipe ne l’active pas — choix du builder) + clé via les variables d’environnement standard du SDK
-  (`ANTHROPIC_API_KEY` ou profil `ant auth login`). Désactivé, sans clé, en erreur API, ou en refus du modèle →
+- Configuration : `Assistant:Enabled` (bool ; **vrai en Development, faux par défaut ailleurs** — choix du builder),
+  `Assistant:BaseUrl` (`http://localhost:11434`), `Assistant:Model` (`gemma3:1b`). Désactivé, Ollama absent, modèle
+  non téléchargé, délai dépassé ou réponse vide →
   **réponse scriptée** construite depuis le résumé (« À lui dire », « Ce qui l’apaise », « À éviter ») ; la réponse
   porte `mode: 'scripted'`.
 - Étiquetage : sous la conversation, « Assistant IA · ne remplace pas un professionnel » (ou « Assistant Relais ·
@@ -130,7 +135,7 @@ prévenu et le rappelle. L’IA fait patienter et guide ; l’humain reste celui
 ### Données et confidentialité
 - La conversation vit dans la page (`/aide`) et dans les requêtes ; rien n’est écrit en base ni dans les logs
   applicatifs (ne pas journaliser les messages).
-- Ce qui est envoyé à Claude : le résumé déjà visible par la persona + les messages de la conversation. Données
+- Ce qui est envoyé au modèle (local, rien ne quitte la machine) : le résumé déjà visible par la persona + les messages de la conversation. Données
   fictives de la démo.
 
 ## Laissé au builder
@@ -140,10 +145,10 @@ prévenu et le rappelle. L’IA fait patienter et guide ; l’humain reste celui
 - Nom des fichiers et découpage interne (suivre les patterns `features/*` et `Services/*` existants).
 
 ## Vérification attendue
-- Back-end : tests xUnit pour la création/notification/statuts, `incoming` par persona, le repli scripté (sans clé),
+- Back-end : tests xUnit pour la création/notification/statuts, `incoming` par persona, le repli scripté (Ollama injoignable),
   et le contenu du prompt (résumé réduit pour Karim). Suite complète verte.
 - Push : deux navigateurs (profil Valérie abonné dans l’un, Nadia demande dans l’autre) → notification système reçue,
   tap → bandeau ; souscription expirée nettoyée (test back-end).
 - Front : `ng build` ; parcours navigateur à 390 px : Nadia → `/aide`, accueil parlé, message texte → réponse,
   15/17/112 visibles ; Valérie (autre onglet) voit le bandeau, « Je rappelle » → l’écran de Nadia change de statut.
-  Sans clé : mode scripté, aucune erreur console.
+  Ollama arrêté : mode scripté, aucune erreur console. Ollama lancé : réponses du modèle, temps de réponse noté.
