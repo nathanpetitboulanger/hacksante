@@ -84,4 +84,35 @@ public class PushTests : IClassFixture<HelpFactory>
         Assert.Single(Rows(e2));
         Assert.True(_factory.Push.Sent.Count - before >= 2);
     }
+
+    [Theory]
+    [InlineData("http://push.example/abc")]
+    [InlineData("/relative/path")]
+    [InlineData("pas une adresse")]
+    public async Task Subscribe_rejects_non_https_endpoint(string endpoint)
+    {
+        var r = await _nadia.PostApiAsync("/push/subscriptions", Sub(endpoint));
+        Assert.Equal(HttpStatusCode.BadRequest, r.Status);
+        Assert.Empty(Rows(endpoint));
+    }
+
+    [Fact]
+    public async Task Subscribe_rejects_oversized_keys()
+    {
+        var e = $"https://push.example/{Guid.NewGuid():N}";
+        var r = await _nadia.PostApiAsync("/push/subscriptions",
+            new { endpoint = e, keys = new { p256dh = new string('p', 201), auth = "a" } });
+        Assert.Equal(HttpStatusCode.BadRequest, r.Status);
+        Assert.Empty(Rows(e));
+    }
+
+    [Fact]
+    public async Task Vapid_file_is_private()
+    {
+        if (OperatingSystem.IsWindows()) return;
+        (await _nadia.GetApiAsync("/push/public-key")).EnsureOk();
+        var path = Path.Combine(Path.GetDirectoryName(_factory.DbPath)!, "vapid.json");
+        Assert.True(File.Exists(path));
+        Assert.Equal(UnixFileMode.UserRead | UnixFileMode.UserWrite, File.GetUnixFileMode(path));
+    }
 }

@@ -35,7 +35,24 @@ public static class VapidKeys
 
         var keys = VapidHelper.GenerateVapidKeys();
         Directory.CreateDirectory(dbDirectory);
-        File.WriteAllText(path, JsonSerializer.Serialize(new Stored(keys.PublicKey, keys.PrivateKey)));
+        // Écriture dans un fichier temporaire privé (0600), puis déplacement atomique sans écraser.
+        var tmp = Path.Combine(dbDirectory, $"vapid.{Guid.NewGuid():N}.tmp");
+        var options = new FileStreamOptions { Mode = FileMode.CreateNew, Access = FileAccess.Write };
+        if (!OperatingSystem.IsWindows()) options.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
+        using (var fs = new FileStream(tmp, options))
+            JsonSerializer.Serialize(fs, new Stored(keys.PublicKey, keys.PrivateKey));
+        try
+        {
+            File.Move(tmp, path, overwrite: false);
+        }
+        catch (IOException) when (File.Exists(path))
+        {
+            File.Delete(tmp);   // un autre démarrage a gagné: on relit ses clés
+            var existing = JsonSerializer.Deserialize<Stored>(File.ReadAllText(path),
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            if (existing is not null) return (subject, existing.PublicKey, existing.PrivateKey);
+            throw;
+        }
         return (subject, keys.PublicKey, keys.PrivateKey);
     }
 }

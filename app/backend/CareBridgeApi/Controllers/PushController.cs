@@ -45,9 +45,11 @@ public class PushController : RelaisControllerBase
     public async Task<IActionResult> Subscribe([FromBody] PushSubscriptionRequest body, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(body.Endpoint) || body.Endpoint.Length > 2048
-            || string.IsNullOrWhiteSpace(body.Keys?.P256dh) || string.IsNullOrWhiteSpace(body.Keys?.Auth))
+            || !Uri.TryCreate(body.Endpoint, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps
+            || string.IsNullOrWhiteSpace(body.Keys?.P256dh) || body.Keys.P256dh.Length > 200
+            || string.IsNullOrWhiteSpace(body.Keys.Auth) || body.Keys.Auth.Length > 100)
             return Problem(statusCode: StatusCodes.Status400BadRequest, title: "Requête invalide",
-                detail: "Abonnement incomplet.");
+                detail: "Abonnement invalide: adresse https et clés requises.");
 
         var row = await _db.PushEndpoints.FirstOrDefaultAsync(e => e.Endpoint == body.Endpoint, ct);
         if (row is null)
