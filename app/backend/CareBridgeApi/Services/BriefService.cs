@@ -45,6 +45,8 @@ public class BriefService : IBriefService
         items.Add(HelpsItem(f, ranked, expert));
         items.Add(AvoidItem(f, past, expert));
         if (!transport) items.Add(NowItem(f, past));
+        // Expert labels are lowercase Excel `libelle` ("mutisme et repli"): items start with a capital.
+        foreach (var item in items) item.Text = FrenchText.Capitalize(item.Text);
 
         var top = ranked.Select(r => _vocab.Find(r.Code, "DESESCALADE")).FirstOrDefault(e => !string.IsNullOrEmpty(e?.Say));
         var words = InsightsService.InTheirWords(f).FirstOrDefault();
