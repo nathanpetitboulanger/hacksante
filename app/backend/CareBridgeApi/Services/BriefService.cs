@@ -196,7 +196,7 @@ public class BriefService : IBriefService
         {
             var label = f.GLabel(_vocab, p.Code, "DESESCALADE");
             var tried = p.Stat.Tried > 0
-                ? $"a aidé {Fr.Ratio(p.Stat.Helped, p.Stat.Tried, expert)}, au DITEP et à la maison"
+                ? $"a aidé {Fr.Ratio(p.Stat.Helped, p.Stat.Tried, expert)}, {WhereTried(f, p.Code)}"
                 : "pas encore essayé dans les épisodes";
             return $"« {label} » : {tried}{(p.FromFile ? ", noté dans son dossier" : "")}.";
         }));
@@ -209,6 +209,18 @@ public class BriefService : IBriefService
             Icon = picks.Count > 0 ? _vocab.Find(picks[0].Code, "DESESCALADE")?.Icon ?? "heart-handshake" : "heart-handshake",
             Tone = "calm",
         };
+    }
+
+    /// <summary>
+    /// Where the counted tries happened, from the episodes this audience sees: the driver's figures only hold DITEP
+    /// episodes, so his brief must not say « à la maison ».
+    /// </summary>
+    private static string WhereTried(ChildFacts f, string code)
+    {
+        var tried = f.Episodes.Where(e => ChildFacts.Codes(e.StrategyCodes).Contains(code)).ToList();
+        var atDitep = tried.Any(ChildFacts.AtDitep);
+        var offSite = tried.Any(e => !ChildFacts.AtDitep(e));
+        return atDitep && offSite ? "au DITEP et à la maison" : offSite ? "à la maison" : "au DITEP";
     }
 
     // 4. À éviter ---------------------------------------------------------------------

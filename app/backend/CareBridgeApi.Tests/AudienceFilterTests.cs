@@ -113,6 +113,10 @@ public class AudienceFilterTests : IClassFixture<RelaisFactory>
             Assert.False(raw.Contains("\"source\":\"FAMILLE\"", StringComparison.Ordinal), $"{path} contains a family note");
             Assert.False(raw.Contains("À la maison", StringComparison.Ordinal), $"{path} mentions « À la maison »");
         }
+        // His brief's counts are DITEP-only, so its evidence must not say they happened at home either.
+        var karimBrief = (await _karim.GetApiAsync("/children/J067/brief")).EnsureOk().Raw;
+        Assert.False(karimBrief.Contains("à la maison", StringComparison.OrdinalIgnoreCase), "Karim's brief mentions « à la maison »");
+        Assert.Contains("au DITEP", karimBrief);
 
         // The driver still gets the DITEP journal, including today's hero episode.
         var karimEpisodes = (await _karim.GetApiAsync("/children/J067/episodes")).EnsureOk().J.Items().ToList();
