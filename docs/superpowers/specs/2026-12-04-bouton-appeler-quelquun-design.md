@@ -35,3 +35,16 @@ console ; à 1440 px : bouton absent.
 
 **Gel des fonctionnalités :** STATUS.md fixe un gel à 13:00 ce jour ; ce changement reste local sur la branche,
 le déploiement est une décision de l'équipe.
+
+## Révision 1 (2026-12-04) — « Je veux de l’aide », appel direct
+Retour de Gabriel : la feuille listait tout le cercle ; il veut **un seul bouton qui appelle directement**, avec
+deux versions selon qui utilise l’app (le parent appelle l’expert, les professionnels appellent la personne de contact).
+
+- **Libellé :** « Je veux de l’aide » (demandé). Sous-ligne « Appeler <prénom> » (choix du builder : savoir qui va
+  décrocher ; à retirer si non voulu).
+- **Qui :** `brief.whoToCall[0]`, déjà ordonné par le backend et déjà affiché dans la carte « Qui appeler » :
+  Nadia → Valérie (référente), Karim → Nadia, Valérie → Nadia.
+- **Action :** lien `tel:` direct (le téléphone ouvre le composeur avec le numéro), plus de feuille dans le cas normal.
+- **Chargement :** bouton grisé « Je veux de l’aide », non cliquable.
+- **Aucun contact ou erreur de chargement :** le bouton ouvre la feuille existante (message vide + 15 · 17 · 112).
+- Toujours téléphone seulement (`md:hidden`), centré sous la salutation.

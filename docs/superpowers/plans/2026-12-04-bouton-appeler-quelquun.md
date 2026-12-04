@@ -54,3 +54,12 @@
 git add app/frontend/src/app/features/today/
 git commit -m "frontend: bouton « Appeler quelqu’un » centré sur Aujourd’hui, téléphone seulement (ouvre Qui appeler ?)"
 ```
+
+### Task 2: Révision « Je veux de l’aide » — appel direct (spec, Révision 1)
+
+**Files:** `today.copy.ts` (replace `callSomeone` by `helpCta`, `helpCall(name)`, `helpAria(name, phone)` in their own block), `today.page.ts` (`helpContact = computed(() => callContacts()[0] ?? null)`, `briefLoading`, import `telHref`), `today.page.html` (three-way branch).
+
+- [ ] **Step 1:** template: loading → disabled `ui-button` « Je veux de l’aide »; `helpContact()` → `<a [href]="tel(c.phone)">` styled as `ui-button` lg primary, two lines (« Je veux de l’aide » / « Appeler Valérie »), `aria-label` = `helpAria`; else → `ui-button` opening the existing sheet.
+- [ ] **Step 2:** `npx ng build` → « Application bundle generation complete ».
+- [ ] **Step 3:** browser at 390 px: Nadia → `href="tel:0600000001"` « Appeler Valérie »; Karim → `tel:0600000005` « Appeler Nadia »; Slow 3G → disabled while loading; 1440 px hidden; 0 console errors.
+- [ ] **Step 4:** commit `frontend: « Je veux de l’aide » appelle directement le premier contact (téléphone seulement)`.
