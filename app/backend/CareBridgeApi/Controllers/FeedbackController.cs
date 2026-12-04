@@ -91,7 +91,7 @@ public class FeedbackController : RelaisControllerBase
             Feedback = ToDto(row, names),
             Thanks = await ThanksAsync(child, persona, ct),
             TomorrowTip = await TipAsync(child, date, ct),
-            MemoryProposal = await MemoryProposalAsync(child, ct),
+            MemoryProposal = await MemoryProposalAsync(child, tired, ct),
         });
     }
 
@@ -128,7 +128,7 @@ public class FeedbackController : RelaisControllerBase
         await _day.GetTipAsync(child.ChildId, date, ct) ?? new TipDto();
 
     /// <summary>"Relais a remarqué : …" when the same tag is in ≥ 3 of the last 7 feedbacks (not saved: the user decides).</summary>
-    private async Task<MemoryNoteDto?> MemoryProposalAsync(ChildProfile child, CancellationToken ct)
+    private async Task<MemoryNoteDto?> MemoryProposalAsync(ChildProfile child, List<string> tiredNow, CancellationToken ct)
     {
         var recent = await _db.EveningFeedbacks.AsNoTracking()
             .Where(f => f.ChildId == child.ChildId)
@@ -143,21 +143,54 @@ public class FeedbackController : RelaisControllerBase
             .Where(x => x.Count >= PatternThreshold)
             .OrderByDescending(x => x.Count).ThenBy(x => x.Code)
             .FirstOrDefault();
-        if (repeated.Code is null) return null;
-
-        var label = _vocab.Label(repeated.Code, "DECLENCHEUR");
-        var text = $"{UpperFirst(child.FirstName)} réagit souvent {ReactsTo(repeated.Code, label)}.";
-        if (await _db.MemoryNotes.AnyAsync(m => m.ChildId == child.ChildId && m.Text == text, ct)) return null;
-        return new MemoryNoteDto
+        if (repeated.Code is not null)
         {
-            Id = 0,
-            Text = text,
-            Kind = "ai",
-            Source = $"Relais (IA) · d'après {repeated.Count} de vos {recent.Count} derniers retours",
-            CreatedOn = _clock.LiveNow,
-            Pinned = false,
-        };
+            var label = _vocab.Label(repeated.Code, "DECLENCHEUR");
+            var text = $"{UpperFirst(child.FirstName)} réagit souvent {ReactsTo(repeated.Code, label)}.";
+            if (!await _db.MemoryNotes.AnyAsync(m => m.ChildId == child.ChildId && m.Text == text, ct))
+                return Proposal(text, $"Relais (IA) · d'après {repeated.Count} de vos {recent.Count} derniers retours");
+        }
+        return await TiredProposalAsync(child, tiredNow, ct);
     }
+
+    /// <summary>
+    /// "Axel est souvent fatigué à midi." when the same slot is marked tired in ≥ 3 feedbacks of the
+    /// last 14 days (the window the day ribbon uses for "Fatigue notée N soirs à ce moment").
+    /// Only slots marked tired in the feedback just sent: the proposal follows what the parent said tonight.
+    /// </summary>
+    private async Task<MemoryNoteDto?> TiredProposalAsync(ChildProfile child, List<string> tiredNow, CancellationToken ct)
+    {
+        var from = _clock.Today.AddDays(-13);
+        var rows = await _db.EveningFeedbacks.AsNoTracking()
+            .Where(f => f.ChildId == child.ChildId && f.Date >= from && f.Date <= _clock.Today)
+            .Select(f => f.TiredSlots)
+            .ToListAsync(ct);
+        var repeated = rows
+            .SelectMany(t => PersonaContext.SplitCodes(t).Distinct())
+            .Where(tiredNow.Contains)
+            .GroupBy(t => t)
+            .Select(g => (Slot: g.Key, Count: g.Count()))
+            .Where(x => x.Count >= PatternThreshold)
+            .OrderByDescending(x => x.Count).ThenBy(x => x.Slot)
+            .ToList();
+        foreach (var (slot, count) in repeated)
+        {
+            var text = $"{UpperFirst(child.FirstName)} est souvent fatigué{Fr.E(child.Sex)} {Fr.SlotWhen(slot)}.";
+            if (await _db.MemoryNotes.AnyAsync(m => m.ChildId == child.ChildId && m.Text == text, ct)) continue;
+            return Proposal(text, $"Relais (IA) · fatigue notée {count} soirs ces deux dernières semaines");
+        }
+        return null;
+    }
+
+    private MemoryNoteDto Proposal(string text, string source) => new()
+    {
+        Id = 0,
+        Text = text,
+        Kind = "ai",
+        Source = source,
+        CreatedOn = _clock.LiveNow,
+        Pinned = false,
+    };
 
     private async Task<Dictionary<string, string>> PersonaNamesAsync(CancellationToken ct) =>
         await _db.Personas.AsNoTracking().ToDictionaryAsync(p => p.PersonaId, p => p.FirstName, ct);
