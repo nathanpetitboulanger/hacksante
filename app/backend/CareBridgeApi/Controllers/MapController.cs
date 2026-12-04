@@ -12,11 +12,15 @@ public class MapController : RelaisControllerBase
 
     public MapController(IMapService map) => _map = map;
 
+    /// <summary>
+    /// Site plan + geo map. <paramref name="scope"/>: <c>child</c> (default, this child's episodes) or <c>ditep</c>
+    /// (establishment totals on the site plan, thresholds 20 / 50, spec §4.3).
+    /// </summary>
     [HttpGet("children/{id}/map")]
-    public async Task<ActionResult<MapDto>> Map(string id, CancellationToken ct)
+    public async Task<ActionResult<MapDto>> Map(string id, [FromQuery] string? scope = null, CancellationToken ct = default)
     {
         if (ForbidChild(id) is { } denied) return denied;
-        var dto = await _map.GetMapAsync(id, ct);
+        var dto = await _map.GetMapAsync(id, string.Equals(scope, "ditep", StringComparison.OrdinalIgnoreCase), ct);
         return dto is null ? NotFoundProblem("Enfant introuvable.") : Ok(dto);
     }
 
