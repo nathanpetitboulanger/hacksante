@@ -1,8 +1,31 @@
-// French copy of a forum thread (SPEC §4.8). The feature worker owns and extends it.
+// French copy of a forum thread (SPEC §4.8, §7.7).
+import { NNBSP } from '../../core/fr';
+
 export const POST_COPY = {
   pageTitle: 'Échange',
-  title: 'Échange',
-  lead: (id: string) => `Échange n° ${id}`,
-  note: 'La question, les réponses et le bouton « Ça m’a aidé » arrivent ici.',
   back: 'Retour à l’entraide',
+  situationLabel: 'La situation',
+  trigger: 'Ce qui déclenche',
+  age: 'Âge',
+  place: 'Lieu',
+  like: 'Ça m’a aidé',
+  repliesTitle: (n: number) => (n === 0 ? 'Pas encore de réponse' : n === 1 ? '1 réponse' : `${n} réponses`),
+  repliesHint: 'Les plus utiles en premier.',
+  noReplies: 'Soyez la première personne à répondre.',
+  idea: 'Idée',
+  evidenceNovice: (count: string) => `A apaisé la situation ${count}`,
+  evidenceExpert: (count: string) => `Désescalade réussie${NNBSP}: ${count}`,
+  evidenceSource: 'D’après les situations du jeu de données',
+  yourReply: 'Votre réponse',
+  postedAs: (name: string) => `Vous répondez en tant que ${name}.`,
+  placeholder: 'Ce qui a marché chez vous, ou un mot de soutien…',
+  send: 'Répondre',
+  sending: 'Envoi…',
+  sent: 'Merci. Votre réponse est en ligne.',
+  justPosted: 'à l’instant',
+  emptyReply: 'Écrivez quelques mots avant d’envoyer.',
+  replyError: 'Votre réponse n’est pas partie. Réessayez dans un instant.',
+  notFoundTitle: 'Cet échange n’existe plus.',
+  notFoundText: 'Il a peut-être été retiré. Les autres échanges vous attendent.',
+  likeError: `Votre «${NNBSP}Ça m’a aidé${NNBSP}» n’est pas passé. Réessayez dans un instant.`,
 } as const;
