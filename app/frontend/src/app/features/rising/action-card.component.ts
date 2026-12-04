@@ -48,7 +48,10 @@ import { RISING_COPY } from './rising.copy';
       }
 
       @if (vocab.isExpert() && action().label) {
-        <p class="mt-3 text-caption text-ink-2">{{ action().label }} · <span class="font-mono">{{ action().code }}</span></p>
+        <p class="mt-3 min-w-0 text-caption text-ink-2">
+          <span class="block">{{ action().label }}</span>
+          <span class="code-ref block font-mono text-ink-3">{{ action().code }}</span>
+        </p>
       }
 
       <ui-evidence class="mt-2" [lines]="whyLines()" [source]="copy.evidenceSource" />
@@ -67,6 +70,7 @@ import { RISING_COPY } from './rising.copy';
   `,
   styles: `
     .action-text { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 800; letter-spacing: -0.01em; color: var(--c-ink); }
+    .code-ref { overflow-wrap: anywhere; }
     .say { background: color-mix(in srgb, var(--c-primary-500) 12%, transparent); border-left: 4px solid var(--c-primary-500); }
     .src-child { background: var(--c-calm-soft); color: var(--c-calm-ink); }
     :host-context([data-theme='calm-dark']) .src-child { background: color-mix(in srgb, var(--c-calm) 26%, var(--c-surface)); color: var(--c-ink); }

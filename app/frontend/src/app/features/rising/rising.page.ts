@@ -173,7 +173,7 @@ const LG = '(min-width: 1024px)';
                         <span class="block text-body-lg font-bold leading-snug text-ink">{{ a.action }}</span>
                         <span class="block text-caption text-ink-2">{{ a.why }}</span>
                         @if (vocab.isExpert()) {
-                          <span class="mt-0.5 block text-caption text-ink-3">{{ a.label }} · <span class="font-mono">{{ a.code }}</span></span>
+                          <span class="mt-0.5 block min-w-0 text-caption text-ink-3">{{ a.label }}<span class="block font-mono [overflow-wrap:anywhere]">{{ a.code }}</span></span>
                         }
                       </span>
                       @if (triedState(a.code); as t) {
