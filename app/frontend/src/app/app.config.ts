@@ -27,7 +27,11 @@ export const appConfig: ApplicationConfig = {
       withViewTransitions({
         skipInitialTransition: true,
         onViewTransitionCreated: ({ transition }) => {
-          if (prefersReducedMotion()) transition.skipTransition();
+          if (prefersReducedMotion()) {
+            // A skipped transition rejects `ready`; swallow it so it is not an uncaught error.
+            transition.ready.catch(() => undefined);
+            transition.skipTransition();
+          }
         },
       }),
     ),
