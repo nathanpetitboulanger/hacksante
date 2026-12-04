@@ -66,6 +66,7 @@ builder.Services.AddScoped<IGuidanceService, GuidanceService>();
 builder.Services.AddScoped<IMapService, MapService>();
 builder.Services.AddScoped<ICrisisService, CrisisService>();
 builder.Services.AddScoped<IForumService, ForumService>();
+builder.Services.AddScoped<ITeamService, TeamService>();
 
 // CORS for the Angular dev server
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()

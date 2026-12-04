@@ -979,6 +979,72 @@ export interface LikeResultDto {
 }
 
 // ---------------------------------------------------------------------------
+// Team (P2-1): establishment insights for the referent, GET /team/insights
+// ---------------------------------------------------------------------------
+
+/** What the whole Excel incident journal teaches (referent only). Every number is computed live. */
+export interface TeamInsightsDto {
+  scope: TeamScopeDto;
+  /** Crisis broke out: risk = first adult did not know the child, baseline = knew them. */
+  knowsChild: TeamComparisonDto;
+  /** Identified triggers (NON_IDENTIFIE excluded) that are not in the child's file. */
+  newTriggers: RatioDto;
+  familyInformed: RatioDto;
+  /** Episodes with at least one early sign observed. */
+  earlySigns: RatioDto;
+  medianMinutesCalmed?: number;
+  medianMinutesBrokeOut?: number;
+  /** Crisis broke out: risk = fewer staff present than planned, baseline = full team. */
+  staffing: TeamComparisonDto;
+  /** Strategies that calm best (polarity "do", tried ≥ 10), best first. */
+  bestStrategies: StrategyStatDto[];
+  /** Counter-productive strategies (polarity "avoid", tried ≥ 10), worst first. */
+  avoidStrategies: StrategyStatDto[];
+  /** Establishment week: weekday 1..5 × slot, non-empty cells. */
+  heatmap: HeatmapCellDto[];
+  /** Places at the DITEP, most episodes first. */
+  byPlace: TeamPlaceDto[];
+  /** Most frequent identified triggers. */
+  topTriggers: CodeCountDto[];
+  /** The referent's children (all sources), most worrying first. */
+  children: TeamChildDto[];
+}
+
+export interface TeamScopeDto {
+  episodes: number;
+  children: number;
+  childrenWithEpisodes: number;
+  staff: number;
+  from?: IsoDate;
+  to?: IsoDate;
+}
+
+export interface RatioDto {
+  count: number;
+  of: number;
+  /** 0..1 */
+  rate: number;
+}
+
+export interface TeamComparisonDto {
+  risk: RatioDto;
+  baseline: RatioDto;
+}
+
+export interface TeamPlaceDto extends CodeCountDto {
+  brokeOut: number;
+}
+
+export interface TeamChildDto extends ChildSummaryDto {
+  /** Episodes this year, every source. */
+  episodes: number;
+  /** Triggers seen at least twice and not in the child's file ("nouveau"). */
+  newTriggers: CodeCountDto[];
+  /** "Ce que le dossier ne dit pas encore" sentences (at most 2). */
+  discoveries: string[];
+}
+
+// ---------------------------------------------------------------------------
 // Errors (RFC 7807)
 // ---------------------------------------------------------------------------
 

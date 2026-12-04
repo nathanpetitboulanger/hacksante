@@ -967,3 +967,75 @@ public class LikeResultDto
     public int Likes { get; set; }
     public bool LikedByMe { get; set; }
 }
+
+// ---------------------------------------------------------------------------
+// Team (P2-1): establishment insights for the referent, GET /team/insights
+// ---------------------------------------------------------------------------
+
+/// <summary>What the whole Excel incident journal teaches (referent only). Every number is computed live.</summary>
+public class TeamInsightsDto
+{
+    public TeamScopeDto Scope { get; set; } = new();
+    /// <summary>Crisis broke out (PASSAGE_A_LACTE): risk = first adult did not know the child, baseline = knew them.</summary>
+    public TeamComparisonDto KnowsChild { get; set; } = new();
+    /// <summary>Identified triggers (NON_IDENTIFIE excluded) that are not in the child's file.</summary>
+    public RatioDto NewTriggers { get; set; } = new();
+    public RatioDto FamilyInformed { get; set; } = new();
+    /// <summary>Episodes with at least one early sign observed.</summary>
+    public RatioDto EarlySigns { get; set; } = new();
+    public double? MedianMinutesCalmed { get; set; }
+    public double? MedianMinutesBrokeOut { get; set; }
+    /// <summary>Crisis broke out: risk = fewer staff present than planned, baseline = full team.</summary>
+    public TeamComparisonDto Staffing { get; set; } = new();
+    /// <summary>Strategies that calm best (polarity "do", tried ≥ 10), best first.</summary>
+    public List<StrategyStatDto> BestStrategies { get; set; } = new();
+    /// <summary>Counter-productive strategies (polarity "avoid", tried ≥ 10), worst first.</summary>
+    public List<StrategyStatDto> AvoidStrategies { get; set; } = new();
+    /// <summary>Establishment week: weekday 1..5 × slot, non-empty cells.</summary>
+    public List<HeatmapCellDto> Heatmap { get; set; } = new();
+    /// <summary>Places at the DITEP, most episodes first.</summary>
+    public List<TeamPlaceDto> ByPlace { get; set; } = new();
+    /// <summary>Most frequent identified triggers; `inFile` unset.</summary>
+    public List<CodeCountDto> TopTriggers { get; set; } = new();
+    /// <summary>The referent's children (all sources), most worrying first.</summary>
+    public List<TeamChildDto> Children { get; set; } = new();
+}
+
+public class TeamScopeDto
+{
+    public int Episodes { get; set; }
+    public int Children { get; set; }
+    public int ChildrenWithEpisodes { get; set; }
+    public int Staff { get; set; }
+    public DateOnly? From { get; set; }
+    public DateOnly? To { get; set; }
+}
+
+public class RatioDto
+{
+    public int Count { get; set; }
+    public int Of { get; set; }
+    /// <summary>0..1</summary>
+    public double Rate { get; set; }
+}
+
+public class TeamComparisonDto
+{
+    public RatioDto Risk { get; set; } = new();
+    public RatioDto Baseline { get; set; } = new();
+}
+
+public class TeamPlaceDto : CodeCountDto
+{
+    public int BrokeOut { get; set; }
+}
+
+public class TeamChildDto : ChildSummaryDto
+{
+    /// <summary>Episodes this year, every source.</summary>
+    public int Episodes { get; set; }
+    /// <summary>Triggers seen at least twice and not in the child's file ("nouveau").</summary>
+    public List<CodeCountDto> NewTriggers { get; set; } = new();
+    /// <summary>"Ce que le dossier ne dit pas encore" sentences (at most 2).</summary>
+    public List<string> Discoveries { get; set; } = new();
+}
