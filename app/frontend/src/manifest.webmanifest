@@ -1,0 +1,38 @@
+{
+  "$comment": "Web app manifest. JSON cannot read CSS variables: theme_color = --c-primary-700 and background_color = --c-bg from src/styles/tokens.css (the one allowed hex exception besides static SVG/PNG assets). Keep them in sync.",
+  "id": "/",
+  "name": "Relais",
+  "short_name": "Relais",
+  "description": "Ce que savent ceux qui connaissent l’enfant, pour l’adulte qui est seul avec lui.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/aujourdhui",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#125C55",
+  "background_color": "#FBF8F3",
+  "categories": ["health", "medical", "lifestyle"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ça monte",
+      "short_name": "Ça monte",
+      "description": "Une action à essayer tout de suite",
+      "url": "/ca-monte",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Veille",
+      "short_name": "Veille",
+      "description": "Relais veille pour vous",
+      "url": "/veille",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
