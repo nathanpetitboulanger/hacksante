@@ -43,7 +43,7 @@ const TONE_DOT: Record<string, string> = {
           <p class="mb-3 text-body text-ink-2" aria-live="polite">
             {{ filtered().length === total() ? copy.lead(total()) : copy.leadFiltered(filtered().length, total()) }}
           </p>
-          <div class="grid grid-cols-3 gap-2 lg:grid-cols-1 lg:gap-3">
+          <div class="grid grid-cols-3 items-end gap-2 lg:grid-cols-1 lg:gap-3">
             @for (f of filters(); track f.key) {
               <label class="flex min-w-0 flex-col gap-1">
                 <span class="text-caption font-bold text-ink-2">{{ f.label }}</span>
