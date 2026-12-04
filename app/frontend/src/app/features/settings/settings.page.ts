@@ -7,6 +7,8 @@ import { MetaApi } from '../../core/api/meta.api';
 import { HealthCountsDto, SettingsDto, TrainingLevel } from '../../core/api/models';
 import { SettingsApi } from '../../core/api/settings.api';
 import { SettingsService } from '../../core/settings.service';
+import { PwaInstallService } from '../../core/pwa';
+import { PresentationService } from '../../shell/presentation.service';
 import { capitalize, frPunct } from '../../core/fr';
 import { typo } from '../welcome/typo';
 import { MetaStore } from '../../core/meta.store';
@@ -159,6 +161,39 @@ const EXAMPLE_SIGN = 'PRE_MUTISME_REPLI';
             </section>
           </ui-card>
 
+          <!-- The application: install (when the browser offers it) and the presentation frame (wide screens) -->
+          @if (pwa.canInstall() || presentation.available()) {
+            <ui-card class="enter" padding="md" style="animation-delay: 180ms">
+              <section aria-labelledby="app-title">
+                <div class="mb-1 flex items-center gap-2 px-1 pt-1">
+                  <ui-icon name="smartphone" [size]="22" class="text-primary-700" />
+                  <h2 id="app-title">{{ copy.app.title }}</h2>
+                </div>
+                @if (pwa.canInstall()) {
+                  <div class="flex flex-col gap-3 px-1 py-3 sm:flex-row sm:items-center">
+                    <span class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700 sm:inline-flex" aria-hidden="true">
+                      <ui-icon name="download" [size]="22" />
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-body font-bold text-ink">{{ copy.app.install }}</p>
+                      <p class="text-caption text-ink-2">{{ copy.app.installText }}</p>
+                    </div>
+                    <ui-button variant="primary" icon="download" (click)="install()">{{ copy.app.installButton }}</ui-button>
+                  </div>
+                }
+                @if (presentation.available()) {
+                  <app-switch-row
+                    [icon]="copy.app.frame.icon"
+                    [title]="copy.app.frame.title"
+                    [text]="copy.app.frame.text"
+                    [checked]="presentation.enabled()"
+                    (checkedChange)="presentation.set($event)"
+                  />
+                }
+              </section>
+            </ui-card>
+          }
+
           <!-- About the data -->
           <ui-card class="enter" padding="lg" style="animation-delay: 200ms">
             <section aria-labelledby="about-title">
@@ -266,6 +301,8 @@ export class SettingsPage {
   private readonly metaApi = inject(MetaApi);
   private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
+  protected readonly pwa = inject(PwaInstallService);
+  protected readonly presentation = inject(PresentationService);
 
   protected readonly copy = SETTINGS_COPY;
   protected readonly vocabOptions = [...SETTINGS_COPY.vocab.options];
@@ -306,6 +343,10 @@ export class SettingsPage {
 
   protected setConsent(key: ConsentKey, value: boolean): void {
     this.settingsService.patch({ consents: { ...this.session.settings().consents, [key]: value } });
+  }
+
+  protected async install(): Promise<void> {
+    if (await this.pwa.install()) this.toast.success(this.copy.app.installed);
   }
 
   protected changeProfile(): void {

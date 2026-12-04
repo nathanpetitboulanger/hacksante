@@ -56,6 +56,19 @@ export const SETTINGS_COPY = {
     },
   },
 
+  app: {
+    title: 'L’application',
+    install: 'Installer l’application',
+    installText: 'Relais s’ouvre alors depuis l’écran d’accueil, comme une application.',
+    installButton: 'Installer',
+    installed: 'Relais est installé. Retrouvez-le sur votre écran d’accueil.',
+    frame: {
+      icon: 'monitor-smartphone',
+      title: 'Présentation : cadre téléphone',
+      text: 'Sur un ordinateur ou un projecteur, Relais s’affiche dans un téléphone, au centre de l’écran.',
+    },
+  },
+
   demo: {
     title: 'Démonstration',
     reset: 'Réinitialiser la démo',
