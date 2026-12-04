@@ -13,7 +13,9 @@ import { IconComponent } from './icon.component';
   host: {
     class: 'flex items-center justify-center gap-1.5 bg-accent-soft px-4 text-caption font-semibold text-accent-ink',
     style: 'min-height: var(--banner-h)',
-    role: 'note',
+    // A labelled region (landmark): screen-reader users find it, and all content sits in a landmark.
+    role: 'region',
+    'aria-label': 'Avertissement',
   },
   template: `
     <ui-icon name="flask-conical" [size]="14" [stroke]="2" />
