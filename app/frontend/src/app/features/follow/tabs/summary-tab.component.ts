@@ -123,10 +123,14 @@ import { PendingReviewComponent } from '../pending-review.component';
           @if (store.brief(); as b) {
             <app-follow-brief-card class="anim" [brief]="b" [childName]="p.firstName" />
           }
+        </div>
 
+        <!-- side column -->
+        <div class="flex min-w-0 flex-col gap-5">
+          <!-- safety first in the side column (balances the two columns on desktop) -->
           @if (store.brief()?.vigilance; as v) {
             <ui-card tone="watch" padding="md" class="anim">
-              <div class="flex gap-3">
+              <div class="flex items-start gap-3">
                 <ui-icon name="heart-pulse" [size]="24" class="mt-0.5" />
                 <div>
                   <p class="font-bold">{{ copy.vigilance }}</p>
@@ -135,10 +139,7 @@ import { PendingReviewComponent } from '../pending-review.component';
               </div>
             </ui-card>
           }
-        </div>
 
-        <!-- side column -->
-        <div class="flex min-w-0 flex-col gap-5">
           @if (store.isReferent()) {
             <app-follow-home-feedback class="anim" [feedbacks]="store.feedbacks()" />
           }

@@ -93,7 +93,7 @@ interface FeedQuery {
           </label>
 
           <!-- Sort -->
-          <ui-segmented class="mb-2" [label]="copy.sortLabel" [options]="sortOptions()" [value]="sort()" (valueChange)="setSort($any($event))" />
+          <ui-segmented class="sort-seg mb-2" [label]="copy.sortLabel" [options]="sortOptions()" [value]="sort()" (valueChange)="setSort($any($event))" />
           <p class="mb-4 flex items-center gap-1.5 px-1 text-caption text-ink-2" aria-live="polite">
             @if (sort() === 'foryou') {
               <ui-icon name="sparkles" [size]="16" class="text-accent-ink" />
@@ -205,6 +205,13 @@ interface FeedQuery {
     .aside {
       position: sticky;
       top: calc(var(--banner-h) + var(--header-h) + var(--sp-6));
+    }
+    /* Phones: keep « Les plus utiles » whole (three equal thirds of 358 px). */
+    @media (max-width: 479px) {
+      :host ::ng-deep .sort-seg [role='radio'] {
+        padding-inline: 2px;
+        letter-spacing: -0.01em;
+      }
     }
     .search input::-webkit-search-cancel-button {
       display: none;

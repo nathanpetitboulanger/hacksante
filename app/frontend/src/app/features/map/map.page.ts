@@ -47,7 +47,15 @@ type MapTab = 'ditep' | 'lieux';
           <div class="flex flex-col gap-4">
             <ui-skeleton variant="block" height="168px" />
           </div>
-          <div class="sk-plan"><ui-skeleton variant="block" height="100%" /></div>
+          <div class="flex flex-col gap-4">
+            <ui-skeleton class="lg:hidden" variant="line" width="80%" />
+            <!-- The site plan's own rooms, so the plan settles in without a jump -->
+            <div class="sk-plan">
+              @for (r of skRooms; track $index) {
+                <ui-skeleton variant="block" height="100%" [style.grid-column]="'span ' + r" />
+              }
+            </div>
+          </div>
         </div>
         <p class="sr-only" role="status">Chargement de la carte…</p>
       }
@@ -57,7 +65,14 @@ type MapTab = 'ditep' | 'lieux';
     /* fill-mode backwards: no transform left behind (it would trap the fixed sheets) */
     .page-in, .tab-in { animation: relais-rise-in var(--d-base) var(--e-standard) backwards; }
     .sk-grid { display: flex; flex-direction: column; gap: var(--sp-5); }
-    .sk-plan { width: 100%; max-width: 520px; margin-inline: auto; aspect-ratio: 360 / 520; }
+    .sk-plan {
+      width: 100%; max-width: 520px; margin-inline: auto; aspect-ratio: 360 / 520;
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: 1.1fr .45fr 1fr 1.25fr .9fr .7fr; gap: var(--sp-3);
+      padding: var(--sp-4); border-radius: var(--r-xl); background: var(--c-surface); border: 1px solid var(--c-border);
+    }
+    /* Phones: the plan first (the play dock sits at the bottom of the real screen). */
+    @media (max-width: 1023px) { .sk-grid > :first-child { order: 2; } }
     @media (min-width: 1024px) {
       .sk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: var(--sp-8); }
       .sk-grid > :first-child { order: 2; }
@@ -66,6 +81,8 @@ type MapTab = 'ditep' | 'lieux';
 })
 export class MapPage {
   protected readonly copy = MAP_COPY;
+  /** Column spans (out of 12) of the site plan's rooms, row by row, for the skeleton. */
+  protected readonly skRooms = [6, 6, 12, 6, 3, 3, 7, 5, 5, 4, 3, 6, 6];
   private readonly api = inject(MapApi);
   private readonly session = inject(SessionStore);
   private readonly route = inject(ActivatedRoute);
