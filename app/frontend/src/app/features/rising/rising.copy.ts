@@ -44,7 +44,7 @@ export const RISING_COPY = {
 
   unknownChild: 'Un enfant que je ne connais pas',
   unknownChildHint: 'Des conseils généraux, selon son âge.',
-  ageTitle: 'Quel âge a-t-il, à peu près ?',
+  ageTitle: 'Quel âge a-\u2060t-\u2060il, à peu près ?',
   ageLead: 'Relais propose ce qui marche le plus souvent à cet âge.',
   ageBands: [
     { id: '6-10', label: '6 à 10 ans' },

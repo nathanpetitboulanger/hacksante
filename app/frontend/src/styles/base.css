@@ -210,6 +210,22 @@ h3,
 .t-num {
   font-variant-numeric: tabular-nums;
 }
+/* Headings break into even lines; running text avoids a lone last word (no widows). */
+h1,
+h2,
+h3,
+.t-h1,
+.t-h2,
+.t-h3,
+.t-display {
+  text-wrap: balance;
+}
+p,
+li,
+blockquote,
+figcaption {
+  text-wrap: pretty;
+}
 ::selection {
   background: var(--c-primary-100);
   color: var(--c-ink);

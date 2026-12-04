@@ -33,7 +33,7 @@ const LEVELS: Level[] = ['tension', 'watch', 'calm'];
     <div class="content-wrap py-6 md:py-10">
       <header class="enter mb-5 md:mb-8">
         <p class="t-eyebrow mb-2">{{ copy.eyebrow[audience()] }}</p>
-        <h1 class="t-display mb-2">{{ copy.title }}</h1>
+        <h1 class="t-display mb-2 text-wrap">{{ copy.title }}</h1>
         <p class="max-w-[40rem] text-body-lg text-ink-2">{{ copy.lead[audience()] }}</p>
       </header>
 

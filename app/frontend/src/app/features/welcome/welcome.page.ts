@@ -60,13 +60,13 @@ const ROLE_ICON: Record<PersonaDto['audience'], string> = {
       <div class="content-wrap relative flex flex-col pb-10 pt-6 md:pb-16 md:pt-10">
         <app-brand-mark class="enter mb-6 md:mb-10" [size]="36" />
 
-        <div class="grid items-center gap-6 lg:grid-cols-[1fr_minmax(300px,380px)] lg:gap-12">
+        <div class="grid items-center gap-10 lg:grid-cols-[1fr_minmax(300px,380px)] lg:gap-12">
           <div class="lg:order-1">
             <p class="enter eyebrow mb-4 inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1 text-caption font-bold text-primary-700 shadow-1" style="animation-delay: 60ms">
               <ui-icon name="sparkles" [size]="16" />
               {{ copy.eyebrow }}
             </p>
-            <h1 class="enter title mb-3" style="animation-delay: 120ms">
+            <h1 class="enter title mb-3 text-wrap" style="animation-delay: 120ms">
               <span class="block text-primary-700">{{ copy.hello }}</span>
               <span class="block">{{ copy.title }}</span>
             </h1>

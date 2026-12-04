@@ -18,12 +18,12 @@ export const FEEDBACK_COPY = {
   moods: ['Très bien', 'Bien', 'Moyenne', 'Difficile', 'Très difficile'] as const,
 
   // 2. Tired
-  tiredQuestion: (p: Pronouns) => `À quels moments était-${p.il} fatigué${p.e} ?`,
+  tiredQuestion: (p: Pronouns) => `À quels moments était-\u2060${p.il} fatigué${p.e} ?`,
   tiredHint: 'Plusieurs réponses possibles.',
   tiredNone: 'Pas de fatigue',
 
   // 3. Low moment / tension
-  lowQuestion: 'Y a-t-il eu un coup de mou ou une montée de tension ?',
+  lowQuestion: 'Y a-\u2060t-\u2060il eu un coup de mou ou une montée de tension ?',
   lowOptions: [
     { value: 'none', label: 'Non', sub: 'Tout s’est bien passé', icon: 'leaf' },
     { value: 'small', label: 'Un petit', sub: 'Un moment un peu difficile', icon: 'cloud-sun' },
