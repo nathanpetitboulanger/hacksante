@@ -68,6 +68,8 @@ builder.Services.AddScoped<ICrisisService, CrisisService>();
 builder.Services.AddScoped<IForumService, ForumService>();
 builder.Services.AddScoped<ITeamService, TeamService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddSingleton<IPushSender, NoopPushSender>();   // remplacé par l’envoi Web Push réel
+builder.Services.AddScoped<IHelpRequestService, HelpRequestService>();
 
 // CORS for the Angular dev server
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()

@@ -1100,3 +1100,40 @@ public class TeamChildDto : ChildSummaryDto
     /// <summary>"Ce que le dossier ne dit pas encore" sentences (at most 2).</summary>
     public List<string> Discoveries { get; set; } = new();
 }
+
+// ---------------------------------------------------------------------------
+// « Je veux de l’aide » (demandes d’aide aux proches qui voient l’enfant)
+// ---------------------------------------------------------------------------
+
+/// <summary>Réponse à la création. Ne dit jamais qui est prévenu, seulement combien.</summary>
+public class HelpRequestCreatedDto
+{
+    public int Id { get; set; }
+    public string Status { get; set; } = "open";           // open | seen | closed
+    public int NotifiedCount { get; set; }
+    public string Greeting { get; set; } = string.Empty;
+    /// <summary>Téléphone de la première personne à appeler du brief du demandeur (peut être absent).</summary>
+    public string? DirectCallPhone { get; set; }
+}
+
+/// <summary>État de la demande, vu par le demandeur.</summary>
+public class HelpRequestDto
+{
+    public int Id { get; set; }
+    public string Status { get; set; } = "open";
+    public DateTime CreatedAt { get; set; }
+    public DateTime? SeenAt { get; set; }
+}
+
+/// <summary>Demande reçue par un proche (bandeau « Nadia demande de l’aide »).</summary>
+public class IncomingHelpDto
+{
+    public int Id { get; set; }
+    public string ChildId { get; set; } = string.Empty;
+    public string ChildFirstName { get; set; } = string.Empty;
+    public string RequesterName { get; set; } = string.Empty;
+    public string RequesterRole { get; set; } = string.Empty;
+    public string? RequesterPhone { get; set; }
+    public string Status { get; set; } = "open";
+    public DateTime CreatedAt { get; set; }
+}
