@@ -1,5 +1,6 @@
 using System.Text.Encodings.Web;
 using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 using CareBridgeApi.Data;
 using CareBridgeApi.Services;
 using Microsoft.Data.Sqlite;
@@ -21,6 +22,8 @@ builder.Services.AddControllers()
         o.JsonSerializerOptions.Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping;
     });
 builder.Services.AddProblemDetails();
+// gzip / brotli for the Angular bundles, index.html and API JSON (framework default MIME list).
+builder.Services.AddResponseCompression();
 builder.Services.AddExceptionHandler<NotImplementedExceptionHandler>();
 
 builder.Services.AddEndpointsApiExplorer();
@@ -101,6 +104,7 @@ using (var scope = app.Services.CreateScope())
 }
 
 // ----- Pipeline -----
+app.UseResponseCompression();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
@@ -108,8 +112,16 @@ app.UseStatusCodePages();
 app.UseSwagger();
 app.UseSwaggerUI(o => o.DocumentTitle = "Relais API");
 
+// Angular emits content-hashed names (main-KITKGUBZ.js, media/…-XZSBT77D.woff2): cache them for a year.
+// index.html (also served for deep links) is revalidated so a redeploy is picked up at once.
+var hashedAsset = new Regex(@"-[A-Z0-9]{8}\.[a-z0-9]+$", RegexOptions.Compiled);
+var staticFileOptions = new StaticFileOptions
+{
+    OnPrepareResponse = ctx => ctx.Context.Response.Headers.CacheControl =
+        hashedAsset.IsMatch(ctx.File.Name) ? "public, max-age=31536000, immutable" : "no-cache",
+};
 app.UseDefaultFiles();
-app.UseStaticFiles();
+app.UseStaticFiles(staticFileOptions);
 app.UseCors();
 app.UseMiddleware<PersonaContextMiddleware>();
 
@@ -118,7 +130,7 @@ app.MapControllers();
 app.MapFallback("/api/{**rest}", () => Results.Problem(statusCode: StatusCodes.Status404NotFound,
     title: "Introuvable", detail: "Cette adresse d'API n'existe pas."));
 // Angular client-side routes (/aujourdhui, /carte…) → index.html from wwwroot
-app.MapFallbackToFile("index.html");
+app.MapFallbackToFile("index.html", staticFileOptions);
 
 app.Run();
 
