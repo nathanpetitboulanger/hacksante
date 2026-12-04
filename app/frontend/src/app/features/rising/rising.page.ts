@@ -146,7 +146,7 @@ const LG = '(min-width: 1024px)';
 
       <div class="col col-right">
       <!-- 3. One action at a time (or the list) -->
-      <section #actionArea class="area-action scroll-mt-28" aria-live="polite" aria-label="Que faire maintenant">
+      <section #actionArea class="area-action scroll-mt-28" aria-live="polite" aria-label="Que faire maintenant" (click)="keepFocus()">
         @if (guidance(); as g) {
           @if (view() === 'list') {
             <div class="rounded-lg border border-border bg-surface p-4 shadow-2">
@@ -460,6 +460,20 @@ export class RisingPage {
     this.observe(a.code, true);
     this.phase.set('helped');
     this.revealAction();
+  }
+
+  /**
+   * "Pas d'effet", "Tout voir", "Une idée à la fois"… replace the button that had focus.
+   * Keep keyboard and screen-reader users in place: move focus to the new heading.
+   */
+  protected keepFocus(): void {
+    setTimeout(() => {
+      if (document.activeElement && document.activeElement !== document.body) return;
+      const h = this.actionArea()?.nativeElement.querySelector<HTMLElement>('h2');
+      if (!h) return;
+      h.tabIndex = -1;
+      h.focus({ preventScroll: true });
+    });
   }
 
   protected onNoEffect(a: ActionDto): void {
