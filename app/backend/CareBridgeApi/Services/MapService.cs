@@ -210,7 +210,7 @@ public class MapService : IMapService
         var entry = _vocab.Find(code, GuidanceService.FamilyStrategy);
         if (entry is null) return null;
         if (_vocab.IsExpert)
-            return $"{entry.Label} · {tally.Helped}/{tally.Tried} · {FrenchText.Percent((double)tally.Helped / tally.Tried)}" +
+            return $"{FrenchText.Capitalize(entry.Label)} · {tally.Helped}/{tally.Tried} · {FrenchText.Percent((double)tally.Helped / tally.Tried)}" +
                    (personal ? $" ({firstName})" : " (DITEP)");
         var what = FrenchText.ForSex(FrenchText.LowerFirst(entry.Simple), sex);
         return personal
